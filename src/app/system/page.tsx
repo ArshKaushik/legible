@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { STATUSES } from "@/lib/statuses";
 import { contrast, verdict } from "@/lib/contrast";
-import { getMeta } from "@/server/harvest";
+import { getJobs, getMeta } from "@/server/harvest";
 
 export const metadata: Metadata = { title: "Design system" };
 
@@ -99,6 +99,19 @@ export default async function SystemPage() {
   const platforms = Object.entries(meta.by_platform)
     .map(([platform, n]) => ({ platform, n }))
     .sort((a, b) => b.n - a.n);
+
+  // Read the priority distribution rather than hardcoding it. The ramp's whole
+  // argument is that the ink budget tracks this distribution inversely, so the
+  // moment a re-harvest moves these counts a literal would be making a claim
+  // the data no longer supports.
+  const jobs = await getJobs();
+  const priCounts = [1, 2, 3, 4, 5].map((p) => ({
+    pri: p,
+    n: jobs.filter((j) => j.pri === p).length,
+  }));
+  const pct = (n: number) => Math.round((n / jobs.length) * 100);
+  const topBand = pct(priCounts[0].n);
+  const midBand = pct(priCounts[1].n + priCounts[2].n);
 
   const allStatuses = ["none", ...STATUSES.map((s) => s.v)] as const;
 
@@ -225,19 +238,18 @@ export default async function SystemPage() {
 
         <Section
           title="Priority — a presence ramp"
-          lede="solid → tint+ring → flat+ring → ring only → bare digit. The ink budget tracks the 80/303/282/129/66 distribution inversely, so P1 at 9% of rows reads as scarce while P2+P3 at 68% do not become a smudge."
+          lede={`solid → tint+ring → flat+ring → ring only → bare digit. Every filled rank is an alpha step of one token, so the ramp stays monotonic in both modes. The ink budget tracks the ${priCounts
+            .map((c) => c.n)
+            .join("/")} distribution inversely, so P1 at ${topBand}% of rows reads as scarce while P2+P3 at ${midBand}% do not become a smudge.`}
         >
           <div className="flex flex-wrap items-center gap-4">
-            {[
-              [1, "80 rows"],
-              [2, "303"],
-              [3, "282"],
-              [4, "129"],
-              [5, "66"],
-            ].map(([p, n]) => (
-              <div key={String(p)} className="flex items-center gap-2">
-                <PriorityCell pri={Number(p)} />
-                <span className="text-muted-foreground text-xs">{n}</span>
+            {priCounts.map((c) => (
+              <div key={c.pri} className="flex items-center gap-2">
+                <PriorityCell pri={c.pri} />
+                <span className="text-muted-foreground text-xs tabular-nums">
+                  {c.n.toLocaleString("en-US")}
+                  {c.pri === 1 ? " rows" : ""}
+                </span>
               </div>
             ))}
           </div>

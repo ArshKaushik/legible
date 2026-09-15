@@ -13,11 +13,14 @@ cold without re-reading the whole plan.
 ```
 initialBuildPlan/
 ├── README.md              this file
+├── BUDGET.md              time / tokens / model / effort for every phase and sub-phase
 ├── phase-0.md             DONE — scaffold, design system, the 5 routes
 └── phase-N/
     ├── phase-N.md         the whole phase: goal, seams, order, risks
     └── phase-Na.md …      one sub-phase each, independently runnable
 ```
+
+See **[BUDGET.md](BUDGET.md)** for per-sub-phase time, token, model and effort estimates.
 
 ## Status
 

@@ -30,8 +30,8 @@
     "semantic_hash": "0acd89e0f4494457338da0ebe1f14ed6"
   },
   "src/app/layout.tsx": {
-    "mtime": 1789512380.9843102,
-    "ast_hash": "1cc3c14347211eb26cbef150ee7855df",
+    "mtime": 1789515986.3484693,
+    "ast_hash": "39799d5f78fec99fa40d4b248baa6375",
     "semantic_hash": ""
   },
   "src/app/method/page.tsx": {
@@ -50,8 +50,8 @@
     "semantic_hash": ""
   },
   "src/components/rail/rail.tsx": {
-    "mtime": 1789512263.7806957,
-    "ast_hash": "67433e17ab861ff6314f43c2c36e49dd",
+    "mtime": 1789515649.6729906,
+    "ast_hash": "0dc1fb1a48c9368bd9910128e6806f0e",
     "semantic_hash": ""
   },
   "src/components/ui/alert.tsx": {
@@ -295,8 +295,8 @@
     "semantic_hash": ""
   },
   "src/components/priority.tsx": {
-    "mtime": 1789512327.8171532,
-    "ast_hash": "3c1ad40f452efd1a603f23e96980df87",
+    "mtime": 1789515921.0348618,
+    "ast_hash": "626e66bccc332dedf5604f76031a750c",
     "semantic_hash": ""
   },
   "src/components/status-badge.tsx": {
@@ -307,6 +307,251 @@
   "src/components/ui/empty.tsx": {
     "mtime": 1789512139.648024,
     "ast_hash": "21c66590bc5c8bb537b3bb41eda89ceb",
+    "semantic_hash": ""
+  },
+  "src/components/theme/theme-provider.tsx": {
+    "mtime": 1789515635.3930469,
+    "ast_hash": "78292c18a05d340a34e69b91889fc306",
+    "semantic_hash": ""
+  },
+  "src/components/theme/theme-toggle.tsx": {
+    "mtime": 1789515635.3950543,
+    "ast_hash": "ee5601517bc7b2b578ac49e123ba3508",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/README.md": {
+    "mtime": 1789516089.069878,
+    "ast_hash": "1b5cacf89e9b582b06eb7016d3c162a6",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-0.md": {
+    "mtime": 1789514622.292023,
+    "ast_hash": "a640ab75f862e4d7eb7456b8bda745f9",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-1/phase-1.md": {
+    "mtime": 1789514667.4599142,
+    "ast_hash": "0d804775d8e4fe7785e611e44259f73e",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-1/phase-1a.md": {
+    "mtime": 1789514667.4622767,
+    "ast_hash": "26c3a3463ea1ab8887b0b34f26dcd585",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-1/phase-1b.md": {
+    "mtime": 1789514667.4645,
+    "ast_hash": "50c195467a429817b5b54713d3a3ed5c",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-1/phase-1c.md": {
+    "mtime": 1789514711.5181599,
+    "ast_hash": "39ba857237a9f5f940f584dd1d18651c",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-1/phase-1d.md": {
+    "mtime": 1789514711.5205145,
+    "ast_hash": "54f75ff530ec3ce968c487559dac6638",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-1/phase-1e.md": {
+    "mtime": 1789514711.5226362,
+    "ast_hash": "bef7e4a5d82df87827373fe8f566732a",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-10/phase-10.md": {
+    "mtime": 1789514951.3882785,
+    "ast_hash": "4529818a1e55310fed49460c297bba73",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-10/phase-10a.md": {
+    "mtime": 1789514951.3911543,
+    "ast_hash": "2d2e6f81c28a507a3f8e45f1385e020a",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-10/phase-10b.md": {
+    "mtime": 1789514951.3937054,
+    "ast_hash": "e61b075613cf279e45e48067812a6faf",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-10/phase-10c.md": {
+    "mtime": 1789514951.3962107,
+    "ast_hash": "617a2478a1487597c8e784e25e65bfe9",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-11/phase-11.md": {
+    "mtime": 1789515007.8925133,
+    "ast_hash": "30b1c5394503312bafadd4c8393c3bc7",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-11/phase-11a.md": {
+    "mtime": 1789515007.895411,
+    "ast_hash": "df18d8faa143a6e5d39c62ba47e23a2d",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-11/phase-11b.md": {
+    "mtime": 1789515007.8974917,
+    "ast_hash": "291cd5ea70d91233eef3f04a3b6bf15e",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-12/phase-12.md": {
+    "mtime": 1789515007.8998444,
+    "ast_hash": "66439ba8578c8931e798d2d85c7a62c8",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-12/phase-12a.md": {
+    "mtime": 1789515007.902282,
+    "ast_hash": "a76fad1b63d0e734473a21760aff85fe",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-12/phase-12b.md": {
+    "mtime": 1789515007.9042692,
+    "ast_hash": "3a9158f530406e21200074efd3ddaae7",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-13/phase-13.md": {
+    "mtime": 1789515007.9063218,
+    "ast_hash": "8a5a1508d34db0f02905a1c4f03021b4",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-13/phase-13a.md": {
+    "mtime": 1789515007.9083312,
+    "ast_hash": "263960a39e8e632a7bbf978f0350b507",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-13/phase-13b.md": {
+    "mtime": 1789516089.0696838,
+    "ast_hash": "4c0531fefc0613e1ef1c4779e40faded",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-2/phase-2.md": {
+    "mtime": 1789514761.29963,
+    "ast_hash": "99b902bb84b6652a96e09d5305481e6c",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-3/phase-3.md": {
+    "mtime": 1789514761.3018317,
+    "ast_hash": "89ecdba037e5fa86b94be3b38a780430",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-3/phase-3a.md": {
+    "mtime": 1789514761.303927,
+    "ast_hash": "0b4b07556c1e2e36e3c262b7f91bb674",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-3/phase-3b.md": {
+    "mtime": 1789514761.3058984,
+    "ast_hash": "fb142399e355bcd9ca0cac256f77a265",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-3/phase-3c.md": {
+    "mtime": 1789514761.307835,
+    "ast_hash": "5fdd0db687676baf59bb847dcc601bf1",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-4/phase-4.md": {
+    "mtime": 1789514837.0178454,
+    "ast_hash": "ee7fd47c4e90a8becd8778031ee656b3",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-4/phase-4a.md": {
+    "mtime": 1789514837.0211082,
+    "ast_hash": "18cca47f8f0b0b981599874ace5ec35e",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-4/phase-4b.md": {
+    "mtime": 1789514837.024124,
+    "ast_hash": "c3403df57064f9ca9862bcd694132a88",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-5/phase-5.md": {
+    "mtime": 1789514837.0268056,
+    "ast_hash": "faadb190ed08f72748da42e35f014441",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-5/phase-5a.md": {
+    "mtime": 1789514837.0294783,
+    "ast_hash": "646cc7ffd943bf77f3fa2066f6c4839f",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-5/phase-5b.md": {
+    "mtime": 1789514837.0320776,
+    "ast_hash": "7b4873d0f817a4c9e6b4c55e32a0628d",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-5/phase-5c.md": {
+    "mtime": 1789514837.0341532,
+    "ast_hash": "5ef086da7ad33cfd1a63d6ca52389e0f",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-6/phase-6.md": {
+    "mtime": 1789514837.0365603,
+    "ast_hash": "e62aee43aaeb346e181140fdcd79f53c",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-6/phase-6a.md": {
+    "mtime": 1789514837.039305,
+    "ast_hash": "eca8aec3921e3aa1856075fd0668a228",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-6/phase-6b.md": {
+    "mtime": 1789514837.0410557,
+    "ast_hash": "dc9f01a46cbb5a9682e7454edd2dacfa",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-7/phase-7.md": {
+    "mtime": 1789514886.2418966,
+    "ast_hash": "76bffeaada87ec231e4cf98163df5779",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-7/phase-7a.md": {
+    "mtime": 1789514886.2438715,
+    "ast_hash": "17983a52f03053f4d85f7e7bac3f447f",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-7/phase-7b.md": {
+    "mtime": 1789514886.2457783,
+    "ast_hash": "35b89dbe570eb662a4f4e9d4d8da5ed9",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-8/phase-8.md": {
+    "mtime": 1789514886.247839,
+    "ast_hash": "895a73df61968005e20bec863a475ec1",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-8/phase-8a.md": {
+    "mtime": 1789514886.249663,
+    "ast_hash": "0d3356b725e4cf4f65ea5f461dc48c5f",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-8/phase-8b.md": {
+    "mtime": 1789514886.2518616,
+    "ast_hash": "3d1ca5b3e8d72556ccb37c04e1414af6",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-8/phase-8c.md": {
+    "mtime": 1789514886.253712,
+    "ast_hash": "bf821c51c2736f61ae840eb96ebd2e14",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-9/phase-9.md": {
+    "mtime": 1789514951.3768597,
+    "ast_hash": "dfdfb2fac7c24d8ff33246985b41d240",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-9/phase-9a.md": {
+    "mtime": 1789514951.3795671,
+    "ast_hash": "ef44e9f6abf1e7d107ef316fb7f373b2",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-9/phase-9b.md": {
+    "mtime": 1789514951.3827612,
+    "ast_hash": "b9c2514702bdb5f64a1509d96c316f67",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/phase-9/phase-9c.md": {
+    "mtime": 1789514951.3855665,
+    "ast_hash": "528109fa01b156162de80b8ef2119cd6",
     "semantic_hash": ""
   }
 }
