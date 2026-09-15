@@ -1,0 +1,78 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { NAV, type NavCounts } from "@/lib/nav";
+import { cn } from "@/lib/utils";
+
+/**
+ * The rail.
+ *
+ * This is a client component purely because active-state nav needs the
+ * pathname, and a ROOT layout in App Router is never re-rendered on
+ * navigation so it cannot receive one. next/link already ships client JS, so
+ * the marginal cost is ~1KB. The page CONTENT views (method, newgrad, funded,
+ * companies) remain pure server components with zero client JS.
+ */
+export function Rail({ counts = {} }: { counts?: NavCounts }) {
+  const pathname = usePathname();
+
+  return (
+    <nav
+      aria-label="Main"
+      className="w-full shrink-0 border-b border-rule px-4 py-4 md:sticky md:top-0 md:h-dvh md:w-rail md:overflow-y-auto md:border-r md:border-b-0 md:px-5 md:py-6"
+    >
+      <div className="mb-6">
+        <Link
+          href="/jobs"
+          className="font-serif text-[19px] font-semibold tracking-tight text-ink"
+        >
+          Legible
+        </Link>
+        <p className="mt-1 text-micro text-ink-2">
+          70% of the gap was visibility
+        </p>
+      </div>
+
+      <div className="flex flex-wrap gap-x-4 gap-y-5 md:flex-col md:gap-y-5">
+        {NAV.map((group) => (
+          <div key={group.label ?? "root"}>
+            {group.label ? (
+              <p className="mb-1.5 hidden text-micro font-medium uppercase tracking-wider text-ink-2 md:block">
+                {group.label}
+              </p>
+            ) : null}
+            <ul className="flex flex-wrap gap-x-3 gap-y-0.5 md:flex-col">
+              {group.items.map((item) => {
+                const active =
+                  pathname === item.href || pathname.startsWith(`${item.href}/`);
+                const count = item.count ? counts[item.count] : undefined;
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "flex items-baseline gap-2 rounded-sm py-1 text-ui transition-colors md:px-2 md:-mx-2",
+                        active
+                          ? "font-medium text-ink md:bg-leg-wash"
+                          : "text-ink-2 hover:text-ink"
+                      )}
+                    >
+                      <span>{item.label}</span>
+                      {count !== undefined ? (
+                        <span className="nums text-micro text-ink-2">
+                          {count}
+                        </span>
+                      ) : null}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </nav>
+  );
+}

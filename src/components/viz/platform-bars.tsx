@@ -1,0 +1,84 @@
+"use client";
+
+import { Bar, BarChart, XAxis, YAxis } from "recharts";
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@/components/ui/chart";
+
+/**
+ * Where the 860 rows came from, by ATS platform.
+ *
+ * Magnitude across one categorical dimension, nine values, long labels ->
+ * horizontal bars. Single series, so no legend: the caption names it.
+ * One hue, because this is magnitude, not identity — cycling nine
+ * categorical colours here would imply the platforms are a palette.
+ */
+const config = {
+  n: { label: "roles", color: "var(--chart-1)" },
+} satisfies ChartConfig;
+
+export function PlatformBars({
+  data,
+}: {
+  data: { platform: string; n: number }[];
+}) {
+  return (
+    <ChartContainer
+      config={config}
+      className="aspect-auto h-[260px] w-full max-w-prose"
+    >
+      <BarChart
+        accessibilityLayer
+        data={data}
+        layout="vertical"
+        margin={{ left: 4, right: 28, top: 4, bottom: 4 }}
+        barCategoryGap={4}
+        maxBarSize={14}
+      >
+        {/* Registered but visually silent. Do NOT use `hide`: it stops
+            Recharts computing a domain, and the bars render as empty <g>. */}
+        <XAxis
+          type="number"
+          domain={[0, "dataMax"]}
+          tickLine={false}
+          axisLine={false}
+          tick={false}
+          height={0}
+        />
+        <YAxis
+          type="category"
+          dataKey="platform"
+          tickLine={false}
+          axisLine={false}
+          width={110}
+          tick={{ fontSize: 11.5, fill: "var(--ink-2)" }}
+        />
+        <ChartTooltip
+          cursor={{ fill: "var(--leg-wash)" }}
+          content={<ChartTooltipContent />}
+        />
+        {/* 4px rounded data-end, anchored to the baseline. */}
+        {/* Animation off, deliberately. An entry animation adds nothing to a
+            dense analytical chart, prefers-reduced-motion would disable it
+            anyway, and it makes the rendered SVG deterministic so charts can
+            be regression-tested by diffing two renders. It also happens to be
+            why these bars appeared blank in headless capture: Recharts grows
+            bars from width 0, and a width-0 Rectangle returns null. */}
+        <Bar
+          dataKey="n"
+          fill="var(--color-n)"
+          radius={[0, 4, 4, 0]}
+          isAnimationActive={false}
+          label={{
+            position: "right",
+            fontSize: 11.5,
+            fill: "var(--ink-2)",
+          }}
+        />
+      </BarChart>
+    </ChartContainer>
+  );
+}

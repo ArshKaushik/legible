@@ -1,0 +1,17 @@
+# pnpm 11 reads its settings from here, not from package.json's `pnpm` field.
+#
+# pnpm blocks dependency postinstall scripts by default and exits NON-ZERO.
+# Because `pnpm <script>` runs a deps-status check first (runDepsStatusCheck),
+# that non-zero exit kills the command before it ever reaches `next dev` —
+# which is why `pnpm dev` failed with ERR_PNPM_IGNORED_BUILDS.
+#
+# unrs-resolver is the native binary behind eslint-config-next's import
+# resolver. Declared here rather than approved interactively via
+# `pnpm approve-builds`, so the approval is committed and a fresh clone does
+# not hit the same wall.
+#
+# NOTE: `allowBuilds` is the pnpm 11 key. `onlyBuiltDependencies` is the
+# pnpm 10 form and is silently insufficient on 11 — `pnpm config list` will
+# tell you, it prints allowBuilds with "set this to true or false".
+allowBuilds:
+  unrs-resolver: true

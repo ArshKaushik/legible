@@ -1,0 +1,145 @@
+import type { Metadata } from "next";
+import { Figure } from "@/components/viz/figure";
+import { PlatformBars } from "@/components/viz/platform-bars";
+import { getMeta, assertIntegrity } from "@/server/harvest";
+
+export const metadata: Metadata = { title: "Method" };
+
+function Stat({ value, label }: { value: string; label: string }) {
+  return (
+    <div>
+      <p className="nums font-serif text-[26px] leading-none text-ink">{value}</p>
+      <p className="mt-1.5 text-micro text-ink-2">{label}</p>
+    </div>
+  );
+}
+
+function Block({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="border-t border-rule pt-5">
+      <h2 className="text-[17px]">{title}</h2>
+      <div className="mt-2 flex max-w-prose flex-col gap-3 text-body text-ink-2">
+        {children}
+      </div>
+    </section>
+  );
+}
+
+export default async function MethodPage() {
+  const meta = await getMeta();
+  await assertIntegrity();
+
+  const platforms = Object.entries(meta.by_platform)
+    .map(([platform, n]) => ({ platform, n }))
+    .sort((a, b) => b.n - a.n);
+
+  const n = (v: number) => v.toLocaleString("en-US");
+
+  return (
+    <div className="px-5 py-6 md:px-8 md:py-8">
+      <header className="mb-8 max-w-prose">
+        <h1 className="text-[24px]">Method</h1>
+        <p className="mt-2 text-reading text-ink-2">
+          What this board covers, how it was built, and what it misses. The
+          coverage is not exhaustive and this page says where.
+        </p>
+      </header>
+
+      <div className="flex flex-col gap-8">
+        <section className="border-t border-rule pt-5">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
+            <Stat value={n(meta.companies_probed)} label="companies probed" />
+            <Stat value={n(meta.boards_resolved)} label="job boards resolved" />
+            <Stat value={n(meta.jobs_scanned)} label="open jobs scanned" />
+            <Stat value={n(meta.n_jobs)} label="design roles kept" />
+            <Stat value={n(meta.n_live)} label="live right now" />
+            <Stat value={n(meta.n_withcomp)} label="with stated pay" />
+          </div>
+        </section>
+
+        <Block title="How a role gets here">
+          <p>
+            Every row is fetched with <code className="font-mono text-ui">curl</code>{" "}
+            against a public job-board API and parsed as JSON. No language model
+            sits anywhere in the retrieval path, which matters because pay
+            figures and requirement text have to be exact. An earlier pass used
+            a summarising fetch and it quietly paraphrased a Datadog posting —
+            the match was real but the captured text had been rewritten.
+          </p>
+          <p>
+            Descriptions are stored verbatim. Nothing on this board is a
+            summary of a job ad.
+          </p>
+        </Block>
+
+        <Figure
+          claim={`${n(meta.n_jobs)} roles came from ${platforms.length} sources, and ${Math.round(
+            ((platforms[0]?.n ?? 0) + (platforms[1]?.n ?? 0)) / meta.n_jobs * 100
+          )}% of them from two.`}
+          caption="Roles by platform"
+          note="Ashby, Greenhouse and Lever publish clean JSON APIs, so they dominate. Amazon and Meta needed their own harvesters. The 23 corpus rows are the job ads captured by hand as screenshots before any of this existed."
+        >
+          <PlatformBars data={platforms} />
+        </Figure>
+
+        <Block title="What it misses, by name">
+          <p>
+            Two companies could not be harvested. They are named here with the
+            reason rather than left out, because a silent omission reads as
+            &ldquo;no jobs here&rdquo; and that would be false.
+          </p>
+          <ul className="flex flex-col gap-3">
+            {meta.unreachable.map((u) => (
+              <li key={u.co} className="border-l-2 border-cap pl-3">
+                <p className="text-ui font-medium text-ink">{u.co}</p>
+                <p className="mt-0.5 text-ui text-ink-2">{u.why}</p>
+              </li>
+            ))}
+          </ul>
+          <p>
+            More broadly: Ashby, Greenhouse, Lever and SmartRecruiters are
+            covered well. Workday, iCIMS and bespoke career sites are covered
+            poorly, and any company outside the seed list is invisible
+            regardless of how reachable its board is.
+          </p>
+        </Block>
+
+        <Block title="Freshness, which is the real limitation">
+          <p>
+            Postings decay fast. Measured against the original 49-ad corpus,
+            31% of saved reqs had closed within one to two months, and three of
+            twelve captured inside a single week were already gone. A
+            seven-day-old posting is a depreciating asset.
+          </p>
+          <p>
+            This harvest ran on{" "}
+            <span className="nums font-medium text-ink">
+              {meta.pipelineGenerated ?? meta.generated}
+            </span>
+            . Re-run it with <code className="font-mono text-ui">npm run refresh</code>.
+          </p>
+        </Block>
+
+        <Block title="Fit and priority are sorting aids">
+          <p>
+            Both scores are computed from the skill assessment&rsquo;s own
+            findings, and every component is shown in the detail panel so you
+            can disagree with any one of them. They are there to order a long
+            list, not to decide anything.
+          </p>
+          <p>
+            Pay is shown only where the employer stated it — {n(meta.n_withcomp)}{" "}
+            of {n(meta.n_jobs)} roles. It is never inferred from a range
+            elsewhere on the board.
+          </p>
+        </Block>
+      </div>
+    </div>
+  );
+}
