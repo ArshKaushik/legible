@@ -3,20 +3,28 @@
 **Depends on:** 13a · **Unlocks:** —
 **Estimate:** 20–40K tokens · 10–20 min
 
-## The two things phase 0 left open
+## Dark mode — DONE before phase 1
 
-**1. Dark mode has never been looked at.** The shadcn preset ships a `.dark` block, so dark mode
-now *exists* where the bespoke theme explicitly forbade it — but no toggle is wired and not one
-dark screen has been rendered. Two specific things to check, both flagged by the design pass:
+Handled ahead of the phases. Recorded here because the findings constrain later work.
 
-- priority rank 2's `bg-primary/12` against `--card` in dark — it may be invisible; bump to `/18`
-  if so
-- the `VOID` strikethrough's `opacity-70` against a dark ground
+- **`ThemeProvider` is wired** with `attribute="class" defaultTheme="system" enableSystem`, and a
+  three-state toggle (System / Light / Dark) sits in the rail footer.
+- **It fixed a live bug, not a hypothetical one.** `ui/sonner.tsx` calls `useTheme()` and falls
+  back to `"system"`; with no provider mounted, Sonner followed `prefers-color-scheme` while the
+  app was pinned light — so on a machine in dark mode, toasts rendered dark on a light page.
+- **The priority ramp was genuinely broken in dark, and the first fix was wrong.** It mixed two
+  mechanisms: ranks 1–2 were alpha steps of `--primary` while rank 3 was `--muted`. `--primary`
+  inverts between modes and `--muted` does not, so the ramp could not stay proportional. Measured
+  in sRGB: rank2 49 vs rank3 42, a 7-point gap. Now every filled rank is an alpha step of one
+  token (`/20`, `/10`), giving even ~21-point steps in **both** modes with no `dark:` override.
+- **`VOID` was fine, and the prediction was backwards.** `opacity-70` on `--muted-foreground`
+  composites to ~0.539 on the dark ground versus ~0.689 on white — it is weaker in *light*.
 
-Decide whether to wire a toggle (`next-themes` is already a dependency) or pin light. Either is
-fine; leaving it unexamined is not.
+**Method note for future checks:** compositing happens in **sRGB, not perceptual space**. An
+oklch lightness mix predicted the wrong answer here and sent the first fix in the wrong
+direction. Sample the rendered pixels.
 
-**2. The greyscale claim needs re-testing** now that more chips render in more contexts. `/system`
+**Still to do in this sub-phase:** the greyscale claim needs re-testing now that more chips render in more contexts. `/system`
 already has the side-by-side panel — check it again with real table rows behind it.
 
 ## Accessibility pass

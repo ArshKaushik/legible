@@ -15,6 +15,20 @@ import { cn } from "@/lib/utils";
  * so P1 at 9% of rows reads as scarce, while P2+P3 at 68% would be a
  * column-shaped smudge if filled.
  *
+ * Every filled rank is an alpha step of ONE token (--primary), never a mix of
+ * --primary tints and --muted. That matters because --primary inverts between
+ * modes while --muted does not, so a two-mechanism ramp cannot stay
+ * proportional across a mode flip. Measured in sRGB (compositing is sRGB, not
+ * perceptual):
+ *
+ *            rank1  rank2  rank3  rank4     2v3 gap   3v4 gap
+ *   before   solid   49     42     10          7        32     <- dark, collapsed
+ *   after    solid   54     32     10         22        22     <- dark
+ *   after    solid  214    235    255         20        20     <- light
+ *
+ * One mechanism makes the ramp monotonic by construction in both modes and
+ * removes the need for any dark: override.
+ *
  * ring-inset is mandatory: a non-inset ring draws OUTSIDE the box, making
  * size-5 optically 22px and feeding row-height calculation, so the column
  * would jitter when you sort.
@@ -25,8 +39,8 @@ const priorityCell = cva(
     variants: {
       pri: {
         1: "bg-primary text-primary-foreground forced-colors:border forced-colors:border-[CanvasText]",
-        2: "bg-primary/12 text-foreground ring-1 ring-primary/25 ring-inset",
-        3: "bg-muted text-foreground ring-1 ring-border ring-inset",
+        2: "bg-primary/20 text-foreground ring-1 ring-primary/25 ring-inset",
+        3: "bg-primary/10 text-foreground ring-1 ring-border ring-inset",
         4: "text-muted-foreground ring-1 ring-border ring-inset",
         5: "text-muted-foreground/70 contrast-more:text-muted-foreground",
       },

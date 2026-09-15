@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAV, type NavCounts } from "@/lib/nav";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 
 /**
  * The rail.
@@ -72,6 +73,10 @@ export function Rail({ counts = {} }: { counts?: NavCounts }) {
             </ul>
           </div>
         ))}
+      </div>
+
+      <div className="mt-6 hidden border-t pt-3 md:block">
+        <ThemeToggle />
       </div>
     </nav>
   );

@@ -36,7 +36,7 @@ initialBuildPlan/
 | 10 | Migration | 10a–10c | 90–150K | not started |
 | 11 | Keyboard + responsive | 11a–11b | 60–110K | not started |
 | 12 | Fit histogram | 12a–12b | 30–60K | not started |
-| 13 | Design audit | 13a–13b | 40–80K | not started |
+| 13 | Design audit | 13a–13b | 40–80K | not started (dark mode already done) |
 
 ## The short path
 
