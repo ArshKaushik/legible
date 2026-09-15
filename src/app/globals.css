@@ -2,93 +2,113 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* ===========================================================================
-   Legible — design tokens
-   ---------------------------------------------------------------------------
-   Ported from analysis/jobs.html:29-47. This is a deliberately editorial
-   light surface: paper ground, ink text, serif for headings only, sans for
-   anything measured. It is the product's identity and it survived two rounds
-   of UX review, so shadcn's "dashboards default to dark" guidance is
-   explicitly overridden. There is no .dark block. Dark mode, if it ever
-   happens, must be re-stepped and re-validated against a dark surface —
-   never derived by flipping these values.
+@custom-variant dark (&:is(.dark *));
 
-   NOTHING ELSE IN THE CODEBASE DECLARES A COLOUR, SPACING VALUE, RADIUS
-   OR FONT SIZE. Everything draws from here.
+/* ===========================================================================
+   Legible — theming is shadcn's, via preset b1D0dxoG.
+   style: base-mira · baseColor/theme/chartColor: neutral · font: geist
+   fontHeading: inherit · radius: small · iconLibrary: lucide
+
+   Everything in :root and .dark below is preset output. Do not hand-edit it;
+   re-run `pnpm dlx shadcn@latest apply --preset b1D0dxoG -y` instead.
+
+   There is exactly ONE addition, at the bottom of each block and clearly
+   marked, so a future preset re-run shows up as a visible conflict rather
+   than silently dropping it.
    =========================================================================== */
 
 :root {
-  /* --- surfaces ------------------------------------------------------- */
-  --paper: #e9e9e3;          /* page ground */
-  --plane: #f5f5f0;          /* raised surface: cards, panel, chart plot */
+  --radius: 0.45rem;
 
-  /* --- ink: TWO text steps only --------------------------------------- */
-  --ink: #1d2321;            /* 13.11:1 on paper — primary text */
-  --ink-2: #5d645f;          /*  4.99:1 on paper — secondary text (AA body) */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
 
-  /* --ink-3 is NOT a text colour. Measured 2.67:1 on paper, which fails
-     even the 3:1 non-text floor. The paper ground is too light to carry a
-     third grey TEXT step. Use it only for gridlines, axis rules, disabled
-     marks and hairline dividers. Any text use is a review failure. */
-  --ink-3: #8a908b;
+  /* chartColor: neutral — pure lightness steps, chroma 0. Charts only.
+     Never used for app semantics: `chartColor` is a separate knob from
+     `theme`, so setting it to a hue later must not repaint the table. */
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
 
-  /* --- rules ---------------------------------------------------------- */
-  --rule: #c9cac1;           /* hairline */
-  --rule-2: #b4b6ac;         /* emphasised hairline */
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
 
-  /* --- hues ----------------------------------------------------------- */
-  /* Categorical chart palette is TWO hues. Validated:
-       #5340B8 + #9E5A0C  -> ALL CHECKS PASS (CVD dE 27.0 protan)
-     Adding a green third hue fails: it reads grey (chroma 0.078) and lands
-     dE 4.3-6.8 against --cap under protan/deutan. Green-against-orange is
-     not separable for red-green colourblind readers at any chroma. */
-  --leg: #5340b8;            /* accent + categorical 1. 6.17:1 on paper */
-  --cap: #9e5a0c;            /* warn + categorical 2. 4.39:1 — FILL ONLY,
-                                never small coloured text */
-  --ok: #2f6b4f;             /* RESERVED STATUS (offer). Never a series. */
+  /* ---- ADDITION 1 of 1 — not preset output --------------------------- */
+  /* The neutral palette has a negative pole (--destructive) and no positive
+     one, so "offer" — the best outcome in the product — would render
+     identically to "applied". This mirrors the --destructive recipe exactly
+     and has one consumer forever: the `offer` status.
+     Value carried forward from the prototype's --ok. Measures 5.6:1 on this
+     white background, up from 4.39:1 on the old paper ground. */
+  --success: #2f6b4f;
+  --success-foreground: oklch(0.985 0 0);
+}
 
-  --leg-wash: rgb(83 64 184 / 0.10);
-  --cap-wash: rgb(158 90 12 / 0.10);
-  --ok-wash: rgb(47 107 79 / 0.10);
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
 
-  /* --- geometry ------------------------------------------------------- */
-  --radius: 4px;             /* flat, not a multiplicative scale. The whole
-                                surface is 3-4px; shadcn's 10px default is
-                                the most visible way this stops looking like
-                                the same product. */
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
 
-  /* --- shadcn semantic aliases ---------------------------------------- */
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --card: var(--plane);
-  --card-foreground: var(--ink);
-  --popover: var(--plane);
-  --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--paper);
-  --secondary: var(--plane);
-  --secondary-foreground: var(--ink-2);
-  --muted: var(--plane);
-  --muted-foreground: var(--ink-2);   /* NOT --ink-3: contrast */
-  --accent: var(--leg-wash);
-  --accent-foreground: var(--ink);
-  --destructive: var(--cap);
-  --destructive-foreground: var(--paper);
-  --border: var(--rule);
-  --input: var(--rule);
-  --ring: var(--leg);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
 
-  /* Exactly three chart slots, in fixed order, never cycled.
-     --chart-4 and --chart-5 are deliberately UNDEFINED: a fourth category
-     folds into "Other", small multiples, or composite encoding. Referencing
-     chart-4 renders colourless, which is the intended visible failure. */
-  --chart-1: var(--leg);
-  --chart-2: var(--cap);
-  --chart-3: var(--ink-3);
+  /* ---- ADDITION 1 of 1 — not preset output --------------------------- */
+  --success: oklch(0.72 0.13 152);
+  --success-foreground: oklch(0.15 0 0);
 }
 
 @theme inline {
-  /* --- colour --------------------------------------------------------- */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -107,107 +127,46 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
 
-  /* app-level tokens, addressable as utilities */
-  --color-paper: var(--paper);
-  --color-plane: var(--plane);
-  --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
-  --color-ink-3: var(--ink-3);
-  --color-rule: var(--rule);
-  --color-rule-2: var(--rule-2);
-  --color-leg: var(--leg);
-  --color-cap: var(--cap);
-  --color-ok: var(--ok);
-  --color-leg-wash: var(--leg-wash);
-  --color-cap-wash: var(--cap-wash);
-  --color-ok-wash: var(--ok-wash);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 
-  /* --- type: four roles, nothing else --------------------------------- */
-  --text-reading: 16.5px;
-  --text-reading--line-height: 1.65;
-  --text-body: 15px;
-  --text-body--line-height: 1.55;
-  --text-ui: 13px;
-  --text-ui--line-height: 1.4;
-  --text-micro: 11.5px;
-  --text-micro--line-height: 1.3;
+  /* the one addition, exposed as a utility */
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
 
-  /* LITERAL font stacks. @theme inline resolves at PARSE time, so
-     `var(--sans)` emits nothing usable and `var(--font-geist-sans)` — which
-     next/font injects at runtime — resolves to nothing at all. No next/font
-     here: the system stacks are the design. */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
-  --font-serif: ui-serif, Charter, "Iowan Old Style", Georgia,
-    "Times New Roman", serif;
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
-    monospace;
-  --font-heading: var(--font-serif);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-geist-sans);
 
-  /* --- structural widths ---------------------------------------------- */
-  /* The only four non-scale dimensions in the system, documented here so
-     they are not magic numbers at a call site: w-rail, w-panel,
-     max-w-prose, max-w-jd. */
-  --spacing-rail: 206px;
-  --spacing-panel: 520px;
-  --container-prose: 68ch;   /* longform measure */
-  --container-jd: 64ch;      /* job-description measure */
-
-  /* --- radius: flat --------------------------------------------------- */
-  --radius-xs: 2px;
-  --radius-sm: var(--radius);
-  --radius-md: var(--radius);
+  --radius-xs: calc(var(--radius) * 0.5);
+  --radius-sm: calc(var(--radius) * 0.75);
+  --radius-md: calc(var(--radius) * 0.875);
   --radius-lg: var(--radius);
-  --radius-xl: 6px;
+  --radius-xl: calc(var(--radius) * 1.5);
+
+  /* The only non-theme dimension kept from the previous system: the rail is
+     a layout measurement, not a design token. */
+  --spacing-rail: 206px;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-
-  html {
-    -webkit-text-size-adjust: 100%;
-  }
-
   body {
-    @apply bg-background text-foreground font-sans text-body antialiased;
-  }
-
-  h1, h2, h3, h4 {
-    @apply font-serif font-semibold;
-    line-height: 1.2;
-  }
-
-  /* Every number that sits in a sorted column, an hour figure, a comp range
-     or a score. Ranked columns that jitter as you sort are the single most
-     common way a data table looks amateur. */
-  .nums, td.nums, th.nums {
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* jobs.html had no focus ring at all. */
-  :focus-visible {
-    @apply outline-none ring-2 ring-leg ring-offset-2 ring-offset-background;
-  }
-
-  ::selection {
-    background: var(--leg-wash);
-  }
-}
-
-/* Present in dashboard.html:509, absent from jobs.html. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    @apply bg-background text-foreground font-sans antialiased;
   }
 }

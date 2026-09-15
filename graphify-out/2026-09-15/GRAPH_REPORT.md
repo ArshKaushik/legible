@@ -1,12 +1,18 @@
-# Graph Report - .  (2026-09-15)
+# Graph Report - legible  (2026-09-15)
 
 ## Corpus Check
-- Corpus is ~12,210 words - fits in a single context window. You may not need a graph.
+- 47 files · ~12,554 words
+- Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 345 nodes · 395 edges · 29 communities (23 shown, 6 thin omitted)
+- 355 nodes · 402 edges · 31 communities (23 shown, 8 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 11 edges (avg confidence: 0.81)
-- Token cost: 38,561 input · 0 output
+- Token cost: 0 input · 0 output
+
+## Graph Freshness
+- Built from commit: `caeb53f0`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - [[_COMMUNITY_Harvest Data Layer|Harvest Data Layer]]
@@ -20,12 +26,15 @@
 - [[_COMMUNITY_Runtime Dependencies|Runtime Dependencies]]
 - [[_COMMUNITY_Chart Primitives|Chart Primitives]]
 - [[_COMMUNITY_Harvest Import Script|Harvest Import Script]]
+- [[_COMMUNITY_Sheet Primitive|Sheet Primitive]]
 - [[_COMMUNITY_Alert Primitive|Alert Primitive]]
 - [[_COMMUNITY_Tabs Primitive|Tabs Primitive]]
 - [[_COMMUNITY_Badge Primitive|Badge Primitive]]
 - [[_COMMUNITY_ESLint Config|ESLint Config]]
 - [[_COMMUNITY_Next Config|Next Config]]
 - [[_COMMUNITY_PostCSS Config|PostCSS Config]]
+- [[_COMMUNITY_Community 29|Community 29]]
+- [[_COMMUNITY_Community 30|Community 30]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `compilerOptions` - 16 edges
@@ -59,23 +68,23 @@
 - **create-next-app Default Scaffold Artifacts** — readme_nextjs_project, readme_create_next_app, readme_next_font_geist, public_next_logo, public_vercel_logo [INFERRED 0.85]
 - **16x16 Monochrome #666 UI Icon Set** — public_file_icon, public_globe_icon, public_window_icon [INFERRED 0.85]
 
-## Communities (29 total, 6 thin omitted)
+## Communities (31 total, 8 thin omitted)
 
 ### Community 0 - "Harvest Data Layer"
-Cohesion: 0.08
-Nodes (30): Company, Facets, Fit, Founder, Funded, JobRow, Meta, NewGrad (+22 more)
+Cohesion: 0.09
+Nodes (29): Company, Facets, Fit, Founder, Funded, JobRow, Meta, NewGrad (+21 more)
 
 ### Community 1 - "Command And Dialog Primitives"
-Cohesion: 0.08
+Cohesion: 0.06
 Nodes (14): Button(), buttonVariants, Dialog(), DialogContent(), DialogDescription(), DialogHeader(), DialogTitle(), InputGroup() (+6 more)
 
 ### Community 2 - "Status Chips And Contrast"
-Cohesion: 0.09
-Nodes (25): frictionTag, liveTag, priorityChip, statusChip, StatusChipVariants, channel(), contrast(), ContrastVerdict (+17 more)
+Cohesion: 0.08
+Nodes (26): frictionTag, liveTag, priorityChip, statusChip, StatusChipVariants, channel(), contrast(), ContrastVerdict (+18 more)
 
 ### Community 3 - "Dev Dependencies"
-Cohesion: 0.09
-Nodes (22): devDependencies, babel-plugin-react-compiler, eslint, eslint-config-next, tailwindcss, @tailwindcss/postcss, @types/node, @types/react (+14 more)
+Cohesion: 0.08
+Nodes (23): devDependencies, babel-plugin-react-compiler, eslint, eslint-config-next, tailwindcss, @tailwindcss/postcss, @types/node, @types/react (+15 more)
 
 ### Community 4 - "shadcn Configuration"
 Cohesion: 0.09
@@ -105,14 +114,18 @@ Nodes (11): ChartConfig, ChartContainer(), ChartContext, ChartContextProps, Char
 Cohesion: 0.23
 Nodes (12): atomic_write(), die(), legacy_key(), main(), norm_posted(), norm_workplace(), companies[] carries BOTH `team` (number, 102 rows) and `team_size`     (string,, Reproduces analysis/jobs.html:1065 exactly, so the migration can map     old loc (+4 more)
 
+### Community 13 - "Sheet Primitive"
+Cohesion: 0.50
+Nodes (3): Deploy on Vercel, Getting Started, Learn More
+
 ## Ambiguous Edges - Review These
 - `Development Server (npm/yarn/pnpm/bun dev on :3000)` → `globe.svg — Globe / Web Icon`  [AMBIGUOUS]
   public/globe.svg · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **110 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+105 more)
+- **117 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+112 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -122,12 +135,12 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `dependencies` connect `Runtime Dependencies` to `Dev Dependencies`?**
   _High betweenness centrality (0.007) - this node is a cross-community bridge._
 - **What connects `$schema`, `style`, `rsc` to the rest of the system?**
-  _115 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _122 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Harvest Data Layer` be split into smaller, more focused modules?**
-  _Cohesion score 0.07807807807807808 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0855614973262032 - nodes in this community are weakly interconnected._
 - **Should `Command And Dialog Primitives` be split into smaller, more focused modules?**
-  _Cohesion score 0.07657657657657657 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05585106382978723 - nodes in this community are weakly interconnected._
 - **Should `Status Chips And Contrast` be split into smaller, more focused modules?**
-  _Cohesion score 0.08522727272727272 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07777777777777778 - nodes in this community are weakly interconnected._
 - **Should `Dev Dependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.08695652173913043 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08333333333333333 - nodes in this community are weakly interconnected._

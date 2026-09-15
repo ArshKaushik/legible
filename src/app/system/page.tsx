@@ -1,65 +1,59 @@
 import type { Metadata } from "next";
 import { Figure } from "@/components/viz/figure";
 import { PlatformBars } from "@/components/viz/platform-bars";
-import { contrast, verdict } from "@/lib/contrast";
+import { StatusBadge } from "@/components/status-badge";
+import { PriorityCell } from "@/components/priority";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { STATUSES } from "@/lib/statuses";
-import { frictionTag, liveTag, priorityChip, statusChip } from "@/lib/chips";
+import { contrast, verdict } from "@/lib/contrast";
 import { getMeta } from "@/server/harvest";
 
 export const metadata: Metadata = { title: "Design system" };
 
-const PAPER = "#e9e9e3";
-
-const INK = [
-  { name: "--ink", hex: "#1d2321", use: "primary text" },
-  { name: "--ink-2", hex: "#5d645f", use: "secondary text" },
-  {
-    name: "--ink-3",
-    hex: "#8a908b",
-    use: "NOT text — gridlines, axis rules, disabled marks",
-  },
+const SEMANTIC = [
+  ["background", "foreground"],
+  ["card", "card-foreground"],
+  ["primary", "primary-foreground"],
+  ["secondary", "secondary-foreground"],
+  ["muted", "muted-foreground"],
+  ["accent", "accent-foreground"],
+  ["destructive", "background"],
+  ["success", "success-foreground"],
 ] as const;
 
-const HUES = [
-  { name: "--leg", hex: "#5340b8", use: "accent · categorical 1" },
-  { name: "--cap", hex: "#9e5a0c", use: "warn · categorical 2 · fill only" },
-  {
-    name: "--ok",
-    hex: "#2f6b4f",
-    use: "reserved status (offer) · never a series",
-  },
+const CHART = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"] as const;
+
+const BADGE_VARIANTS = [
+  "default",
+  "secondary",
+  "destructive",
+  "success",
+  "outline",
+  "ghost",
 ] as const;
 
-const SURFACES = [
-  { name: "--paper", hex: "#e9e9e3", use: "page ground" },
-  { name: "--plane", hex: "#f5f5f0", use: "raised surface" },
-  { name: "--rule", hex: "#c9cac1", use: "hairline" },
-  { name: "--rule-2", hex: "#b4b6ac", use: "emphasised hairline" },
+const BUTTON_VARIANTS = [
+  "default",
+  "secondary",
+  "destructive",
+  "outline",
+  "ghost",
+  "link",
 ] as const;
 
-const SPACING = [
-  ["1", "4px"],
-  ["2", "8px"],
-  ["3", "12px"],
-  ["4", "16px"],
-  ["6", "24px"],
-  ["8", "32px"],
-  ["12", "48px"],
+/**
+ * The only two colour claims left to defend, so they get measured.
+ *
+ * These hexes are the exact sRGB conversions of the tokens, not stand-ins:
+ *   --destructive  oklch(0.577 0.245 27.325)  ->  #e7000b   (verified)
+ *   --success      declared as #2f6b4f directly
+ * contrast() takes hex, so conversion happens here rather than in the helper.
+ */
+const COLOUR_CLAIMS = [
+  { name: "--success", hex: "#2f6b4f", on: "#ffffff", note: "offer" },
+  { name: "--destructive", hex: "#e7000b", on: "#ffffff", note: "rejected" },
 ] as const;
-
-const TYPE = [
-  { cls: "text-reading", spec: "16.5 / 1.65", use: "longform prose" },
-  { cls: "text-body", spec: "15 / 1.55", use: "default" },
-  { cls: "text-ui", spec: "13 / 1.4", use: "table cells, labels" },
-  { cls: "text-micro", spec: "11.5 / 1.3", use: "chips, ticks, captions" },
-] as const;
-
-function Row({ children }: { children: React.ReactNode }) {
-  return <div className="flex flex-wrap items-center gap-3">{children}</div>;
-}
-
-const slug = (s: string) =>
-  s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function Section({
   title,
@@ -70,49 +64,32 @@ function Section({
   lede?: string;
   children: React.ReactNode;
 }) {
-  const id = slug(title.split("—")[0]);
   return (
-    <section id={id} className="scroll-mt-6 border-t border-rule pt-5">
-      <h2 className="text-[17px]">{title}</h2>
+    <section className="border-t pt-5">
+      <h2 className="text-base font-semibold">{title}</h2>
       {lede ? (
-        <p className="mt-1.5 max-w-prose text-body text-ink-2">{lede}</p>
+        <p className="text-muted-foreground mt-1.5 max-w-prose text-sm">{lede}</p>
       ) : null}
       <div className="mt-4">{children}</div>
     </section>
   );
 }
 
-function Swatch({
-  name,
-  hex,
-  use,
-  showContrast = true,
-}: {
-  name: string;
-  hex: string;
-  use: string;
-  showContrast?: boolean;
-}) {
-  const ratio = contrast(hex, PAPER);
-  const v = verdict(ratio);
+function Swatch({ bg, fg }: { bg: string; fg: string }) {
   return (
-    <div className="flex items-start gap-3">
-      <span
-        aria-hidden
-        className="mt-0.5 size-9 shrink-0 rounded-sm ring-1 ring-rule-2"
-        style={{ background: hex }}
-      />
-      <div className="min-w-0">
-        <p className="font-mono text-ui text-ink">{name}</p>
-        <p className="font-mono text-micro text-ink-2">{hex}</p>
-        <p className="mt-0.5 text-micro text-ink-2">{use}</p>
-        {showContrast ? (
-          <p className="nums mt-0.5 text-micro text-ink-2">
-            {ratio.toFixed(2)}:1 on paper ·{" "}
-            <span className={v === "fails" ? "font-medium text-cap" : ""}>{v}</span>
-          </p>
-        ) : null}
+    <div className="overflow-hidden rounded-md border">
+      <div
+        className="flex h-16 items-center justify-center text-xs"
+        style={{
+          background: `var(--${bg})`,
+          color: `var(--${fg})`,
+        }}
+      >
+        Aa
       </div>
+      <p className="bg-card border-t px-2 py-1.5 font-mono text-[11px]">
+        --{bg}
+      </p>
     </div>
   );
 }
@@ -122,186 +99,242 @@ export default async function SystemPage() {
   const platforms = Object.entries(meta.by_platform)
     .map(([platform, n]) => ({ platform, n }))
     .sort((a, b) => b.n - a.n);
-  const top2 = platforms.slice(0, 2).reduce((s, p) => s + p.n, 0);
+
+  const allStatuses = ["none", ...STATUSES.map((s) => s.v)] as const;
 
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
       <header className="mb-8 max-w-prose">
-        <h1 className="text-[24px]">Design system</h1>
-        <p className="mt-2 text-reading text-ink-2">
-          Every token, spacing step, type role and chip variant on one page.
-          This exists so colour and spacing drift is something you can see
-          rather than something you discover six components later. It is not a
-          scratch page — it ships.
+        <h1 className="text-2xl font-semibold">Design system</h1>
+        <p className="text-muted-foreground mt-2 text-base">
+          The tokens and variants that actually ship, from the shadcn preset{" "}
+          <code className="bg-muted rounded px-1 py-0.5 font-mono text-xs">
+            b1D0dxoG
+          </code>{" "}
+          — <span className="font-mono text-xs">base-mira</span>, neutral,
+          Geist, small radius. This page exists so drift is something you can
+          see rather than discover six components later.
         </p>
       </header>
 
       <div className="flex flex-col gap-8">
         <Section
-          title="Ink — two text steps"
-          lede="The paper ground is too light to carry a third grey text step: reaching 4.5:1 would put --ink-3 within a hair of --ink-2 and collapse the scale anyway. So --ink-3 is a non-text token, and any text use of it is a review failure."
+          title="The signal budget"
+          lede="This is the design. Five channels, each with exactly one job, and colour is deliberately last."
         >
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {INK.map((t) => (
-              <Swatch key={t.name} {...t} />
+          <div className="overflow-hidden rounded-md border">
+            <table className="w-full text-sm">
+              <thead className="bg-muted/50">
+                <tr className="text-left">
+                  <th className="px-3 py-2 font-medium">Channel</th>
+                  <th className="px-3 py-2 font-medium">Carries</th>
+                  <th className="px-3 py-2 font-medium">Applies to</th>
+                </tr>
+              </thead>
+              <tbody className="[&_td]:px-3 [&_td]:py-2 [&_tr]:border-t">
+                <tr>
+                  <td>Lucide glyph</td>
+                  <td>identity — which of the ten</td>
+                  <td className="text-muted-foreground">all 10</td>
+                </tr>
+                <tr>
+                  <td>Fill weight</td>
+                  <td>what you must do</td>
+                  <td className="text-muted-foreground">4 bands</td>
+                </tr>
+                <tr>
+                  <td>Dashed border</td>
+                  <td>provisional</td>
+                  <td className="text-muted-foreground">save-later, unverified</td>
+                </tr>
+                <tr>
+                  <td>Strikethrough</td>
+                  <td>no longer actionable</td>
+                  <td className="text-muted-foreground">rejected, dropped, closed</td>
+                </tr>
+                <tr>
+                  <td>Hue</td>
+                  <td>terminal pole — redundant only</td>
+                  <td className="text-muted-foreground">rejected, offer</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </Section>
+
+        <Section
+          title="Status — ten states"
+          lede="Driven from STATUSES in src/lib/statuses.ts, which also drives the picker, the pipeline grouping and the sort order. In the 860-row table these render icon-only; full labels appear here, in the picker and in the detail sheet."
+        >
+          <div className="flex flex-col gap-5">
+            <div className="flex flex-wrap items-center gap-2">
+              {allStatuses.map((v) => (
+                <StatusBadge key={v} status={v === "none" ? null : v} />
+              ))}
+            </div>
+            <div>
+              <p className="text-muted-foreground mb-2 text-xs">
+                icon-only, as rendered in the table
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                {allStatuses.map((v) => (
+                  <StatusBadge
+                    key={v}
+                    status={v === "none" ? null : v}
+                    showLabel={false}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </Section>
+
+        <Section
+          title="The greyscale proof"
+          lede="The whole claim of this design is that identity is not carried by colour. Here is the same set with all colour removed. If you can still tell the ten states apart, the claim holds."
+        >
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="rounded-md border p-4">
+              <p className="text-muted-foreground mb-3 text-xs">in colour</p>
+              <div className="flex flex-wrap items-center gap-2">
+                {allStatuses.map((v) => (
+                  <StatusBadge key={v} status={v === "none" ? null : v} />
+                ))}
+              </div>
+              <div className="mt-4 flex items-center gap-2">
+                {[1, 2, 3, 4, 5].map((p) => (
+                  <PriorityCell key={p} pri={p} />
+                ))}
+              </div>
+            </div>
+            <div className="rounded-md border p-4 [filter:grayscale(1)]">
+              <p className="text-muted-foreground mb-3 text-xs">greyscale</p>
+              <div className="flex flex-wrap items-center gap-2">
+                {allStatuses.map((v) => (
+                  <StatusBadge key={v} status={v === "none" ? null : v} />
+                ))}
+              </div>
+              <div className="mt-4 flex items-center gap-2">
+                {[1, 2, 3, 4, 5].map((p) => (
+                  <PriorityCell key={p} pri={p} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </Section>
+
+        <Section
+          title="Priority — a presence ramp"
+          lede="solid → tint+ring → flat+ring → ring only → bare digit. The ink budget tracks the 80/303/282/129/66 distribution inversely, so P1 at 9% of rows reads as scarce while P2+P3 at 68% do not become a smudge."
+        >
+          <div className="flex flex-wrap items-center gap-4">
+            {[
+              [1, "80 rows"],
+              [2, "303"],
+              [3, "282"],
+              [4, "129"],
+              [5, "66"],
+            ].map(([p, n]) => (
+              <div key={String(p)} className="flex items-center gap-2">
+                <PriorityCell pri={Number(p)} />
+                <span className="text-muted-foreground text-xs">{n}</span>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        <Section title="Semantic tokens">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {SEMANTIC.map(([bg, fg]) => (
+              <Swatch key={bg} bg={bg} fg={fg} />
             ))}
           </div>
         </Section>
 
         <Section
-          title="Hues — two categorical, one reserved"
-          lede="Validated, not chosen: --leg + --cap pass every check at CVD ΔE 27.0 under protanopia. Adding a green third hue fails — it reads grey at chroma 0.078 and lands ΔE 4.3–6.8 against --cap. Green-against-orange is not separable for red-green colourblind readers at any chroma, so --ok stays a reserved status colour and never becomes a chart series."
+          title="Chart tokens"
+          lede="chartColor: neutral — pure lightness steps at chroma 0. Charts only. Never used for app semantics, because chartColor is a separate knob from theme and changing it must not repaint the table."
         >
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {HUES.map((t) => (
-              <Swatch key={t.name} {...t} />
-            ))}
-          </div>
-        </Section>
-
-        <Section title="Surfaces and rules">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {SURFACES.map((t) => (
-              <Swatch key={t.name} {...t} showContrast={false} />
-            ))}
-          </div>
-        </Section>
-
-        <Section
-          title="Spacing — 4px base, snapped"
-          lede="Every value in the app is one of these steps. No arbitrary spacing — p-[13px] is a review failure, and a lint rule enforces it."
-        >
-          <div className="flex flex-col gap-2">
-            {SPACING.map(([step, px]) => (
-              <div key={step} className="flex items-center gap-3">
-                <span className="nums w-20 shrink-0 font-mono text-micro text-ink-2">
-                  {step} · {px}
-                </span>
-                <span
-                  aria-hidden
-                  className="h-4 rounded-xs bg-leg-wash ring-1 ring-leg/30"
-                  style={{ width: px }}
+          <div className="flex gap-2">
+            {CHART.map((c) => (
+              <div key={c} className="flex-1">
+                <div
+                  className="h-12 rounded-md border"
+                  style={{ background: `var(--${c})` }}
                 />
-              </div>
-            ))}
-          </div>
-          <div className="mt-5 text-ui text-ink-2">
-            <p>
-              <span className="font-mono text-ink">w-rail</span> 206px ·{" "}
-              <span className="font-mono text-ink">w-panel</span> 520px ·{" "}
-              <span className="font-mono text-ink">max-w-prose</span> 68ch ·{" "}
-              <span className="font-mono text-ink">max-w-jd</span> 64ch
-            </p>
-            <p className="mt-1 text-micro">
-              The only four non-scale dimensions in the system.
-            </p>
-          </div>
-        </Section>
-
-        <Section
-          title="Type — four roles"
-          lede="Serif on h1–h4 and nowhere else."
-        >
-          <div className="flex flex-col gap-4">
-            {TYPE.map((t) => (
-              <div key={t.cls} className="border-t border-rule pt-3">
-                <p className="mb-1 font-mono text-micro text-ink-2">
-                  {t.cls} · {t.spec} · {t.use}
-                </p>
-                <p className={`${t.cls} max-w-prose text-ink`}>
-                  Twelve of eighteen gaps are things you already do at the level
-                  the market requires.
+                <p className="text-muted-foreground mt-1 font-mono text-[11px]">
+                  {c}
                 </p>
               </div>
             ))}
-            <div className="border-t border-rule pt-3">
-              <p className="mb-1 font-mono text-micro text-ink-2">
-                font-serif · headings only
-              </p>
-              <p className="font-serif text-[22px] font-semibold text-ink">
-                Your problem is visibility, not skill
-              </p>
-            </div>
-            <div className="border-t border-rule pt-3">
-              <p className="mb-1 font-mono text-micro text-ink-2">
-                .nums · tabular-nums, mandatory in any ranked column
-              </p>
-              <div className="flex flex-wrap gap-6 text-ui">
-                <span className="nums">
-                  98 · 91 · 88 · 11 · 100
-                  <span className="ml-2 text-micro text-ink-2">aligned</span>
-                </span>
-                <span>
-                  98 · 91 · 88 · 11 · 100
-                  <span className="ml-2 text-micro text-ink-2">jitters</span>
-                </span>
-              </div>
-            </div>
           </div>
         </Section>
 
         <Section
-          title="Status — nine, one source of truth"
-          lede="Driven from STATUSES in src/lib/statuses.ts, which also drives the picker, the pipeline grouping and the sort order. reach-out is deliberately the loudest chip in the table, because referrals are 30–50% of US hires against roughly 1% for cold applications."
+          title="The one addition beyond the preset"
+          lede="The neutral palette has a negative pole and no positive one, so 'offer' would render identically to 'applied'. --success mirrors the --destructive recipe exactly and has one consumer forever. Measured, since it is the only colour claim left to defend."
         >
-          <Row>
-            <span className={statusChip({ status: "none" })}>untouched</span>
-            {STATUSES.map((s) => (
-              <span
-                key={s.v}
-                className={statusChip({ status: s.v })}
-                title={
-                  s.open
-                    ? "stays visible under “hide actioned”"
-                    : "hidden by “hide actioned”"
-                }
-              >
-                {s.label}
-              </span>
-            ))}
-          </Row>
+          <div className="overflow-hidden rounded-md border">
+            <table className="w-full text-sm">
+              <thead className="bg-muted/50">
+                <tr className="text-left">
+                  <th className="px-3 py-2 font-medium">Token</th>
+                  <th className="px-3 py-2 font-medium">Consumer</th>
+                  <th className="px-3 py-2 font-medium">On background</th>
+                </tr>
+              </thead>
+              <tbody className="[&_td]:px-3 [&_td]:py-2 [&_tr]:border-t">
+                {COLOUR_CLAIMS.map((c) => {
+                  const r = contrast(c.hex, c.on);
+                  const v = verdict(r);
+                  return (
+                    <tr key={c.name}>
+                      <td className="font-mono text-xs">{c.name}</td>
+                      <td className="text-muted-foreground">{c.note}</td>
+                      <td className="tabular-nums">
+                        {r.toFixed(2)}:1{" "}
+                        <span
+                          className={
+                            v === "fails" ? "text-destructive font-medium" : "text-muted-foreground"
+                          }
+                        >
+                          · {v}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </Section>
 
-        <Section title="Priority, friction, live">
+        <Section title="Badge and Button variants">
           <div className="flex flex-col gap-4">
-            <Row>
-              {([1, 2, 3, 4, 5] as const).map((p) => (
-                <span key={p} className={priorityChip({ pri: p })}>
-                  {p}
-                </span>
+            <div className="flex flex-wrap items-center gap-2">
+              {BADGE_VARIANTS.map((v) => (
+                <Badge key={v} variant={v}>
+                  {v}
+                </Badge>
               ))}
-              <span className="text-micro text-ink-2">
-                priority 1–5 · 80 / 303 / 282 / 129 / 66 rows
-              </span>
-            </Row>
-            <Row>
-              {(["low", "medium", "high"] as const).map((f) => (
-                <span key={f} className={frictionTag({ fric: f })}>
-                  {f} friction
-                </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {BUTTON_VARIANTS.map((v) => (
+                <Button key={v} variant={v} size="sm">
+                  {v}
+                </Button>
               ))}
-              <span className="text-micro text-ink-2">
-                Ashby / Greenhouse / Lever versus Workday
-              </span>
-            </Row>
-            <Row>
-              {(["live", "closed", "unverified"] as const).map((l) => (
-                <span key={l} className={liveTag({ live: l })}>
-                  {l}
-                </span>
-              ))}
-            </Row>
+            </div>
           </div>
         </Section>
 
-        <Section
-          title="Charts"
-          lede="Anything with a scale goes through ChartContainer. Anything that is a diagram is hand-built inside the same Figure frame — same caption, same padding, same tooltip — so the reader cannot tell which is which."
-        >
+        <Section title="Charts">
           <Figure
-            claim={`${meta.n_jobs} roles came from ${platforms.length} sources, and ${Math.round((top2 / meta.n_jobs) * 100)}% of them from two.`}
+            claim={`${meta.n_jobs} roles came from ${platforms.length} sources, and ${Math.round(
+              (((platforms[0]?.n ?? 0) + (platforms[1]?.n ?? 0)) / meta.n_jobs) * 100
+            )}% of them from two.`}
             caption="Roles by platform"
-            note="Single series, so no legend: the caption names it. One hue, because this is magnitude and not identity — cycling nine categorical colours here would imply the platforms are a palette."
+            note="Single series, so no legend: the caption names it. One chart token, because this is magnitude and not identity."
           >
             <PlatformBars data={platforms} />
           </Figure>

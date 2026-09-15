@@ -27,20 +27,20 @@ export function Figure({
   className?: string;
 }) {
   return (
-    <figure className={cn("border-t border-rule pt-4", className)}>
+    <figure className={cn("border-t pt-4", className)}>
       {claim ? (
-        <p className="mb-3 max-w-prose font-serif text-reading text-ink">
+        <p className="mb-3 max-w-prose text-base font-medium text-foreground">
           {claim}
         </p>
       ) : null}
       {caption ? (
-        <figcaption className="mb-2 text-micro font-medium uppercase tracking-wider text-ink-2">
+        <figcaption className="mb-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
           {caption}
         </figcaption>
       ) : null}
       {children}
       {note ? (
-        <p className="mt-3 max-w-prose text-micro text-ink-2">{note}</p>
+        <p className="mt-3 max-w-prose text-xs text-muted-foreground">{note}</p>
       ) : null}
     </figure>
   );

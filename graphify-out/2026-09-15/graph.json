@@ -16,7 +16,7 @@
         "relation": "participate_in",
         "confidence": "EXTRACTED",
         "confidence_score": 1.0,
-        "source_file": "/Users/arshkaushik/Desktop/skill-assessment/legible/AGENTS.md"
+        "source_file": "AGENTS.md"
       },
       {
         "id": "create_next_app_scaffold",
@@ -31,7 +31,7 @@
         "relation": "form",
         "confidence": "INFERRED",
         "confidence_score": 0.85,
-        "source_file": "/Users/arshkaushik/Desktop/skill-assessment/legible/README.md"
+        "source_file": "README.md"
       },
       {
         "id": "public_monochrome_icon_set",
@@ -44,7 +44,7 @@
         "relation": "form",
         "confidence": "INFERRED",
         "confidence_score": 0.85,
-        "source_file": "/Users/arshkaushik/Desktop/skill-assessment/legible/public/file.svg"
+        "source_file": "public/file.svg"
       }
     ]
   },
@@ -688,6 +688,16 @@
       "id": "package_devdependencies_typescript",
       "community": 3,
       "norm_label": "typescript"
+    },
+    {
+      "label": "packageManager",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L42",
+      "_origin": "ast",
+      "id": "package_packagemanager",
+      "community": 3,
+      "norm_label": "packagemanager"
     },
     {
       "label": "postcss.config.mjs",
@@ -2156,7 +2166,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_sheet",
-      "community": 13,
+      "community": 1,
       "norm_label": "sheet.tsx"
     },
     {
@@ -2166,7 +2176,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "ui_sheet_sheet",
-      "community": 13,
+      "community": 1,
       "norm_label": "sheet()"
     },
     {
@@ -2176,7 +2186,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "ui_sheet_sheettrigger",
-      "community": 13,
+      "community": 1,
       "norm_label": "sheettrigger()"
     },
     {
@@ -2186,7 +2196,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "ui_sheet_sheetclose",
-      "community": 13,
+      "community": 1,
       "norm_label": "sheetclose()"
     },
     {
@@ -2196,7 +2206,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "ui_sheet_sheetportal",
-      "community": 13,
+      "community": 1,
       "norm_label": "sheetportal()"
     },
     {
@@ -2206,7 +2216,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "ui_sheet_sheetoverlay",
-      "community": 13,
+      "community": 1,
       "norm_label": "sheetoverlay()"
     },
     {
@@ -2216,7 +2226,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "ui_sheet_sheetcontent",
-      "community": 13,
+      "community": 1,
       "norm_label": "sheetcontent()"
     },
     {
@@ -2226,7 +2236,7 @@
       "source_location": "L89",
       "_origin": "ast",
       "id": "ui_sheet_sheetheader",
-      "community": 13,
+      "community": 1,
       "norm_label": "sheetheader()"
     },
     {
@@ -2236,7 +2246,7 @@
       "source_location": "L99",
       "_origin": "ast",
       "id": "ui_sheet_sheetfooter",
-      "community": 13,
+      "community": 1,
       "norm_label": "sheetfooter()"
     },
     {
@@ -2246,7 +2256,7 @@
       "source_location": "L109",
       "_origin": "ast",
       "id": "ui_sheet_sheettitle",
-      "community": 13,
+      "community": 1,
       "norm_label": "sheettitle()"
     },
     {
@@ -2256,7 +2266,7 @@
       "source_location": "L125",
       "_origin": "ast",
       "id": "ui_sheet_sheetdescription",
-      "community": 13,
+      "community": 1,
       "norm_label": "sheetdescription()"
     },
     {
@@ -2546,7 +2556,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "viz_figure",
-      "community": 0,
+      "community": 2,
       "norm_label": "figure.tsx"
     },
     {
@@ -2556,7 +2566,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "viz_figure_figure",
-      "community": 0,
+      "community": 2,
       "norm_label": "figure()"
     },
     {
@@ -2936,7 +2946,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_utils",
-      "community": 0,
+      "community": 2,
       "norm_label": "utils.ts"
     },
     {
@@ -3340,6 +3350,96 @@
       "norm_label": "exclude"
     },
     {
+      "label": "AGENTS.md",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "agents",
+      "community": 30,
+      "norm_label": "agents.md"
+    },
+    {
+      "label": "This is NOT the Next.js you know",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L3",
+      "_origin": "ast",
+      "id": "agents_this_is_not_the_next_js_you_know",
+      "community": 30,
+      "norm_label": "this is not the next.js you know"
+    },
+    {
+      "label": "CLAUDE.md",
+      "file_type": "document",
+      "source_file": "CLAUDE.md",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "claude",
+      "community": 29,
+      "norm_label": "claude.md"
+    },
+    {
+      "label": "graphify",
+      "file_type": "document",
+      "source_file": "CLAUDE.md",
+      "source_location": "L3",
+      "_origin": "ast",
+      "id": "claude_graphify",
+      "community": 29,
+      "norm_label": "graphify"
+    },
+    {
+      "label": "Git",
+      "file_type": "document",
+      "source_file": "CLAUDE.md",
+      "source_location": "L15",
+      "_origin": "ast",
+      "id": "claude_git",
+      "community": 29,
+      "norm_label": "git"
+    },
+    {
+      "label": "README.md",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "readme",
+      "community": 13,
+      "norm_label": "readme.md"
+    },
+    {
+      "label": "Getting Started",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L3",
+      "_origin": "ast",
+      "id": "readme_getting_started",
+      "community": 13,
+      "norm_label": "getting started"
+    },
+    {
+      "label": "Learn More",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L23",
+      "_origin": "ast",
+      "id": "readme_learn_more",
+      "community": 13,
+      "norm_label": "learn more"
+    },
+    {
+      "label": "Deploy on Vercel",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L32",
+      "_origin": "ast",
+      "id": "readme_deploy_on_vercel",
+      "community": 13,
+      "norm_label": "deploy on vercel"
+    },
+    {
       "label": "nextjs-agent-rules Instruction Block",
       "file_type": "rationale",
       "source_file": "AGENTS.md",
@@ -3349,9 +3449,9 @@
       "author": null,
       "contributor": null,
       "rationale": "Machine-managed block delimited by BEGIN/END markers and re-written by `next dev` on every run. It is committed rather than stripped because deleting it from a diff only recreates an uncommitted change; committing it alongside the work keeps the tree clean.",
-      "id": "agents_nextjs_agent_rules",
       "community": 7,
-      "norm_label": "nextjs-agent-rules instruction block"
+      "norm_label": "nextjs-agent-rules instruction block",
+      "id": "agents_nextjs_agent_rules"
     },
     {
       "label": "Next.js Diverges From Model Training Data",
@@ -3363,9 +3463,9 @@
       "author": null,
       "contributor": null,
       "rationale": "This Next.js version has breaking changes to APIs, conventions and file structure, so an agent's memorized Next.js knowledge is assumed stale. The mitigation is to force a read of the version-pinned docs shipped inside node_modules before writing code, and to heed deprecation notices.",
-      "id": "agents_breaking_changes_warning",
       "community": 7,
-      "norm_label": "next.js diverges from model training data"
+      "norm_label": "next.js diverges from model training data",
+      "id": "agents_breaking_changes_warning"
     },
     {
       "label": "Bundled Next.js Docs (node_modules/next/dist/docs)",
@@ -3377,9 +3477,9 @@
       "author": null,
       "contributor": null,
       "rationale": "Path is resolved from the AGENTS.md directory rather than the repo root because in monorepos the `next` package may not be visible from the root.",
-      "id": "agents_nextjs_bundled_docs",
       "community": 7,
-      "norm_label": "bundled next.js docs (node_modules/next/dist/docs)"
+      "norm_label": "bundled next.js docs (node_modules/next/dist/docs)",
+      "id": "agents_nextjs_bundled_docs"
     },
     {
       "label": "generate-agent-files.js (Next.js agent-file generator)",
@@ -3390,9 +3490,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "agents_generate_agent_files",
       "community": 7,
-      "norm_label": "generate-agent-files.js (next.js agent-file generator)"
+      "norm_label": "generate-agent-files.js (next.js agent-file generator)",
+      "id": "agents_generate_agent_files"
     },
     {
       "label": "CLAUDE.md @AGENTS.md Delegation",
@@ -3404,9 +3504,9 @@
       "author": null,
       "contributor": null,
       "rationale": "CLAUDE.md holds nothing but an `@AGENTS.md` import so that a single agent-instruction file is the source of truth for every agent harness, avoiding drift between Claude-specific and generic agent rules.",
-      "id": "claude_agents_import",
       "community": 7,
-      "norm_label": "claude.md @agents.md delegation"
+      "norm_label": "claude.md @agents.md delegation",
+      "id": "claude_agents_import"
     },
     {
       "label": "Next.js App Router Project (legible)",
@@ -3417,9 +3517,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_nextjs_project",
       "community": 7,
-      "norm_label": "next.js app router project (legible)"
+      "norm_label": "next.js app router project (legible)",
+      "id": "readme_nextjs_project"
     },
     {
       "label": "create-next-app Bootstrap",
@@ -3430,9 +3530,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_create_next_app",
       "community": 7,
-      "norm_label": "create-next-app bootstrap"
+      "norm_label": "create-next-app bootstrap",
+      "id": "readme_create_next_app"
     },
     {
       "label": "Development Server (npm/yarn/pnpm/bun dev on :3000)",
@@ -3443,9 +3543,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_dev_server",
       "community": 7,
-      "norm_label": "development server (npm/yarn/pnpm/bun dev on :3000)"
+      "norm_label": "development server (npm/yarn/pnpm/bun dev on :3000)",
+      "id": "readme_dev_server"
     },
     {
       "label": "app/page.tsx Root Page",
@@ -3456,9 +3556,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_app_page_tsx",
       "community": 7,
-      "norm_label": "app/page.tsx root page"
+      "norm_label": "app/page.tsx root page",
+      "id": "readme_app_page_tsx"
     },
     {
       "label": "next/font Geist Font Optimization",
@@ -3470,9 +3570,9 @@
       "author": null,
       "contributor": null,
       "rationale": "next/font is used so the Geist family is self-hosted and loaded automatically, removing external font requests and layout shift instead of hand-rolling font loading.",
-      "id": "readme_next_font_geist",
       "community": 7,
-      "norm_label": "next/font geist font optimization"
+      "norm_label": "next/font geist font optimization",
+      "id": "readme_next_font_geist"
     },
     {
       "label": "Deploy on Vercel Platform",
@@ -3484,9 +3584,9 @@
       "author": null,
       "contributor": null,
       "rationale": "Vercel is recommended as the deployment target on the grounds that it is built by the creators of Next.js, so framework features are supported first-class.",
-      "id": "readme_vercel_deployment",
       "community": 7,
-      "norm_label": "deploy on vercel platform"
+      "norm_label": "deploy on vercel platform",
+      "id": "readme_vercel_deployment"
     },
     {
       "label": "file.svg \u2014 Document Sheet Icon",
@@ -3498,9 +3598,9 @@
       "author": null,
       "contributor": null,
       "rationale": "A 16x16 monochrome (#666) line glyph of a page with a folded corner and three text rules, drawn on a single even-odd path with no stroke so it scales and recolors cleanly as a UI affordance icon.",
-      "id": "public_file_icon",
       "community": 7,
-      "norm_label": "file.svg \u2014 document sheet icon"
+      "norm_label": "file.svg \u2014 document sheet icon",
+      "id": "public_file_icon"
     },
     {
       "label": "globe.svg \u2014 Globe / Web Icon",
@@ -3512,9 +3612,9 @@
       "author": null,
       "contributor": null,
       "rationale": "A 16x16 monochrome (#666) globe with latitude and longitude arcs, clipped to the viewBox, conventionally marking an external-web or 'go live' link in the scaffold's footer links.",
-      "id": "public_globe_icon",
       "community": 7,
-      "norm_label": "globe.svg \u2014 globe / web icon"
+      "norm_label": "globe.svg \u2014 globe / web icon",
+      "id": "public_globe_icon"
     },
     {
       "label": "next.svg \u2014 Next.js Wordmark",
@@ -3526,9 +3626,9 @@
       "author": null,
       "contributor": null,
       "rationale": "Full 'NEXT.js' lettermark rendered as pure black vector paths in a 394x80 box (wide aspect for inline header/hero placement); no text element is used so the mark renders identically without the brand font installed.",
-      "id": "public_next_logo",
       "community": 7,
-      "norm_label": "next.svg \u2014 next.js wordmark"
+      "norm_label": "next.svg \u2014 next.js wordmark",
+      "id": "public_next_logo"
     },
     {
       "label": "vercel.svg \u2014 Vercel Triangle Mark",
@@ -3540,9 +3640,9 @@
       "author": null,
       "contributor": null,
       "rationale": "The Vercel logo reduced to one filled equilateral triangle path in a 1155x1000 viewBox, filled white (#fff) so it is intended for dark backgrounds or CSS-inverted contexts.",
-      "id": "public_vercel_logo",
       "community": 7,
-      "norm_label": "vercel.svg \u2014 vercel triangle mark"
+      "norm_label": "vercel.svg \u2014 vercel triangle mark",
+      "id": "public_vercel_logo"
     },
     {
       "label": "window.svg \u2014 Browser Window Icon",
@@ -3554,9 +3654,9 @@
       "author": null,
       "contributor": null,
       "rationale": "A 16x16 monochrome (#666) browser chrome frame with three traffic-light dots in the title bar, signalling 'open in browser / preview' in the same icon language as file.svg and globe.svg.",
-      "id": "public_window_icon",
       "community": 7,
-      "norm_label": "window.svg \u2014 browser window icon"
+      "norm_label": "window.svg \u2014 browser window icon",
+      "id": "public_window_icon"
     }
   ],
   "links": [
@@ -3566,9 +3666,9 @@
       "source_file": "components.json",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components",
-      "target": "components_aliases",
-      "confidence_score": 1.0
+      "target": "components_aliases"
     },
     {
       "relation": "contains",
@@ -3576,9 +3676,9 @@
       "source_file": "components.json",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components",
-      "target": "components_iconlibrary",
-      "confidence_score": 1.0
+      "target": "components_iconlibrary"
     },
     {
       "relation": "contains",
@@ -3586,9 +3686,9 @@
       "source_file": "components.json",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components",
-      "target": "components_menuaccent",
-      "confidence_score": 1.0
+      "target": "components_menuaccent"
     },
     {
       "relation": "contains",
@@ -3596,9 +3696,9 @@
       "source_file": "components.json",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components",
-      "target": "components_menucolor",
-      "confidence_score": 1.0
+      "target": "components_menucolor"
     },
     {
       "relation": "contains",
@@ -3606,9 +3706,9 @@
       "source_file": "components.json",
       "source_location": "L24",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components",
-      "target": "components_registries",
-      "confidence_score": 1.0
+      "target": "components_registries"
     },
     {
       "relation": "contains",
@@ -3616,9 +3716,9 @@
       "source_file": "components.json",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components",
-      "target": "components_rsc",
-      "confidence_score": 1.0
+      "target": "components_rsc"
     },
     {
       "relation": "contains",
@@ -3626,9 +3726,9 @@
       "source_file": "components.json",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components",
-      "target": "components_rtl",
-      "confidence_score": 1.0
+      "target": "components_rtl"
     },
     {
       "relation": "contains",
@@ -3636,9 +3736,9 @@
       "source_file": "components.json",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components",
-      "target": "components_schema",
-      "confidence_score": 1.0
+      "target": "components_schema"
     },
     {
       "relation": "contains",
@@ -3646,9 +3746,9 @@
       "source_file": "components.json",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components",
-      "target": "components_style",
-      "confidence_score": 1.0
+      "target": "components_style"
     },
     {
       "relation": "contains",
@@ -3656,9 +3756,9 @@
       "source_file": "components.json",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components",
-      "target": "components_tailwind",
-      "confidence_score": 1.0
+      "target": "components_tailwind"
     },
     {
       "relation": "contains",
@@ -3666,9 +3766,9 @@
       "source_file": "components.json",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components",
-      "target": "components_tsx",
-      "confidence_score": 1.0
+      "target": "components_tsx"
     },
     {
       "relation": "contains",
@@ -3676,9 +3776,9 @@
       "source_file": "components.json",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_tailwind",
-      "target": "components_tailwind_basecolor",
-      "confidence_score": 1.0
+      "target": "components_tailwind_basecolor"
     },
     {
       "relation": "contains",
@@ -3686,9 +3786,9 @@
       "source_file": "components.json",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_tailwind",
-      "target": "components_tailwind_config",
-      "confidence_score": 1.0
+      "target": "components_tailwind_config"
     },
     {
       "relation": "contains",
@@ -3696,9 +3796,9 @@
       "source_file": "components.json",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_tailwind",
-      "target": "components_tailwind_css",
-      "confidence_score": 1.0
+      "target": "components_tailwind_css"
     },
     {
       "relation": "contains",
@@ -3706,9 +3806,9 @@
       "source_file": "components.json",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_tailwind",
-      "target": "components_tailwind_cssvariables",
-      "confidence_score": 1.0
+      "target": "components_tailwind_cssvariables"
     },
     {
       "relation": "contains",
@@ -3716,9 +3816,9 @@
       "source_file": "components.json",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_tailwind",
-      "target": "components_tailwind_prefix",
-      "confidence_score": 1.0
+      "target": "components_tailwind_prefix"
     },
     {
       "relation": "contains",
@@ -3726,9 +3826,9 @@
       "source_file": "components.json",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_aliases",
-      "target": "components_aliases_components",
-      "confidence_score": 1.0
+      "target": "components_aliases_components"
     },
     {
       "relation": "contains",
@@ -3736,9 +3836,9 @@
       "source_file": "components.json",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_aliases",
-      "target": "components_aliases_hooks",
-      "confidence_score": 1.0
+      "target": "components_aliases_hooks"
     },
     {
       "relation": "contains",
@@ -3746,9 +3846,9 @@
       "source_file": "components.json",
       "source_location": "L19",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_aliases",
-      "target": "components_aliases_lib",
-      "confidence_score": 1.0
+      "target": "components_aliases_lib"
     },
     {
       "relation": "contains",
@@ -3756,9 +3856,9 @@
       "source_file": "components.json",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_aliases",
-      "target": "components_aliases_ui",
-      "confidence_score": 1.0
+      "target": "components_aliases_ui"
     },
     {
       "relation": "contains",
@@ -3766,9 +3866,9 @@
       "source_file": "components.json",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_aliases",
-      "target": "components_aliases_utils",
-      "confidence_score": 1.0
+      "target": "components_aliases_utils"
     },
     {
       "relation": "contains",
@@ -3776,9 +3876,9 @@
       "source_file": "eslint.config.mjs",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "eslint_config",
-      "target": "eslint_config_eslintconfig",
-      "confidence_score": 1.0
+      "target": "eslint_config_eslintconfig"
     },
     {
       "relation": "contains",
@@ -3786,9 +3886,9 @@
       "source_file": "next.config.ts",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "next_config",
-      "target": "next_config_nextconfig",
-      "confidence_score": 1.0
+      "target": "next_config_nextconfig"
     },
     {
       "relation": "contains",
@@ -3796,9 +3896,9 @@
       "source_file": "package.json",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package",
-      "target": "package_dependencies",
-      "confidence_score": 1.0
+      "target": "package_dependencies"
     },
     {
       "relation": "contains",
@@ -3806,9 +3906,9 @@
       "source_file": "package.json",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package",
-      "target": "package_devdependencies",
-      "confidence_score": 1.0
+      "target": "package_devdependencies"
     },
     {
       "relation": "contains",
@@ -3816,8 +3916,18 @@
       "source_file": "package.json",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package",
-      "target": "package_name",
+      "target": "package_name"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "package",
+      "target": "package_packagemanager",
       "confidence_score": 1.0
     },
     {
@@ -3826,9 +3936,9 @@
       "source_file": "package.json",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package",
-      "target": "package_private",
-      "confidence_score": 1.0
+      "target": "package_private"
     },
     {
       "relation": "contains",
@@ -3836,9 +3946,9 @@
       "source_file": "package.json",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package",
-      "target": "package_scripts",
-      "confidence_score": 1.0
+      "target": "package_scripts"
     },
     {
       "relation": "contains",
@@ -3846,9 +3956,9 @@
       "source_file": "package.json",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package",
-      "target": "package_version",
-      "confidence_score": 1.0
+      "target": "package_version"
     },
     {
       "relation": "contains",
@@ -3856,9 +3966,9 @@
       "source_file": "package.json",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_scripts",
-      "target": "package_scripts_build",
-      "confidence_score": 1.0
+      "target": "package_scripts_build"
     },
     {
       "relation": "contains",
@@ -3866,9 +3976,9 @@
       "source_file": "package.json",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_scripts",
-      "target": "package_scripts_build_data",
-      "confidence_score": 1.0
+      "target": "package_scripts_build_data"
     },
     {
       "relation": "contains",
@@ -3876,9 +3986,9 @@
       "source_file": "package.json",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_scripts",
-      "target": "package_scripts_dev",
-      "confidence_score": 1.0
+      "target": "package_scripts_dev"
     },
     {
       "relation": "contains",
@@ -3886,9 +3996,9 @@
       "source_file": "package.json",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_scripts",
-      "target": "package_scripts_harvest",
-      "confidence_score": 1.0
+      "target": "package_scripts_harvest"
     },
     {
       "relation": "contains",
@@ -3896,9 +4006,9 @@
       "source_file": "package.json",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_scripts",
-      "target": "package_scripts_import_db",
-      "confidence_score": 1.0
+      "target": "package_scripts_import_db"
     },
     {
       "relation": "contains",
@@ -3906,9 +4016,9 @@
       "source_file": "package.json",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_scripts",
-      "target": "package_scripts_lint",
-      "confidence_score": 1.0
+      "target": "package_scripts_lint"
     },
     {
       "relation": "contains",
@@ -3916,9 +4026,9 @@
       "source_file": "package.json",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_scripts",
-      "target": "package_scripts_refresh",
-      "confidence_score": 1.0
+      "target": "package_scripts_refresh"
     },
     {
       "relation": "contains",
@@ -3926,9 +4036,9 @@
       "source_file": "package.json",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_scripts",
-      "target": "package_scripts_start",
-      "confidence_score": 1.0
+      "target": "package_scripts_start"
     },
     {
       "relation": "contains",
@@ -3936,9 +4046,9 @@
       "source_file": "package.json",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_class_variance_authority",
-      "confidence_score": 1.0
+      "target": "package_dependencies_class_variance_authority"
     },
     {
       "relation": "contains",
@@ -3946,9 +4056,9 @@
       "source_file": "package.json",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_cmdk",
-      "confidence_score": 1.0
+      "target": "package_dependencies_cmdk"
     },
     {
       "relation": "contains",
@@ -3956,9 +4066,9 @@
       "source_file": "package.json",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_cn",
-      "confidence_score": 1.0
+      "target": "package_dependencies_cn"
     },
     {
       "relation": "contains",
@@ -3966,9 +4076,9 @@
       "source_file": "package.json",
       "source_location": "L19",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_lucide_react",
-      "confidence_score": 1.0
+      "target": "package_dependencies_lucide_react"
     },
     {
       "relation": "contains",
@@ -3976,9 +4086,9 @@
       "source_file": "package.json",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_next",
-      "confidence_score": 1.0
+      "target": "package_dependencies_next"
     },
     {
       "relation": "contains",
@@ -3986,9 +4096,9 @@
       "source_file": "package.json",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_next_themes",
-      "confidence_score": 1.0
+      "target": "package_dependencies_next_themes"
     },
     {
       "relation": "contains",
@@ -3996,9 +4106,9 @@
       "source_file": "package.json",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_radix_ui",
-      "confidence_score": 1.0
+      "target": "package_dependencies_radix_ui"
     },
     {
       "relation": "contains",
@@ -4006,9 +4116,9 @@
       "source_file": "package.json",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_react",
-      "confidence_score": 1.0
+      "target": "package_dependencies_react"
     },
     {
       "relation": "contains",
@@ -4016,9 +4126,9 @@
       "source_file": "package.json",
       "source_location": "L24",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_react_dom",
-      "confidence_score": 1.0
+      "target": "package_dependencies_react_dom"
     },
     {
       "relation": "contains",
@@ -4026,9 +4136,9 @@
       "source_file": "package.json",
       "source_location": "L25",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_react_is",
-      "confidence_score": 1.0
+      "target": "package_dependencies_react_is"
     },
     {
       "relation": "contains",
@@ -4036,9 +4146,9 @@
       "source_file": "package.json",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_recharts",
-      "confidence_score": 1.0
+      "target": "package_dependencies_recharts"
     },
     {
       "relation": "contains",
@@ -4046,9 +4156,9 @@
       "source_file": "package.json",
       "source_location": "L27",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_shadcn",
-      "confidence_score": 1.0
+      "target": "package_dependencies_shadcn"
     },
     {
       "relation": "contains",
@@ -4056,9 +4166,9 @@
       "source_file": "package.json",
       "source_location": "L28",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_sonner",
-      "confidence_score": 1.0
+      "target": "package_dependencies_sonner"
     },
     {
       "relation": "contains",
@@ -4066,9 +4176,9 @@
       "source_file": "package.json",
       "source_location": "L29",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_tw_animate_css",
-      "confidence_score": 1.0
+      "target": "package_dependencies_tw_animate_css"
     },
     {
       "relation": "contains",
@@ -4076,9 +4186,9 @@
       "source_file": "package.json",
       "source_location": "L36",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_devdependencies",
-      "target": "package_devdependencies_babel_plugin_react_compiler",
-      "confidence_score": 1.0
+      "target": "package_devdependencies_babel_plugin_react_compiler"
     },
     {
       "relation": "contains",
@@ -4086,9 +4196,9 @@
       "source_file": "package.json",
       "source_location": "L37",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_devdependencies",
-      "target": "package_devdependencies_eslint",
-      "confidence_score": 1.0
+      "target": "package_devdependencies_eslint"
     },
     {
       "relation": "contains",
@@ -4096,9 +4206,9 @@
       "source_file": "package.json",
       "source_location": "L38",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_devdependencies",
-      "target": "package_devdependencies_eslint_config_next",
-      "confidence_score": 1.0
+      "target": "package_devdependencies_eslint_config_next"
     },
     {
       "relation": "contains",
@@ -4106,9 +4216,9 @@
       "source_file": "package.json",
       "source_location": "L39",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_devdependencies",
-      "target": "package_devdependencies_tailwindcss",
-      "confidence_score": 1.0
+      "target": "package_devdependencies_tailwindcss"
     },
     {
       "relation": "contains",
@@ -4116,9 +4226,9 @@
       "source_file": "package.json",
       "source_location": "L32",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_devdependencies",
-      "target": "package_devdependencies_tailwindcss_postcss",
-      "confidence_score": 1.0
+      "target": "package_devdependencies_tailwindcss_postcss"
     },
     {
       "relation": "contains",
@@ -4126,9 +4236,9 @@
       "source_file": "package.json",
       "source_location": "L33",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_devdependencies",
-      "target": "package_devdependencies_types_node",
-      "confidence_score": 1.0
+      "target": "package_devdependencies_types_node"
     },
     {
       "relation": "contains",
@@ -4136,9 +4246,9 @@
       "source_file": "package.json",
       "source_location": "L34",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_devdependencies",
-      "target": "package_devdependencies_types_react",
-      "confidence_score": 1.0
+      "target": "package_devdependencies_types_react"
     },
     {
       "relation": "contains",
@@ -4146,9 +4256,9 @@
       "source_file": "package.json",
       "source_location": "L35",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_devdependencies",
-      "target": "package_devdependencies_types_react_dom",
-      "confidence_score": 1.0
+      "target": "package_devdependencies_types_react_dom"
     },
     {
       "relation": "contains",
@@ -4156,9 +4266,9 @@
       "source_file": "package.json",
       "source_location": "L40",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "package_devdependencies",
-      "target": "package_devdependencies_typescript",
-      "confidence_score": 1.0
+      "target": "package_devdependencies_typescript"
     },
     {
       "relation": "contains",
@@ -4166,9 +4276,9 @@
       "source_file": "postcss.config.mjs",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "postcss_config",
-      "target": "postcss_config_config",
-      "confidence_score": 1.0
+      "target": "postcss_config_config"
     },
     {
       "relation": "contains",
@@ -4176,9 +4286,9 @@
       "source_file": "scripts/import_harvest.py",
       "source_location": "L68",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_import_harvest",
-      "target": "scripts_import_harvest_atomic_write",
-      "confidence_score": 1.0
+      "target": "scripts_import_harvest_atomic_write"
     },
     {
       "relation": "contains",
@@ -4186,9 +4296,9 @@
       "source_file": "scripts/import_harvest.py",
       "source_location": "L63",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_import_harvest",
-      "target": "scripts_import_harvest_die",
-      "confidence_score": 1.0
+      "target": "scripts_import_harvest_die"
     },
     {
       "relation": "contains",
@@ -4196,9 +4306,9 @@
       "source_file": "scripts/import_harvest.py",
       "source_location": "L121",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_import_harvest",
-      "target": "scripts_import_harvest_legacy_key",
-      "confidence_score": 1.0
+      "target": "scripts_import_harvest_legacy_key"
     },
     {
       "relation": "contains",
@@ -4206,9 +4316,9 @@
       "source_file": "scripts/import_harvest.py",
       "source_location": "L129",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_import_harvest",
-      "target": "scripts_import_harvest_main",
-      "confidence_score": 1.0
+      "target": "scripts_import_harvest_main"
     },
     {
       "relation": "contains",
@@ -4216,9 +4326,9 @@
       "source_file": "scripts/import_harvest.py",
       "source_location": "L81",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_import_harvest",
-      "target": "scripts_import_harvest_norm_posted",
-      "confidence_score": 1.0
+      "target": "scripts_import_harvest_norm_posted"
     },
     {
       "relation": "contains",
@@ -4226,9 +4336,9 @@
       "source_file": "scripts/import_harvest.py",
       "source_location": "L98",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_import_harvest",
-      "target": "scripts_import_harvest_norm_workplace",
-      "confidence_score": 1.0
+      "target": "scripts_import_harvest_norm_workplace"
     },
     {
       "relation": "contains",
@@ -4236,9 +4346,9 @@
       "source_file": "scripts/import_harvest.py",
       "source_location": "L111",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_import_harvest",
-      "target": "scripts_import_harvest_team_label",
-      "confidence_score": 1.0
+      "target": "scripts_import_harvest_team_label"
     },
     {
       "relation": "calls",
@@ -4247,9 +4357,9 @@
       "source_file": "scripts/import_harvest.py",
       "source_location": "L134",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_import_harvest_main",
-      "target": "scripts_import_harvest_die",
-      "confidence_score": 1.0
+      "target": "scripts_import_harvest_die"
     },
     {
       "relation": "calls",
@@ -4258,9 +4368,9 @@
       "source_file": "scripts/import_harvest.py",
       "source_location": "L215",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_import_harvest_main",
-      "target": "scripts_import_harvest_atomic_write",
-      "confidence_score": 1.0
+      "target": "scripts_import_harvest_atomic_write"
     },
     {
       "relation": "rationale_for",
@@ -4268,9 +4378,9 @@
       "source_file": "scripts/import_harvest.py",
       "source_location": "L69",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_import_harvest_rationale_69",
-      "target": "scripts_import_harvest_atomic_write",
-      "confidence_score": 1.0
+      "target": "scripts_import_harvest_atomic_write"
     },
     {
       "relation": "calls",
@@ -4279,9 +4389,9 @@
       "source_file": "scripts/import_harvest.py",
       "source_location": "L179",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_import_harvest_main",
-      "target": "scripts_import_harvest_norm_posted",
-      "confidence_score": 1.0
+      "target": "scripts_import_harvest_norm_posted"
     },
     {
       "relation": "rationale_for",
@@ -4289,9 +4399,9 @@
       "source_file": "scripts/import_harvest.py",
       "source_location": "L82",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_import_harvest_rationale_82",
-      "target": "scripts_import_harvest_norm_posted",
-      "confidence_score": 1.0
+      "target": "scripts_import_harvest_norm_posted"
     },
     {
       "relation": "calls",
@@ -4300,9 +4410,9 @@
       "source_file": "scripts/import_harvest.py",
       "source_location": "L180",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_import_harvest_main",
-      "target": "scripts_import_harvest_norm_workplace",
-      "confidence_score": 1.0
+      "target": "scripts_import_harvest_norm_workplace"
     },
     {
       "relation": "rationale_for",
@@ -4310,9 +4420,9 @@
       "source_file": "scripts/import_harvest.py",
       "source_location": "L99",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_import_harvest_rationale_99",
-      "target": "scripts_import_harvest_norm_workplace",
-      "confidence_score": 1.0
+      "target": "scripts_import_harvest_norm_workplace"
     },
     {
       "relation": "calls",
@@ -4321,9 +4431,9 @@
       "source_file": "scripts/import_harvest.py",
       "source_location": "L199",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_import_harvest_main",
-      "target": "scripts_import_harvest_team_label",
-      "confidence_score": 1.0
+      "target": "scripts_import_harvest_team_label"
     },
     {
       "relation": "rationale_for",
@@ -4331,9 +4441,9 @@
       "source_file": "scripts/import_harvest.py",
       "source_location": "L112",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_import_harvest_rationale_112",
-      "target": "scripts_import_harvest_team_label",
-      "confidence_score": 1.0
+      "target": "scripts_import_harvest_team_label"
     },
     {
       "relation": "calls",
@@ -4342,9 +4452,9 @@
       "source_file": "scripts/import_harvest.py",
       "source_location": "L181",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_import_harvest_main",
-      "target": "scripts_import_harvest_legacy_key",
-      "confidence_score": 1.0
+      "target": "scripts_import_harvest_legacy_key"
     },
     {
       "relation": "rationale_for",
@@ -4352,9 +4462,9 @@
       "source_file": "scripts/import_harvest.py",
       "source_location": "L122",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_import_harvest_rationale_122",
-      "target": "scripts_import_harvest_legacy_key",
-      "confidence_score": 1.0
+      "target": "scripts_import_harvest_legacy_key"
     },
     {
       "relation": "contains",
@@ -4362,9 +4472,9 @@
       "source_file": "src/app/layout.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_layout",
-      "target": "app_layout_metadata",
-      "confidence_score": 1.0
+      "target": "app_layout_metadata"
     },
     {
       "relation": "contains",
@@ -4372,9 +4482,9 @@
       "source_file": "src/app/layout.tsx",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_layout",
-      "target": "app_layout_rootlayout",
-      "confidence_score": 1.0
+      "target": "app_layout_rootlayout"
     },
     {
       "relation": "contains",
@@ -4382,9 +4492,9 @@
       "source_file": "src/app/layout.tsx",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_layout",
-      "target": "app_layout_viewport",
-      "confidence_score": 1.0
+      "target": "app_layout_viewport"
     },
     {
       "relation": "imports_from",
@@ -4393,9 +4503,9 @@
       "source_file": "src/app/layout.tsx",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_layout",
-      "target": "rail_rail",
-      "confidence_score": 1.0
+      "target": "rail_rail"
     },
     {
       "relation": "imports",
@@ -4404,9 +4514,9 @@
       "source_file": "src/app/layout.tsx",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_layout",
-      "target": "rail_rail_rail",
-      "confidence_score": 1.0
+      "target": "rail_rail_rail"
     },
     {
       "relation": "imports_from",
@@ -4415,9 +4525,9 @@
       "source_file": "src/app/layout.tsx",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_layout",
-      "target": "ui_sonner",
-      "confidence_score": 1.0
+      "target": "ui_sonner"
     },
     {
       "relation": "imports",
@@ -4426,9 +4536,9 @@
       "source_file": "src/app/layout.tsx",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_layout",
-      "target": "ui_sonner_toaster",
-      "confidence_score": 1.0
+      "target": "ui_sonner_toaster"
     },
     {
       "relation": "imports_from",
@@ -4437,9 +4547,9 @@
       "source_file": "src/app/layout.tsx",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_layout",
-      "target": "ui_tooltip",
-      "confidence_score": 1.0
+      "target": "ui_tooltip"
     },
     {
       "relation": "imports",
@@ -4448,9 +4558,9 @@
       "source_file": "src/app/layout.tsx",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_layout",
-      "target": "ui_tooltip_tooltipprovider",
-      "confidence_score": 1.0
+      "target": "ui_tooltip_tooltipprovider"
     },
     {
       "relation": "contains",
@@ -4458,9 +4568,9 @@
       "source_file": "src/app/method/page.tsx",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "method_page",
-      "target": "method_page_block",
-      "confidence_score": 1.0
+      "target": "method_page_block"
     },
     {
       "relation": "contains",
@@ -4468,9 +4578,9 @@
       "source_file": "src/app/method/page.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "method_page",
-      "target": "method_page_metadata",
-      "confidence_score": 1.0
+      "target": "method_page_metadata"
     },
     {
       "relation": "contains",
@@ -4478,9 +4588,9 @@
       "source_file": "src/app/method/page.tsx",
       "source_location": "L34",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "method_page",
-      "target": "method_page_methodpage",
-      "confidence_score": 1.0
+      "target": "method_page_methodpage"
     },
     {
       "relation": "contains",
@@ -4488,9 +4598,9 @@
       "source_file": "src/app/method/page.tsx",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "method_page",
-      "target": "method_page_stat",
-      "confidence_score": 1.0
+      "target": "method_page_stat"
     },
     {
       "relation": "imports_from",
@@ -4499,9 +4609,9 @@
       "source_file": "src/app/method/page.tsx",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "method_page",
-      "target": "server_harvest",
-      "confidence_score": 1.0
+      "target": "server_harvest"
     },
     {
       "relation": "imports",
@@ -4510,9 +4620,9 @@
       "source_file": "src/app/method/page.tsx",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "method_page",
-      "target": "server_harvest_assertintegrity",
-      "confidence_score": 1.0
+      "target": "server_harvest_assertintegrity"
     },
     {
       "relation": "imports",
@@ -4521,9 +4631,9 @@
       "source_file": "src/app/method/page.tsx",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "method_page",
-      "target": "server_harvest_getmeta",
-      "confidence_score": 1.0
+      "target": "server_harvest_getmeta"
     },
     {
       "relation": "imports_from",
@@ -4532,9 +4642,9 @@
       "source_file": "src/app/method/page.tsx",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "method_page",
-      "target": "viz_figure",
-      "confidence_score": 1.0
+      "target": "viz_figure"
     },
     {
       "relation": "imports",
@@ -4543,9 +4653,9 @@
       "source_file": "src/app/method/page.tsx",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "method_page",
-      "target": "viz_figure_figure",
-      "confidence_score": 1.0
+      "target": "viz_figure_figure"
     },
     {
       "relation": "imports_from",
@@ -4554,9 +4664,9 @@
       "source_file": "src/app/method/page.tsx",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "method_page",
-      "target": "viz_platform_bars",
-      "confidence_score": 1.0
+      "target": "viz_platform_bars"
     },
     {
       "relation": "imports",
@@ -4565,9 +4675,9 @@
       "source_file": "src/app/method/page.tsx",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "method_page",
-      "target": "viz_platform_bars_platformbars",
-      "confidence_score": 1.0
+      "target": "viz_platform_bars_platformbars"
     },
     {
       "relation": "calls",
@@ -4608,9 +4718,9 @@
       "source_file": "src/app/page.tsx",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_page",
-      "target": "app_page_home",
-      "confidence_score": 1.0
+      "target": "app_page_home"
     },
     {
       "relation": "imports_from",
@@ -4619,9 +4729,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "lib_chips",
-      "confidence_score": 1.0
+      "target": "lib_chips"
     },
     {
       "relation": "imports",
@@ -4630,9 +4740,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "lib_chips_frictiontag",
-      "confidence_score": 1.0
+      "target": "lib_chips_frictiontag"
     },
     {
       "relation": "imports",
@@ -4641,9 +4751,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "lib_chips_livetag",
-      "confidence_score": 1.0
+      "target": "lib_chips_livetag"
     },
     {
       "relation": "imports",
@@ -4652,9 +4762,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "lib_chips_prioritychip",
-      "confidence_score": 1.0
+      "target": "lib_chips_prioritychip"
     },
     {
       "relation": "imports",
@@ -4663,9 +4773,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "lib_chips_statuschip",
-      "confidence_score": 1.0
+      "target": "lib_chips_statuschip"
     },
     {
       "relation": "imports_from",
@@ -4674,9 +4784,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "lib_contrast",
-      "confidence_score": 1.0
+      "target": "lib_contrast"
     },
     {
       "relation": "imports",
@@ -4685,9 +4795,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "lib_contrast_contrast",
-      "confidence_score": 1.0
+      "target": "lib_contrast_contrast"
     },
     {
       "relation": "imports",
@@ -4696,9 +4806,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "lib_contrast_verdict",
-      "confidence_score": 1.0
+      "target": "lib_contrast_verdict"
     },
     {
       "relation": "imports_from",
@@ -4707,9 +4817,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "lib_statuses",
-      "confidence_score": 1.0
+      "target": "lib_statuses"
     },
     {
       "relation": "imports",
@@ -4718,9 +4828,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "lib_statuses_statuses",
-      "confidence_score": 1.0
+      "target": "lib_statuses_statuses"
     },
     {
       "relation": "imports_from",
@@ -4729,9 +4839,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "server_harvest",
-      "confidence_score": 1.0
+      "target": "server_harvest"
     },
     {
       "relation": "imports",
@@ -4740,9 +4850,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "server_harvest_getmeta",
-      "confidence_score": 1.0
+      "target": "server_harvest_getmeta"
     },
     {
       "relation": "contains",
@@ -4750,9 +4860,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "system_page_hues",
-      "confidence_score": 1.0
+      "target": "system_page_hues"
     },
     {
       "relation": "contains",
@@ -4760,9 +4870,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "system_page_ink",
-      "confidence_score": 1.0
+      "target": "system_page_ink"
     },
     {
       "relation": "contains",
@@ -4770,9 +4880,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "system_page_metadata",
-      "confidence_score": 1.0
+      "target": "system_page_metadata"
     },
     {
       "relation": "contains",
@@ -4780,9 +4890,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L57",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "system_page_row",
-      "confidence_score": 1.0
+      "target": "system_page_row"
     },
     {
       "relation": "contains",
@@ -4790,9 +4900,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L64",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "system_page_section",
-      "confidence_score": 1.0
+      "target": "system_page_section"
     },
     {
       "relation": "contains",
@@ -4800,9 +4910,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L61",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "system_page_slug",
-      "confidence_score": 1.0
+      "target": "system_page_slug"
     },
     {
       "relation": "contains",
@@ -4810,9 +4920,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L40",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "system_page_spacing",
-      "confidence_score": 1.0
+      "target": "system_page_spacing"
     },
     {
       "relation": "contains",
@@ -4820,9 +4930,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L33",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "system_page_surfaces",
-      "confidence_score": 1.0
+      "target": "system_page_surfaces"
     },
     {
       "relation": "contains",
@@ -4830,9 +4940,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L85",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "system_page_swatch",
-      "confidence_score": 1.0
+      "target": "system_page_swatch"
     },
     {
       "relation": "contains",
@@ -4840,9 +4950,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L120",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "system_page_systempage",
-      "confidence_score": 1.0
+      "target": "system_page_systempage"
     },
     {
       "relation": "contains",
@@ -4850,9 +4960,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L50",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "system_page_type",
-      "confidence_score": 1.0
+      "target": "system_page_type"
     },
     {
       "relation": "imports_from",
@@ -4861,9 +4971,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "viz_figure",
-      "confidence_score": 1.0
+      "target": "viz_figure"
     },
     {
       "relation": "imports",
@@ -4872,9 +4982,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "viz_figure_figure",
-      "confidence_score": 1.0
+      "target": "viz_figure_figure"
     },
     {
       "relation": "imports_from",
@@ -4883,9 +4993,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "viz_platform_bars",
-      "confidence_score": 1.0
+      "target": "viz_platform_bars"
     },
     {
       "relation": "imports",
@@ -4894,9 +5004,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "viz_platform_bars_platformbars",
-      "confidence_score": 1.0
+      "target": "viz_platform_bars_platformbars"
     },
     {
       "relation": "calls",
@@ -4905,9 +5015,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L73",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page_section",
-      "target": "system_page_slug",
-      "confidence_score": 1.0
+      "target": "system_page_slug"
     },
     {
       "relation": "calls",
@@ -4960,9 +5070,9 @@
       "source_file": "src/components/rail/rail.tsx",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rail_rail",
-      "target": "lib_nav",
-      "confidence_score": 1.0
+      "target": "lib_nav"
     },
     {
       "relation": "imports",
@@ -4971,9 +5081,9 @@
       "source_file": "src/components/rail/rail.tsx",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rail_rail",
-      "target": "lib_nav_nav",
-      "confidence_score": 1.0
+      "target": "lib_nav_nav"
     },
     {
       "relation": "imports",
@@ -4982,9 +5092,9 @@
       "source_file": "src/components/rail/rail.tsx",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rail_rail",
-      "target": "lib_nav_navcounts",
-      "confidence_score": 1.0
+      "target": "lib_nav_navcounts"
     },
     {
       "relation": "imports_from",
@@ -4993,9 +5103,9 @@
       "source_file": "src/components/rail/rail.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rail_rail",
-      "target": "lib_utils",
-      "confidence_score": 1.0
+      "target": "lib_utils"
     },
     {
       "relation": "contains",
@@ -5003,9 +5113,9 @@
       "source_file": "src/components/rail/rail.tsx",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rail_rail",
-      "target": "rail_rail_rail",
-      "confidence_score": 1.0
+      "target": "rail_rail_rail"
     },
     {
       "relation": "contains",
@@ -5013,9 +5123,9 @@
       "source_file": "src/components/ui/alert.tsx",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_alert",
-      "target": "ui_alert_alert",
-      "confidence_score": 1.0
+      "target": "ui_alert_alert"
     },
     {
       "relation": "contains",
@@ -5023,9 +5133,9 @@
       "source_file": "src/components/ui/alert.tsx",
       "source_location": "L65",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_alert",
-      "target": "ui_alert_alertaction",
-      "confidence_score": 1.0
+      "target": "ui_alert_alertaction"
     },
     {
       "relation": "contains",
@@ -5033,9 +5143,9 @@
       "source_file": "src/components/ui/alert.tsx",
       "source_location": "L49",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_alert",
-      "target": "ui_alert_alertdescription",
-      "confidence_score": 1.0
+      "target": "ui_alert_alertdescription"
     },
     {
       "relation": "contains",
@@ -5043,9 +5153,9 @@
       "source_file": "src/components/ui/alert.tsx",
       "source_location": "L36",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_alert",
-      "target": "ui_alert_alerttitle",
-      "confidence_score": 1.0
+      "target": "ui_alert_alerttitle"
     },
     {
       "relation": "contains",
@@ -5053,9 +5163,9 @@
       "source_file": "src/components/ui/alert.tsx",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_alert",
-      "target": "ui_alert_alertvariants",
-      "confidence_score": 1.0
+      "target": "ui_alert_alertvariants"
     },
     {
       "relation": "calls",
@@ -5064,9 +5174,9 @@
       "source_file": "src/components/ui/alert.tsx",
       "source_location": "L30",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_alert_alert",
-      "target": "ui_alert_alertvariants",
-      "confidence_score": 1.0
+      "target": "ui_alert_alertvariants"
     },
     {
       "relation": "contains",
@@ -5074,9 +5184,9 @@
       "source_file": "src/components/ui/badge.tsx",
       "source_location": "L29",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_badge",
-      "target": "ui_badge_badge",
-      "confidence_score": 1.0
+      "target": "ui_badge_badge"
     },
     {
       "relation": "contains",
@@ -5084,9 +5194,9 @@
       "source_file": "src/components/ui/badge.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_badge",
-      "target": "ui_badge_badgevariants",
-      "confidence_score": 1.0
+      "target": "ui_badge_badgevariants"
     },
     {
       "relation": "calls",
@@ -5095,9 +5205,9 @@
       "source_file": "src/components/ui/badge.tsx",
       "source_location": "L42",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_badge_badge",
-      "target": "ui_badge_badgevariants",
-      "confidence_score": 1.0
+      "target": "ui_badge_badgevariants"
     },
     {
       "relation": "contains",
@@ -5105,9 +5215,9 @@
       "source_file": "src/components/ui/button.tsx",
       "source_location": "L43",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_button",
-      "target": "ui_button_button",
-      "confidence_score": 1.0
+      "target": "ui_button_button"
     },
     {
       "relation": "contains",
@@ -5115,9 +5225,9 @@
       "source_file": "src/components/ui/button.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_button",
-      "target": "ui_button_buttonvariants",
-      "confidence_score": 1.0
+      "target": "ui_button_buttonvariants"
     },
     {
       "relation": "imports_from",
@@ -5126,9 +5236,9 @@
       "source_file": "src/components/ui/dialog.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dialog",
-      "target": "ui_button",
-      "confidence_score": 1.0
+      "target": "ui_button"
     },
     {
       "relation": "imports_from",
@@ -5137,9 +5247,9 @@
       "source_file": "src/components/ui/input-group.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_input_group",
-      "target": "ui_button",
-      "confidence_score": 1.0
+      "target": "ui_button"
     },
     {
       "relation": "imports_from",
@@ -5148,9 +5258,9 @@
       "source_file": "src/components/ui/sheet.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_sheet",
-      "target": "ui_button",
-      "confidence_score": 1.0
+      "target": "ui_button"
     },
     {
       "relation": "calls",
@@ -5159,9 +5269,9 @@
       "source_file": "src/components/ui/button.tsx",
       "source_location": "L60",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_button_button",
-      "target": "ui_button_buttonvariants",
-      "confidence_score": 1.0
+      "target": "ui_button_buttonvariants"
     },
     {
       "relation": "imports",
@@ -5170,9 +5280,9 @@
       "source_file": "src/components/ui/dialog.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dialog",
-      "target": "ui_button_button",
-      "confidence_score": 1.0
+      "target": "ui_button_button"
     },
     {
       "relation": "imports",
@@ -5181,9 +5291,9 @@
       "source_file": "src/components/ui/input-group.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_input_group",
-      "target": "ui_button_button",
-      "confidence_score": 1.0
+      "target": "ui_button_button"
     },
     {
       "relation": "imports",
@@ -5192,9 +5302,9 @@
       "source_file": "src/components/ui/sheet.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_sheet",
-      "target": "ui_button_button",
-      "confidence_score": 1.0
+      "target": "ui_button_button"
     },
     {
       "relation": "contains",
@@ -5202,9 +5312,9 @@
       "source_file": "src/components/ui/card.tsx",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_card",
-      "target": "ui_card_card",
-      "confidence_score": 1.0
+      "target": "ui_card_card"
     },
     {
       "relation": "contains",
@@ -5212,9 +5322,9 @@
       "source_file": "src/components/ui/card.tsx",
       "source_location": "L58",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_card",
-      "target": "ui_card_cardaction",
-      "confidence_score": 1.0
+      "target": "ui_card_cardaction"
     },
     {
       "relation": "contains",
@@ -5222,9 +5332,9 @@
       "source_file": "src/components/ui/card.tsx",
       "source_location": "L71",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_card",
-      "target": "ui_card_cardcontent",
-      "confidence_score": 1.0
+      "target": "ui_card_cardcontent"
     },
     {
       "relation": "contains",
@@ -5232,9 +5342,9 @@
       "source_file": "src/components/ui/card.tsx",
       "source_location": "L48",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_card",
-      "target": "ui_card_carddescription",
-      "confidence_score": 1.0
+      "target": "ui_card_carddescription"
     },
     {
       "relation": "contains",
@@ -5242,9 +5352,9 @@
       "source_file": "src/components/ui/card.tsx",
       "source_location": "L81",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_card",
-      "target": "ui_card_cardfooter",
-      "confidence_score": 1.0
+      "target": "ui_card_cardfooter"
     },
     {
       "relation": "contains",
@@ -5252,9 +5362,9 @@
       "source_file": "src/components/ui/card.tsx",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_card",
-      "target": "ui_card_cardheader",
-      "confidence_score": 1.0
+      "target": "ui_card_cardheader"
     },
     {
       "relation": "contains",
@@ -5262,9 +5372,9 @@
       "source_file": "src/components/ui/card.tsx",
       "source_location": "L35",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_card",
-      "target": "ui_card_cardtitle",
-      "confidence_score": 1.0
+      "target": "ui_card_cardtitle"
     },
     {
       "relation": "contains",
@@ -5272,9 +5382,9 @@
       "source_file": "src/components/ui/chart.tsx",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_chart",
-      "target": "ui_chart_chartconfig",
-      "confidence_score": 1.0
+      "target": "ui_chart_chartconfig"
     },
     {
       "relation": "contains",
@@ -5282,9 +5392,9 @@
       "source_file": "src/components/ui/chart.tsx",
       "source_location": "L41",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_chart",
-      "target": "ui_chart_chartcontainer",
-      "confidence_score": 1.0
+      "target": "ui_chart_chartcontainer"
     },
     {
       "relation": "contains",
@@ -5292,9 +5402,9 @@
       "source_file": "src/components/ui/chart.tsx",
       "source_location": "L29",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_chart",
-      "target": "ui_chart_chartcontext",
-      "confidence_score": 1.0
+      "target": "ui_chart_chartcontext"
     },
     {
       "relation": "contains",
@@ -5302,9 +5412,9 @@
       "source_file": "src/components/ui/chart.tsx",
       "source_location": "L25",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_chart",
-      "target": "ui_chart_chartcontextprops",
-      "confidence_score": 1.0
+      "target": "ui_chart_chartcontextprops"
     },
     {
       "relation": "contains",
@@ -5312,9 +5422,9 @@
       "source_file": "src/components/ui/chart.tsx",
       "source_location": "L274",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_chart",
-      "target": "ui_chart_chartlegendcontent",
-      "confidence_score": 1.0
+      "target": "ui_chart_chartlegendcontent"
     },
     {
       "relation": "contains",
@@ -5322,9 +5432,9 @@
       "source_file": "src/components/ui/chart.tsx",
       "source_location": "L83",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_chart",
-      "target": "ui_chart_chartstyle",
-      "confidence_score": 1.0
+      "target": "ui_chart_chartstyle"
     },
     {
       "relation": "contains",
@@ -5332,9 +5442,9 @@
       "source_file": "src/components/ui/chart.tsx",
       "source_location": "L118",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_chart",
-      "target": "ui_chart_charttooltipcontent",
-      "confidence_score": 1.0
+      "target": "ui_chart_charttooltipcontent"
     },
     {
       "relation": "contains",
@@ -5342,9 +5452,9 @@
       "source_file": "src/components/ui/chart.tsx",
       "source_location": "L329",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_chart",
-      "target": "ui_chart_getpayloadconfigfrompayload",
-      "confidence_score": 1.0
+      "target": "ui_chart_getpayloadconfigfrompayload"
     },
     {
       "relation": "contains",
@@ -5352,9 +5462,9 @@
       "source_file": "src/components/ui/chart.tsx",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_chart",
-      "target": "ui_chart_initial_dimension",
-      "confidence_score": 1.0
+      "target": "ui_chart_initial_dimension"
     },
     {
       "relation": "contains",
@@ -5362,9 +5472,9 @@
       "source_file": "src/components/ui/chart.tsx",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_chart",
-      "target": "ui_chart_themes",
-      "confidence_score": 1.0
+      "target": "ui_chart_themes"
     },
     {
       "relation": "contains",
@@ -5372,9 +5482,9 @@
       "source_file": "src/components/ui/chart.tsx",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_chart",
-      "target": "ui_chart_tooltipnametype",
-      "confidence_score": 1.0
+      "target": "ui_chart_tooltipnametype"
     },
     {
       "relation": "contains",
@@ -5382,9 +5492,9 @@
       "source_file": "src/components/ui/chart.tsx",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_chart",
-      "target": "ui_chart_usechart",
-      "confidence_score": 1.0
+      "target": "ui_chart_usechart"
     },
     {
       "relation": "imports_from",
@@ -5393,9 +5503,9 @@
       "source_file": "src/components/viz/platform-bars.tsx",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "viz_platform_bars",
-      "target": "ui_chart",
-      "confidence_score": 1.0
+      "target": "ui_chart"
     },
     {
       "relation": "imports",
@@ -5404,9 +5514,9 @@
       "source_file": "src/components/viz/platform-bars.tsx",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "viz_platform_bars",
-      "target": "ui_chart_chartconfig",
-      "confidence_score": 1.0
+      "target": "ui_chart_chartconfig"
     },
     {
       "relation": "calls",
@@ -5415,9 +5525,9 @@
       "source_file": "src/components/ui/chart.tsx",
       "source_location": "L284",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_chart_chartlegendcontent",
-      "target": "ui_chart_usechart",
-      "confidence_score": 1.0
+      "target": "ui_chart_usechart"
     },
     {
       "relation": "calls",
@@ -5426,9 +5536,9 @@
       "source_file": "src/components/ui/chart.tsx",
       "source_location": "L146",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_chart_charttooltipcontent",
-      "target": "ui_chart_usechart",
-      "confidence_score": 1.0
+      "target": "ui_chart_usechart"
     },
     {
       "relation": "imports",
@@ -5437,9 +5547,9 @@
       "source_file": "src/components/viz/platform-bars.tsx",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "viz_platform_bars",
-      "target": "ui_chart_chartcontainer",
-      "confidence_score": 1.0
+      "target": "ui_chart_chartcontainer"
     },
     {
       "relation": "imports",
@@ -5448,9 +5558,9 @@
       "source_file": "src/components/viz/platform-bars.tsx",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "viz_platform_bars",
-      "target": "ui_chart_charttooltipcontent",
-      "confidence_score": 1.0
+      "target": "ui_chart_charttooltipcontent"
     },
     {
       "relation": "contains",
@@ -5458,9 +5568,9 @@
       "source_file": "src/components/ui/checkbox.tsx",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_checkbox",
-      "target": "ui_checkbox_checkbox",
-      "confidence_score": 1.0
+      "target": "ui_checkbox_checkbox"
     },
     {
       "relation": "contains",
@@ -5468,9 +5578,9 @@
       "source_file": "src/components/ui/command.tsx",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_command",
-      "target": "ui_command_command",
-      "confidence_score": 1.0
+      "target": "ui_command_command"
     },
     {
       "relation": "contains",
@@ -5478,9 +5588,9 @@
       "source_file": "src/components/ui/command.tsx",
       "source_location": "L36",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_command",
-      "target": "ui_command_commanddialog",
-      "confidence_score": 1.0
+      "target": "ui_command_commanddialog"
     },
     {
       "relation": "contains",
@@ -5488,9 +5598,9 @@
       "source_file": "src/components/ui/command.tsx",
       "source_location": "L107",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_command",
-      "target": "ui_command_commandempty",
-      "confidence_score": 1.0
+      "target": "ui_command_commandempty"
     },
     {
       "relation": "contains",
@@ -5498,9 +5608,9 @@
       "source_file": "src/components/ui/command.tsx",
       "source_location": "L120",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_command",
-      "target": "ui_command_commandgroup",
-      "confidence_score": 1.0
+      "target": "ui_command_commandgroup"
     },
     {
       "relation": "contains",
@@ -5508,9 +5618,9 @@
       "source_file": "src/components/ui/command.tsx",
       "source_location": "L68",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_command",
-      "target": "ui_command_commandinput",
-      "confidence_score": 1.0
+      "target": "ui_command_commandinput"
     },
     {
       "relation": "contains",
@@ -5518,9 +5628,9 @@
       "source_file": "src/components/ui/command.tsx",
       "source_location": "L149",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_command",
-      "target": "ui_command_commanditem",
-      "confidence_score": 1.0
+      "target": "ui_command_commanditem"
     },
     {
       "relation": "contains",
@@ -5528,9 +5638,9 @@
       "source_file": "src/components/ui/command.tsx",
       "source_location": "L91",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_command",
-      "target": "ui_command_commandlist",
-      "confidence_score": 1.0
+      "target": "ui_command_commandlist"
     },
     {
       "relation": "contains",
@@ -5538,9 +5648,9 @@
       "source_file": "src/components/ui/command.tsx",
       "source_location": "L136",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_command",
-      "target": "ui_command_commandseparator",
-      "confidence_score": 1.0
+      "target": "ui_command_commandseparator"
     },
     {
       "relation": "contains",
@@ -5548,9 +5658,9 @@
       "source_file": "src/components/ui/command.tsx",
       "source_location": "L169",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_command",
-      "target": "ui_command_commandshortcut",
-      "confidence_score": 1.0
+      "target": "ui_command_commandshortcut"
     },
     {
       "relation": "imports_from",
@@ -5559,9 +5669,9 @@
       "source_file": "src/components/ui/command.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_command",
-      "target": "ui_dialog",
-      "confidence_score": 1.0
+      "target": "ui_dialog"
     },
     {
       "relation": "imports",
@@ -5570,9 +5680,9 @@
       "source_file": "src/components/ui/command.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_command",
-      "target": "ui_dialog_dialog",
-      "confidence_score": 1.0
+      "target": "ui_dialog_dialog"
     },
     {
       "relation": "imports",
@@ -5581,9 +5691,9 @@
       "source_file": "src/components/ui/command.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_command",
-      "target": "ui_dialog_dialogcontent",
-      "confidence_score": 1.0
+      "target": "ui_dialog_dialogcontent"
     },
     {
       "relation": "imports",
@@ -5592,9 +5702,9 @@
       "source_file": "src/components/ui/command.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_command",
-      "target": "ui_dialog_dialogdescription",
-      "confidence_score": 1.0
+      "target": "ui_dialog_dialogdescription"
     },
     {
       "relation": "imports",
@@ -5603,9 +5713,9 @@
       "source_file": "src/components/ui/command.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_command",
-      "target": "ui_dialog_dialogheader",
-      "confidence_score": 1.0
+      "target": "ui_dialog_dialogheader"
     },
     {
       "relation": "imports",
@@ -5614,9 +5724,9 @@
       "source_file": "src/components/ui/command.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_command",
-      "target": "ui_dialog_dialogtitle",
-      "confidence_score": 1.0
+      "target": "ui_dialog_dialogtitle"
     },
     {
       "relation": "imports_from",
@@ -5625,9 +5735,9 @@
       "source_file": "src/components/ui/command.tsx",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_command",
-      "target": "ui_input_group",
-      "confidence_score": 1.0
+      "target": "ui_input_group"
     },
     {
       "relation": "imports",
@@ -5636,9 +5746,9 @@
       "source_file": "src/components/ui/command.tsx",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_command",
-      "target": "ui_input_group_inputgroup",
-      "confidence_score": 1.0
+      "target": "ui_input_group_inputgroup"
     },
     {
       "relation": "imports",
@@ -5647,9 +5757,9 @@
       "source_file": "src/components/ui/command.tsx",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_command",
-      "target": "ui_input_group_inputgroupaddon",
-      "confidence_score": 1.0
+      "target": "ui_input_group_inputgroupaddon"
     },
     {
       "relation": "contains",
@@ -5657,9 +5767,9 @@
       "source_file": "src/components/ui/dialog.tsx",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dialog",
-      "target": "ui_dialog_dialog",
-      "confidence_score": 1.0
+      "target": "ui_dialog_dialog"
     },
     {
       "relation": "contains",
@@ -5667,9 +5777,9 @@
       "source_file": "src/components/ui/dialog.tsx",
       "source_location": "L28",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dialog",
-      "target": "ui_dialog_dialogclose",
-      "confidence_score": 1.0
+      "target": "ui_dialog_dialogclose"
     },
     {
       "relation": "contains",
@@ -5677,9 +5787,9 @@
       "source_file": "src/components/ui/dialog.tsx",
       "source_location": "L50",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dialog",
-      "target": "ui_dialog_dialogcontent",
-      "confidence_score": 1.0
+      "target": "ui_dialog_dialogcontent"
     },
     {
       "relation": "contains",
@@ -5687,9 +5797,9 @@
       "source_file": "src/components/ui/dialog.tsx",
       "source_location": "L141",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dialog",
-      "target": "ui_dialog_dialogdescription",
-      "confidence_score": 1.0
+      "target": "ui_dialog_dialogdescription"
     },
     {
       "relation": "contains",
@@ -5697,9 +5807,9 @@
       "source_file": "src/components/ui/dialog.tsx",
       "source_location": "L98",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dialog",
-      "target": "ui_dialog_dialogfooter",
-      "confidence_score": 1.0
+      "target": "ui_dialog_dialogfooter"
     },
     {
       "relation": "contains",
@@ -5707,9 +5817,9 @@
       "source_file": "src/components/ui/dialog.tsx",
       "source_location": "L88",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dialog",
-      "target": "ui_dialog_dialogheader",
-      "confidence_score": 1.0
+      "target": "ui_dialog_dialogheader"
     },
     {
       "relation": "contains",
@@ -5717,9 +5827,9 @@
       "source_file": "src/components/ui/dialog.tsx",
       "source_location": "L34",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dialog",
-      "target": "ui_dialog_dialogoverlay",
-      "confidence_score": 1.0
+      "target": "ui_dialog_dialogoverlay"
     },
     {
       "relation": "contains",
@@ -5727,9 +5837,9 @@
       "source_file": "src/components/ui/dialog.tsx",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dialog",
-      "target": "ui_dialog_dialogportal",
-      "confidence_score": 1.0
+      "target": "ui_dialog_dialogportal"
     },
     {
       "relation": "contains",
@@ -5737,9 +5847,9 @@
       "source_file": "src/components/ui/dialog.tsx",
       "source_location": "L125",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dialog",
-      "target": "ui_dialog_dialogtitle",
-      "confidence_score": 1.0
+      "target": "ui_dialog_dialogtitle"
     },
     {
       "relation": "contains",
@@ -5747,9 +5857,9 @@
       "source_file": "src/components/ui/dialog.tsx",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dialog",
-      "target": "ui_dialog_dialogtrigger",
-      "confidence_score": 1.0
+      "target": "ui_dialog_dialogtrigger"
     },
     {
       "relation": "contains",
@@ -5757,9 +5867,9 @@
       "source_file": "src/components/ui/dropdown-menu.tsx",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dropdown_menu",
-      "target": "ui_dropdown_menu_dropdownmenu",
-      "confidence_score": 1.0
+      "target": "ui_dropdown_menu_dropdownmenu"
     },
     {
       "relation": "contains",
@@ -5767,9 +5877,9 @@
       "source_file": "src/components/ui/dropdown-menu.tsx",
       "source_location": "L83",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dropdown_menu",
-      "target": "ui_dropdown_menu_dropdownmenucheckboxitem",
-      "confidence_score": 1.0
+      "target": "ui_dropdown_menu_dropdownmenucheckboxitem"
     },
     {
       "relation": "contains",
@@ -5777,9 +5887,9 @@
       "source_file": "src/components/ui/dropdown-menu.tsx",
       "source_location": "L33",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dropdown_menu",
-      "target": "ui_dropdown_menu_dropdownmenucontent",
-      "confidence_score": 1.0
+      "target": "ui_dropdown_menu_dropdownmenucontent"
     },
     {
       "relation": "contains",
@@ -5787,9 +5897,9 @@
       "source_file": "src/components/ui/dropdown-menu.tsx",
       "source_location": "L52",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dropdown_menu",
-      "target": "ui_dropdown_menu_dropdownmenugroup",
-      "confidence_score": 1.0
+      "target": "ui_dropdown_menu_dropdownmenugroup"
     },
     {
       "relation": "contains",
@@ -5797,9 +5907,9 @@
       "source_file": "src/components/ui/dropdown-menu.tsx",
       "source_location": "L60",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dropdown_menu",
-      "target": "ui_dropdown_menu_dropdownmenuitem",
-      "confidence_score": 1.0
+      "target": "ui_dropdown_menu_dropdownmenuitem"
     },
     {
       "relation": "contains",
@@ -5807,9 +5917,9 @@
       "source_file": "src/components/ui/dropdown-menu.tsx",
       "source_location": "L160",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dropdown_menu",
-      "target": "ui_dropdown_menu_dropdownmenulabel",
-      "confidence_score": 1.0
+      "target": "ui_dropdown_menu_dropdownmenulabel"
     },
     {
       "relation": "contains",
@@ -5817,9 +5927,9 @@
       "source_file": "src/components/ui/dropdown-menu.tsx",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dropdown_menu",
-      "target": "ui_dropdown_menu_dropdownmenuportal",
-      "confidence_score": 1.0
+      "target": "ui_dropdown_menu_dropdownmenuportal"
     },
     {
       "relation": "contains",
@@ -5827,9 +5937,9 @@
       "source_file": "src/components/ui/dropdown-menu.tsx",
       "source_location": "L117",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dropdown_menu",
-      "target": "ui_dropdown_menu_dropdownmenuradiogroup",
-      "confidence_score": 1.0
+      "target": "ui_dropdown_menu_dropdownmenuradiogroup"
     },
     {
       "relation": "contains",
@@ -5837,9 +5947,9 @@
       "source_file": "src/components/ui/dropdown-menu.tsx",
       "source_location": "L128",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dropdown_menu",
-      "target": "ui_dropdown_menu_dropdownmenuradioitem",
-      "confidence_score": 1.0
+      "target": "ui_dropdown_menu_dropdownmenuradioitem"
     },
     {
       "relation": "contains",
@@ -5847,9 +5957,9 @@
       "source_file": "src/components/ui/dropdown-menu.tsx",
       "source_location": "L180",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dropdown_menu",
-      "target": "ui_dropdown_menu_dropdownmenuseparator",
-      "confidence_score": 1.0
+      "target": "ui_dropdown_menu_dropdownmenuseparator"
     },
     {
       "relation": "contains",
@@ -5857,9 +5967,9 @@
       "source_file": "src/components/ui/dropdown-menu.tsx",
       "source_location": "L193",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dropdown_menu",
-      "target": "ui_dropdown_menu_dropdownmenushortcut",
-      "confidence_score": 1.0
+      "target": "ui_dropdown_menu_dropdownmenushortcut"
     },
     {
       "relation": "contains",
@@ -5867,9 +5977,9 @@
       "source_file": "src/components/ui/dropdown-menu.tsx",
       "source_location": "L209",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dropdown_menu",
-      "target": "ui_dropdown_menu_dropdownmenusub",
-      "confidence_score": 1.0
+      "target": "ui_dropdown_menu_dropdownmenusub"
     },
     {
       "relation": "contains",
@@ -5877,9 +5987,9 @@
       "source_file": "src/components/ui/dropdown-menu.tsx",
       "source_location": "L239",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dropdown_menu",
-      "target": "ui_dropdown_menu_dropdownmenusubcontent",
-      "confidence_score": 1.0
+      "target": "ui_dropdown_menu_dropdownmenusubcontent"
     },
     {
       "relation": "contains",
@@ -5887,9 +5997,9 @@
       "source_file": "src/components/ui/dropdown-menu.tsx",
       "source_location": "L215",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dropdown_menu",
-      "target": "ui_dropdown_menu_dropdownmenusubtrigger",
-      "confidence_score": 1.0
+      "target": "ui_dropdown_menu_dropdownmenusubtrigger"
     },
     {
       "relation": "contains",
@@ -5897,9 +6007,9 @@
       "source_file": "src/components/ui/dropdown-menu.tsx",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_dropdown_menu",
-      "target": "ui_dropdown_menu_dropdownmenutrigger",
-      "confidence_score": 1.0
+      "target": "ui_dropdown_menu_dropdownmenutrigger"
     },
     {
       "relation": "imports_from",
@@ -5908,9 +6018,9 @@
       "source_file": "src/components/ui/input-group.tsx",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_input_group",
-      "target": "ui_input",
-      "confidence_score": 1.0
+      "target": "ui_input"
     },
     {
       "relation": "contains",
@@ -5918,9 +6028,9 @@
       "source_file": "src/components/ui/input-group.tsx",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_input_group",
-      "target": "ui_input_group_inputgroup",
-      "confidence_score": 1.0
+      "target": "ui_input_group_inputgroup"
     },
     {
       "relation": "contains",
@@ -5928,9 +6038,9 @@
       "source_file": "src/components/ui/input-group.tsx",
       "source_location": "L46",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_input_group",
-      "target": "ui_input_group_inputgroupaddon",
-      "confidence_score": 1.0
+      "target": "ui_input_group_inputgroupaddon"
     },
     {
       "relation": "contains",
@@ -5938,9 +6048,9 @@
       "source_file": "src/components/ui/input-group.tsx",
       "source_location": "L25",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_input_group",
-      "target": "ui_input_group_inputgroupaddonvariants",
-      "confidence_score": 1.0
+      "target": "ui_input_group_inputgroupaddonvariants"
     },
     {
       "relation": "contains",
@@ -5948,9 +6058,9 @@
       "source_file": "src/components/ui/input-group.tsx",
       "source_location": "L86",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_input_group",
-      "target": "ui_input_group_inputgroupbutton",
-      "confidence_score": 1.0
+      "target": "ui_input_group_inputgroupbutton"
     },
     {
       "relation": "contains",
@@ -5958,9 +6068,9 @@
       "source_file": "src/components/ui/input-group.tsx",
       "source_location": "L68",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_input_group",
-      "target": "ui_input_group_inputgroupbuttonvariants",
-      "confidence_score": 1.0
+      "target": "ui_input_group_inputgroupbuttonvariants"
     },
     {
       "relation": "contains",
@@ -5968,9 +6078,9 @@
       "source_file": "src/components/ui/input-group.tsx",
       "source_location": "L117",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_input_group",
-      "target": "ui_input_group_inputgroupinput",
-      "confidence_score": 1.0
+      "target": "ui_input_group_inputgroupinput"
     },
     {
       "relation": "contains",
@@ -5978,9 +6088,9 @@
       "source_file": "src/components/ui/input-group.tsx",
       "source_location": "L105",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_input_group",
-      "target": "ui_input_group_inputgrouptext",
-      "confidence_score": 1.0
+      "target": "ui_input_group_inputgrouptext"
     },
     {
       "relation": "contains",
@@ -5988,9 +6098,9 @@
       "source_file": "src/components/ui/input-group.tsx",
       "source_location": "L133",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_input_group",
-      "target": "ui_input_group_inputgrouptextarea",
-      "confidence_score": 1.0
+      "target": "ui_input_group_inputgrouptextarea"
     },
     {
       "relation": "imports",
@@ -5999,9 +6109,9 @@
       "source_file": "src/components/ui/input-group.tsx",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_input_group",
-      "target": "ui_input_input",
-      "confidence_score": 1.0
+      "target": "ui_input_input"
     },
     {
       "relation": "imports_from",
@@ -6010,9 +6120,9 @@
       "source_file": "src/components/ui/input-group.tsx",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_input_group",
-      "target": "ui_textarea",
-      "confidence_score": 1.0
+      "target": "ui_textarea"
     },
     {
       "relation": "imports",
@@ -6021,9 +6131,9 @@
       "source_file": "src/components/ui/input-group.tsx",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_input_group",
-      "target": "ui_textarea_textarea",
-      "confidence_score": 1.0
+      "target": "ui_textarea_textarea"
     },
     {
       "relation": "calls",
@@ -6032,9 +6142,9 @@
       "source_file": "src/components/ui/input-group.tsx",
       "source_location": "L56",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_input_group_inputgroupaddon",
-      "target": "ui_input_group_inputgroupaddonvariants",
-      "confidence_score": 1.0
+      "target": "ui_input_group_inputgroupaddonvariants"
     },
     {
       "relation": "calls",
@@ -6043,9 +6153,9 @@
       "source_file": "src/components/ui/input-group.tsx",
       "source_location": "L99",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_input_group_inputgroupbutton",
-      "target": "ui_input_group_inputgroupbuttonvariants",
-      "confidence_score": 1.0
+      "target": "ui_input_group_inputgroupbuttonvariants"
     },
     {
       "relation": "contains",
@@ -6053,9 +6163,9 @@
       "source_file": "src/components/ui/input.tsx",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_input",
-      "target": "ui_input_input",
-      "confidence_score": 1.0
+      "target": "ui_input_input"
     },
     {
       "relation": "contains",
@@ -6063,9 +6173,9 @@
       "source_file": "src/components/ui/label.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_label",
-      "target": "ui_label_label",
-      "confidence_score": 1.0
+      "target": "ui_label_label"
     },
     {
       "relation": "contains",
@@ -6073,9 +6183,9 @@
       "source_file": "src/components/ui/popover.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_popover",
-      "target": "ui_popover_popover",
-      "confidence_score": 1.0
+      "target": "ui_popover_popover"
     },
     {
       "relation": "contains",
@@ -6083,9 +6193,9 @@
       "source_file": "src/components/ui/popover.tsx",
       "source_location": "L41",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_popover",
-      "target": "ui_popover_popoveranchor",
-      "confidence_score": 1.0
+      "target": "ui_popover_popoveranchor"
     },
     {
       "relation": "contains",
@@ -6093,9 +6203,9 @@
       "source_file": "src/components/ui/popover.tsx",
       "source_location": "L19",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_popover",
-      "target": "ui_popover_popovercontent",
-      "confidence_score": 1.0
+      "target": "ui_popover_popovercontent"
     },
     {
       "relation": "contains",
@@ -6103,9 +6213,9 @@
       "source_file": "src/components/ui/popover.tsx",
       "source_location": "L67",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_popover",
-      "target": "ui_popover_popoverdescription",
-      "confidence_score": 1.0
+      "target": "ui_popover_popoverdescription"
     },
     {
       "relation": "contains",
@@ -6113,9 +6223,9 @@
       "source_file": "src/components/ui/popover.tsx",
       "source_location": "L47",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_popover",
-      "target": "ui_popover_popoverheader",
-      "confidence_score": 1.0
+      "target": "ui_popover_popoverheader"
     },
     {
       "relation": "contains",
@@ -6123,9 +6233,9 @@
       "source_file": "src/components/ui/popover.tsx",
       "source_location": "L57",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_popover",
-      "target": "ui_popover_popovertitle",
-      "confidence_score": 1.0
+      "target": "ui_popover_popovertitle"
     },
     {
       "relation": "contains",
@@ -6133,9 +6243,9 @@
       "source_file": "src/components/ui/popover.tsx",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_popover",
-      "target": "ui_popover_popovertrigger",
-      "confidence_score": 1.0
+      "target": "ui_popover_popovertrigger"
     },
     {
       "relation": "contains",
@@ -6143,9 +6253,9 @@
       "source_file": "src/components/ui/select.tsx",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_select",
-      "target": "ui_select_select",
-      "confidence_score": 1.0
+      "target": "ui_select_select"
     },
     {
       "relation": "contains",
@@ -6153,9 +6263,9 @@
       "source_file": "src/components/ui/select.tsx",
       "source_location": "L59",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_select",
-      "target": "ui_select_selectcontent",
-      "confidence_score": 1.0
+      "target": "ui_select_selectcontent"
     },
     {
       "relation": "contains",
@@ -6163,9 +6273,9 @@
       "source_file": "src/components/ui/select.tsx",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_select",
-      "target": "ui_select_selectgroup",
-      "confidence_score": 1.0
+      "target": "ui_select_selectgroup"
     },
     {
       "relation": "contains",
@@ -6173,9 +6283,9 @@
       "source_file": "src/components/ui/select.tsx",
       "source_location": "L105",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_select",
-      "target": "ui_select_selectitem",
-      "confidence_score": 1.0
+      "target": "ui_select_selectitem"
     },
     {
       "relation": "contains",
@@ -6183,9 +6293,9 @@
       "source_file": "src/components/ui/select.tsx",
       "source_location": "L92",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_select",
-      "target": "ui_select_selectlabel",
-      "confidence_score": 1.0
+      "target": "ui_select_selectlabel"
     },
     {
       "relation": "contains",
@@ -6193,9 +6303,9 @@
       "source_file": "src/components/ui/select.tsx",
       "source_location": "L161",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_select",
-      "target": "ui_select_selectscrolldownbutton",
-      "confidence_score": 1.0
+      "target": "ui_select_selectscrolldownbutton"
     },
     {
       "relation": "contains",
@@ -6203,9 +6313,9 @@
       "source_file": "src/components/ui/select.tsx",
       "source_location": "L142",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_select",
-      "target": "ui_select_selectscrollupbutton",
-      "confidence_score": 1.0
+      "target": "ui_select_selectscrollupbutton"
     },
     {
       "relation": "contains",
@@ -6213,9 +6323,9 @@
       "source_file": "src/components/ui/select.tsx",
       "source_location": "L129",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_select",
-      "target": "ui_select_selectseparator",
-      "confidence_score": 1.0
+      "target": "ui_select_selectseparator"
     },
     {
       "relation": "contains",
@@ -6223,9 +6333,9 @@
       "source_file": "src/components/ui/select.tsx",
       "source_location": "L33",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_select",
-      "target": "ui_select_selecttrigger",
-      "confidence_score": 1.0
+      "target": "ui_select_selecttrigger"
     },
     {
       "relation": "contains",
@@ -6233,9 +6343,9 @@
       "source_file": "src/components/ui/select.tsx",
       "source_location": "L27",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_select",
-      "target": "ui_select_selectvalue",
-      "confidence_score": 1.0
+      "target": "ui_select_selectvalue"
     },
     {
       "relation": "contains",
@@ -6243,9 +6353,9 @@
       "source_file": "src/components/ui/separator.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_separator",
-      "target": "ui_separator_separator",
-      "confidence_score": 1.0
+      "target": "ui_separator_separator"
     },
     {
       "relation": "contains",
@@ -6253,9 +6363,9 @@
       "source_file": "src/components/ui/sheet.tsx",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_sheet",
-      "target": "ui_sheet_sheet",
-      "confidence_score": 1.0
+      "target": "ui_sheet_sheet"
     },
     {
       "relation": "contains",
@@ -6263,9 +6373,9 @@
       "source_file": "src/components/ui/sheet.tsx",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_sheet",
-      "target": "ui_sheet_sheetclose",
-      "confidence_score": 1.0
+      "target": "ui_sheet_sheetclose"
     },
     {
       "relation": "contains",
@@ -6273,9 +6383,9 @@
       "source_file": "src/components/ui/sheet.tsx",
       "source_location": "L48",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_sheet",
-      "target": "ui_sheet_sheetcontent",
-      "confidence_score": 1.0
+      "target": "ui_sheet_sheetcontent"
     },
     {
       "relation": "contains",
@@ -6283,9 +6393,9 @@
       "source_file": "src/components/ui/sheet.tsx",
       "source_location": "L125",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_sheet",
-      "target": "ui_sheet_sheetdescription",
-      "confidence_score": 1.0
+      "target": "ui_sheet_sheetdescription"
     },
     {
       "relation": "contains",
@@ -6293,9 +6403,9 @@
       "source_file": "src/components/ui/sheet.tsx",
       "source_location": "L99",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_sheet",
-      "target": "ui_sheet_sheetfooter",
-      "confidence_score": 1.0
+      "target": "ui_sheet_sheetfooter"
     },
     {
       "relation": "contains",
@@ -6303,9 +6413,9 @@
       "source_file": "src/components/ui/sheet.tsx",
       "source_location": "L89",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_sheet",
-      "target": "ui_sheet_sheetheader",
-      "confidence_score": 1.0
+      "target": "ui_sheet_sheetheader"
     },
     {
       "relation": "contains",
@@ -6313,9 +6423,9 @@
       "source_file": "src/components/ui/sheet.tsx",
       "source_location": "L32",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_sheet",
-      "target": "ui_sheet_sheetoverlay",
-      "confidence_score": 1.0
+      "target": "ui_sheet_sheetoverlay"
     },
     {
       "relation": "contains",
@@ -6323,9 +6433,9 @@
       "source_file": "src/components/ui/sheet.tsx",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_sheet",
-      "target": "ui_sheet_sheetportal",
-      "confidence_score": 1.0
+      "target": "ui_sheet_sheetportal"
     },
     {
       "relation": "contains",
@@ -6333,9 +6443,9 @@
       "source_file": "src/components/ui/sheet.tsx",
       "source_location": "L109",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_sheet",
-      "target": "ui_sheet_sheettitle",
-      "confidence_score": 1.0
+      "target": "ui_sheet_sheettitle"
     },
     {
       "relation": "contains",
@@ -6343,9 +6453,9 @@
       "source_file": "src/components/ui/sheet.tsx",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_sheet",
-      "target": "ui_sheet_sheettrigger",
-      "confidence_score": 1.0
+      "target": "ui_sheet_sheettrigger"
     },
     {
       "relation": "contains",
@@ -6353,9 +6463,9 @@
       "source_file": "src/components/ui/skeleton.tsx",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_skeleton",
-      "target": "ui_skeleton_skeleton",
-      "confidence_score": 1.0
+      "target": "ui_skeleton_skeleton"
     },
     {
       "relation": "contains",
@@ -6363,9 +6473,9 @@
       "source_file": "src/components/ui/slider.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_slider",
-      "target": "ui_slider_slider",
-      "confidence_score": 1.0
+      "target": "ui_slider_slider"
     },
     {
       "relation": "contains",
@@ -6373,9 +6483,9 @@
       "source_file": "src/components/ui/sonner.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_sonner",
-      "target": "ui_sonner_toaster",
-      "confidence_score": 1.0
+      "target": "ui_sonner_toaster"
     },
     {
       "relation": "contains",
@@ -6383,9 +6493,9 @@
       "source_file": "src/components/ui/table.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_table",
-      "target": "ui_table_table",
-      "confidence_score": 1.0
+      "target": "ui_table_table"
     },
     {
       "relation": "contains",
@@ -6393,9 +6503,9 @@
       "source_file": "src/components/ui/table.tsx",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_table",
-      "target": "ui_table_tablebody",
-      "confidence_score": 1.0
+      "target": "ui_table_tablebody"
     },
     {
       "relation": "contains",
@@ -6403,9 +6513,9 @@
       "source_file": "src/components/ui/table.tsx",
       "source_location": "L93",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_table",
-      "target": "ui_table_tablecaption",
-      "confidence_score": 1.0
+      "target": "ui_table_tablecaption"
     },
     {
       "relation": "contains",
@@ -6413,9 +6523,9 @@
       "source_file": "src/components/ui/table.tsx",
       "source_location": "L80",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_table",
-      "target": "ui_table_tablecell",
-      "confidence_score": 1.0
+      "target": "ui_table_tablecell"
     },
     {
       "relation": "contains",
@@ -6423,9 +6533,9 @@
       "source_file": "src/components/ui/table.tsx",
       "source_location": "L41",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_table",
-      "target": "ui_table_tablefooter",
-      "confidence_score": 1.0
+      "target": "ui_table_tablefooter"
     },
     {
       "relation": "contains",
@@ -6433,9 +6543,9 @@
       "source_file": "src/components/ui/table.tsx",
       "source_location": "L67",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_table",
-      "target": "ui_table_tablehead",
-      "confidence_score": 1.0
+      "target": "ui_table_tablehead"
     },
     {
       "relation": "contains",
@@ -6443,9 +6553,9 @@
       "source_file": "src/components/ui/table.tsx",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_table",
-      "target": "ui_table_tableheader",
-      "confidence_score": 1.0
+      "target": "ui_table_tableheader"
     },
     {
       "relation": "contains",
@@ -6453,9 +6563,9 @@
       "source_file": "src/components/ui/table.tsx",
       "source_location": "L54",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_table",
-      "target": "ui_table_tablerow",
-      "confidence_score": 1.0
+      "target": "ui_table_tablerow"
     },
     {
       "relation": "contains",
@@ -6463,9 +6573,9 @@
       "source_file": "src/components/ui/tabs.tsx",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_tabs",
-      "target": "ui_tabs_tabs",
-      "confidence_score": 1.0
+      "target": "ui_tabs_tabs"
     },
     {
       "relation": "contains",
@@ -6473,9 +6583,9 @@
       "source_file": "src/components/ui/tabs.tsx",
       "source_location": "L76",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_tabs",
-      "target": "ui_tabs_tabscontent",
-      "confidence_score": 1.0
+      "target": "ui_tabs_tabscontent"
     },
     {
       "relation": "contains",
@@ -6483,9 +6593,9 @@
       "source_file": "src/components/ui/tabs.tsx",
       "source_location": "L41",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_tabs",
-      "target": "ui_tabs_tabslist",
-      "confidence_score": 1.0
+      "target": "ui_tabs_tabslist"
     },
     {
       "relation": "contains",
@@ -6493,9 +6603,9 @@
       "source_file": "src/components/ui/tabs.tsx",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_tabs",
-      "target": "ui_tabs_tabslistvariants",
-      "confidence_score": 1.0
+      "target": "ui_tabs_tabslistvariants"
     },
     {
       "relation": "contains",
@@ -6503,9 +6613,9 @@
       "source_file": "src/components/ui/tabs.tsx",
       "source_location": "L57",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_tabs",
-      "target": "ui_tabs_tabstrigger",
-      "confidence_score": 1.0
+      "target": "ui_tabs_tabstrigger"
     },
     {
       "relation": "calls",
@@ -6514,9 +6624,9 @@
       "source_file": "src/components/ui/tabs.tsx",
       "source_location": "L51",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_tabs_tabslist",
-      "target": "ui_tabs_tabslistvariants",
-      "confidence_score": 1.0
+      "target": "ui_tabs_tabslistvariants"
     },
     {
       "relation": "contains",
@@ -6524,9 +6634,9 @@
       "source_file": "src/components/ui/textarea.tsx",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_textarea",
-      "target": "ui_textarea_textarea",
-      "confidence_score": 1.0
+      "target": "ui_textarea_textarea"
     },
     {
       "relation": "contains",
@@ -6534,9 +6644,9 @@
       "source_file": "src/components/ui/tooltip.tsx",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_tooltip",
-      "target": "ui_tooltip_tooltip",
-      "confidence_score": 1.0
+      "target": "ui_tooltip_tooltip"
     },
     {
       "relation": "contains",
@@ -6544,9 +6654,9 @@
       "source_file": "src/components/ui/tooltip.tsx",
       "source_location": "L32",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_tooltip",
-      "target": "ui_tooltip_tooltipcontent",
-      "confidence_score": 1.0
+      "target": "ui_tooltip_tooltipcontent"
     },
     {
       "relation": "contains",
@@ -6554,9 +6664,9 @@
       "source_file": "src/components/ui/tooltip.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_tooltip",
-      "target": "ui_tooltip_tooltipprovider",
-      "confidence_score": 1.0
+      "target": "ui_tooltip_tooltipprovider"
     },
     {
       "relation": "contains",
@@ -6564,9 +6674,9 @@
       "source_file": "src/components/ui/tooltip.tsx",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_tooltip",
-      "target": "ui_tooltip_tooltiptrigger",
-      "confidence_score": 1.0
+      "target": "ui_tooltip_tooltiptrigger"
     },
     {
       "relation": "imports_from",
@@ -6575,9 +6685,9 @@
       "source_file": "src/components/viz/figure.tsx",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "viz_figure",
-      "target": "lib_utils",
-      "confidence_score": 1.0
+      "target": "lib_utils"
     },
     {
       "relation": "contains",
@@ -6585,9 +6695,9 @@
       "source_file": "src/components/viz/figure.tsx",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "viz_figure",
-      "target": "viz_figure_figure",
-      "confidence_score": 1.0
+      "target": "viz_figure_figure"
     },
     {
       "relation": "contains",
@@ -6595,9 +6705,9 @@
       "source_file": "src/components/viz/platform-bars.tsx",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "viz_platform_bars",
-      "target": "viz_platform_bars_platformbars",
-      "confidence_score": 1.0
+      "target": "viz_platform_bars_platformbars"
     },
     {
       "relation": "contains",
@@ -6605,9 +6715,9 @@
       "source_file": "src/lib/chips.ts",
       "source_location": "L50",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_chips",
-      "target": "lib_chips_frictiontag",
-      "confidence_score": 1.0
+      "target": "lib_chips_frictiontag"
     },
     {
       "relation": "contains",
@@ -6615,9 +6725,9 @@
       "source_file": "src/lib/chips.ts",
       "source_location": "L64",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_chips",
-      "target": "lib_chips_livetag",
-      "confidence_score": 1.0
+      "target": "lib_chips_livetag"
     },
     {
       "relation": "contains",
@@ -6625,9 +6735,9 @@
       "source_file": "src/lib/chips.ts",
       "source_location": "L34",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_chips",
-      "target": "lib_chips_prioritychip",
-      "confidence_score": 1.0
+      "target": "lib_chips_prioritychip"
     },
     {
       "relation": "contains",
@@ -6635,9 +6745,9 @@
       "source_file": "src/lib/chips.ts",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_chips",
-      "target": "lib_chips_statuschip",
-      "confidence_score": 1.0
+      "target": "lib_chips_statuschip"
     },
     {
       "relation": "contains",
@@ -6645,9 +6755,9 @@
       "source_file": "src/lib/chips.ts",
       "source_location": "L32",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_chips",
-      "target": "lib_chips_statuschipvariants",
-      "confidence_score": 1.0
+      "target": "lib_chips_statuschipvariants"
     },
     {
       "relation": "contains",
@@ -6655,9 +6765,9 @@
       "source_file": "src/lib/contrast.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_contrast",
-      "target": "lib_contrast_channel",
-      "confidence_score": 1.0
+      "target": "lib_contrast_channel"
     },
     {
       "relation": "contains",
@@ -6665,9 +6775,9 @@
       "source_file": "src/lib/contrast.ts",
       "source_location": "L19",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_contrast",
-      "target": "lib_contrast_contrast",
-      "confidence_score": 1.0
+      "target": "lib_contrast_contrast"
     },
     {
       "relation": "contains",
@@ -6675,9 +6785,9 @@
       "source_file": "src/lib/contrast.ts",
       "source_location": "L27",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_contrast",
-      "target": "lib_contrast_contrastverdict",
-      "confidence_score": 1.0
+      "target": "lib_contrast_contrastverdict"
     },
     {
       "relation": "contains",
@@ -6685,9 +6795,9 @@
       "source_file": "src/lib/contrast.ts",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_contrast",
-      "target": "lib_contrast_luminance",
-      "confidence_score": 1.0
+      "target": "lib_contrast_luminance"
     },
     {
       "relation": "contains",
@@ -6695,9 +6805,9 @@
       "source_file": "src/lib/contrast.ts",
       "source_location": "L29",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_contrast",
-      "target": "lib_contrast_verdict",
-      "confidence_score": 1.0
+      "target": "lib_contrast_verdict"
     },
     {
       "relation": "calls",
@@ -6706,9 +6816,9 @@
       "source_file": "src/lib/contrast.ts",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_contrast_luminance",
-      "target": "lib_contrast_channel",
-      "confidence_score": 1.0
+      "target": "lib_contrast_channel"
     },
     {
       "relation": "calls",
@@ -6717,9 +6827,9 @@
       "source_file": "src/lib/contrast.ts",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_contrast_contrast",
-      "target": "lib_contrast_luminance",
-      "confidence_score": 1.0
+      "target": "lib_contrast_luminance"
     },
     {
       "relation": "contains",
@@ -6727,9 +6837,9 @@
       "source_file": "src/lib/job.ts",
       "source_location": "L75",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_job",
-      "target": "lib_job_company",
-      "confidence_score": 1.0
+      "target": "lib_job_company"
     },
     {
       "relation": "contains",
@@ -6737,9 +6847,9 @@
       "source_file": "src/lib/job.ts",
       "source_location": "L46",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_job",
-      "target": "lib_job_facets",
-      "confidence_score": 1.0
+      "target": "lib_job_facets"
     },
     {
       "relation": "contains",
@@ -6747,9 +6857,9 @@
       "source_file": "src/lib/job.ts",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_job",
-      "target": "lib_job_fit",
-      "confidence_score": 1.0
+      "target": "lib_job_fit"
     },
     {
       "relation": "contains",
@@ -6757,9 +6867,9 @@
       "source_file": "src/lib/job.ts",
       "source_location": "L68",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_job",
-      "target": "lib_job_founder",
-      "confidence_score": 1.0
+      "target": "lib_job_founder"
     },
     {
       "relation": "contains",
@@ -6767,9 +6877,9 @@
       "source_file": "src/lib/job.ts",
       "source_location": "L94",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_job",
-      "target": "lib_job_funded",
-      "confidence_score": 1.0
+      "target": "lib_job_funded"
     },
     {
       "relation": "contains",
@@ -6777,9 +6887,9 @@
       "source_file": "src/lib/job.ts",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_job",
-      "target": "lib_job_jobrow",
-      "confidence_score": 1.0
+      "target": "lib_job_jobrow"
     },
     {
       "relation": "contains",
@@ -6787,9 +6897,9 @@
       "source_file": "src/lib/job.ts",
       "source_location": "L48",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_job",
-      "target": "lib_job_meta",
-      "confidence_score": 1.0
+      "target": "lib_job_meta"
     },
     {
       "relation": "contains",
@@ -6797,9 +6907,9 @@
       "source_file": "src/lib/job.ts",
       "source_location": "L110",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_job",
-      "target": "lib_job_newgrad",
-      "confidence_score": 1.0
+      "target": "lib_job_newgrad"
     },
     {
       "relation": "imports_from",
@@ -6808,9 +6918,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "lib_job",
-      "confidence_score": 1.0
+      "target": "lib_job"
     },
     {
       "relation": "imports",
@@ -6819,9 +6929,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "lib_job_jobrow",
-      "confidence_score": 1.0
+      "target": "lib_job_jobrow"
     },
     {
       "relation": "imports",
@@ -6830,9 +6940,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "lib_job_facets",
-      "confidence_score": 1.0
+      "target": "lib_job_facets"
     },
     {
       "relation": "imports",
@@ -6841,9 +6951,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "lib_job_meta",
-      "confidence_score": 1.0
+      "target": "lib_job_meta"
     },
     {
       "relation": "imports",
@@ -6852,9 +6962,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "lib_job_company",
-      "confidence_score": 1.0
+      "target": "lib_job_company"
     },
     {
       "relation": "imports",
@@ -6863,9 +6973,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "lib_job_funded",
-      "confidence_score": 1.0
+      "target": "lib_job_funded"
     },
     {
       "relation": "imports",
@@ -6874,9 +6984,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "lib_job_newgrad",
-      "confidence_score": 1.0
+      "target": "lib_job_newgrad"
     },
     {
       "relation": "contains",
@@ -6884,9 +6994,9 @@
       "source_file": "src/lib/nav.ts",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_nav",
-      "target": "lib_nav_nav",
-      "confidence_score": 1.0
+      "target": "lib_nav_nav"
     },
     {
       "relation": "contains",
@@ -6894,9 +7004,9 @@
       "source_file": "src/lib/nav.ts",
       "source_location": "L43",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_nav",
-      "target": "lib_nav_navcounts",
-      "confidence_score": 1.0
+      "target": "lib_nav_navcounts"
     },
     {
       "relation": "contains",
@@ -6904,9 +7014,9 @@
       "source_file": "src/lib/nav.ts",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_nav",
-      "target": "lib_nav_navgroup",
-      "confidence_score": 1.0
+      "target": "lib_nav_navgroup"
     },
     {
       "relation": "contains",
@@ -6914,9 +7024,9 @@
       "source_file": "src/lib/nav.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_nav",
-      "target": "lib_nav_navitem",
-      "confidence_score": 1.0
+      "target": "lib_nav_navitem"
     },
     {
       "relation": "contains",
@@ -6924,9 +7034,9 @@
       "source_file": "src/lib/statuses.ts",
       "source_location": "L50",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_statuses",
-      "target": "lib_statuses_hidden_by_actioned",
-      "confidence_score": 1.0
+      "target": "lib_statuses_hidden_by_actioned"
     },
     {
       "relation": "contains",
@@ -6934,9 +7044,9 @@
       "source_file": "src/lib/statuses.ts",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_statuses",
-      "target": "lib_statuses_jobstatus",
-      "confidence_score": 1.0
+      "target": "lib_statuses_jobstatus"
     },
     {
       "relation": "contains",
@@ -6944,9 +7054,9 @@
       "source_file": "src/lib/statuses.ts",
       "source_location": "L51",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_statuses",
-      "target": "lib_statuses_kept_by_actioned",
-      "confidence_score": 1.0
+      "target": "lib_statuses_kept_by_actioned"
     },
     {
       "relation": "contains",
@@ -6954,9 +7064,9 @@
       "source_file": "src/lib/statuses.ts",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_statuses",
-      "target": "lib_statuses_status_values",
-      "confidence_score": 1.0
+      "target": "lib_statuses_status_values"
     },
     {
       "relation": "contains",
@@ -6964,9 +7074,9 @@
       "source_file": "src/lib/statuses.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_statuses",
-      "target": "lib_statuses_statuses",
-      "confidence_score": 1.0
+      "target": "lib_statuses_statuses"
     },
     {
       "relation": "contains",
@@ -6974,9 +7084,9 @@
       "source_file": "src/lib/statuses.ts",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_statuses",
-      "target": "lib_statuses_statusisopen",
-      "confidence_score": 1.0
+      "target": "lib_statuses_statusisopen"
     },
     {
       "relation": "contains",
@@ -6984,9 +7094,9 @@
       "source_file": "src/lib/statuses.ts",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_statuses",
-      "target": "lib_statuses_statuslabel",
-      "confidence_score": 1.0
+      "target": "lib_statuses_statuslabel"
     },
     {
       "relation": "contains",
@@ -6994,9 +7104,9 @@
       "source_file": "src/lib/statuses.ts",
       "source_location": "L43",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_statuses",
-      "target": "lib_statuses_statusrank",
-      "confidence_score": 1.0
+      "target": "lib_statuses_statusrank"
     },
     {
       "relation": "contains",
@@ -7004,9 +7114,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L148",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "server_harvest_assertintegrity",
-      "confidence_score": 1.0
+      "target": "server_harvest_assertintegrity"
     },
     {
       "relation": "contains",
@@ -7014,9 +7124,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L54",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "server_harvest_currentbuildid",
-      "confidence_score": 1.0
+      "target": "server_harvest_currentbuildid"
     },
     {
       "relation": "contains",
@@ -7024,9 +7134,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "server_harvest_dir",
-      "confidence_score": 1.0
+      "target": "server_harvest_dir"
     },
     {
       "relation": "contains",
@@ -7034,9 +7144,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L41",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "server_harvest_g",
-      "confidence_score": 1.0
+      "target": "server_harvest_g"
     },
     {
       "relation": "contains",
@@ -7044,9 +7154,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L94",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "server_harvest_getbuildid",
-      "confidence_score": 1.0
+      "target": "server_harvest_getbuildid"
     },
     {
       "relation": "contains",
@@ -7054,9 +7164,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L118",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "server_harvest_getcompanies",
-      "confidence_score": 1.0
+      "target": "server_harvest_getcompanies"
     },
     {
       "relation": "contains",
@@ -7064,9 +7174,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L138",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "server_harvest_getdescription",
-      "confidence_score": 1.0
+      "target": "server_harvest_getdescription"
     },
     {
       "relation": "contains",
@@ -7074,9 +7184,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L134",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "server_harvest_getdescriptions",
-      "confidence_score": 1.0
+      "target": "server_harvest_getdescriptions"
     },
     {
       "relation": "contains",
@@ -7084,9 +7194,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L108",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "server_harvest_getfacets",
-      "confidence_score": 1.0
+      "target": "server_harvest_getfacets"
     },
     {
       "relation": "contains",
@@ -7094,9 +7204,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L122",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "server_harvest_getfunded",
-      "confidence_score": 1.0
+      "target": "server_harvest_getfunded"
     },
     {
       "relation": "contains",
@@ -7104,9 +7214,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L113",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "server_harvest_getjobindex",
-      "confidence_score": 1.0
+      "target": "server_harvest_getjobindex"
     },
     {
       "relation": "contains",
@@ -7114,9 +7224,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L103",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "server_harvest_getjobs",
-      "confidence_score": 1.0
+      "target": "server_harvest_getjobs"
     },
     {
       "relation": "contains",
@@ -7124,9 +7234,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L99",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "server_harvest_getjobsfile",
-      "confidence_score": 1.0
+      "target": "server_harvest_getjobsfile"
     },
     {
       "relation": "contains",
@@ -7134,9 +7244,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L89",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "server_harvest_getmeta",
-      "confidence_score": 1.0
+      "target": "server_harvest_getmeta"
     },
     {
       "relation": "contains",
@@ -7144,9 +7254,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L126",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "server_harvest_getnewgrad",
-      "confidence_score": 1.0
+      "target": "server_harvest_getnewgrad"
     },
     {
       "relation": "contains",
@@ -7154,9 +7264,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L130",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "server_harvest_getoldkeys",
-      "confidence_score": 1.0
+      "target": "server_harvest_getoldkeys"
     },
     {
       "relation": "contains",
@@ -7164,9 +7274,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L70",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "server_harvest_load",
-      "confidence_score": 1.0
+      "target": "server_harvest_load"
     },
     {
       "relation": "contains",
@@ -7174,9 +7284,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L43",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "server_harvest_memo",
-      "confidence_score": 1.0
+      "target": "server_harvest_memo"
     },
     {
       "relation": "contains",
@@ -7184,9 +7294,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L48",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest",
-      "target": "server_harvest_readjson",
-      "confidence_score": 1.0
+      "target": "server_harvest_readjson"
     },
     {
       "relation": "calls",
@@ -7217,9 +7327,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L71",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest_load",
-      "target": "server_harvest_currentbuildid",
-      "confidence_score": 1.0
+      "target": "server_harvest_currentbuildid"
     },
     {
       "relation": "calls",
@@ -7228,9 +7338,9 @@
       "source_file": "src/server/harvest.ts",
       "source_location": "L139",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "server_harvest_getdescription",
-      "target": "server_harvest_getdescriptions",
-      "confidence_score": 1.0
+      "target": "server_harvest_getdescriptions"
     },
     {
       "relation": "contains",
@@ -7238,9 +7348,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tsconfig",
-      "target": "tsconfig_compileroptions",
-      "confidence_score": 1.0
+      "target": "tsconfig_compileroptions"
     },
     {
       "relation": "contains",
@@ -7248,9 +7358,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L33",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tsconfig",
-      "target": "tsconfig_exclude",
-      "confidence_score": 1.0
+      "target": "tsconfig_exclude"
     },
     {
       "relation": "contains",
@@ -7258,9 +7368,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L25",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tsconfig",
-      "target": "tsconfig_include",
-      "confidence_score": 1.0
+      "target": "tsconfig_include"
     },
     {
       "relation": "contains",
@@ -7268,9 +7378,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tsconfig_compileroptions",
-      "target": "tsconfig_compileroptions_allowjs",
-      "confidence_score": 1.0
+      "target": "tsconfig_compileroptions_allowjs"
     },
     {
       "relation": "contains",
@@ -7278,9 +7388,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tsconfig_compileroptions",
-      "target": "tsconfig_compileroptions_esmoduleinterop",
-      "confidence_score": 1.0
+      "target": "tsconfig_compileroptions_esmoduleinterop"
     },
     {
       "relation": "contains",
@@ -7288,9 +7398,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tsconfig_compileroptions",
-      "target": "tsconfig_compileroptions_incremental",
-      "confidence_score": 1.0
+      "target": "tsconfig_compileroptions_incremental"
     },
     {
       "relation": "contains",
@@ -7298,9 +7408,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tsconfig_compileroptions",
-      "target": "tsconfig_compileroptions_isolatedmodules",
-      "confidence_score": 1.0
+      "target": "tsconfig_compileroptions_isolatedmodules"
     },
     {
       "relation": "contains",
@@ -7308,9 +7418,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tsconfig_compileroptions",
-      "target": "tsconfig_compileroptions_jsx",
-      "confidence_score": 1.0
+      "target": "tsconfig_compileroptions_jsx"
     },
     {
       "relation": "contains",
@@ -7318,9 +7428,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tsconfig_compileroptions",
-      "target": "tsconfig_compileroptions_lib",
-      "confidence_score": 1.0
+      "target": "tsconfig_compileroptions_lib"
     },
     {
       "relation": "contains",
@@ -7328,9 +7438,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tsconfig_compileroptions",
-      "target": "tsconfig_compileroptions_module",
-      "confidence_score": 1.0
+      "target": "tsconfig_compileroptions_module"
     },
     {
       "relation": "contains",
@@ -7338,9 +7448,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tsconfig_compileroptions",
-      "target": "tsconfig_compileroptions_moduleresolution",
-      "confidence_score": 1.0
+      "target": "tsconfig_compileroptions_moduleresolution"
     },
     {
       "relation": "contains",
@@ -7348,9 +7458,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tsconfig_compileroptions",
-      "target": "tsconfig_compileroptions_noemit",
-      "confidence_score": 1.0
+      "target": "tsconfig_compileroptions_noemit"
     },
     {
       "relation": "contains",
@@ -7358,9 +7468,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tsconfig_compileroptions",
-      "target": "tsconfig_compileroptions_paths",
-      "confidence_score": 1.0
+      "target": "tsconfig_compileroptions_paths"
     },
     {
       "relation": "contains",
@@ -7368,9 +7478,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tsconfig_compileroptions",
-      "target": "tsconfig_compileroptions_plugins",
-      "confidence_score": 1.0
+      "target": "tsconfig_compileroptions_plugins"
     },
     {
       "relation": "contains",
@@ -7378,9 +7488,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tsconfig_compileroptions",
-      "target": "tsconfig_compileroptions_resolvejsonmodule",
-      "confidence_score": 1.0
+      "target": "tsconfig_compileroptions_resolvejsonmodule"
     },
     {
       "relation": "contains",
@@ -7388,9 +7498,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tsconfig_compileroptions",
-      "target": "tsconfig_compileroptions_skiplibcheck",
-      "confidence_score": 1.0
+      "target": "tsconfig_compileroptions_skiplibcheck"
     },
     {
       "relation": "contains",
@@ -7398,9 +7508,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tsconfig_compileroptions",
-      "target": "tsconfig_compileroptions_strict",
-      "confidence_score": 1.0
+      "target": "tsconfig_compileroptions_strict"
     },
     {
       "relation": "contains",
@@ -7408,9 +7518,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tsconfig_compileroptions",
-      "target": "tsconfig_compileroptions_target",
-      "confidence_score": 1.0
+      "target": "tsconfig_compileroptions_target"
     },
     {
       "relation": "contains",
@@ -7418,8 +7528,68 @@
       "source_file": "tsconfig.json",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tsconfig_compileroptions_paths",
-      "target": "tsconfig_paths",
+      "target": "tsconfig_paths"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "agents",
+      "target": "agents_this_is_not_the_next_js_you_know",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "CLAUDE.md",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "claude",
+      "target": "claude_git",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "CLAUDE.md",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "claude",
+      "target": "claude_graphify",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L32",
+      "weight": 1.0,
+      "source": "readme",
+      "target": "readme_deploy_on_vercel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "readme",
+      "target": "readme_getting_started",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "readme",
+      "target": "readme_learn_more",
       "confidence_score": 1.0
     },
     {
@@ -7617,7 +7787,7 @@
       "relation": "participate_in",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/Users/arshkaushik/Desktop/skill-assessment/legible/AGENTS.md"
+      "source_file": "AGENTS.md"
     },
     {
       "id": "create_next_app_scaffold",
@@ -7632,7 +7802,7 @@
       "relation": "form",
       "confidence": "INFERRED",
       "confidence_score": 0.85,
-      "source_file": "/Users/arshkaushik/Desktop/skill-assessment/legible/README.md"
+      "source_file": "README.md"
     },
     {
       "id": "public_monochrome_icon_set",
@@ -7645,7 +7815,7 @@
       "relation": "form",
       "confidence": "INFERRED",
       "confidence_score": 0.85,
-      "source_file": "/Users/arshkaushik/Desktop/skill-assessment/legible/public/file.svg"
+      "source_file": "public/file.svg"
     }
   ],
   "built_at_commit": "caeb53f0bd4f54f6fff5c4401ab1340a358db98b"

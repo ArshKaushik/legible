@@ -1,0 +1,87 @@
+import type { Metadata } from "next";
+import { CircleCheck, CircleX, CircleHelp } from "lucide-react";
+import { PageHeader } from "@/components/page-header";
+import { Badge } from "@/components/ui/badge";
+import { getNewGrad } from "@/server/harvest";
+
+export const metadata: Metadata = { title: "New Grad 2027" };
+
+export default async function NewGradPage() {
+  const rows = await getNewGrad();
+  const eligible = rows.filter((r) => r.may2027_eligible === true).length;
+
+  return (
+    <div className="px-5 py-6 md:px-8 md:py-8">
+      <PageHeader
+        title="New Grad 2027"
+        lede={`Nine companies enumerated through their own careers APIs, not search results. ${
+          eligible === 0
+            ? "Not one has a design early-career requisition a May 2027 graduate can apply to."
+            : `${eligible} of ${rows.length} have a requisition you can apply to.`
+        }`}
+      />
+
+      <div className="flex flex-col gap-4">
+        {rows.map((r) => {
+          const Icon =
+            r.may2027_eligible === true
+              ? CircleCheck
+              : r.may2027_eligible === false
+                ? CircleX
+                : CircleHelp;
+          return (
+            <article key={r.company} className="rounded-md border p-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <Icon
+                  aria-hidden
+                  className={
+                    r.may2027_eligible === true
+                      ? "text-success size-4"
+                      : "text-muted-foreground size-4"
+                  }
+                />
+                <h2 className="text-sm font-semibold">{r.company}</h2>
+                <Badge variant="outline">{r.confidence} confidence</Badge>
+                {r.role_type ? (
+                  <Badge variant="ghost">{r.role_type}</Badge>
+                ) : null}
+              </div>
+
+              <p className="mt-2 max-w-prose text-sm">{r.finding}</p>
+
+              {r.eligibility_text ? (
+                <blockquote className="text-muted-foreground mt-3 max-w-prose border-l-2 pl-3 text-sm italic">
+                  {r.eligibility_text}
+                </blockquote>
+              ) : null}
+
+              <dl className="mt-3 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[8rem_1fr]">
+                <dt className="text-muted-foreground">Evidence</dt>
+                <dd>{r.evidence}</dd>
+                <dt className="text-muted-foreground">Why it matters</dt>
+                <dd>{r.why_it_matters}</dd>
+                {r.benchmark_req ? (
+                  <>
+                    <dt className="text-muted-foreground">Benchmark req</dt>
+                    <dd>{r.benchmark_req}</dd>
+                  </>
+                ) : null}
+              </dl>
+
+              {r.source_url ? (
+                <a
+                  href={r.source_url}
+                  target="_blank"
+                  rel="noopener"
+                  className="text-muted-foreground hover:text-foreground mt-3 inline-block text-xs underline underline-offset-4"
+                >
+                  source
+                </a>
+              ) : null}
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

@@ -8,8 +8,8 @@ export const metadata: Metadata = { title: "Method" };
 function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div>
-      <p className="nums font-serif text-[26px] leading-none text-ink">{value}</p>
-      <p className="mt-1.5 text-micro text-ink-2">{label}</p>
+      <p className="text-2xl leading-none font-semibold tabular-nums">{value}</p>
+      <p className="text-muted-foreground mt-1.5 text-xs">{label}</p>
     </div>
   );
 }
@@ -22,9 +22,9 @@ function Block({
   children: React.ReactNode;
 }) {
   return (
-    <section className="border-t border-rule pt-5">
-      <h2 className="text-[17px]">{title}</h2>
-      <div className="mt-2 flex max-w-prose flex-col gap-3 text-body text-ink-2">
+    <section className="border-t pt-5">
+      <h2 className="text-base font-semibold">{title}</h2>
+      <div className="text-muted-foreground mt-2 flex max-w-prose flex-col gap-3 text-sm">
         {children}
       </div>
     </section>
@@ -44,15 +44,15 @@ export default async function MethodPage() {
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
       <header className="mb-8 max-w-prose">
-        <h1 className="text-[24px]">Method</h1>
-        <p className="mt-2 text-reading text-ink-2">
+        <h1 className="text-2xl font-semibold">Method</h1>
+        <p className="text-muted-foreground mt-2 text-base">
           What this board covers, how it was built, and what it misses. The
           coverage is not exhaustive and this page says where.
         </p>
       </header>
 
       <div className="flex flex-col gap-8">
-        <section className="border-t border-rule pt-5">
+        <section className="border-t pt-5">
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
             <Stat value={n(meta.companies_probed)} label="companies probed" />
             <Stat value={n(meta.boards_resolved)} label="job boards resolved" />
@@ -65,7 +65,7 @@ export default async function MethodPage() {
 
         <Block title="How a role gets here">
           <p>
-            Every row is fetched with <code className="font-mono text-ui">curl</code>{" "}
+            Every row is fetched with <code className="bg-muted rounded px-1 py-0.5 font-mono text-xs">curl</code>{" "}
             against a public job-board API and parsed as JSON. No language model
             sits anywhere in the retrieval path, which matters because pay
             figures and requirement text have to be exact. An earlier pass used
@@ -96,9 +96,9 @@ export default async function MethodPage() {
           </p>
           <ul className="flex flex-col gap-3">
             {meta.unreachable.map((u) => (
-              <li key={u.co} className="border-l-2 border-cap pl-3">
-                <p className="text-ui font-medium text-ink">{u.co}</p>
-                <p className="mt-0.5 text-ui text-ink-2">{u.why}</p>
+              <li key={u.co} className="border-destructive border-l-2 pl-3">
+                <p className="text-sm font-medium">{u.co}</p>
+                <p className="text-muted-foreground mt-0.5 text-sm">{u.why}</p>
               </li>
             ))}
           </ul>
@@ -119,10 +119,10 @@ export default async function MethodPage() {
           </p>
           <p>
             This harvest ran on{" "}
-            <span className="nums font-medium text-ink">
+            <span className="font-medium tabular-nums">
               {meta.pipelineGenerated ?? meta.generated}
             </span>
-            . Re-run it with <code className="font-mono text-ui">npm run refresh</code>.
+            . Re-run it with <code className="bg-muted rounded px-1 py-0.5 font-mono text-xs">pnpm refresh</code>.
           </p>
         </Block>
 

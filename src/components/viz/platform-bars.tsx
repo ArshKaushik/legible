@@ -17,7 +17,7 @@ import {
  * categorical colours here would imply the platforms are a palette.
  */
 const config = {
-  n: { label: "roles", color: "var(--chart-1)" },
+  n: { label: "roles", color: "var(--chart-3)" },
 } satisfies ChartConfig;
 
 export function PlatformBars({
@@ -54,10 +54,10 @@ export function PlatformBars({
           tickLine={false}
           axisLine={false}
           width={110}
-          tick={{ fontSize: 11.5, fill: "var(--ink-2)" }}
+          tick={{ fontSize: 11.5, fill: "var(--muted-foreground)" }}
         />
         <ChartTooltip
-          cursor={{ fill: "var(--leg-wash)" }}
+          cursor={{ fill: "var(--accent)" }}
           content={<ChartTooltipContent />}
         />
         {/* 4px rounded data-end, anchored to the baseline. */}
@@ -75,7 +75,7 @@ export function PlatformBars({
           label={{
             position: "right",
             fontSize: 11.5,
-            fill: "var(--ink-2)",
+            fill: "var(--muted-foreground)",
           }}
         />
       </BarChart>
