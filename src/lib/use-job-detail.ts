@@ -12,7 +12,7 @@ export type JobDetail = {
   startx: string | null;
 };
 
-type State =
+export type JobDetailState =
   | { status: "idle" }
   | { status: "loading" }
   | { status: "ready"; detail: JobDetail }
@@ -27,8 +27,8 @@ type State =
  *
  * `jobId: null` means the sheet is closed — no request, `status: "idle"`.
  */
-export function useJobDetail(jobId: string | null): State {
-  const [state, setState] = useState<State>({ status: "idle" });
+export function useJobDetail(jobId: string | null): JobDetailState {
+  const [state, setState] = useState<JobDetailState>({ status: "idle" });
   const cache = useRef(new Map<string, JobDetail>());
 
   useEffect(() => {
