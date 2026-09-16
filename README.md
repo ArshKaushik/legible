@@ -86,8 +86,9 @@ harvested and are named with the reason on `/method`: **IBM** and **Tractian**.
 ## Checks
 
 ```bash
-pnpm run audit     # 11 mechanical checks, exits non-zero on any failure
-pnpm test          # vitest — the schema suite, and more as the state layer lands
+pnpm run audit     # 12 mechanical checks, exits non-zero on any failure
+pnpm test          # vitest — 76 tests across the schema and the reducer
+pnpm typecheck     # tsc --noEmit; vitest strips types, so it cannot catch these
 pnpm lint          # clean: 0 errors, 0 warnings
 ```
 
@@ -104,13 +105,13 @@ src/app/          routes; globals.css holds the preset output
 src/components/   ui/ is shadcn (24 components); the rest is app-level
 src/server/       harvest.ts — read-only, memoised on buildId
 src/lib/          statuses, nav, job shaping, contrast
-src/lib/db/       paths, zod schema, typed errors — the state layer
+src/lib/db/       paths, zod schema, typed errors, the pure reducer
 scripts/          import_harvest.py, audit.mjs
 database/         see above
 initialBuildPlan/ the build plan, split into runnable pieces
 ```
 
-3,134 hand-written lines, plus 24 generated shadcn components.
+4,141 hand-written lines, plus 24 generated shadcn components.
 
 ## What is next
 

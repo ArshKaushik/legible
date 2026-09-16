@@ -108,12 +108,21 @@ export const PostedSchema = z.record(
  * which is exactly the property an array was rejected for.
  */
 export const MyIdeasSchema = z.record(
-  z.string().regex(/^mine_[a-z0-9]+$/, "ids are mine_<base36>"),
+  // The prototype emits `mine-<epoch ms>` (`social.html:1033`), with a HYPHEN,
+  // not the `mine_` the plan assumed. Both are accepted so the migration can
+  // carry old ids through verbatim: rewriting an id during an import is
+  // precisely how you lose the record it pointed at.
+  z.string().regex(/^mine[-_][0-9a-z]+$/, "ids are mine-<epoch> or mine_<base36>"),
   z.strictObject({
     title: z.string().min(1),
     createdAt: ISO_TS,
     order: z.number().int().nonnegative(),
-    note: z.string().min(1).optional(),
+    // `why` and `li` are the two fields a user idea actually carries
+    // (`social.html:1034-1037`). The rest of that literal — pillar, mins,
+    // platform, source, companies, x — is constant for every hand-added idea,
+    // so it is render-time default rather than state worth persisting.
+    why: z.string().min(1).optional(),
+    li: z.string().min(1).optional(),
   })
 );
 

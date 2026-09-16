@@ -240,6 +240,44 @@ console.log("\n  Legible — design-system audit\n");
   else pass(28, t);
 }
 
+// 29 ─ patch.ts is the reducer the SERVER and the CLIENT both run: the browser
+//      for optimistic updates, the server for the persisted write. A clock, a
+//      random, or an fs call in there makes those two disagree by a round-trip
+//      -- the optimistic row says one thing and the saved row says another,
+//      with no error anywhere.
+//
+//      Comments are stripped first. The phase spec verifies this with a bare
+//      `grep -c "Date.now"`, which fires on the doc comment that explains why
+//      Date.now is banned -- a check that fails on its own documentation
+//      teaches you to ignore it.
+{
+  const t = "the reducer is pure (no clock, no fs, no randomness)";
+  const src = readFileSync(join(ROOT, "src/lib/db/patch.ts"), "utf8");
+  const code = src
+    .replace(/\/\*[\s\S]*?\*\//g, "")   // block comments
+    .replace(/\/\/[^\n]*/g, "");          // line comments
+
+  const bad = [];
+  for (const [re, what] of [
+    [/\bDate\s*\.\s*now\b|\bnew\s+Date\b/, "reads the clock"],
+    [/\bMath\s*\.\s*random\b|\bcrypto\s*\.\s*randomUUID\b/, "uses randomness"],
+    [/\bnode:|\brequire\s*\(|\bprocess\s*\./, "reaches the platform"],
+  ]) {
+    if (re.test(code)) bad.push(`patch.ts ${what} — the client and server would diverge`);
+  }
+
+  // Every import must be type-only, or a runtime dependency can drag any of
+  // the above in transitively without tripping the greps above.
+  for (const line of src.split("\n")) {
+    if (/^\s*import\s/.test(line) && !/^\s*import\s+type\s/.test(line)) {
+      bad.push(`patch.ts has a runtime import: ${line.trim()}`);
+    }
+  }
+
+  if (bad.length) fail(29, t, bad);
+  else pass(29, t);
+}
+
 // 26 ─ live. Every nav link must resolve; five of them 404'd before 0d.
 const ROUTES = ["/jobs", "/pipeline", "/newgrad", "/funded", "/companies", "/method", "/system"];
 const t26 = "every nav route returns 200";

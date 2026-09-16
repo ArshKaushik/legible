@@ -35,7 +35,7 @@ Mark the **Done** column as each sub-phase lands, so this file doubles as the tr
 |---|---|---|---|---|---|:--:|
 | **1** | **Data layer — the actual fix** | **2–3h** | **155–245K** | | |   |
 | 1a | Paths, zod schema, `DEFAULT_STATE` | 20–30m | 25–40K | Sonnet | medium |✅ |
-| 1b | `patch.ts` — the pure reducer | 30–45m | 30–50K | **Opus** | high |   |
+| 1b | `patch.ts` — the pure reducer | 30–45m | 30–50K | **Opus** | high |✅ |
 | 1c | Atomic writes + two-tier lock | 30–45m | 40–60K | **Opus** | **max** |   |
 | 1d | Read/write path, log, replay invariant | 35–50m | 40–60K | **Opus** | **max** |   |
 | 1e | Barrel, server action, predev gate | 20–30m | 20–35K | **Opus** | medium |   |

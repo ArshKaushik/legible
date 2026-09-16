@@ -43,11 +43,13 @@ const FIXTURE: State = {
       createdAt: "2026-09-14T11:02:33.000Z",
       order: 1,
     },
-    mine_mm01: {
+    // hyphen form, as the prototype writes it — carried through migration as-is
+    "mine-1757962000000": {
       title: "what 49 JDs actually ask for",
       createdAt: "2026-09-14T11:04:00.000Z",
       order: 2,
-      note: "needs the pareto",
+      why: "Your own. Written down before it evaporated.",
+      li: "draft goes here",
     },
   },
   weeks: { "1": { shipped: true, result: "posted, 40 likes" }, "2": { result: "drafted" } },

@@ -62,5 +62,16 @@ applyPatch(state, patch, ctx: { now: string; ref: (t: string) => string })
 
 ```bash
 pnpm exec vitest run src/lib/db/patch.test.ts
-grep -c "node:fs\|Date.now\|Math.random" src/lib/db/patch.ts   # must be 0
+pnpm run audit        # check 29 replaces the grep below
 ```
+
+The grep as originally written here returns **1**, and always will: it matches the doc comment
+that explains why `Date.now` is banned. A check that fails on its own documentation is a check
+you learn to ignore, so it is now **audit check 29**, which strips comments first, also rejects
+`new Date`, `crypto.randomUUID` and `process.*`, and requires every import in `patch.ts` to be
+`import type` — otherwise a runtime dependency drags the clock in transitively without tripping
+any grep. All four violations negative-tested; a comment-only mention correctly passes.
+
+Note `pnpm test` cannot catch a type error — vitest strips types with esbuild rather than
+checking them. Two real errors in `patch.test.ts` passed 76 green tests and were caught only by
+`pnpm build`. Hence the new `pnpm typecheck`.
