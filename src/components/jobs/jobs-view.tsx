@@ -184,7 +184,12 @@ export function JobsView({
           onReset={() => setFilters(null)}
         />
       ) : (
-        <JobsTable table={table} resetScrollOn={resetScrollOn} onRowClick={setOpenId} />
+        <JobsTable
+          table={table}
+          resetScrollOn={resetScrollOn}
+          onRowClick={setOpenId}
+          onEscape={() => setOpenId(null)}
+        />
       )}
       <RoleSheet
         job={openJob}

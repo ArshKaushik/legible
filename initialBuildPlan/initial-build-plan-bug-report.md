@@ -367,6 +367,25 @@ is the workflow the spec itself describes — surfaced the most severe bug in th
 
 ---
 
+## Phase 11a — row keyboard navigation
+
+No shipped defects. One suspected bug, investigated and found to be correct behaviour rather
+than logged as fixed — recorded anyway, per the standing rule that a wrong hypothesis caught
+before it became a false bug report is worth as much as a real one.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 125 | **Suspected, not real:** `End` in a live Playwright check landed on row 599, not row 840 — looked exactly like an off-by-one against the 841-row harvest | n/a (my own wrong assumption while verifying, never shipped) | The default filters (`fit ≥ 60`, `live`) pass **600 of 841** roles — the same number the master plan's own "measured facts" table names for the OLD 860-row harvest's default view. `End` correctly targets `rowCount - 1` of the FILTERED set, which is exactly what `activeIndex + 1` clamping against `rows.length` (not the harvest's 841) is supposed to do. Confirmed by reading the on-page "N of 841 roles" count before concluding anything was wrong | not a bug — `pinned` by the mocked-scrollToIndex unit test in `use-row-keyboard-nav.test.ts`, which asserts `End` targets `rowCount - 1` regardless of what `rowCount` happens to be that render |
+
+**Also confirmed, not a defect:** the accessibility layer this phase adds — `role="grid"`,
+`role="row"`, `role="gridcell"`, `role="columnheader"` — is *necessary*, not decorative. Every row
+and cell in this table is `display: flex`/`grid` (the virtualisation trick from 7a), and a browser
+drops a `<tr>`/`<td>`'s implicit table-part ARIA role the moment its CSS `display` value stops
+being a table value. Without the explicit roles, the whole board would present to a screen reader
+as an unstructured pile of `div`s regardless of the semantic `<table>`/`<tr>`/`<td>` tags underneath.
+
+---
+
 ## Open
 
 **A bug parked here is not forgiven, it is scheduled.** The `Owner` cell names the phase that

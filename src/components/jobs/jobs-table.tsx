@@ -13,6 +13,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
+import { useRowKeyboardNav } from "@/lib/use-row-keyboard-nav";
 import type { JobWithStatus } from "@/lib/columns";
 
 /**
@@ -83,12 +84,22 @@ export function JobsTable({
   table,
   resetScrollOn,
   onRowClick,
+  onEscape,
 }: {
   table: ReactTable<JobWithStatus>;
   /** Fires with the row's id — skipped when the click lands on an
    *  interactive descendant (the Company cell's link), so opening the
    *  detail panel does not also trigger alongside a link navigation. */
   onRowClick?: (id: string) => void;
+  /**
+   * Escape, from anywhere in the grid. The prototype's own (and only)
+   * keyboard binding was exactly this — `closePanel()` on Escape, globally
+   * (`jobs.html:1758`) — so this mirrors it rather than inventing new
+   * behaviour. In practice Base UI's `Sheet` already closes on Escape
+   * itself once the panel has focus; this is the fallback for the moment
+   * BEFORE the panel is opened, when focus is still on a row.
+   */
+  onEscape?: () => void;
   /**
    * The scroll-reset signal: a new reference means "a different QUESTION was
    * asked of the data", so jump back to the top.
@@ -140,6 +151,30 @@ export function JobsTable({
 
   useScrollToTopOnChange(virtualizer, resetScrollOn);
 
+  const { activeIndex, onKeyDown } = useRowKeyboardNav({
+    rowCount: rows.length,
+    // The visible range plus overscan — not exact, but a page jump landing
+    // a little past one screenful is the right direction of error; landing
+    // short of it is the one that would feel broken.
+    pageSize: virtualRows.length,
+    scrollToIndex: (index, opts) => virtualizer.scrollToIndex(index, opts),
+    // Scoped to THIS container, not `document`: `data-index` also appears on
+    // Base UI's slider thumb elsewhere on the page (bug #108), and a global
+    // query would be one bad row-focus away from grabbing the wrong node.
+    getRowElement: (index) =>
+      scrollRef.current?.querySelector<HTMLElement>(`[data-index="${index}"]`) ?? null,
+    onActivate: (index) => {
+      const row = rows[index];
+      if (row) onRowClick?.(row.original.id);
+    },
+    onEscape,
+    // A DOM query rather than a ref threaded through `FilterBar`: the search
+    // box is a sibling of this whole table in `JobsView`, not a descendant,
+    // and its `id` is already unique and always mounted — see `filter-bar.tsx`.
+    onFocusSearch: () => document.getElementById("job-search")?.focus(),
+    resetOn: resetScrollOn,
+  });
+
   return (
     <div
       ref={scrollRef}
@@ -155,15 +190,26 @@ export function JobsTable({
       // content escape into THIS div, which is the one that should own
       // scrolling in both directions.
       className="min-h-0 flex-1 overflow-x-auto overflow-y-auto rounded-md border [&>[data-slot=table-container]]:overflow-visible"
+      onKeyDown={onKeyDown}
     >
-      <Table style={{ display: "grid", tableLayout: "fixed", width: "100%" }}>
+      {/*
+        `role="grid"` down through `columnheader`/`row`/`gridcell` is
+        EXPLICIT, not decorative: every row and cell here is `display: flex`
+        or `display: grid` (the virtualisation trick above), and a browser
+        drops a `<tr>`/`<td>`'s IMPLICIT table-part role the moment its CSS
+        `display` stops being a table value. Without these, this entire
+        board would read to a screen reader as an unstructured pile of divs.
+      */}
+      <Table role="grid" style={{ display: "grid", tableLayout: "fixed", width: "100%" }}>
         <TableHeader
+          role="rowgroup"
           style={{ display: "grid", position: "sticky", top: 0, zIndex: 1 }}
           className="bg-background"
         >
           {table.getHeaderGroups().map((headerGroup) => (
             <TableRow
               key={headerGroup.id}
+              role="row"
               style={{ display: "flex", width: "100%", alignItems: "center" }}
             >
               {headerGroup.headers.map((header) => {
@@ -176,6 +222,7 @@ export function JobsTable({
                 return (
                   <TableHead
                     key={header.id}
+                    role="columnheader"
                     // The row's `alignItems: "center"` (above) cannot reach
                     // this: stock `TableHead` carries an explicit `h-10`, so
                     // every header cell is ALREADY exactly the row's own
@@ -269,21 +316,34 @@ export function JobsTable({
           ))}
         </TableHeader>
         <TableBody
+          role="rowgroup"
           style={{ display: "grid", height: `${totalSize}px`, position: "relative" }}
         >
           {virtualRows.map((virtualRow) => {
             const row = rows[virtualRow.index];
             if (!row) return null;
+            const active = virtualRow.index === activeIndex;
             return (
               <TableRow
                 key={row.id}
+                role="row"
                 data-index={virtualRow.index}
                 ref={virtualizer.measureElement}
+                // Roving tabindex (WAI-ARIA APG grid pattern): exactly ONE
+                // row is a tab stop at a time — the active one — and the
+                // rest are reachable only via the arrow keys the hook above
+                // handles. `aria-selected` names which row that is for a
+                // screen reader; the focus ring is what names it visually.
+                tabIndex={active ? 0 : -1}
+                aria-selected={active}
                 onClick={(e) => {
                   if ((e.target as HTMLElement).closest("a, button")) return;
                   onRowClick?.(row.original.id);
                 }}
-                className={onRowClick ? "cursor-pointer" : undefined}
+                className={cn(
+                  onRowClick && "cursor-pointer",
+                  "focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-inset focus-visible:outline-none"
+                )}
                 style={{
                   display: "flex",
                   alignItems: "center",
@@ -299,6 +359,7 @@ export function JobsTable({
                   return (
                     <TableCell
                       key={cell.id}
+                      role="gridcell"
                       style={{ width: cell.column.getSize(), flexShrink: 0 }}
                       className={cn(
                         "truncate",

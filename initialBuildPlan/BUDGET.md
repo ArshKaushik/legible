@@ -77,7 +77,7 @@ Mark the **Done** column as each sub-phase lands, so this file doubles as the tr
 | 10b | `/import` conflict UI | 10–14m | 35–55K | **Opus** | high | ✅ | The screen for the ambiguous legacy keys (41 in this harvest, not the plan's 44 — counted at render time), showing each old record beside its candidates so you decide rather than a heuristic guessing. |
 | 10c | Apply and verify | 6–10m | 25–45K | Sonnet | medium | ✅ | Ran a synthetic-but-real import against a live server (the user's actual browser export is theirs to run later) and proved nothing was dropped and nothing was invented — which surfaced bug #124, a stale cross-process read cache. |
 | **11** | **Keyboard** (11b descoped — desktop-only) | **8–12m** | **30–55K** |  |  |  | Making it usable without a mouse. |
-| 11a | Row keyboard navigation | 8–12m | 30–55K | Sonnet | high |  | Arrow-key row navigation with roving tabindex — specified in the prototype's comments but never actually built. |
+| 11a | Row keyboard navigation | 8–12m | 30–55K | Sonnet | high | ✅ | Roving-tabindex row navigation — arrows, `j`/`k`, Home/End, PageUp/Down, Enter/Escape, `/` — plus the explicit ARIA roles the virtualised grid's own `display:flex` override was silently stripping. |
 | 11b | ~~Card list for narrow screens~~ | ~~8–12m~~ | ~~30–55K~~ | — | — | ⛔ | Cut 2026-09-16 — desktop-only tool, mobile out of scope. See phase-11b.md. |
 | **12** | **Fit histogram** | **8–16m** | **30–60K** |  |  |  | The obvious missing chart on a board whose whole premise is a fit score. |
 | 12a | The histogram | 4–8m | 15–30K | Sonnet | medium |  | The distribution of fit across every role, so the score has a context instead of being a bare number per row. |

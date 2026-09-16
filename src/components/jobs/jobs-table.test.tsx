@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import "@testing-library/jest-dom/vitest";
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
@@ -137,5 +138,141 @@ describe("JobsTable row click", () => {
     fireEvent.click(getByRole("link", { name: "Acme" }));
 
     expect(onRowClick).not.toHaveBeenCalled();
+  });
+});
+
+/**
+ * Phase 11a — the keyboard layer, wired into the real `<table>` rather than
+ * mocked. `use-row-keyboard-nav.test.ts` covers the DECISION logic in
+ * isolation; this is the integration: does pressing a key on a real jsdom
+ * element actually move `tabIndex`, `aria-selected` and `document.activeElement`.
+ *
+ * 30 rows, not 2 — `End` needs to land somewhere OUTSIDE the initially
+ * mounted viewport (roughly 500px / 34px-per-row ≈ 15 rows, plus overscan)
+ * for `scrollToIndex` to be doing real work rather than a no-op.
+ */
+const MANY_ROWS = Array.from({ length: 30 }, (_, i) => row({ id: `a_${i}` }));
+
+function KeyboardProbe({
+  onRowClick,
+  onEscape,
+}: {
+  onRowClick: (id: string) => void;
+  onEscape?: () => void;
+}) {
+  const table = useReactTable({
+    data: MANY_ROWS,
+    columns: TABLE_COLUMNS,
+    getRowId: (r) => r.id,
+    getCoreRowModel: getCoreRowModel(),
+  });
+  return (
+    <>
+      {/* Stands in for `FilterBar`'s real search input — a sibling in
+          `JobsView`, not a descendant of `JobsTable`, which is exactly why
+          the hook reaches it by id rather than a prop-drilled ref. */}
+      <input id="job-search" aria-label="search" />
+      <JobsTable table={table} resetScrollOn={MANY_ROWS} onRowClick={onRowClick} onEscape={onEscape} />
+    </>
+  );
+}
+
+describe("JobsTable keyboard navigation", () => {
+  let restoreOffsetHeight: () => void;
+  beforeAll(() => {
+    const descriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "offsetHeight");
+    Object.defineProperty(HTMLElement.prototype, "offsetHeight", {
+      configurable: true,
+      value: 500,
+    });
+    restoreOffsetHeight = () => {
+      if (descriptor) Object.defineProperty(HTMLElement.prototype, "offsetHeight", descriptor);
+    };
+  });
+  afterAll(() => restoreOffsetHeight());
+
+  it("marks the grid explicitly — display:flex/grid strips the implicit table-part roles", () => {
+    const { container } = render(<KeyboardProbe onRowClick={vi.fn()} />);
+    expect(container.querySelector('[role="grid"]')).toBeTruthy();
+    expect(container.querySelector('[role="columnheader"]')).toBeTruthy();
+    expect(container.querySelectorAll('[role="row"]').length).toBeGreaterThan(1);
+    expect(container.querySelectorAll('[role="gridcell"]').length).toBeGreaterThan(0);
+  });
+
+  it("row 0 is the only tab stop on mount, and is marked selected", () => {
+    const { container } = render(<KeyboardProbe onRowClick={vi.fn()} />);
+    const rows = container.querySelectorAll('[data-index]');
+    expect(rows[0]).toHaveAttribute("tabindex", "0");
+    expect(rows[0]).toHaveAttribute("aria-selected", "true");
+    for (let i = 1; i < rows.length; i++) {
+      expect(rows[i]).toHaveAttribute("tabindex", "-1");
+      expect(rows[i]).toHaveAttribute("aria-selected", "false");
+    }
+  });
+
+  it("ArrowDown moves the roving tabindex to the next row and focuses it", async () => {
+    const { container } = render(<KeyboardProbe onRowClick={vi.fn()} />);
+    const scrollContainer = container.querySelector('[data-index]')!.closest(".overflow-y-auto")!;
+
+    await act(async () => {
+      fireEvent.keyDown(scrollContainer, { key: "ArrowDown" });
+      await new Promise((r) => requestAnimationFrame(r));
+    });
+
+    const row1 = container.querySelector('[data-index="1"]');
+    expect(row1).toHaveAttribute("tabindex", "0");
+    expect(row1).toHaveAttribute("aria-selected", "true");
+    expect(container.querySelector('[data-index="0"]')).toHaveAttribute("tabindex", "-1");
+    expect(document.activeElement).toBe(row1);
+  });
+
+  it("Enter on the active row opens it, same as a click", async () => {
+    const onRowClick = vi.fn();
+    const { container } = render(<KeyboardProbe onRowClick={onRowClick} />);
+    const scrollContainer = container.querySelector('[data-index]')!.closest(".overflow-y-auto")!;
+
+    fireEvent.keyDown(scrollContainer, { key: "Enter" });
+    expect(onRowClick).toHaveBeenCalledWith("a_0");
+  });
+
+  it("End does not throw when the target row is outside the mounted range", async () => {
+    // What is NOT asserted here: that row 29 actually mounts afterward.
+    // jsdom has no scroll physics (bug #81) — `scrollToIndex` sets
+    // `scrollTop`, and jsdom never fires the `scroll` event that would make
+    // the virtualizer recompute its visible range, so the DOM never
+    // actually updates in this environment even though a real browser does
+    // (verified live — see phase-11a's annotations). The computation itself
+    // — clamp to `rowCount - 1`, call `scrollToIndex` with it, schedule a
+    // focus for after the frame — is already proven against a MOCKED
+    // scrollToIndex in `use-row-keyboard-nav.test.ts`; what is worth an
+    // integration test is only that wiring it to the REAL virtualizer
+    // doesn't throw when the target isn't already on screen.
+    const { container } = render(<KeyboardProbe onRowClick={vi.fn()} />);
+    const scrollContainer = container.querySelector('[data-index]')!.closest(".overflow-y-auto")!;
+    expect(container.querySelector('[data-index="29"]')).toBeNull();
+
+    await act(async () => {
+      fireEvent.keyDown(scrollContainer, { key: "End" });
+      await new Promise((r) => requestAnimationFrame(r));
+    });
+    // Reaching here at all is the assertion — a thrown error inside the
+    // keydown handler or the scheduled rAF would fail the test.
+  });
+
+  it("'/' focuses the search input, wherever it lives in the tree", () => {
+    const { container, getByLabelText } = render(<KeyboardProbe onRowClick={vi.fn()} />);
+    const scrollContainer = container.querySelector('[data-index]')!.closest(".overflow-y-auto")!;
+
+    fireEvent.keyDown(scrollContainer, { key: "/" });
+    expect(document.activeElement).toBe(getByLabelText("search"));
+  });
+
+  it("Escape calls onEscape", () => {
+    const onEscape = vi.fn();
+    const { container } = render(<KeyboardProbe onRowClick={vi.fn()} onEscape={onEscape} />);
+    const scrollContainer = container.querySelector('[data-index]')!.closest(".overflow-y-auto")!;
+
+    fireEvent.keyDown(scrollContainer, { key: "Escape" });
+    expect(onEscape).toHaveBeenCalledTimes(1);
   });
 });
