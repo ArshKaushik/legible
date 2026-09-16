@@ -7,11 +7,25 @@
 ## Build
 
 **`src/app/api/jobs/[id]/route.ts`** → `{ desc, fitc, pric, start, startx }`, average 5.5KB,
-`Cache-Control: immutable` keyed on `buildId`. First request parses the 4.8MB map (~40–60ms) into
-the `globalThis` memo; every subsequent one is a map lookup.
+~~`Cache-Control: immutable` keyed on `buildId`~~. First request parses the 4.8MB map (~40–60ms)
+into the `globalThis` memo; every subsequent one is a map lookup.
 
-**`src/components/jobs/role-sheet.tsx`** — stock `Sheet`, `side="right"`, width `w-panel` (520px,
-the one layout token kept from the old system). `Tabs` for the role/company split.
+> **Built as `ETag` (`` `${buildId}-${id}` ``) + `Cache-Control: private, max-age=3600,
+> must-revalidate`, not `immutable`.** `immutable` is only safe for content that literally cannot
+> change under a fixed URL. A job requisition's description text CAN change between harvests
+> (a company editing its JD) while the id — this route's whole cache key — stays the same, so
+> `immutable` on a versionless URL would let a browser serve stale content forever, even past a
+> hard refresh. Logged as bug-report #83.
+
+**`src/components/jobs/role-sheet.tsx`** — stock `Sheet`, `side="right"`, width ~~`w-panel`
+(520px, the one layout token kept from the old system)~~. `Tabs` for the role/company split.
+
+> **`w-panel` does not exist.** `grep -n "panel\|spacing-rail\|w-panel" src/app/globals.css`
+> shows only `--spacing-rail: 206px` — no `w-panel`/`--spacing-panel` anywhere in `src/`. The
+> phase-0 record already noted `w-panel` was declared but never applied, and deleted rather than
+> migrated during the shadcn purge; this spec's claim that it "survived" was wrong. Built with
+> Tailwind's own `sm:max-w-lg` (512px) instead of reviving a second bespoke token. Logged as
+> bug-report #82.
 
 Sheet handles Escape, focus trap and scrim — all of which the prototype either hand-rolled or
 skipped entirely.

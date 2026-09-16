@@ -73,8 +73,13 @@ export function useScrollToTopOnChange(
 export function JobsTable({
   table,
   data,
+  onRowClick,
 }: {
   table: ReactTable<JobWithStatus>;
+  /** Fires with the row's id — skipped when the click lands on an
+   *  interactive descendant (the Company cell's link), so opening the
+   *  detail panel does not also trigger alongside a link navigation. */
+  onRowClick?: (id: string) => void;
   /**
    * The pre-sort filtered rows — the SAME reference `table`'s own `data`
    * option was built from, passed separately rather than read back off
@@ -226,6 +231,11 @@ export function JobsTable({
                 key={row.id}
                 data-index={virtualRow.index}
                 ref={virtualizer.measureElement}
+                onClick={(e) => {
+                  if ((e.target as HTMLElement).closest("a, button")) return;
+                  onRowClick?.(row.original.id);
+                }}
+                className={onRowClick ? "cursor-pointer" : undefined}
                 style={{
                   display: "flex",
                   position: "absolute",

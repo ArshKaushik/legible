@@ -20,6 +20,7 @@ import {
 import { ActiveFilters, EmptyFilterState } from "./active-filters";
 import { FilterBar } from "./filter-bar";
 import { JobsTable } from "./jobs-table";
+import { RoleSheet } from "./role-sheet";
 import { SortBar } from "./sort-bar";
 import { TABLE_COLUMNS } from "./table-columns";
 import { useJobFilters } from "./use-job-filters";
@@ -68,6 +69,14 @@ export function JobsView({ jobs, facets }: { jobs: JobRow[]; facets: Facets }) {
 
   const [sorting, setSorting] = useState<SortingState>(DEFAULT_SORTING);
   const [soft, setSoft] = useState(true);
+
+  // The FULL job, not just its id: the sheet's title/company render
+  // instantly from data already on the client, and only desc/fitc/pric/
+  // start/startx are lazily fetched (`use-job-detail.ts`). Looked up from
+  // `jobs` (the unfiltered array), not `data`, so the sheet stays answerable
+  // even if the user changes a filter while it is open.
+  const [openId, setOpenId] = useState<string | null>(null);
+  const openJob = openId ? (jobs.find((j) => j.id === openId) ?? null) : null;
 
   const onSortingChange: OnChangeFn<SortingState> = (updater) => {
     const next = typeof updater === "function" ? updater(sorting) : updater;
@@ -138,8 +147,9 @@ export function JobsView({ jobs, facets }: { jobs: JobRow[]; facets: Facets }) {
           onReset={() => setFilters(null)}
         />
       ) : (
-        <JobsTable table={table} data={data} />
+        <JobsTable table={table} data={data} onRowClick={setOpenId} />
       )}
+      <RoleSheet job={openJob} onOpenChange={(open) => !open && setOpenId(null)} />
     </div>
   );
 }
