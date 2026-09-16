@@ -127,7 +127,7 @@ export const getOldKeys = cache(
 		load<Record<string, string[]>>("oldkeys.json"),
 );
 
-const getDescriptions = cache(
+export const getDescriptions = cache(
 	async (): Promise<Record<string, string>> =>
 		load<Record<string, string>>("descriptions.json"),
 );

@@ -37,6 +37,11 @@ curl -s 'localhost:3000/api/search?q=design+system' | jq '.n'   # 860
 and the popcount of the returned bitset is **377**. Commit that number as a test — it is the
 regression check that the haystack is built over the right rows in the right order.
 
+**Correction, found while building: the harvest has since moved to 841 rows** (the same
+`pnpm refresh` that changed every other regression number in this plan), so the real numbers are
+`n: 841` and popcount **367**, both recomputed directly against `database/harvest/` and confirmed
+again live against the running server.
+
 ## Verify
 
 ```bash

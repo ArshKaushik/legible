@@ -177,6 +177,15 @@ passed every automated gate** and were found only by deliberately probing for th
 | 68 | A first pass at `ActiveFilters` left a literal `ROLE_COUNT_PLACEHOLDER = ""` spliced into the count label instead of a real `total` prop — a leftover from restructuring the component mid-write | minor (self-inflicted) | Reviewing my own draft before running anything | fixed before it was ever tested — `total` added as a real prop from `jobs.length` |
 | 69 | Verifying the live count label with a plain regex found nothing on either the default page or a filtered one, looking like the label had not rendered at all | minor (verification, not a bug) | React inserts `<!-- -->` comment markers between adjacent interpolated JSX expressions, splitting `{count} of {total} roles` into `600<!-- --> of <!-- -->841<!-- --> roles` — invisible to a regex expecting contiguous text. Same family as the `grep -c` single-line and `<tr` substring mistakes earlier in this build | not a bug — re-verified with a comment-tolerant pattern, both counts (600/841 default, 510/841 for `fam=product`) matched an independent Python recount exactly |
 
+## Phase 6a — server haystack and the bitset route
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 70 | **`server-only`, imported by `harvest.ts` and `db.ts` since early phases, was never an actual installed dependency** — it resolved only through Next's own bundler tooling, never through plain Node/pnpm resolution. Its real runtime behaviour, confirmed by probing, is an UNCONDITIONAL throw; the "safe on the server" property comes entirely from Next swapping the module for a no-op in server bundles, a substitution that does not exist under plain `vitest` | medium | Tried to import `@/server/harvest` from a test for the first time in this build and hit `Cannot find package 'server-only'` | fixed two ways: (1) pinned it as a real, explicit `dependencies` entry rather than relying on hidden transitive resolution — the same category of fix as 4a's `@tanstack/table-core`; (2) `search-index.ts` itself reads `database/harvest/` directly with `node:fs`, mirroring `db/changes.ts`'s established pattern, so it never needs the guard at all and stays testable under plain vitest |
+| 71 | **The spec's regression numbers are stale** — `n: 860` and popcount `377` predate this build's own `pnpm refresh`. Following them would have asserted a number that no longer describes the harvest | medium | Recomputed both directly against the current `database/harvest/jobs.json` + `descriptions.json` before writing the test, rather than trusting the spec's literals — the same habit as #60/#67 | fixed — asserts `n: 841`, popcount `367`. Verified again live against the running server (`curl`), not only in the unit test |
+| 72 | **`searchBits` checked the query-level LRU cache BEFORE calling `haystack()`**, so a cache hit never reached the buildId-freshness check at all. A query cached under an old harvest build would stay stuck serving stale results — silently, for as long as it survived in the 200-entry LRU — even though the haystack-rebuild logic and its `lru.clear()` were both individually correct | severe (would have been silent, data-facing) | My own buildId-invalidation test failed: expected `popcount 2` after a simulated refresh, got `1` — the stale, pre-refresh answer. Traced to the two cache checks running in the wrong order | fixed — `haystack()` (and its freshness check) now runs before the query cache is ever consulted. Mutation-tested: reverting the order reproduces the exact failure the test caught |
+| 73 | A mutation dropping `loc` from the haystack string survived every existing test untouched, because the one test that inspects bit-for-bit correctness (`"bit i is set exactly..."`) deliberately only recomputes `co`/`t`/`desc` as a documented subset, and no other test happened to depend on a `loc`-only match | minor | Mutation-testing after the suite was green, not stopping at "it passed" | fixed — a dedicated fixture test with a `loc`-only distinguishing match closes the gap; confirmed it now fails on the same mutation |
+
 ---
 
 ## Open
@@ -195,7 +204,7 @@ being free of known bugs are the same event, enforced rather than promised.
 
 ## What this table says about the process
 
-Fifteen of sixty-nine were caught by an automated gate. The rest came from four habits, each of
+Sixteen of seventy-three were caught by an automated gate. The rest came from four habits, each of
 which earned its place here:
 
 1. **Probe after the gates go green.** #19 and #21 were invisible to every check.
@@ -232,3 +241,8 @@ which earned its place here:
     verification method itself being the false negative (after `grep -c`, `<tr` substring
     counting, and two others) — always re-check with a comment-tolerant pattern or an
     independent recount before concluding a rendered value is missing.
+13. **A cache with two independent freshness mechanisms must check them in the right order.**
+    #72 — the haystack's own rebuild-on-buildId-change logic was correct in isolation, and so
+    was the query-level LRU; the bug was purely in which one ran first. Write the test for the
+    ACTUAL sequence (refresh, then re-query something already cached), not just "does rebuilding
+    work" and "does caching work" as two separate checks.
