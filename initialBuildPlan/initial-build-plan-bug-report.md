@@ -136,6 +136,14 @@ passed every automated gate** and were found only by deliberately probing for th
 | 52 | **Deadline and Posted showed duplicate content on every row.** `dl` (a real stated deadline) is non-null on 0 of 841 rows, so the Deadline column always fell back to the same staleness word Posted already displayed | medium | **User looked at a real screenshot of the running page and caught it** — the exact verification step this phase's spec calls for, working as intended. Not visible from any structural check: both cells render exactly what their code says to render | fixed — merged into one Posted column (`"62d · stale"`); `postedLabel()` still prefers a real `dl` when present (`"62d · due 2026-10-01"`), so the merge cannot silently drop deadline data if the harvest ever produces one again. Table drops from 12 to 11 columns. This exact merge was suggested — and deliberately left undecided — in the original master plan's "judgement calls" section |
 | 53 | The Claude in Chrome browser extension would not connect this session, blocking the model-driven screenshot step entirely | minor (environment) | `tabs_context_mcp` returned "not connected" repeatedly, and `list_connected_browsers` returned an empty list even after the user attempted to grant Screen Recording permission | worked around — user opened the page in Brave directly and reported what they saw, which is what caught #52. Not fixed; the extension may need a full browser restart or a permission re-grant outside this session |
 
+## Phase 4a — sort state and the adapter
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 54 | **The spec undercounts the `sortDescFirst` trap.** It says "four of your columns produce numbers"; it is **five**. `getAutoSortDir()` returns `'asc'` only for STRINGS, and `status`'s accessor returns `statusRank()` — a number. Without the table-level default, a plain click on Status would start at "untouched" and run the pipeline backwards | medium | Reading `RowSorting.js`'s `getAutoSortDir` source rather than trusting the spec's count | fixed — `sortDescFirst: false` at table level covers all five; a test pins Status to ascending and names why. Spec corrected |
+| 55 | **My own first draft of the sort tests could not fail on this phase's central risk.** All 22 drove sorting through *controlled* state, which bypasses `getFirstSortDir()` entirely — so every one of them passed whether or not the trap was handled | medium (self-inflicted) | Asking "what would still pass if I deleted the fix?" before trusting a green run | fixed — added `firstSortDirs()` and `clickColumn()` probes that read the real table instance; deleting the table-level option now fails 3 tests |
+| 56 | `@tanstack/table-core` cannot be imported directly in tests — pnpm does not hoist it and it is not a direct dependency | minor (tooling) | A probe test failed with "Cannot find package" | worked around — `@tanstack/react-table` re-exports what is needed, and hooks run under `renderToStaticMarkup`, so the real sort pipeline is testable in Node with no new dependency and no jsdom |
+
 ---
 
 ## Open
@@ -154,7 +162,7 @@ being free of known bugs are the same event, enforced rather than promised.
 
 ## What this table says about the process
 
-Fourteen of fifty-three were caught by an automated gate. The rest came from four habits, each of
+Fourteen of fifty-six were caught by an automated gate. The rest came from four habits, each of
 which earned its place here:
 
 1. **Probe after the gates go green.** #19 and #21 were invisible to every check.
@@ -176,3 +184,6 @@ which earned its place here:
    #52 — both Posted and Deadline rendered exactly what their code said to; the problem was only
    visible by reading them side by side on a real row, which is why "look at a screenshot" stays
    a phase-closing requirement even after 200+ tests pass.
+8. **Ask what would still pass if you deleted the fix.** #55 — a suite can be green, thorough,
+   and structurally incapable of failing on the exact risk the phase exists to address. Driving
+   a feature through controlled state tests the output while bypassing the decision.

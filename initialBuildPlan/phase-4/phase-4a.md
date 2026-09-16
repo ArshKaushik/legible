@@ -34,6 +34,14 @@ TanStack, so it cannot carry an extra field.
 
 1. **`sortDescFirst` is auto-inferred for number columns.** Four of your columns produce numbers;
    only `fit` and `comp` should default desc-first. Set `sortDescFirst: false` at table level.
+
+   **Correction, found while building: it is FIVE columns, not four.** `getAutoSortDir()` returns
+   `'asc'` only for strings (`RowSorting.js:60-67`), and `status`'s accessor returns
+   `statusRank()` — a number. So `pri`, `comp`, `days`, `fit` *and* `status` all infer desc-first.
+   Without the table-level default a plain click on Status starts at "untouched" and runs the
+   pipeline backwards — on the one column whose sorting was already the prototype's most
+   conspicuous bug. The same applies to an EMPTY table, where `getAutoSortDir` sees `undefined`
+   for every column.
 2. **Removal is coupled.** `enableSortingRemoval` governs plain-click removal and
    `enableSortingRemoval && enableMultiRemove` governs shift-click. You cannot get "no removal on
    plain click, removal on shift-click" from flags — keep both `true` and catch
