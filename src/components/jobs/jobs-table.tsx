@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { useVirtualizer } from "@tanstack/react-virtual";
+import { useEffect, useRef } from "react";
+import { useVirtualizer, type Virtualizer } from "@tanstack/react-virtual";
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react";
 import { flexRender, type Table as ReactTable } from "@tanstack/react-table";
 import {
@@ -17,7 +17,7 @@ import type { JobWithStatus } from "@/lib/columns";
 
 /**
  * Virtualised, so 841 rows costs O(viewport) DOM nodes, not O(841). This is
- * what deletes the prototype's 400-row cap by construction — there is
+ * what deletes the prototype's row cap by construction — there is
  * nothing left to slice, rather than a higher number to slice at.
  *
  * A NATIVE `<table>` cannot have individually `position: absolute` rows —
@@ -36,7 +36,61 @@ import type { JobWithStatus } from "@/lib/columns";
  * "`<table>` auto-layout is gone. Requires ... explicit column sizes" in the
  * phase-7a spec's own "costs to accept" section is this exact tradeoff.
  */
-export function JobsTable({ table }: { table: ReactTable<JobWithStatus> }) {
+/**
+ * Scroll to top on a NEW filtered set, never on a re-sort of the same one.
+ * `dep` is `JobsTable`'s `data` prop — see its own doc comment for why an
+ * identity check on THAT array is the whole mechanism, with no separate
+ * "did the filter or the sort change" flag anywhere.
+ *
+ * Extracted from the component and exported specifically so it is testable
+ * against a mock `{ scrollToOffset }` object — jsdom has no real layout
+ * engine, and a probe confirmed `virtualizer.scrollToOffset(0)` does not
+ * actually move a real `scrollTop` there (it left a manually-set 500
+ * untouched), so asserting on jsdom's `scrollTop` would test jsdom's scroll
+ * physics, not this decision logic.
+ */
+export function useScrollToTopOnChange(
+  virtualizer: Pick<Virtualizer<HTMLDivElement, Element>, "scrollToOffset">,
+  dep: unknown
+): void {
+  // A fresh page load has nothing to reset FROM, and calling scrollToOffset
+  // before the container has a measured height is a no-op at best — so the
+  // very first render is skipped, not just the first CHANGE.
+  const isFirstRender = useRef(true);
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    virtualizer.scrollToOffset(0);
+    // `dep` identity is deliberately the ONLY dependency; `virtualizer` is
+    // stable across renders of the same mount, and including it would not
+    // change behaviour, only the lint rule's own literal-completeness check.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dep]);
+}
+
+export function JobsTable({
+  table,
+  data,
+}: {
+  table: ReactTable<JobWithStatus>;
+  /**
+   * The pre-sort filtered rows — the SAME reference `table`'s own `data`
+   * option was built from, passed separately rather than read back off
+   * `table.options.data` purely for clarity about what actually drives the
+   * scroll-reset effect below.
+   *
+   * Its identity is the scroll-reset signal: `jobs-view.tsx` recomputes this
+   * array with a NEW reference whenever `filters` or `bits` changes, and
+   * reuses the SAME reference across a sort-only update (`getSortedRowModel`
+   * reorders downstream of this array without touching it). That is exactly
+   * "reset scroll on filter change, preserve on sort change" — for free,
+   * from an identity check, rather than a second piece of state tracking
+   * which kind of change just happened.
+   */
+  data: JobWithStatus[];
+}) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const rows = table.getRowModel().rows;
 
@@ -65,13 +119,18 @@ export function JobsTable({ table }: { table: ReactTable<JobWithStatus> }) {
   const virtualRows = virtualizer.getVirtualItems();
   const totalSize = virtualizer.getTotalSize();
 
+  useScrollToTopOnChange(virtualizer, data);
+
   return (
     <div
       ref={scrollRef}
       className="min-h-0 flex-1 overflow-y-auto overflow-x-auto rounded-md border"
     >
       <Table style={{ display: "grid", tableLayout: "fixed", width: "100%" }}>
-        <TableHeader style={{ display: "grid" }}>
+        <TableHeader
+          style={{ display: "grid", position: "sticky", top: 0, zIndex: 1 }}
+          className="bg-background"
+        >
           {table.getHeaderGroups().map((headerGroup) => (
             <TableRow key={headerGroup.id} style={{ display: "flex", width: "100%" }}>
               {headerGroup.headers.map((header) => {

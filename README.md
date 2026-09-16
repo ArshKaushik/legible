@@ -104,7 +104,7 @@ harvested and are named with the reason on `/method`: **IBM** and **Tractian**.
 pnpm run next      # the next unbuilt sub-phase, its model/effort, and bugs it owns
 pnpm run verify    # the database: schema, log/snapshot agreement, replay invariant
 pnpm run audit     # 13 mechanical checks, exits non-zero on any failure
-pnpm test          # vitest — 320 tests: state layer, table data, cells, sorting, filters, search
+pnpm test          # vitest — 324 tests: state layer, table data, cells, sorting, filters, search
 pnpm typecheck     # tsc --noEmit; vitest strips types, so it cannot catch these
 pnpm lint          # clean: 0 errors, 0 warnings
 ```
@@ -136,7 +136,7 @@ initialBuildPlan/ the build plan, split into runnable pieces
 .claude/skills/   phase-check — the verification protocol run at every phase boundary
 ```
 
-11,211 hand-written lines, plus 24 generated shadcn components.
+11,336 hand-written lines, plus 24 generated shadcn components.
 
 ## What is next
 

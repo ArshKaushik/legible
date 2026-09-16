@@ -201,6 +201,14 @@ passed every automated gate** and were found only by deliberately probing for th
 | 77 | **Verified rather than assumed: does `ref={virtualizer.measureElement}` on `TableRow` — a plain function component with no `forwardRef` and no destructured `ref` param — actually reach the real `<tr>` DOM node?** If it silently didn't, dynamic row-height correction would never run and every row would stay pinned at the 34px estimate, which is wrong for the ~40% of rows with a two-line cell | medium (would have been silent) | A DOM-mounted probe (`render()` + a ref callback), not inference from React 19's release notes | confirmed working — React 19's ref-as-prop support reaches `TableRow` correctly; the probe's callback received a real `HTMLTableRowElement` |
 | 78 | The virtualised table's `<tbody>` renders **zero rows during SSR** — `getScrollElement()` has no real element to measure before the client mounts, so `getVirtualItems()` returns empty and only the header `<tr>` ships in the initial HTML | minor (expected library behaviour, not a defect) | `curl`'d the live page and counted exactly 1 `data-slot="table-row"` — investigated rather than assumed a bug, and confirmed this is `@tanstack/react-virtual`'s standard, documented pattern (a `null`-until-mounted scroll ref) | not fixed — this is correct behaviour. Flagged because it means a brief empty-table window between paint and hydration, worth a real look rather than assumed invisible |
 
+## Phase 7b — sticky header and cap removal
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 79 | The spec's own verify command, `grep -rc "400" src/components/jobs/ \| grep -v ':0'`, would have returned a false positive against MY OWN 7a doc comment, which named the historical bug by its number ("the prototype's 400-row cap") — a documentation string, not a functional cap | minor (spec/self, caught before running the check) | Ran the spec's literal grep before assuming it would pass, per the habit of verifying a check actually checks what it claims (#14, #59, #75) | fixed — reworded the comment to describe the bug without repeating its number, so the grep genuinely reports what it is supposed to |
+| 80 | A first attempt at the "reset scroll on filter change, preserve on sort change" `eslint-disable-next-line` comment spanned three `//` lines before the actual disable directive, so the directive suppressed the WRONG line (a comment, not the dependency array) — `pnpm lint` then reported both an unused-disable warning AND the missing-dependency warning it was meant to suppress | minor (self-inflicted) | `pnpm lint`, not assumed clean because the code "looked" documented | fixed — the directive is now the single line immediately above the line it targets, with all prose moved above it |
+| 81 | **`virtualizer.scrollToOffset(0)` does not move jsdom's `scrollTop` at all** — a probe set `scrollTop` to 500 manually, called `scrollToOffset(0)`, and it stayed at 500. jsdom has no real layout engine, so the virtualizer's internal `scrollHeight`/`clientHeight` reads are 0 and it has nothing to scroll by its own accounting | medium (a real testing-environment limit, not a product bug) | Probed before writing the test suite, rather than writing scroll-position assertions that would have silently tested nothing (passing regardless of whether the reset logic worked) | worked around — extracted the actual DECISION (call `scrollToOffset(0)` exactly when a dependency's reference changes, skip the first render) into `useScrollToTopOnChange`, exported and tested against a mock `{ scrollToOffset }` spy instead of a real virtualizer, so the test exercises the logic 7b actually adds rather than jsdom's absent scroll physics |
+
 ---
 
 ## Open
@@ -219,7 +227,7 @@ being free of known bugs are the same event, enforced rather than promised.
 
 ## What this table says about the process
 
-Eighteen of seventy-eight were caught by an automated gate. The rest came from four habits, each of
+Twenty of eighty-one were caught by an automated gate. The rest came from four habits, each of
 which earned its place here:
 
 1. **Probe after the gates go green.** #19 and #21 were invisible to every check.
@@ -265,3 +273,8 @@ which earned its place here:
     check.** #77 — `TableRow` neither uses `forwardRef` nor destructures a `ref` parameter,
     which in earlier React would have silently dropped it; confirming React 19 actually forwards
     it here took one small jsdom test rather than trusting a changelog.
+15. **If a test would exercise a browser capability jsdom does not implement, probe for that
+    BEFORE writing the test, not after it passes.** #81 — a scroll-position assertion against
+    jsdom's `scrollTop` would have been green regardless of whether the actual reset logic
+    worked, since jsdom's scroll mechanics are inert. Extract the decision into something
+    testable against a mock, the same move as #64's act()-ordering fix and #77's ref probe.

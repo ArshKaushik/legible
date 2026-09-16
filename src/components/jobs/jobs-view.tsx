@@ -138,7 +138,7 @@ export function JobsView({ jobs, facets }: { jobs: JobRow[]; facets: Facets }) {
           onReset={() => setFilters(null)}
         />
       ) : (
-        <JobsTable table={table} />
+        <JobsTable table={table} data={data} />
       )}
     </div>
   );
