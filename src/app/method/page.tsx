@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Figure } from "@/components/viz/figure";
-import { PlatformBars } from "@/components/viz/platform-bars";
+import { PlatformBars, PlatformBarsTable } from "@/components/viz/platform-bars";
 import { getMeta, assertIntegrity } from "@/server/harvest";
 
 export const metadata: Metadata = { title: "Method" };
@@ -65,7 +65,7 @@ export default async function MethodPage() {
 
         <Block title="How a role gets here">
           <p>
-            Every row is fetched with <code className="bg-muted rounded px-1 py-0.5 font-mono text-xs">curl</code>{" "}
+            Every row is fetched with <code className="bg-muted text-foreground rounded px-1 py-0.5 font-mono text-xs">curl</code>{" "}
             against a public job-board API and parsed as JSON. No language model
             sits anywhere in the retrieval path, which matters because pay
             figures and requirement text have to be exact. An earlier pass used
@@ -84,6 +84,7 @@ export default async function MethodPage() {
           )}% of them from two.`}
           caption="Roles by platform"
           note="Ashby, Greenhouse and Lever publish clean JSON APIs, so they dominate. Amazon and Meta needed their own harvesters. The 23 corpus rows are the job ads captured by hand as screenshots before any of this existed."
+          tableView={<PlatformBarsTable data={platforms} />}
         >
           <PlatformBars data={platforms} />
         </Figure>
@@ -122,7 +123,7 @@ export default async function MethodPage() {
             <span className="font-medium tabular-nums">
               {meta.pipelineGenerated ?? meta.generated}
             </span>
-            . Re-run it with <code className="bg-muted rounded px-1 py-0.5 font-mono text-xs">pnpm refresh</code>.
+            . Re-run it with <code className="bg-muted text-foreground rounded px-1 py-0.5 font-mono text-xs">pnpm refresh</code>.
           </p>
         </Block>
 

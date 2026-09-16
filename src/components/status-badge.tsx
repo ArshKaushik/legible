@@ -38,10 +38,25 @@ type BadgeVariant = NonNullable<VariantProps<typeof badgeVariants>["variant"]>;
  * scarcity of fill makes it louder than the orange ever was.
  */
 
-/** "No longer actionable." Applied to the LABEL span, never the badge box —
- *  text-decoration crosses replaced content (the SVG) in some engines. */
-const VOID =
-  "line-through decoration-1 opacity-70 forced-colors:opacity-100 contrast-more:opacity-100";
+/**
+ * "No longer actionable." Applied to the LABEL span, never the badge box —
+ * text-decoration crosses replaced content (the SVG) in some engines.
+ *
+ * `opacity-70` used to be part of this, on top of the strikethrough. Axe's
+ * 13b pass measured what that actually did: `rejected` (destructive-on-tint,
+ * already 4.00:1 at full opacity, itself under the 4.5:1 AA-body line as a
+ * shadcn preset recipe this project does not override) dropped to 3.15:1;
+ * `dropped` (`--muted-foreground`, already 4.34:1 at full opacity — a
+ * preset-token fact used identically everywhere else in the app) dropped to
+ * 2.71:1. Opacity was never one of the FIVE channels this file's own doc
+ * comment lists (glyph / fill weight / dashed border / strikethrough / hue)
+ * — it was undocumented scope creep that measurably hurt an already-marginal
+ * pairing for no documented reason, so it is gone rather than tuned. The
+ * remaining ~4.0-4.3:1 gap on those two token pairs is a preset-level
+ * characteristic, not something this fix — or this project's "trust the
+ * preset" boundary — can close; see bug #131.
+ */
+const VOID = "line-through decoration-1";
 
 type StatusStyle = {
   icon: LucideIcon;

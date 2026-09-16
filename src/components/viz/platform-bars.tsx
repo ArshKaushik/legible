@@ -20,6 +20,41 @@ const config = {
   n: { label: "roles", color: "var(--chart-3)" },
 } satisfies ChartConfig;
 
+/**
+ * The `Figure` disclosure's table view, exported so both call sites
+ * (`/method` and `/system` render this same chart with different
+ * claim/note text around it) pass the SAME markup rather than each hand-
+ * rolling its own — the exact duplication that let `/method`'s copy miss
+ * the 13b accessibility fix the first time: `/system`'s `<Figure>` got a
+ * `tableView` prop, `/method`'s separate `<Figure>` call for the identical
+ * chart did not, since nothing tied the two together.
+ */
+export function PlatformBarsTable({
+  data,
+}: {
+  data: { platform: string; n: number }[];
+}) {
+  return (
+    <table className="w-full text-xs">
+      <caption className="sr-only">Roles by ATS platform</caption>
+      <thead className="bg-muted/50">
+        <tr className="text-left">
+          <th className="px-2 py-1 font-medium">Platform</th>
+          <th className="px-2 py-1 font-medium">Roles</th>
+        </tr>
+      </thead>
+      <tbody className="[&_tr]:border-t">
+        {data.map((p) => (
+          <tr key={p.platform}>
+            <td className="px-2 py-1">{p.platform}</td>
+            <td className="px-2 py-1 tabular-nums">{p.n}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 export function PlatformBars({
   data,
 }: {

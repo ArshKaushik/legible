@@ -133,7 +133,8 @@ pnpm run verify    # the database: schema, log/snapshot agreement, replay invari
 pnpm run audit     # 13 mechanical checks, exits non-zero on any failure
 pnpm run sweep     # every route x 2 desktop widths x light/dark: console errors,
                    #   hydration mismatches, overflow, focus rings, screenshots
-pnpm test          # vitest — 463 tests: state layer, table data, cells, sorting, filters, search, detail panel, status, pipeline, migration
+pnpm test          # vitest — 594 tests: state layer, table data, cells, sorting, filters, search,
+                   #   detail panel, status, pipeline, migration, keyboard nav, the fit histogram
 pnpm typecheck     # tsc --noEmit; vitest strips types, so it cannot catch these
 pnpm lint          # clean: 0 errors, 0 warnings
 ```
@@ -143,6 +144,17 @@ raw colours, no un-tokenised `var()` reaching a chart, the preset intact, fonts 
 dual-axis charts, every mark non-animated, every nav route 200, and the figures quoted in this
 README still matching `database/harvest/meta.json`. That last one is why a `pnpm refresh` cannot
 quietly leave this file asserting last week's numbers.
+
+None of the above drives a keyboard or asks what a screen reader would say, which is why the
+accessibility pass runs `@axe-core/playwright` against all seven nav routes separately, plus a
+manual keyboard-only tab-through of each one and a `forced-colors: active` render. It found more
+real defects than any other single phase — every filter control's label was visual-only with
+nothing wired to the control underneath, `/funded` used `<dl>` with no `<dt>`, tabbing into a
+chart showed no focus indicator at all. Two findings are left open on purpose, with the reason
+written down rather than silently accepted: a preset-level contrast ratio this project does not
+override (`--muted-foreground` and the `destructive` tint recipe both measure ~4.0–4.3:1, just
+under the 4.5:1 AA-body line), and a Base UI dev warning whose suggested fix would have changed a
+real navigational link's accessible role from `link` to `button`.
 
 ## Layout
 

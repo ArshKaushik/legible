@@ -71,13 +71,19 @@ console.log("\n  Legible — design-system audit\n");
 }
 
 // 19 ─ no raw colours. Two legal exceptions, both deliberate:
-//      - globals.css declares --success, the ONE addition beyond the preset.
-//        Everything else there must be oklch, i.e. preset output. A second raw
-//        hex token would mean a second undocumented addition.
-//      - /system holds the two colour claims, which exist to be measured.
+//      - globals.css declares --success, the ONE addition beyond the preset
+//        (no --success-foreground — see globals.css's own note on why
+//        --destructive has no foreground token either). Everything else
+//        there must be oklch, i.e. preset output. A second raw hex token
+//        would mean a second undocumented addition.
+//      - /system holds the colour claims, which exist to be measured — FOUR
+//        literal hexes, not two: --success and --destructive each have a
+//        genuinely different value per mode (unlike the chart tokens, which
+//        share one value across both — the assumption bug #126 got wrong),
+//        so both modes are measured, not just light.
 {
-  const t = "no raw colours (one documented token, two measured claims)";
-  const CLAIMS = new Set(["#e7000b", "#2f6b4f", "#ffffff"]);
+  const t = "no raw colours (one documented token, four measured claims)";
+  const CLAIMS = new Set(["#e7000b", "#2f6b4f", "#ffffff", "#5ebc7b", "#ff6467", "#0a0a0a"]);
   const hits = scan(/#[0-9a-fA-F]{6}\b|rgba?\([^)]*\)/).filter((h) => {
     const v = h.split(/\s+/).pop().toLowerCase();
     if (h.includes("app/system/page.tsx") && CLAIMS.has(v)) return false;
@@ -89,7 +95,7 @@ console.log("\n  Legible — design-system audit\n");
     const m = line.match(/#[0-9a-fA-F]{6}\b|rgba?\([^)]*\)/);
     if (!m) return;
     if (line.trim().startsWith("/*") || line.trim().startsWith("*")) return;
-    if (/^\s*--success(-foreground)?:/.test(line)) return;  // the one addition
+    if (/^\s*--success:/.test(line)) return;  // the one addition
     hits.push(`globals.css:${i + 1}  ${m[0]}  (only --success may be a raw literal)`);
   });
   if (hits.length) fail(19, t, hits);

@@ -204,6 +204,31 @@ describe("the eleven-case matrix", () => {
     expect(r).toEqual({ sorting: DEFAULT_SORTING, soft: true });
   });
 
+  it("13b: the '+ then by…' select has an accessible name — axe's button-name check caught it bare", () => {
+    // The only visible text is its OWN placeholder ("+ then by…"), which
+    // disappears the moment a value is chosen — there was nothing else on
+    // the page for a <label> to point at, so this needs aria-label
+    // specifically, not the htmlFor fix filter-bar.tsx's selects got.
+    function Probe() {
+      const table = useReactTable({
+        data: ROWS,
+        columns: TABLE_COLUMNS,
+        getRowId: (r) => r.id,
+        state: { sorting: DEFAULT_SORTING },
+        onSortingChange: () => {},
+        getCoreRowModel: getCoreRowModel(),
+        getSortedRowModel: getSortedRowModel(),
+        sortDescFirst: false,
+        enableSortingRemoval: true,
+        enableMultiRemove: true,
+        maxMultiSortColCount: MAX_SORT_LEVELS,
+      });
+      return <SortBar table={table} soft={true} />;
+    }
+    const markup = renderToStaticMarkup(<Probe />);
+    expect(markup).toContain('aria-label="Add a sort column"');
+  });
+
   it("regression: sorting by Status reorders rows", () => {
     const statusRows = [
       row({ id: "a_1", status: "rejected" }),

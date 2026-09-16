@@ -84,7 +84,7 @@ Mark the **Done** column as each sub-phase lands, so this file doubles as the tr
 | 12b | Brushable filter wiring | 4–8m | 15–30K | Sonnet | medium | ✅ | Click or drag a bucket to set `fit`, through the same nuqs key the slider uses — the slider stays as the precise, keyboard-accessible path; the chart is a second way to reach the same value, not a replacement. |
 | **13** | **Design audit** | **8–16m** | **40–80K** |  |  | 🔶 | Catching drift mechanically, before the phase-2 port doubles the surface area. |
 | 13a | Mechanical checks + lint rules | 8m ✱ | 20–40K | **Haiku** | medium | ✅ | The design-system rules as a script that exits non-zero, so drift fails at the command line rather than in review. Now 13 checks. |
-| 13b | A11y, dark mode, screenshot pass | 4–8m | 20–40K | Sonnet | high | 🔶 | Keyboard-only pass, dark mode, and screenshot diffs at two desktop sizes — the things only looking can catch. |
+| 13b | A11y, dark mode, screenshot pass | 4–8m | 20–40K | Sonnet | high | ✅ | Keyboard-only pass, axe (added `@axe-core/playwright`), dark mode and forced-colors emulation, and screenshot diffs at two desktop sizes — the most defects any single phase found, all invisible to every other gate. Two findings left open on purpose, with reasons recorded (#133, #140). |
 |  | **Job board total** | **~4–6h** | **~845–1,445K** |  |  |  | Of which roughly one hour is already done. 30–55K lower than earlier revisions of this table — 11b cut. |
 
 ## Beyond the job board

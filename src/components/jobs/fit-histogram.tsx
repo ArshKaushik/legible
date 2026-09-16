@@ -121,6 +121,31 @@ export function FitHistogram({
       }
       caption="Fit score distribution"
       note="Muted bars are what a lower threshold would bring back; nothing here is hidden, only excluded by the current cut."
+      tableView={
+        <table className="w-full text-xs">
+          <caption className="sr-only">
+            Role count by fit-score bucket, against the fit ≥ {threshold} threshold
+          </caption>
+          <thead className="bg-muted/50">
+            <tr className="text-left">
+              <th className="px-2 py-1 font-medium">Fit range</th>
+              <th className="px-2 py-1 font-medium">Roles</th>
+              <th className="px-2 py-1 font-medium">Cleared by the current threshold</th>
+            </tr>
+          </thead>
+          <tbody className="[&_tr]:border-t">
+            {buckets.map((b) => (
+              <tr key={b.bucket}>
+                <td className="px-2 py-1 tabular-nums">
+                  {b.bucket}–{b.bucket + BUCKET_SIZE}
+                </td>
+                <td className="px-2 py-1 tabular-nums">{b.count}</td>
+                <td className="px-2 py-1 text-muted-foreground">{b.above ? "yes" : "no"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      }
     >
       <ChartContainer config={config} className="aspect-auto h-32 w-full">
         <BarChart

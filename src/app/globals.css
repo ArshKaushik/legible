@@ -60,12 +60,16 @@
   /* ---- ADDITION 1 of 1 — not preset output --------------------------- */
   /* The neutral palette has a negative pole (--destructive) and no positive
      one, so "offer" — the best outcome in the product — would render
-     identically to "applied". This mirrors the --destructive recipe exactly
-     and has one consumer forever: the `offer` status.
+     identically to "applied". Has one consumer forever: the `offer` status,
+     via the same tinted-badge recipe --destructive already uses (a fill
+     tint plus coloured text — see badge.tsx's "success" variant), which is
+     why there is no --success-foreground: --destructive has no foreground
+     token either, because nothing here ever fills solid and needs one.
      Value carried forward from the prototype's --ok. Measures 5.6:1 on this
-     white background, up from 4.39:1 on the old paper ground. */
+     white background, up from 4.39:1 on the old paper ground — both modes
+     are measured together on /system, since they are declared with
+     genuinely different values, unlike the chart tokens (see bug #126). */
   --success: #2f6b4f;
-  --success-foreground: oklch(0.985 0 0);
 }
 
 .dark {
@@ -104,8 +108,11 @@
   --sidebar-ring: oklch(0.556 0 0);
 
   /* ---- ADDITION 1 of 1 — not preset output --------------------------- */
+  /* A genuinely different value from :root's, not the same hex reused — the
+     light value's lightness would read as too dim against this background,
+     the mistake bug #126 found in the chart tokens. Measured on /system:
+     comfortably AAA against this background. */
   --success: oklch(0.72 0.13 152);
-  --success-foreground: oklch(0.15 0 0);
 }
 
 @theme inline {
@@ -145,7 +152,6 @@
 
   /* the one addition, exposed as a utility */
   --color-success: var(--success);
-  --color-success-foreground: var(--success-foreground);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -168,5 +174,27 @@
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/*
+ * 13b's accessibility pass, not preset output — the preset ships no
+ * `prefers-reduced-motion` handling of its own, and neither Tailwind's
+ * `transition-*`/`animate-*` utilities nor Base UI's own open/close
+ * transitions (Dialog, Sheet, Select, Popover, Tooltip, DropdownMenu — all
+ * stock, all CLI-managed, none hand-edited for this) honour it by default;
+ * a CSS transition or animation only respects the preference if something
+ * explicitly says so. This is that: the standard, well-established blanket
+ * rule, applied once here rather than adding a `motion-reduce:` variant to
+ * every transition class across every stock component individually.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

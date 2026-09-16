@@ -148,8 +148,11 @@ describe("drag sets fit continuously", () => {
 
 describe("shares state with the slider", () => {
   it("reads the threshold from the URL, the same key the slider writes", () => {
-    const { getByText } = renderChart("?fit=80");
-    expect(getByText(/fit ≥ 80/)).toBeInTheDocument();
+    // Scoped to the claim paragraph specifically — the table-view disclosure
+    // (13b) added a second "fit ≥ 80" mention in its own sr-only caption,
+    // which made a bare `getByText` ambiguous.
+    const { container } = renderChart("?fit=80");
+    expect(container.querySelector("figure > p")).toHaveTextContent(/fit ≥ 80/);
   });
 
   it("the claim's excluded count reflects the CURRENT threshold from the URL", () => {

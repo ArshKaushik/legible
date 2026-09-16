@@ -1,5 +1,7 @@
 "use client";
 
+import { useId } from "react";
+
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -59,11 +61,22 @@ function FilterSelect({
   onChange: (v: string) => void;
   labelFor?: (v: string) => string;
 }) {
+  // Was a bare `<span>` — visually a label, but with no `for`/`id` (or
+  // `aria-label`) connecting it to the control. Axe caught this as a
+  // CRITICAL finding across all twelve selects in this bar: every one had
+  // no accessible name at all, meaning a screen reader announced "combo
+  // box" with nothing to say which filter it was. Same fix `job-search`'s
+  // own `<Label htmlFor="job-search">` already uses, just generalised —
+  // `useId()` rather than a slug of `label`, so two selects can never
+  // collide on id even if a future filter reuses a word.
+  const id = useId();
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-muted-foreground text-xs">{label}</span>
+      <Label htmlFor={id} className="text-muted-foreground text-xs">
+        {label}
+      </Label>
       <Select value={value} onValueChange={(v) => onChange(v as string)}>
-        <SelectTrigger size="sm" className="h-7 min-w-28 text-xs">
+        <SelectTrigger id={id} size="sm" className="h-7 min-w-28 text-xs">
           <SelectValue placeholder="any" />
         </SelectTrigger>
         <SelectContent>
@@ -82,6 +95,10 @@ function FilterSelect({
 export function FilterBar({ facets }: { facets: Facets }) {
   const [filters, setFilters] = useJobFilters(facets);
   const defaults = defaultFilters(buildFilterParsers(facets));
+  // Bespoke, unlike the other eleven selects (which route through
+  // `FilterSelect` and generate their own id) — this one is written
+  // directly here, so it needs its own id for the same `Label htmlFor` fix.
+  const compSelectId = useId();
 
   return (
     <div className="flex flex-wrap items-end gap-3 border-b pb-3">
@@ -173,6 +190,12 @@ export function FilterBar({ facets }: { facets: Facets }) {
       <div className="flex flex-col gap-1">
         <span className="text-muted-foreground text-xs">fit ≥ {filters.fit}</span>
         <Slider
+          // The visible span above is not enough on its own — same class of
+          // finding axe caught on the selects (a label with nothing wired
+          // to the control it sits above). Base UI's `Slider.Root` forwards
+          // `aria-label` down to the actual `<input type="range">` its
+          // `Thumb` renders, which is the element that needs the name.
+          aria-label="Minimum fit score"
           value={[filters.fit]}
           min={0}
           max={95}
@@ -190,12 +213,14 @@ export function FilterBar({ facets }: { facets: Facets }) {
       </div>
 
       <div className="flex flex-col gap-1">
-        <span className="text-muted-foreground text-xs">comp ≥</span>
+        <Label htmlFor={compSelectId} className="text-muted-foreground text-xs">
+          comp ≥
+        </Label>
         <Select
           value={String(filters.comp)}
           onValueChange={(v) => setFilters({ comp: Number(v) })}
         >
-          <SelectTrigger size="sm" className="h-7 text-xs">
+          <SelectTrigger id={compSelectId} size="sm" className="h-7 text-xs">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

@@ -155,7 +155,14 @@ export function SortBar({
           if (typeof id === "string") addLevel(table, id, soft);
         }}
       >
-        <SelectTrigger size="sm" className="h-6 border-dashed">
+        {/* The placeholder text is the only visible label this control ever
+            shows — it never actually displays a "chosen" value, since
+            picking one adds a sort chip and this resets. `aria-label`
+            rather than a separate `<Label>` element, since there is
+            nothing else on the page for one to sit next to. Axe's
+            button-name check on /jobs caught this alongside the twelve
+            filter selects with the same underlying gap. */}
+        <SelectTrigger size="sm" className="h-6 border-dashed" aria-label="Add a sort column">
           <SelectValue placeholder="+ then by…" />
         </SelectTrigger>
         <SelectContent>

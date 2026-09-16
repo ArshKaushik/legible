@@ -97,6 +97,34 @@ describe("all sixteen controls are present", () => {
   });
 });
 
+/**
+ * 13b — axe's `button-name`/`label` checks found EVERY select and the fit
+ * slider had a visible label with nothing wired to the control it sat
+ * above: a bare `<span>`, not a `<label for>` or `aria-label`. A screen
+ * reader announced "combo box" with no name at all for any of them. These
+ * lock the fix rather than just the visible text, which the tests above
+ * already covered and would keep passing even if the association broke
+ * again — `getByText` finds a label REGARDLESS of whether anything points
+ * at it; only `getByLabelText` proves the connection actually exists.
+ */
+describe("every control has a REAL accessible name, not just visible text", () => {
+  it.each([
+    "family", "archetype", "seniority", "platform", "friction",
+    "kind", "sponsor", "AI-facing", "workplace", "status", "posted", "comp ≥",
+  ])("%s is reachable by its label, not just visible nearby", (label) => {
+    renderBar();
+    expect(screen.getByLabelText(label)).toBeInTheDocument();
+  });
+
+  it("the fit slider has an accessible name distinct from its ever-changing visible text", () => {
+    renderBar();
+    // The visible span reads "fit ≥ 60" and changes with the value; the
+    // slider's OWN name is stable, via aria-label on the underlying input
+    // (Slider.Root's aria-label does not reach it — see slider.tsx).
+    expect(screen.getByLabelText("Minimum fit score")).toBeInTheDocument();
+  });
+});
+
 describe("hide actioned — must show its own state", () => {
   // The prototype bug this fixes: the filter worked but the button's `.on`
   // class was computed once when the bar was built and the bar was never

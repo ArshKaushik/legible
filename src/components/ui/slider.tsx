@@ -1,12 +1,20 @@
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 import { cn } from "cn"
 
+// Hand-edited, like `badge.tsx`'s two lines: `aria-label` on `Root` reaches
+// the root `<div>` only — axe's "label" check flags the actual `<input
+// type="range">` `Thumb` renders regardless, since accessible-name lookup
+// happens on the interactive element itself, not an ancestor. Passed
+// through explicitly to `Thumb` below (single-thumb sliders only, which is
+// every current caller — `_values.length` would need per-thumb labels for a
+// range slider, which nothing here uses yet).
 function Slider({
   className,
   defaultValue,
   value,
   min = 0,
   max = 100,
+  "aria-label": ariaLabel,
   ...props
 }: SliderPrimitive.Root.Props) {
   const _values = Array.isArray(value)
@@ -40,6 +48,7 @@ function Slider({
           <SliderPrimitive.Thumb
             data-slot="slider-thumb"
             key={index}
+            aria-label={ariaLabel}
             className="relative block size-3 shrink-0 rounded-md border border-ring bg-white ring-ring/30 transition-[color,box-shadow] select-none after:absolute after:-inset-2 hover:ring-2 focus-visible:ring-2 focus-visible:outline-hidden active:ring-2 disabled:pointer-events-none disabled:opacity-50"
           />
         ))}

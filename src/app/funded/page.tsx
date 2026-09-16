@@ -20,11 +20,17 @@ function Card({ c }: { c: Funded }) {
         </span>
       </div>
       <p className="text-muted-foreground mt-2 text-sm">{c.what}</p>
-      <dl className="text-muted-foreground mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-        {c.hq ? <dd>{c.hq}</dd> : null}
-        {c.lead ? <dd>led by {c.lead}</dd> : null}
-        {c.team_size ? <dd>{c.team_size} people</dd> : null}
-      </dl>
+      {/* A plain list, not a `<dl>` — axe's own definition-list check caught
+          this: these are three heterogeneous facts (location, investor,
+          headcount), not term/value PAIRS of one kind, so there was never a
+          `<dt>` to go with each `<dd>` — invalid HTML, not just a nitpick,
+          since a screen reader announces "definition list" for something
+          that isn't one. */}
+      <ul className="text-muted-foreground mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+        {c.hq ? <li>{c.hq}</li> : null}
+        {c.lead ? <li>led by {c.lead}</li> : null}
+        {c.team_size ? <li>{c.team_size} people</li> : null}
+      </ul>
       <div className="mt-3 flex gap-3 text-xs">
         {c.careers_url ? (
           <a

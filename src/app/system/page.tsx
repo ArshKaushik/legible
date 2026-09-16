@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Figure } from "@/components/viz/figure";
-import { PlatformBars } from "@/components/viz/platform-bars";
+import { PlatformBars, PlatformBarsTable } from "@/components/viz/platform-bars";
 import { StatusBadge } from "@/components/status-badge";
 import { PriorityCell } from "@/components/priority";
 import { Badge } from "@/components/ui/badge";
@@ -19,7 +19,12 @@ const SEMANTIC = [
   ["muted", "muted-foreground"],
   ["accent", "accent-foreground"],
   ["destructive", "background"],
-  ["success", "success-foreground"],
+  // `background`, not `success-foreground` — see the note where
+  // `--success-foreground` used to be declared in `globals.css`. Matches
+  // `["destructive", "background"]` above: destructive has no `-foreground`
+  // token either, because the badge variant tints the background rather
+  // than filling it solid, so there is no text-on-solid-fill case to pair.
+  ["success", "background"],
 ] as const;
 
 const CHART = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"] as const;
@@ -43,16 +48,27 @@ const BUTTON_VARIANTS = [
 ] as const;
 
 /**
- * The only two colour claims left to defend, so they get measured.
+ * The only two colour claims left to defend, so they get measured — in
+ * BOTH modes. `--success` and `--destructive` are declared with genuinely
+ * DIFFERENT values in `:root` and `.dark` (unlike the chart tokens, which
+ * are identical in both — the fact that got bug #126 wrong when a chart
+ * assumed the same lightness relationship held in both modes). Checking
+ * only the light-mode hex, as this table did before, left the dark-mode
+ * value completely unmeasured on the one page whose job is proving this.
  *
- * These hexes are the exact sRGB conversions of the tokens, not stand-ins:
- *   --destructive  oklch(0.577 0.245 27.325)  ->  #e7000b   (verified)
- *   --success      declared as #2f6b4f directly
- * contrast() takes hex, so conversion happens here rather than in the helper.
+ * Every hex here is the sRGB value a real rendered pixel resolves to,
+ * sampled via `getComputedStyle`/canvas in an actual browser in each mode —
+ * not converted from the oklch declaration by hand, which is exactly the
+ * kind of arithmetic this project's own dark-mode notes warn against
+ * ("compositing happens in sRGB, not perceptual space... an oklch lightness
+ * mix predicted the wrong answer"). `contrast()` takes hex, so the
+ * conversion happens once, here, rather than in the helper.
  */
 const COLOUR_CLAIMS = [
-  { name: "--success", hex: "#2f6b4f", on: "#ffffff", note: "offer" },
-  { name: "--destructive", hex: "#e7000b", on: "#ffffff", note: "rejected" },
+  { name: "--success", mode: "light", hex: "#2f6b4f", on: "#ffffff", note: "offer" },
+  { name: "--success", mode: "dark", hex: "#5ebc7b", on: "#0a0a0a", note: "offer" },
+  { name: "--destructive", mode: "light", hex: "#e7000b", on: "#ffffff", note: "rejected" },
+  { name: "--destructive", mode: "dark", hex: "#ff6467", on: "#0a0a0a", note: "rejected" },
 ] as const;
 
 function Section({
@@ -121,7 +137,7 @@ export default async function SystemPage() {
         <h1 className="text-2xl font-semibold">Design system</h1>
         <p className="text-muted-foreground mt-2 text-base">
           The tokens and variants that actually ship, from the shadcn preset{" "}
-          <code className="bg-muted rounded px-1 py-0.5 font-mono text-xs">
+          <code className="bg-muted text-foreground rounded px-1 py-0.5 font-mono text-xs">
             b1D0dxoG
           </code>{" "}
           — <span className="font-mono text-xs">base-mira</span>, neutral,
@@ -284,13 +300,14 @@ export default async function SystemPage() {
 
         <Section
           title="The one addition beyond the preset"
-          lede="The neutral palette has a negative pole and no positive one, so 'offer' would render identically to 'applied'. --success mirrors the --destructive recipe exactly and has one consumer forever. Measured, since it is the only colour claim left to defend."
+          lede="The neutral palette has a negative pole and no positive one, so 'offer' would render identically to 'applied'. --success has one consumer forever, on the same tinted-badge recipe --destructive already uses — a fill tint plus coloured text, never a solid fill needing its own foreground token, which is why --success has no -foreground pair either. Measured in BOTH modes, since --success and --destructive are each declared with genuinely different values in :root and .dark."
         >
           <div className="overflow-hidden rounded-md border">
             <table className="w-full text-sm">
               <thead className="bg-muted/50">
                 <tr className="text-left">
                   <th className="px-3 py-2 font-medium">Token</th>
+                  <th className="px-3 py-2 font-medium">Mode</th>
                   <th className="px-3 py-2 font-medium">Consumer</th>
                   <th className="px-3 py-2 font-medium">On background</th>
                 </tr>
@@ -300,8 +317,9 @@ export default async function SystemPage() {
                   const r = contrast(c.hex, c.on);
                   const v = verdict(r);
                   return (
-                    <tr key={c.name}>
+                    <tr key={`${c.name}-${c.mode}`}>
                       <td className="font-mono text-xs">{c.name}</td>
+                      <td className="text-muted-foreground">{c.mode}</td>
                       <td className="text-muted-foreground">{c.note}</td>
                       <td className="tabular-nums">
                         {r.toFixed(2)}:1{" "}
@@ -347,6 +365,7 @@ export default async function SystemPage() {
             )}% of them from two.`}
             caption="Roles by platform"
             note="Single series, so no legend: the caption names it. One chart token, because this is magnitude and not identity."
+            tableView={<PlatformBarsTable data={platforms} />}
           >
             <PlatformBars data={platforms} />
           </Figure>
