@@ -116,14 +116,21 @@ function Group({ status, rows }: { status: JobStatus; rows: JobWithStatus[] }) {
             anything under fixed layout. */}
         <Table className="table-fixed">
           <TableHeader>
+            {/* Fixed widths sum to 472px without Location and Note, so Role
+                keeps ~280px even at 1024px. They summed wider than the
+                available space before, and under `table-fixed` that squeezed
+                Role to roughly a badge's width — the visual sweep caught it
+                as content overflowing a 24px cell. Location and Note both
+                wait for `xl`: they are the two widest and the two least
+                needed to recognise a row. */}
             <TableRow>
               <TableHead className="w-10 text-right">P</TableHead>
-              <TableHead className="w-40">Company</TableHead>
+              <TableHead className="w-36">Company</TableHead>
               <TableHead>Role</TableHead>
-              <TableHead className="hidden w-44 lg:table-cell">Location</TableHead>
-              <TableHead className="w-32 text-right">Comp</TableHead>
-              <TableHead className="w-28">Applied</TableHead>
-              <TableHead className="w-24 text-right">Posted</TableHead>
+              <TableHead className="hidden w-40 xl:table-cell">Location</TableHead>
+              <TableHead className="w-28 text-right">Comp</TableHead>
+              <TableHead className="w-24">Applied</TableHead>
+              <TableHead className="w-20 text-right">Posted</TableHead>
               <TableHead className="hidden w-64 xl:table-cell">Note</TableHead>
             </TableRow>
           </TableHeader>
@@ -157,7 +164,7 @@ function Row({ job }: { job: JobWithStatus }) {
       <TableCell className="truncate">
         <RoleValue job={job} />
       </TableCell>
-      <TableCell className="hidden truncate lg:table-cell">
+      <TableCell className="hidden truncate xl:table-cell">
         <LocationValue job={job} />
       </TableCell>
       <TableCell className="text-right tabular-nums">

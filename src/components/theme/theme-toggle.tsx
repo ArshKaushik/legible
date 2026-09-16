@@ -47,7 +47,13 @@ export function ThemeToggle() {
       size="sm"
       className="text-muted-foreground hover:text-foreground -mx-2 h-8 w-full justify-start gap-2 px-2"
       onClick={() => setTheme(ORDER[(ORDER.indexOf(current) + 1) % ORDER.length])}
-      aria-label={`Theme: ${LABEL[current]}. Click to change.`}
+      // Gated on `mounted` for the same reason the icon and the label below
+      // are: the server always renders "System", so once a theme has been
+      // persisted this ATTRIBUTE mismatches even though both visible spots
+      // were already guarded. It threw a real hydration error on every load
+      // for anyone who had ever clicked this button — and, worse, a
+      // permanent one masks the genuine mismatches a check would look for.
+      aria-label={mounted ? `Theme: ${LABEL[current]}. Click to change.` : "Theme"}
     >
       {mounted ? <Icon className="size-4" /> : <span className="size-4" />}
       <span className="text-xs">{mounted ? LABEL[current] : "Theme"}</span>

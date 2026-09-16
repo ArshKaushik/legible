@@ -19,7 +19,8 @@
     "refresh": "pnpm run harvest && pnpm run build:data && pnpm run import:db",
     "audit": "node scripts/audit.mjs",
     "next": "node scripts/next-phase.mjs",
-    "screenshot": "node scripts/screenshot.mjs"
+    "screenshot": "node scripts/screenshot.mjs",
+    "sweep": "node scripts/visual-sweep.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

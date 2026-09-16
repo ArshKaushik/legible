@@ -281,6 +281,35 @@ virtualisation and 5b's filter bar); logged here for the same reason every other
 | 110 | Each status group renders its own `<table>`, and the stock `Table` uses AUTO layout — so every group sized its columns from its OWN rows and the page read as ragged, with Company starting at a different x in each group | low (purely visual, and invisible to every assertion about content) | Looked at the screenshot. Then measured it: the header x-positions differed per group, which is the check that now proves the fix (`[239,279,439,639,815,943,1055,1151]`, identical across all six groups) | fixed — `table-fixed` on each group's table, which is also what makes the explicit header widths mean anything at all under auto layout |
 | 111 | Deleting `database/state.json` by hand does NOT clear the running dev server's state: `readState()` memoises on a `globalThis` key that deliberately survives HMR, so the server kept serving a seq-2 snapshot from a file that no longer existed | n/a — correct by design, but a real trap when verifying | A live `/pipeline` check rendered a tracked role while the disk was empty; `/api/state/seq` still said `{"seq":2}` | not a bug. The memo is only invalidated by writes through `applyPatches`, and the design's own position is that the log is the database and the snapshot is a cache. Worth knowing: after clearing state files by hand, restart `pnpm dev` before trusting a live check (`pnpm run verify` is unaffected — it reads through `readStateFresh`) |
 
+## Ad-hoc — visual and operational sweep after phase 9 (2026-09-16)
+
+Every route × {1440, 1024} × {light, dark} = 28 combinations, checked for non-200s, console
+errors, hydration mismatches, horizontal page scroll, content overflowing its own box, invisible
+text and `<h1>` count. Promoted to `scripts/visual-sweep.mjs` (`pnpm run sweep`) so it is
+repeatable rather than a one-off, and four real bugs came out of the first run.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 112 | **The table's columns summed to 1420px against 1168px of available space at 1440px** — so five of eleven columns were reachable and `Fit` and `Status`, the two most decision-relevant and the entire point of phase 9, sat off screen behind a scrollbar. At 1024px only four columns were visible | medium (the board's two most important signals were hidden by default, immediately after the phase that made them matter) | `pnpm run sweep` reported the table box overflowing its container at BOTH widths; the screenshot showed which columns were lost | fixed — retuned to sum to exactly **1159px**, which fits 1168. Four of the trims were things that had stopped being true: `status` was sized 130px for a label the table never draws (it renders icon-only), `live` 90px for a cell that is empty on 825 of 841 rows, `fit` 80px for the meter bar removed in #99, and `days` 140px inherited from Deadline when the two merged in 3c |
+| 113 | Trimming those widths then broke the HEADERS: each carries a 12px sort chevron plus a 4px gap, which on the narrowest columns is most of the budget. `Status` truncated to "S…", and `P` and `Live` rendered a sort arrow with no readable label at all | low (introduced by the fix above, and caught before commit) | Two more screenshot rounds, then measured directly: `scrollWidth > clientWidth` on each header's own text span | fixed — `status` 56 → 76, `pri` 40 → 52, `live` 56 → 64, reclaimed from `t`/`loc`/`days`. All eleven headers now measure un-truncated, and the total still sums to 1159 |
+| 114 | `/pipeline` at 1024px crushed the Role column to roughly a badge's width: the explicit widths summed wider than the available space, and under `table-fixed` the overflow came out of the one `auto` column | low | The sweep flagged five `SPAN.flex min-w-0 items-center gap-1.5` boxes overflowing (33>24) | fixed — widths trimmed so they sum to 472px without Location and Note, leaving Role ~280px at 1024px; both of those columns now wait for `xl`, being the two widest and the two least needed to recognise a row |
+| 115 | **A hydration error on every page load for anyone who had ever clicked the theme toggle.** The component already guarded its icon and its visible label behind a `useIsHydrated()` flag — but not its `aria-label`, which always interpolated the theme name. The server renders "System", so with any persisted theme that one ATTRIBUTE mismatched | medium (a console error on every load, and a permanent mismatch masks the genuine ones a check would look for) | Noticed as a stray diff in the dev-server log, then reproduced deliberately: `localStorage.setItem("theme", "dark")` before load, in a fresh context | fixed — the `aria-label` is gated on the same flag as the other two. Verified across persisted `dark`, `light` and none: no mismatch in any, and the label resolves correctly after mount |
+
+**What the sweep found clean**, which is worth recording as much as the bugs: no non-200s, no
+console errors or warnings on any route, no invisible text, exactly one `<h1>` per route, no
+page-level horizontal scroll anywhere, dark mode correct on all seven routes at both widths
+(never actually looked at before this pass), and every one of 14 tabbed controls showing a
+visible focus ring with the skip link first. Page padding is identical across all seven routes,
+and the three routes with bespoke headers (`/jobs`, `/method`, `/system`) use classes identical
+to the shared `PageHeader` — `/jobs` differs by 8px of bottom margin, deliberately, for its
+fixed-height flex layout.
+
+**Two things left as observations rather than changed**, because they are judgement calls rather
+than defects: a sort still drifts scroll by ~200px (the virtualiser re-measures rows of differing
+height at the new offset — much milder than the reset #105 fixed, and inherent to
+`measureElement`), and the detail panel's status control scrolls out of view once you read down
+the description, which would argue for hoisting it into the sheet header.
+
 ---
 
 ## Open

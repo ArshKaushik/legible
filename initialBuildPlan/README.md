@@ -62,7 +62,9 @@ Minimum viable: `1a → 1b → 1c → 1d → 1e → 3a → 3b → 3c → 9a → 
 
 - **Done means** is verifiable by a command, never by opinion.
 - **Verify** includes looking at a screenshot where anything visual changed. Structural asserts
-  passed for three rounds in phase 0 while a chart rendered nothing.
+  passed for three rounds in phase 0 while a chart rendered nothing. `pnpm run screenshot`
+  captures; `pnpm run sweep` asserts (console errors, hydration mismatches, overflow, focus
+  rings) across every route at both desktop widths in both colour modes.
 - Run `pnpm exec tsc --noEmit` and `pnpm exec eslint src` before calling a sub-phase done.
 - Run `graphify update .` after, per `CLAUDE.md`.
 - Commit per sub-phase, so any one is revertible on its own.

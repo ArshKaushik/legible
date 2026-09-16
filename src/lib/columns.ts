@@ -85,12 +85,45 @@ function statusAccessor(row: JobWithStatus): number {
  * `comp` override it explicitly below, which is what this file exists to get
  * right exactly once.
  */
+/**
+ * The widths below sum to **1159px**, which is not arbitrary: a 1440px window
+ * leaves 1168px for the table (1440 − 206px rail − 64px page padding − the
+ * container's own border), so all eleven columns fit with no horizontal
+ * scroll at the size this project verifies against.
+ *
+ * Every width also has to fit its own HEADER, not just its cell content:
+ * each header carries a 12px sort chevron plus a 4px gap, which on the
+ * narrowest columns is most of the budget. Two rounds of screenshots were
+ * needed to find that — "Status" truncated to "S…" at 56px, and "P" and
+ * "Live" at 40/56px showed a sort arrow with no readable label at all.
+ *
+ * They summed to 1420 until phase 9's visual sweep measured it: at 1440px
+ * only five columns were reachable, and Fit and Status — the two most
+ * decision-relevant columns, and the whole point of phase 9 — were off
+ * screen behind a scrollbar. Four of the trims are things that had simply
+ * stopped being true:
+ *
+ * - `status` 130 → 76: the table renders status ICON-ONLY (a 20px badge;
+ *   full labels live in the picker and the panel). 130 was sized for a label
+ *   this cell never draws — though 56 proved too far, because the HEADER
+ *   still has to read "Status" next to its sort chevron, which a screenshot
+ *   caught truncated to "S…".
+ * - `live` 90 → 56: renders NOTHING on 825 of 841 rows, and at most the word
+ *   "closed" or a 14px glyph on the rest.
+ * - `fit` 80 → 64: the 3px meter bar it was sized for was removed (#99), so
+ *   it now draws at most three digits.
+ * - `days` 140 → 105: it inherited Deadline's width when the two merged in
+ *   3c, and "62d · stale" never needed it.
+ *
+ * Narrower windows still scroll horizontally, which is the correct escape
+ * hatch — and that scrollbar is now actually visible (#97).
+ */
 export const COLUMNS: ColumnDef<JobWithStatus, unknown>[] = [
   {
     id: "pri",
     header: "P",
     accessorKey: "pri",
-    size: 40,
+    size: 52,
     sortDescFirst: false,
     meta: { numeric: true },
   },
@@ -98,19 +131,19 @@ export const COLUMNS: ColumnDef<JobWithStatus, unknown>[] = [
     id: "co",
     header: "Company",
     accessorKey: "co",
-    size: 150,
+    size: 140,
   },
   {
     id: "t",
     header: "Role",
     accessorKey: "t",
-    size: 280,
+    size: 208,
   },
   {
     id: "sen",
     header: "Seniority",
     accessorKey: "sen",
-    size: 130,
+    size: 110,
     meta: { hideSm: true },
   },
   {
@@ -120,7 +153,7 @@ export const COLUMNS: ColumnDef<JobWithStatus, unknown>[] = [
     // undefined, which is fine for display but not for sorting/filtering
     // predicates that expect a string.
     accessorFn: (row: JobWithStatus) => row.loc ?? "",
-    size: 170,
+    size: 142,
     meta: { hideSm: true },
   },
   {
@@ -137,7 +170,7 @@ export const COLUMNS: ColumnDef<JobWithStatus, unknown>[] = [
     id: "plat",
     header: "Platform",
     accessorKey: "plat",
-    size: 110,
+    size: 108,
   },
   {
     id: "days",
@@ -148,7 +181,7 @@ export const COLUMNS: ColumnDef<JobWithStatus, unknown>[] = [
     // Widened from 80: the merged text ("27d · aging", or "27d · due
     // 2026-10-01" on the rare row with a real dl) needs more room than a
     // bare "Nd" did. Deadline's freed 110px folds in here.
-    size: 140,
+    size: 95,
     sortDescFirst: false,
     meta: { hideSm: true, numeric: true },
   },
@@ -156,7 +189,7 @@ export const COLUMNS: ColumnDef<JobWithStatus, unknown>[] = [
     id: "fit",
     header: "Fit",
     accessorKey: "fit",
-    size: 80,
+    size: 64,
     sortDescFirst: true, // the other of the two that keeps high-first
     meta: { numeric: true },
   },
@@ -164,13 +197,13 @@ export const COLUMNS: ColumnDef<JobWithStatus, unknown>[] = [
     id: "status",
     header: "Status",
     accessorFn: statusAccessor,
-    size: 130,
+    size: 76,
   },
   {
     id: "live",
     header: "Live",
     accessorKey: "live",
-    size: 90,
+    size: 64,
   },
 ];
 
