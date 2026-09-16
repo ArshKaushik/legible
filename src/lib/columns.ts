@@ -33,9 +33,12 @@ export type ColumnId = (typeof COLUMN_ORDER)[number];
 /**
  * `meta.hideSm` marks the three columns the prototype hid below its `sm`
  * breakpoint (`analysis/jobs.html` — `td.hide-sm` on Seniority, Location and
- * Posted; Deadline was the fourth, folded into Posted during 3c). Phase 11b
- * promotes exactly these three into the narrow-screen card's detail list, so
- * this flag is the single source both the table and the card read from.
+ * Posted; Deadline was the fourth, folded into Posted during 3c).
+ *
+ * Phase 11b was going to promote exactly these three into a narrow-screen
+ * card list instead of hiding them — descoped per a 2026-09-16 product
+ * decision that this is a desktop-only tool, so "hidden below `sm`" is now
+ * the permanent behaviour, not a placeholder waiting on a card view.
  */
 declare module "@tanstack/react-table" {
   // Declaration merging requires matching the library's own type parameters

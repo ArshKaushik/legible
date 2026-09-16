@@ -37,15 +37,26 @@ for (const line of readFileSync(join(PLAN, "BUDGET.md"), "utf8").split("\n")) {
     tokens: plain(tokens),
     model: plain(model),
     effort: plain(effort),
-    done: done.includes("✅") ? "done" : done.includes("🔶") ? "partial" : "todo",
+    // "⛔" — descoped, not built and never will be (e.g. 11b, cut when the
+    // project became desktop-only). Distinct from "todo": `next` must skip
+    // past it rather than getting permanently stuck offering to build it.
+    done: done.includes("✅")
+      ? "done"
+      : done.includes("🔶")
+        ? "partial"
+        : done.includes("⛔")
+          ? "skip"
+          : "todo",
   });
 }
 
-const next = rows.find((r) => r.done !== "done");
+const next = rows.find((r) => r.done !== "done" && r.done !== "skip");
 const doneCount = rows.filter((r) => r.done === "done").length;
+const skipCount = rows.filter((r) => r.done === "skip").length;
 
 if (!next) {
-  console.log(`\n  ${bold("Every sub-phase is done.")} ${doneCount}/${rows.length}\n`);
+  const skipNote = skipCount ? ` (${skipCount} descoped)` : "";
+  console.log(`\n  ${bold("Every sub-phase is done.")} ${doneCount}/${rows.length}${skipNote}\n`);
   process.exit(0);
 }
 
@@ -64,8 +75,9 @@ for (const line of openSection.split("\n")) {
 }
 
 const label = next.done === "partial" ? " (partially done)" : "";
+const skipNote = skipCount ? `, ${skipCount} descoped` : "";
 console.log(`
-  ${dim(`${doneCount}/${rows.length} sub-phases done`)}
+  ${dim(`${doneCount}/${rows.length} sub-phases done${skipNote}`)}
 
   ${bold(`Next: ${next.id}`)} — ${next.what}${dim(label)}
   ${dim("estimate")}  ${next.time} · ${next.tokens}

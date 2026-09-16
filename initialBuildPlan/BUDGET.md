@@ -76,16 +76,16 @@ Mark the **Done** column as each sub-phase lands, so this file doubles as the tr
 | 10a | Export snippet + import script | 8–12m | 30–50K | **Opus** | high |  | A console snippet that dumps the old storage, and a dry-run importer mapping seven key families into the new shape. |
 | 10b | `/import` conflict UI | 10–14m | 35–55K | **Opus** | high |  | The screen for the 44 ambiguous legacy keys, showing each old record beside its candidates so you decide rather than a heuristic guessing. |
 | 10c | Apply and verify | 6–10m | 25–45K | Sonnet | medium |  | Run the import for real, then prove nothing was dropped and nothing was invented. |
-| **11** | **Keyboard + responsive** | **16–24m** | **60–110K** |  |  |  | Making it usable without a mouse, and on a phone. |
+| **11** | **Keyboard** (11b descoped — desktop-only) | **8–12m** | **30–55K** |  |  |  | Making it usable without a mouse. |
 | 11a | Row keyboard navigation | 8–12m | 30–55K | Sonnet | high |  | Arrow-key row navigation with roving tabindex — specified in the prototype's comments but never actually built. |
-| 11b | Card list for narrow screens | 8–12m | 30–55K | Sonnet | medium |  | A card layout showing four fields the current table hides entirely below 640px. |
+| 11b | ~~Card list for narrow screens~~ | ~~8–12m~~ | ~~30–55K~~ | — | — | ⛔ | Cut 2026-09-16 — desktop-only tool, mobile out of scope. See phase-11b.md. |
 | **12** | **Fit histogram** | **8–16m** | **30–60K** |  |  |  | The obvious missing chart on a board whose whole premise is a fit score. |
 | 12a | The histogram | 4–8m | 15–30K | Sonnet | medium |  | The distribution of fit across every role, so the score has a context instead of being a bare number per row. |
 | 12b | Brushable filter wiring | 4–8m | 15–30K | Sonnet | medium |  | Make it draggable so it doubles as the fit filter, replacing a slider that shows you nothing about what you are cutting. |
 | **13** | **Design audit** | **8–16m** | **40–80K** |  |  | 🔶 | Catching drift mechanically, before the phase-2 port doubles the surface area. |
 | 13a | Mechanical checks + lint rules | 8m ✱ | 20–40K | **Haiku** | medium | ✅ | The design-system rules as a script that exits non-zero, so drift fails at the command line rather than in review. Now 13 checks. |
-| 13b | A11y, dark mode, screenshot pass | 4–8m | 20–40K | Sonnet | high | 🔶 | Keyboard-only pass, dark mode, and screenshot diffs at 1440px and 390px — the things only looking can catch. |
-|  | **Job board total** | **~4–6h** | **~875–1,500K** |  |  |  | Of which roughly one hour is already done. |
+| 13b | A11y, dark mode, screenshot pass | 4–8m | 20–40K | Sonnet | high | 🔶 | Keyboard-only pass, dark mode, and screenshot diffs at two desktop sizes — the things only looking can catch. |
+|  | **Job board total** | **~4–6h** | **~845–1,445K** |  |  |  | Of which roughly one hour is already done. 30–55K lower than earlier revisions of this table — 11b cut. |
 
 ## Beyond the job board
 
@@ -121,8 +121,8 @@ Chrome, open Safari, and it is still there.
 **The comfortable board.** Add `4, 5, 6, 7, 8` · +370–615K · sorting, filters, search,
 virtualisation, the detail panel.
 
-**Everything.** Add `9c, 10, 11, 12, 13` · +245–495K · migration of your existing progress,
-keyboard nav, mobile, the audit.
+**Everything.** Add `9c, 10, 11, 12, 13` · +215–440K · migration of your existing progress,
+keyboard nav, the audit. (No mobile — desktop-only tool, 11b cut.)
 
 ---
 

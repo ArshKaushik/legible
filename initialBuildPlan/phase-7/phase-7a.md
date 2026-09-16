@@ -19,6 +19,10 @@ const virtualizer = useVirtualizer({
 `getItemKey` returning the stable row id (not the index) is what keeps scroll position when a
 status changes in phase 9.
 
+> The `narrow ? 132 : 34` branch above was never built as written — there was no narrow card
+> layout yet to size for (bug-report #76), and as of the 2026-09-16 desktop-only decision, there
+> never will be (11b is cut). The actual implementation is `estimateSize: () => 34`, unconditionally.
+
 ## Costs to accept, stated
 
 - **`<table>` auto-layout is gone.** Requires `table-layout: fixed` with explicit column sizes —

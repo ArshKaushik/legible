@@ -15,18 +15,26 @@ export default async function JobsPage() {
     // whole window) — "own scroll container rather than window scroll" per
     // the phase-7a spec.
     //
-    // Previously `h-[calc(100dvh-13rem)]` — a guessed constant for how much
-    // space the header/filter-bar/chips/sort-bar take up, which the original
-    // comment here already flagged as fragile ("changes with how many filter
-    // chips happen to be showing"). Whenever the real chrome was shorter
-    // than 13rem, the table got LESS room than the page actually had —
-    // visible as a table that stops a few rows short with dead space below
-    // it. `h-full` instead asks for exactly what's available: `<main>` in
-    // the root layout already has `flex-1` inside a `min-h-dvh` container,
-    // so it resolves to a genuine, definite height (this is the standard
-    // "sidebar + fill-remaining-space" flex pattern, not a percentage guess
-    // stacked on an undefined parent) — no constant to keep recalibrating.
-    <div className="flex h-full min-h-[24rem] flex-col px-5 py-6 md:px-8 md:py-8">
+    // Previously `h-[calc(100dvh-13rem)]` — a guessed constant for the
+    // header/filter-bar/chips/sort-bar height, already flagged fragile in
+    // the original comment here. A first fix tried `h-full`, reasoning that
+    // `<main>`'s `flex-1` inside a `min-h-dvh` container would hand this div
+    // a genuine, definite height. MEASURED, not assumed — it was wrong:
+    // Playwright's own screenshot came back 28,138px tall (`main`'s
+    // `getBoundingClientRect().height` matched exactly), because a `min-`
+    // height on a distant ancestor does not count as "definite" for
+    // percentage resolution through an intermediate flex-grow layer — the
+    // spec's own escape hatch for that ambiguity is `height: auto`, which is
+    // what `<main>` actually fell back to, sized by ITS OWN content instead
+    // of the viewport. The virtualizer then saw a huge "available" height
+    // and rendered ~600 rows to fill it. `h-dvh` fixes this the same way the
+    // ORIGINAL 13rem-calc did — a real viewport unit has no ancestor to
+    // depend on — but sized correctly instead of by a guessed constant.
+    // (Desktop-only per the 2026-09-16 scope decision: on mobile this would
+    // overlap Rail's own natural height above it, which is an acceptable
+    // trade against not needing a runtime measurement for a device size
+    // this project no longer targets.)
+    <div className="flex h-dvh min-h-[24rem] flex-col px-5 py-6 md:px-8 md:py-8">
       <header className="mb-6 max-w-prose shrink-0">
         <h1 className="text-2xl font-semibold">Open roles</h1>
         <p className="text-muted-foreground mt-2 text-base">

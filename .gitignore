@@ -55,3 +55,6 @@ graphify-out/.graphify_python
 graphify-out/.graphify_root
 graphify-out/cache/
 graphify-out/manifest.json
+
+# scripts/screenshot.mjs output — throwaway verification artifacts, not build output
+/.screenshots/

@@ -118,9 +118,9 @@ export function JobsTable({
     // `estimateSize` only needs to be close, not exact.
     //
     // The spec's snippet branches this on a `narrow` flag for a 132px card
-    // row — that card layout does not exist yet (phase 11b builds it), so
-    // there is nothing to branch to. Deferred rather than stubbed out with
-    // an unreachable number.
+    // row. That card layout was phase 11b's job; descoped per a 2026-09-16
+    // product decision (desktop-only, no mobile card view), so this branch
+    // will never be built — always 34, permanently, not a placeholder.
     estimateSize: () => 34,
     overscan: 10,
     // The row's stable id, not its index — an index would remap every row

@@ -8,6 +8,15 @@ phase.
 it names its own inputs, its own done-condition and its own verification, so it can be executed
 cold without re-reading the whole plan.
 
+## Scope
+
+**Desktop-only, as of 2026-09-16.** Decent behaviour across different desktop window sizes is
+worth having; tablet and phone widths are explicitly out of scope — no mobile card layouts, no
+touch-target sizing pass, no narrow-viewport verification. This cut phase 11b entirely (see
+`phase-11/phase-11b.md`) and changed every remaining screenshot-verification step from
+`{1440px, 390px}` to two desktop sizes. If a future spec snippet mentions a phone width or a
+`narrow`/mobile branch, that's leftover from before this decision — flag it rather than build it.
+
 ## Layout
 
 ```
@@ -37,7 +46,7 @@ See **[BUDGET.md](BUDGET.md)** for per-sub-phase time, token, model and effort e
 | 8 | Detail panel | 8a–8c | 90–150K | not started |
 | 9 | Status, server-side | 9a–9c | 80–140K | not started |
 | 10 | Migration | 10a–10c | 90–150K | not started |
-| 11 | Keyboard + responsive | 11a–11b | 60–110K | not started |
+| 11 | Keyboard (11b descoped — desktop-only, see phase-11/phase-11b.md) | 11a | 30–55K | not started |
 | 12 | Fit histogram | 12a–12b | 30–60K | not started |
 | 13 | Design audit | 13a–13b | 40–80K | not started (dark mode already done) |
 

@@ -48,5 +48,5 @@ URL and the row count; the search input keeps focus and caret through five keyst
 
 ```bash
 pnpm exec vitest run src/components/jobs/filter-bar.test.tsx
-# and look at it: screenshot at 1440px and 390px
+# and look at it: screenshot at 1440px and 1024px (desktop-only scope, see initialBuildPlan/README.md)
 ```

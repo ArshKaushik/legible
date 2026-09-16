@@ -18,7 +18,8 @@
     "replay": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/ts-resolve.mjs scripts/replay.ts",
     "refresh": "pnpm run harvest && pnpm run build:data && pnpm run import:db",
     "audit": "node scripts/audit.mjs",
-    "next": "node scripts/next-phase.mjs"
+    "next": "node scripts/next-phase.mjs",
+    "screenshot": "node scripts/screenshot.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
@@ -54,6 +55,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.3.5",
     "jsdom": "^30.0.1",
+    "playwright": "^1.63.0",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^5.0.0"

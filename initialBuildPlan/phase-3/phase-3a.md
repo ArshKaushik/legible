@@ -31,8 +31,9 @@ Three custom accessors carried from `sortKey()`: `comp → lo ?? 0`, `days → d
 `dl → dl ?? "9999-99-99"`. And `status → statusRank(...)` — pipeline order with untouched last,
 which is the fix for the column that has always been a silent no-op.
 
-`meta.hideSm` marks the four columns that hide on desktop-narrow and get **promoted** into the
-card detail list in phase 11.
+`meta.hideSm` marks the four columns that hide on desktop-narrow. (The original plan promoted
+these into a card detail list in phase 11b — descoped 2026-09-16, desktop-only tool, so hiding
+below `sm` is now the permanent behaviour rather than a stopgap. See `initialBuildPlan/README.md`.)
 
 ## The trap
 

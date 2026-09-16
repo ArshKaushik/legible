@@ -42,12 +42,16 @@ already has the side-by-side panel — check it again with real table rows behin
 
 ## Done means
 
-Screenshots of all seven routes at 1440px and 390px, **in both modes**, looked at — not just
-asserted.
+Screenshots of all seven routes at two desktop sizes (1440px and 1024px), **in both modes**,
+looked at — not just asserted.
+
+> Originally `1440px and 390px` (a phone width). Changed per the 2026-09-16 desktop-only
+> decision — this tool doesn't need a phone-width verification pass, but it does need more than
+> one desktop size checked, which the original pairing never actually covered.
 
 ## Verify
 
 ```bash
 pnpm run audit
-# then the screenshot sweep, and actually open them
+# then the screenshot sweep (Playwright, 1440px and 1024px), and actually open them
 ```

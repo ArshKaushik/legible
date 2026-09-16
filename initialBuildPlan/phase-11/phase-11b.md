@@ -1,8 +1,22 @@
-# Phase 11b — Responsive cards
+# Phase 11b — Responsive cards (DESCOPED, not building this)
 
 **Depends on:** 11a · **Unlocks:** —
-**Estimate:** 30–55K tokens · 20–30 min
-**Run with:** `/model sonnet` · `/effort medium`
+**Estimate:** ~~30–55K tokens · 20–30 min~~
+
+> **Cut on 2026-09-16, by direct product decision.** Legible is a desktop tool; "decent
+> responsiveness on different desktop sizes is okay, but we don't need to go below tablet or
+> mobile." This entire sub-phase existed only to replace the table's below-`sm` column-hiding
+> (`meta.hideSm`, phase 3a) with a promoted-fields card view for phone widths — a real narrow-
+> viewport UI, not a desktop one. With mobile out of scope, there is nothing left for it to do.
+>
+> **Nothing downstream breaks.** The existing `hidden sm:table-cell` treatment on Seniority,
+> Location and Posted (3a/3c) already degrades acceptably on a narrow desktop window — it just
+> hides three columns rather than promoting them, which is now the intended permanent behaviour,
+> not a stopgap. `jobs-table.tsx`'s own `estimateSize` comment and `columns.ts`'s `hideSm` doc
+> comment were both updated to stop pointing at this file as pending work.
+>
+> Kept below, unedited, as a record of what was scoped and why it looked worth doing at the time —
+> not because any of it should still be built.
 
 ## Build
 
