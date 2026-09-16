@@ -17,6 +17,23 @@ step 1 of 6, not the whole job.
 
 See `initialBuildPlan/initial-build-plan-bug-report.md` for the record.
 
+## 0. Before you build — claim the bugs this phase owns
+
+Open `initialBuildPlan/initial-build-plan-bug-report.md` and read the **Open** table. Any row
+whose `Owner` is this phase (or a phase already passed) is **part of this phase's definition of
+done**, alongside the spec. Fixing them is not optional and not a bonus.
+
+A deferred bug is scheduled, not forgiven. Parking one is only honest if something drags you
+back — so this is that something, and **audit check 30 is the backstop**: it fails the build if
+an item is still open while its owning phase is marked done in `BUDGET.md`.
+
+Because the final phase cannot be marked done with anything left in that table, *"the plan is
+finished"* and *"there are no known bugs"* are the same event. That is the contract.
+
+If a bug genuinely cannot be fixed in its owning phase, **re-assign it forward explicitly** —
+change the `Owner` token and write why in the `Why it waits` column. Silently leaving it is the
+one thing check 30 exists to prevent.
+
 ## 1. Gates — report exit codes, never `&& echo ok`
 
 ```bash
@@ -79,6 +96,10 @@ or `open` with the phase that owns it.
 
 ## 6. Close the phase
 
+- **Sweep the Open table again.** Did this phase close any deferred item, including one you did
+  not set out to fix? Move it out of Open, into its original phase's table, status `fixed`.
+  Never mark a sub-phase `✅` while an item it owns is still open — check 30 will catch it, but
+  finding out from the audit means the commit was already wrong.
 - Mark the sub-phase `✅` in `initialBuildPlan/BUDGET.md`
 - Update `README.md` if routes, commands, layout or any quoted figure changed — audit check 28
   enforces the figures, nothing enforces the prose
@@ -90,8 +111,9 @@ or `open` with the phase that owns it.
 State plainly what is green, what was found, and what is deferred. If nothing was found, say
 what you probed for — an unqualified "all good" is not a result.
 
-> Gates: typecheck 0 · lint 0 · 76/76 · audit 12/12 · build ok
+> Gates: typecheck 0 · lint 0 · 76/76 · audit 13/13 · build ok
 > Found: 2 medium (both fixed, logged as #24, #25), 1 minor
 > Probed and clean: freeze depth, JSON round-trip, ENOENT vs corrupt
-> Deferred: #29 static prerender → phase 9
+> Closed from Open: #29, which this phase owned
+> Still deferred: none
 > Ready for 1c.

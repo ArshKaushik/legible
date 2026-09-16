@@ -86,7 +86,7 @@ harvested and are named with the reason on `/method`: **IBM** and **Tractian**.
 ## Checks
 
 ```bash
-pnpm run audit     # 12 mechanical checks, exits non-zero on any failure
+pnpm run audit     # 13 mechanical checks, exits non-zero on any failure
 pnpm test          # vitest — 76 tests across the schema and the reducer
 pnpm typecheck     # tsc --noEmit; vitest strips types, so it cannot catch these
 pnpm lint          # clean: 0 errors, 0 warnings
@@ -126,6 +126,11 @@ That second file exists because of what it measures: of 28 defects so far, **onl
 caught by an automated gate**. Five passed `tsc`, `lint`, the full test suite and the audit, and
 were found only by deliberately probing. So closing a phase runs a protocol, not just the
 tests — it is written down as the `phase-check` skill.
+
+A bug deferred to a later phase names that phase as its owner, and **audit check 30 fails the
+build if the owning phase is marked done while the bug is still open**. The last phase therefore
+cannot be marked done with anything left outstanding, which makes *"the plan is finished"* and
+*"there are no known bugs"* the same event.
 
 The spine is **phase 1** (the file-backed state layer) and **phase 9** (server-side status).
 Together they are the point where you mark a role applied in Chrome, open Safari, and it is still

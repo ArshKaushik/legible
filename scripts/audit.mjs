@@ -278,6 +278,55 @@ console.log("\n  Legible — design-system audit\n");
   else pass(29, t);
 }
 
+// 30 ─ a deferred bug must not outlive the phase that owns it.
+//
+//      Parking a defect is only honest if something drags you back to it. The
+//      bug report's Open table names an owning phase as a `phase-N` token;
+//      BUDGET.md marks sub-phases done. If every sub-phase of the owner is
+//      done and the item is still open, it was not deferred -- it was dropped.
+//
+//      Because the last phase cannot be marked done while anything is open,
+//      "the plan is finished" and "there are no known bugs" become the same
+//      event, which is the reason this check exists rather than a promise to
+//      remember.
+{
+  const t = "no open bug outlives the phase that owns it";
+  const PLAN = join(ROOT, "initialBuildPlan");
+  const report = readFileSync(join(PLAN, "initial-build-plan-bug-report.md"), "utf8");
+  const budget = readFileSync(join(PLAN, "BUDGET.md"), "utf8");
+
+  // BUDGET rows look like: | 1a | ... | ✅ |   (only ✅ counts as done)
+  const subphases = new Map();
+  for (const line of budget.split("\n")) {
+    const m = line.match(/^\|\s*([0-9]+[a-z])\s*\|(.*)\|\s*$/);
+    if (m) subphases.set(m[1], m[2].trimEnd().endsWith("✅"));
+  }
+
+  // Everything under the final "## Open" heading.
+  const open = report.slice(report.lastIndexOf("\n## Open"));
+  const bad = [];
+  for (const line of open.split("\n")) {
+    const row = line.match(/^\|\s*(\d+)\s*\|.*?\|\s*`phase-([0-9]+[a-z]?)`\s*\|/);
+    if (!row) continue;
+    const [, id, owner] = row;
+
+    const owned = [...subphases.keys()].filter((k) =>
+      /[a-z]$/.test(owner) ? k === owner : k.replace(/[a-z]$/, "") === owner
+    );
+    if (owned.length === 0) {
+      bad.push(`bug #${id} names phase-${owner}, which is not in BUDGET.md`);
+    } else if (owned.every((k) => subphases.get(k))) {
+      bad.push(
+        `bug #${id} is still open, but phase-${owner} (${owned.join(", ")}) is marked done ` +
+          `— fix it now, or move it to a later phase and say why`
+      );
+    }
+  }
+
+  if (bad.length) fail(30, t, bad);
+  else pass(30, t);
+}
+
 // 26 ─ live. Every nav link must resolve; five of them 404'd before 0d.
 const ROUTES = ["/jobs", "/pipeline", "/newgrad", "/funded", "/companies", "/method", "/system"];
 const t26 = "every nav route returns 200";

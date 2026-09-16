@@ -81,9 +81,15 @@ passed every automated gate** and were found only by deliberately probing for th
 
 ## Open
 
-| # | Item | Severity | Owner |
-|---|---|---|---|
-| 29 | All ten routes prerender as **static**, reading harvest data at build time. Fine under `pnpm dev`; under `pnpm build && pnpm start` a later `pnpm refresh` would not appear | medium | **Phase 9** — status mutations need these routes dynamic anyway |
+**A bug parked here is not forgiven, it is scheduled.** The `Owner` cell names the phase that
+must close it, as a literal `` `phase-N` `` token. **Audit check 30 fails the build if an item is
+still open while its owning phase is marked done in `BUDGET.md`** — so the plan cannot reach its
+final phase with anything left in this table. That is the whole point: finishing the plan and
+being free of known bugs are the same event, enforced rather than promised.
+
+| # | Item | Severity | Owner | Why it waits |
+|---|---|---|---|---|
+| 29 | All ten routes prerender as **static**, reading harvest data at build time. Fine under `pnpm dev`; under `pnpm build && pnpm start` a later `pnpm refresh` would not appear | medium | `phase-9` | Status mutations make these routes dynamic anyway, so fixing it earlier would be work done twice |
 
 ---
 

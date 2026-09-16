@@ -27,6 +27,10 @@ and estimate.
   user should never have to ask "is everything working?"
 - Every defect found goes in `initialBuildPlan/initial-build-plan-bug-report.md`, including your
   own mistakes and ones fixed within the same phase.
+- **A bug deferred to a later phase is that phase's work.** Before building, read the bug
+  report's Open table and fix anything this phase owns; after building, sweep it again. Audit
+  check 30 fails the build if an item is still open while its owning phase is `✅` in
+  `BUDGET.md`, so the plan cannot finish with known bugs outstanding.
 - **The phase specs are drafts, not ground truth.** They have been wrong four times about data
   sitting on disk. Verify shapes against `database/harvest/`, the `analysis/*.html` prototypes,
   or the Python pipeline before implementing them, and cite the line number.
