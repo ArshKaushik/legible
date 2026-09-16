@@ -10,6 +10,8 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useJobDetail } from "@/lib/use-job-detail";
 import type { JobWithStatus } from "@/lib/columns";
+import type { Company } from "@/lib/job";
+import { CompanyTab } from "./company-tab";
 import { RoleTab } from "./role-tab";
 
 /**
@@ -27,10 +29,12 @@ import { RoleTab } from "./role-tab";
  * is Tailwind's own scale, eight pixels off the original figure.
  *
  * The shell lives here; the Role tab's 19-row audit view is `role-tab.tsx`,
- * the Company tab (8c) is still a stub.
+ * the Company tab's is `company-tab.tsx`.
  */
 export function RoleSheet({
   job,
+  jobs,
+  companies,
   onOpenChange,
 }: {
   /** `null` closes the sheet. The row's ALREADY-LOADED fields (co, t, loc,
@@ -39,6 +43,10 @@ export function RoleSheet({
    *  file) is genuinely lazy. `role-tab.tsx` reads everything except `desc`
    *  straight off this prop, not off the async fetch. */
   job: JobWithStatus | null;
+  /** The full board — `company-tab.tsx` filters this by company name to
+   *  list live roles there, since `Company.n_roles` counts closed ones too. */
+  jobs: JobWithStatus[];
+  companies: Company[];
   onOpenChange: (open: boolean) => void;
 }) {
   const detail = useJobDetail(job?.id ?? null);
@@ -60,8 +68,8 @@ export function RoleSheet({
               <TabsContent value="role" className="min-h-0 flex-1 overflow-y-auto">
                 <RoleTab job={job} detail={detail} />
               </TabsContent>
-              <TabsContent value="company" className="min-h-0 flex-1 overflow-y-auto pt-3">
-                <p className="text-muted-foreground text-sm">{job.co}</p>
+              <TabsContent value="company" className="min-h-0 flex-1 overflow-y-auto">
+                <CompanyTab job={job} companies={companies} jobs={jobs} />
               </TabsContent>
             </Tabs>
           </>

@@ -67,7 +67,7 @@ Mark the **Done** column as each sub-phase lands, so this file doubles as the tr
 | **8** | **Detail panel** | **24–36m** | **90–150K** |  |  |  | The side panel, where the 5.5KB description is fetched only when you open it. |
 | 8a | Route + Sheet shell | 8–12m | 30–50K | Sonnet | medium | ✅ | The panel shell and its route, with the description fetched lazily instead of shipped with every row. |
 | 8b | Role tab | 8–12m | 30–50K | Sonnet | medium | ✅ | The full description, the fit breakdown, and the start-date signals for that one requisition. |
-| 8c | Company tab | 8–12m | 30–50K | Sonnet | medium |  | Funding, team size and the company's other open roles, from the sparse company records. |
+| 8c | Company tab | 8–12m | 30–50K | Sonnet | medium | ✅ | Funding, team size and the company's other open roles, from the sparse company records. |
 | **9** | **Status, server-side — the payoff** | **22–34m** | **85–145K** |  |  |  | The moment the whole rebuild exists for: mark a role applied in Chrome, open Safari, it is still there. |
 | 9a | Action + provider + optimistic | 8–12m | 30–50K | **Opus** | high |  | Wires the server action to a client provider with optimistic updates, running the same pure reducer on both sides. |
 | 9b | `StatusSelect`, column, hide actioned | 8–12m | 30–50K | Sonnet | high |  | The status picker, the status column and `hide actioned` — all driven from `statuses.ts`, so adding a status is one edit. |

@@ -11,6 +11,16 @@ Looks up `companies.json` by name, falling back to `{name, tier:"light"}`.
 `<dl>`: Company, What they build, HQ, Founded, Batch/stage, Industry, Team size, Backed by, then
 when `funding` exists: Latest round, Raised, Lead investor, Total raised. Then open design roles.
 
+> **Not `company.n_roles`.** `gendata.py:59` sums every row ever harvested for that company —
+> live or closed — with no `live` filter, so it is an all-time count, not an open one. Built
+> instead by filtering the full job board (a new `jobs` prop, threaded `JobsPage` → `JobsView` →
+> `RoleSheet` → `CompanyTab`) to `co === job.co && live === "live"`, and listing the real titles.
+> Logged as bug-report #93.
+>
+> **`companies.json` is eagerly loaded, not lazy.** 75KB raw for all 304 companies — nothing like
+> `desc`'s 4.8MB problem in 8a — so it is fetched once in `JobsPage` alongside `getJobs()`/
+> `getFacets()` and passed down as a plain prop, no new route, no skeleton. Logged as #94.
+
 **Contact box** (only when `contact.email || contact.careers`) with the email and — critically —
 a badge reading **"inferred pattern, not verified"** when `email_inferred`. Sending to a guessed
 address and being wrong is worse than knowing it was a guess.

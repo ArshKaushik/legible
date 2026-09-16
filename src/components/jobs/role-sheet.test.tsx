@@ -36,7 +36,7 @@ const JOB: JobRow = {
 
 describe("RoleSheet", () => {
   it("renders nothing to the DOM when job is null", () => {
-    render(<RoleSheet job={null} onOpenChange={() => {}} />);
+    render(<RoleSheet job={null} jobs={[JOB]} companies={[]} onOpenChange={() => {}} />);
     expect(screen.queryByText("Senior Product Designer")).not.toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
   });
@@ -49,15 +49,15 @@ describe("RoleSheet", () => {
     // test. Base UI fully UNMOUNTS `[data-slot="sheet-content"]` when `open`
     // is false (confirmed by probing) rather than merely hiding it, so
     // checking for the ELEMENT is what actually exercises the `open` prop.
-    const { rerender } = render(<RoleSheet job={JOB} onOpenChange={() => {}} />);
+    const { rerender } = render(<RoleSheet job={JOB} jobs={[JOB]} companies={[]} onOpenChange={() => {}} />);
     expect(document.querySelector('[data-slot="sheet-content"]')).toBeInTheDocument();
 
-    rerender(<RoleSheet job={null} onOpenChange={() => {}} />);
+    rerender(<RoleSheet job={null} jobs={[JOB]} companies={[]} onOpenChange={() => {}} />);
     expect(document.querySelector('[data-slot="sheet-content"]')).not.toBeInTheDocument();
   });
 
   it("shows the right title and company immediately, before the fetch resolves", () => {
-    render(<RoleSheet job={JOB} onOpenChange={() => {}} />);
+    render(<RoleSheet job={JOB} jobs={[JOB]} companies={[]} onOpenChange={() => {}} />);
     expect(screen.getByText("Senior Product Designer")).toBeInTheDocument();
     expect(screen.getByText("Acme")).toBeInTheDocument();
   });
@@ -68,33 +68,33 @@ describe("RoleSheet", () => {
     // the container `render()` creates — the first version of this
     // assertion searched the wrong root and found nothing at all.
     fetchMock.mockImplementation(() => new Promise(() => {})); // never resolves
-    render(<RoleSheet job={JOB} onOpenChange={() => {}} />);
+    render(<RoleSheet job={JOB} jobs={[JOB]} companies={[]} onOpenChange={() => {}} />);
     expect(document.querySelector('[data-slot="skeleton"]')).toBeInTheDocument();
   });
 
   it("renders the description once the fetch resolves", async () => {
-    render(<RoleSheet job={JOB} onOpenChange={() => {}} />);
+    render(<RoleSheet job={JOB} jobs={[JOB]} companies={[]} onOpenChange={() => {}} />);
     await waitFor(() => {
       expect(screen.getByText("The full job description.")).toBeInTheDocument();
     });
   });
 
   it("both Role and Company tabs are present", () => {
-    render(<RoleSheet job={JOB} onOpenChange={() => {}} />);
+    render(<RoleSheet job={JOB} jobs={[JOB]} companies={[]} onOpenChange={() => {}} />);
     expect(screen.getByRole("tab", { name: "Role" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Company" })).toBeInTheDocument();
   });
 
   it("fetches the description for the right id, and caches across a rerender", async () => {
-    const { rerender } = render(<RoleSheet job={JOB} onOpenChange={() => {}} />);
+    const { rerender } = render(<RoleSheet job={JOB} jobs={[JOB]} companies={[]} onOpenChange={() => {}} />);
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
     expect(fetchMock).toHaveBeenCalledWith(
       "/api/jobs/greenhouse_1",
       expect.anything()
     );
 
-    act(() => rerender(<RoleSheet job={null} onOpenChange={() => {}} />)); // close
-    act(() => rerender(<RoleSheet job={JOB} onOpenChange={() => {}} />)); // reopen
+    act(() => rerender(<RoleSheet job={null} jobs={[JOB]} companies={[]} onOpenChange={() => {}} />)); // close
+    act(() => rerender(<RoleSheet job={JOB} jobs={[JOB]} companies={[]} onOpenChange={() => {}} />)); // reopen
     await new Promise((r) => setTimeout(r, 0));
     expect(fetchMock).toHaveBeenCalledTimes(1); // still one — cached
   });

@@ -9,7 +9,7 @@ import {
   type OnChangeFn,
   type SortingState,
 } from "@tanstack/react-table";
-import type { Facets, JobRow } from "@/lib/job";
+import type { Company, Facets, JobRow } from "@/lib/job";
 import { defaultFilters, buildFilterParsers, rowPasses } from "@/lib/filters";
 import { useSearchBits } from "@/lib/use-search-bits";
 import {
@@ -35,7 +35,15 @@ import { useJobFilters } from "./use-job-filters";
  * information, and paging at 50 breaks scanning down until the rows stop
  * being worth your time.
  */
-export function JobsView({ jobs, facets }: { jobs: JobRow[]; facets: Facets }) {
+export function JobsView({
+  jobs,
+  facets,
+  companies,
+}: {
+  jobs: JobRow[];
+  facets: Facets;
+  companies: Company[];
+}) {
   // This is its own subscriber to the same nuqs keys `FilterBar` reads — see
   // `use-job-filters.ts`'s doc comment for why that is two calls, not one
   // piece of state passed down as a prop.
@@ -149,7 +157,12 @@ export function JobsView({ jobs, facets }: { jobs: JobRow[]; facets: Facets }) {
       ) : (
         <JobsTable table={table} data={data} onRowClick={setOpenId} />
       )}
-      <RoleSheet job={openJob} onOpenChange={(open) => !open && setOpenId(null)} />
+      <RoleSheet
+        job={openJob}
+        jobs={jobs}
+        companies={companies}
+        onOpenChange={(open) => !open && setOpenId(null)}
+      />
     </div>
   );
 }

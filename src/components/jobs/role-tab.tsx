@@ -9,6 +9,7 @@ import type { Fit } from "@/lib/job";
 import { compRange } from "@/lib/normalize";
 import { statusLabel } from "@/lib/statuses";
 import type { JobDetailState } from "@/lib/use-job-detail";
+import { Row } from "./dl-row";
 
 /**
  * The 19-row audit view: everything the scoring pipeline knows about one
@@ -102,20 +103,6 @@ function postedRowValue(job: JobWithStatus): string | null {
 function deadlineRowValue(job: JobWithStatus): string | null {
   if (!job.dl) return null;
   return job.dlk ? `${job.dl} (${job.dlk})` : job.dl;
-}
-
-/** Skips the row entirely when `value` is null, undefined, or `""` — a
- *  dense 19-row list is worse off restating "unstated" 19 times a row than
- *  it is just not showing the row, unlike the table's cells, which show an
- *  explicit "unstated" because a whole column disappearing reads as broken. */
-function Row({ label, value }: { label: string; value: React.ReactNode }) {
-  if (value === null || value === undefined || value === "") return null;
-  return (
-    <>
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className="text-foreground">{value}</dd>
-    </>
-  );
 }
 
 function FitBreakdown({ job }: { job: JobWithStatus }) {

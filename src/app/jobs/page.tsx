@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { getFacets, getJobs } from "@/server/harvest";
+import { getCompanies, getFacets, getJobs } from "@/server/harvest";
 import { JobsView } from "@/components/jobs/jobs-view";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = { title: "Open roles" };
 
 export default async function JobsPage() {
-  const [jobs, facets] = await Promise.all([getJobs(), getFacets()]);
+  const [jobs, facets, companies] = await Promise.all([getJobs(), getFacets(), getCompanies()]);
 
   return (
     // The virtualiser needs a bounded, independently-scrolling region for the
@@ -37,7 +37,7 @@ export default async function JobsPage() {
           is already available synchronously on first paint in the browser;
           it exists for the static-export code path, not for a real wait. */}
       <Suspense fallback={<Skeleton className="h-96 w-full" />}>
-        <JobsView jobs={jobs} facets={facets} />
+        <JobsView jobs={jobs} facets={facets} companies={companies} />
       </Suspense>
     </div>
   );
