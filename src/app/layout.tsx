@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Agentation } from "agentation";
 import { Geist, Geist_Mono } from "next/font/google";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Rail } from "@/components/rail/rail";
@@ -86,6 +87,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             </StatusProvider>
           </ThemeProvider>
         </NuqsAdapter>
+        {process.env.NODE_ENV === "development" && <Agentation />}
       </body>
     </html>
   );
