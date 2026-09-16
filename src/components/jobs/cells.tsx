@@ -5,6 +5,7 @@ import { PriorityCell } from "@/components/priority";
 import { StatusBadge } from "@/components/status-badge";
 import { compRange, postedLabel } from "@/lib/normalize";
 import { statusLabel } from "@/lib/statuses";
+import { cn } from "@/lib/utils";
 import type { JobWithStatus } from "@/lib/columns";
 
 /**
@@ -86,26 +87,26 @@ export function RoleValue({ job }: { job: JobWithStatus }) {
 
 /**
  * `sen` is the DERIVED seniority (from the JD's actual asks); `tsen` is what
- * the TITLE claims. They disagree on 419 of 841 rows, but most of that is
- * `tsen: "unspecified"` — the title simply says nothing, which is not a
- * mismatch worth a callout. Restricting to `tsen !== "unspecified"` narrows
- * it to 197 rows where the title makes a claim and the JD contradicts it —
- * 91 of those are exactly the assessment's finding: titled senior, asks for
- * a mid-level 3-5 years. That one muted line is what makes that finding
- * visible on the board itself rather than staying a fact in a markdown file.
+ * the TITLE claims — they disagreed on 197 of 841 rows once "unspecified"
+ * titles are excluded, and this cell used to add a muted "titled {tsen}"
+ * second line whenever they did. Removed: the Role column already shows the
+ * literal job title a few cells over, so a claim like "titled senior"
+ * restated the same word already visible in the row — redundant, not new
+ * information, once you're looking at the actual rendered board rather than
+ * the two fields in isolation. (The underlying mismatch is still real and
+ * still the assessment's own finding; it's just not a second line here.)
+ *
+ * Years now always renders on its own second line rather than inline next
+ * to `sen` — matching the Location cell's own convention (`loc` then a
+ * muted `workplace` line below it) instead of being the one two-line cell
+ * that put its second fact beside the first instead of under it.
  */
 export function SeniorityValue({ job }: { job: JobWithStatus }) {
-  const mismatch = job.tsen !== "unspecified" && job.tsen !== job.sen;
   return (
     <span className="flex min-w-0 flex-col leading-tight">
-      <span className="flex items-center gap-1.5">
-        <span>{job.sen || "—"}</span>
-        {job.yoe != null ? (
-          <span className="text-muted-foreground text-xs tabular-nums">{job.yoe}y+</span>
-        ) : null}
-      </span>
-      {mismatch ? (
-        <span className="text-muted-foreground truncate text-xs">titled {job.tsen}</span>
+      <span>{job.sen || "—"}</span>
+      {job.yoe != null ? (
+        <span className="text-muted-foreground text-xs tabular-nums">{job.yoe}y+</span>
       ) : null}
     </span>
   );
@@ -170,25 +171,34 @@ export function PostedValue({ job }: { job: JobWithStatus }) {
 /* ─ Fit ─────────────────────────────────────────────────────────────────── */
 
 /**
- * Number plus a 3px meter, both driven by the same `fit` percentage — never
- * re-derived, since Fit is exactly the kind of figure a display-only re-round
- * could quietly contradict.
- *
- * `bg-primary` on a `bg-muted` track, not a `--chart-*` token: chart tokens
- * are reserved for actual charts (`chartColor` is a separate knob from the
- * theme, and repainting one must never repaint the other), and this is a
- * per-row magnitude bar embedded in a UI control, not a chart.
+ * Presence, not hue — the same move `FRICTION_CLASS` above already makes,
+ * and the one `priority.tsx`'s own doc comment argues for at length: a
+ * green-to-red gradient was considered and rejected, because red and green
+ * are each already reserved for exactly one meaning elsewhere in this
+ * system (`--destructive` for `rejected`, `--success` for `offer`), and a
+ * multi-hue ramp on a SEQUENTIAL, ordered value (0-100, not a polarity) is
+ * the specific anti-pattern this project's own colour methodology warns
+ * against — on top of being one of the worse patterns for colourblind
+ * readers. `60` is not an arbitrary cut — it's the app's own default
+ * `fit>=60` filter threshold, so "solid" here means "would clear the
+ * default filter," not a made-up boundary.
+ */
+export function fitClass(fit: number): string {
+  if (fit >= 80) return "text-foreground font-semibold";
+  if (fit >= 60) return "text-foreground";
+  if (fit >= 40) return "text-muted-foreground";
+  return "text-muted-foreground/70";
+}
+
+/**
+ * A 3px meter under the number was measured and found to add little at this
+ * size (per direct product feedback, looking at the rendered table) — the
+ * number is the value; `fitClass` now carries the "how good" signal via
+ * weight/opacity on the number itself instead of a second, tiny bar.
  */
 export function FitValue({ job }: { job: JobWithStatus }) {
   const pct = Math.max(0, Math.min(100, Math.round(job.fit)));
-  return (
-    <span className="flex min-w-0 flex-col gap-1">
-      <span className="tabular-nums">{pct}</span>
-      <span className="bg-muted h-[3px] w-full overflow-hidden rounded-full" aria-hidden>
-        <span className="bg-primary block h-full rounded-full" style={{ width: `${pct}%` }} />
-      </span>
-    </span>
-  );
+  return <span className={cn("tabular-nums", fitClass(pct))}>{pct}</span>;
 }
 
 /* ─ Live ────────────────────────────────────────────────────────────────── */

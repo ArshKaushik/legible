@@ -13,14 +13,20 @@ export default async function JobsPage() {
     // The virtualiser needs a bounded, independently-scrolling region for the
     // table (`getScrollElement` measures a real overflow container, not the
     // whole window) — "own scroll container rather than window scroll" per
-    // the phase-7a spec. `h-[calc(100dvh-13rem)]` is a deliberate estimate,
-    // not a pixel-exact fit: 13rem approximates the header, filter bar,
-    // active-filter chips and sort bar above it, with slack rather than a
-    // precise measurement, since that combined height changes with how many
-    // filter chips happen to be showing. Flagged for a visual check — this
-    // is exactly the class of thing a structural check cannot catch, and the
-    // browser tool could not connect this session to verify it directly.
-    <div className="flex h-[calc(100dvh-13rem)] min-h-[24rem] flex-col px-5 py-6 md:px-8 md:py-8">
+    // the phase-7a spec.
+    //
+    // Previously `h-[calc(100dvh-13rem)]` — a guessed constant for how much
+    // space the header/filter-bar/chips/sort-bar take up, which the original
+    // comment here already flagged as fragile ("changes with how many filter
+    // chips happen to be showing"). Whenever the real chrome was shorter
+    // than 13rem, the table got LESS room than the page actually had —
+    // visible as a table that stops a few rows short with dead space below
+    // it. `h-full` instead asks for exactly what's available: `<main>` in
+    // the root layout already has `flex-1` inside a `min-h-dvh` container,
+    // so it resolves to a genuine, definite height (this is the standard
+    // "sidebar + fill-remaining-space" flex pattern, not a percentage guess
+    // stacked on an undefined parent) — no constant to keep recalibrating.
+    <div className="flex h-full min-h-[24rem] flex-col px-5 py-6 md:px-8 md:py-8">
       <header className="mb-6 max-w-prose shrink-0">
         <h1 className="text-2xl font-semibold">Open roles</h1>
         <p className="text-muted-foreground mt-2 text-base">

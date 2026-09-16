@@ -177,7 +177,7 @@ export function FilterBar({ facets }: { facets: Facets }) {
           min={0}
           max={95}
           step={5}
-          className="w-32"
+          className="w-48"
           // The stock wrapper's `onValueChange` type is the union
           // `number | readonly number[]` regardless of what shape `value`
           // was given, since the component isn't declared generic over the

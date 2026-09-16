@@ -13,6 +13,7 @@ import {
   RoleValue,
   SeniorityValue,
   StatusValue,
+  fitClass,
 } from "./cells";
 
 /**
@@ -99,27 +100,19 @@ describe("Role", () => {
 });
 
 describe("Seniority", () => {
-  it("shows the mismatch line only when the title makes a claim that disagrees", () => {
-    // 91 of 841 rows are exactly this: titled senior, derived mid.
-    const titledSenior = html(
-      <SeniorityValue job={{ ...NULL_ROW, sen: "mid", tsen: "senior" }} />
-    );
-    expect(titledSenior).toContain("titled senior");
-  });
-
-  it("does not show a mismatch line when the title says nothing", () => {
-    // tsen: "unspecified" disagreeing with sen is not a real claim to flag —
-    // 222 of the 419 raw mismatches are exactly this non-case.
-    const noClaim = html(<SeniorityValue job={{ ...NULL_ROW, sen: "mid", tsen: "unspecified" }} />);
-    expect(noClaim).not.toContain("titled");
-  });
-
-  it("does not show a mismatch line when the title agrees", () => {
+  // The "titled X" mismatch line (sen vs tsen) was removed after looking at
+  // the rendered board: the Role column a few cells over already shows the
+  // literal title, so restating "titled senior" there is the same word
+  // twice, not new information. The underlying `sen`/`tsen` disagreement is
+  // still real data — it's just not a second line on this cell any more.
+  it("never shows a 'titled X' line, even when sen and tsen disagree", () => {
+    const mismatch = html(<SeniorityValue job={{ ...NULL_ROW, sen: "mid", tsen: "senior" }} />);
+    expect(mismatch).not.toContain("titled");
     const agrees = html(<SeniorityValue job={{ ...NULL_ROW, sen: "senior", tsen: "senior" }} />);
     expect(agrees).not.toContain("titled");
   });
 
-  it("shows a years chip only when yoe is known", () => {
+  it("shows years on their own line only when yoe is known — matching Location's convention", () => {
     expect(html(<SeniorityValue job={{ ...NULL_ROW, yoe: 5 }} />)).toContain("5y+");
     expect(html(<SeniorityValue job={{ ...NULL_ROW, yoe: null }} />)).not.toContain("y+");
   });
@@ -191,15 +184,30 @@ describe("Posted", () => {
 });
 
 describe("Fit", () => {
-  it("renders the number and a meter matching it exactly", () => {
-    const out = html(<FitValue job={{ ...NULL_ROW, fit: 73 }} />);
-    expect(out).toContain(">73<");
-    expect(out).toContain("width:73%");
+  it("renders the number, clamped to [0, 100] rather than trusting the input blindly", () => {
+    expect(html(<FitValue job={{ ...NULL_ROW, fit: 73 }} />)).toContain(">73<");
+    expect(html(<FitValue job={{ ...NULL_ROW, fit: 140 }} />)).toContain(">100<");
+    expect(html(<FitValue job={{ ...NULL_ROW, fit: -5 }} />)).toContain(">0<");
   });
 
-  it("clamps to [0, 100] rather than trusting the input blindly", () => {
-    expect(html(<FitValue job={{ ...NULL_ROW, fit: 140 }} />)).toContain("width:100%");
-    expect(html(<FitValue job={{ ...NULL_ROW, fit: -5 }} />)).toContain("width:0%");
+  // No bar any more — a 3px meter under the number was found to add little
+  // at this size. `fitClass` carries the "how good" signal via weight/
+  // opacity on the number itself instead (never colour: see its own doc
+  // comment for why a green/red ramp was rejected here).
+  it("never renders a meter bar", () => {
+    expect(html(<FitValue job={{ ...NULL_ROW, fit: 73 }} />)).not.toContain("rounded-full");
+  });
+
+  it("steps up presence with the score: bold when strong, fading toward weak", () => {
+    expect(fitClass(85)).toBe("text-foreground font-semibold");
+    expect(fitClass(60)).toBe("text-foreground");
+    expect(fitClass(45)).toBe("text-muted-foreground");
+    expect(fitClass(10)).toBe("text-muted-foreground/70");
+  });
+
+  it("uses 60 as the boundary between solid and below-target — the app's own default filter threshold, not an arbitrary cut", () => {
+    expect(fitClass(59)).toBe("text-muted-foreground");
+    expect(fitClass(60)).toBe("text-foreground");
   });
 });
 

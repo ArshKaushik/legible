@@ -8,7 +8,9 @@ import type { JobWithStatus } from "@/lib/columns";
 import type { Fit } from "@/lib/job";
 import { compRange } from "@/lib/normalize";
 import { statusLabel } from "@/lib/statuses";
+import { cn } from "@/lib/utils";
 import type { JobDetailState } from "@/lib/use-job-detail";
+import { fitClass } from "./cells";
 import { Row } from "./dl-row";
 
 /**
@@ -159,7 +161,7 @@ export function RoleTab({ job, detail }: { job: JobWithStatus; detail: JobDetail
 
       <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-1.5 text-sm">
         <Row label="Priority" value={<PriorityCell pri={job.pri} />} />
-        <Row label="Fit" value={job.fit} />
+        <Row label="Fit" value={<span className={cn("tabular-nums", fitClass(job.fit))}>{job.fit}</span>} />
         <Row label="Compensation" value={compRange(job)} />
         <Row label="Seniority" value={job.sen || null} />
         <Row label="Years" value={job.yoe != null ? `${job.yoe}y+` : null} />

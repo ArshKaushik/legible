@@ -35,6 +35,15 @@ import type { JobWithStatus } from "@/lib/columns";
  *
  * "`<table>` auto-layout is gone. Requires ... explicit column sizes" in the
  * phase-7a spec's own "costs to accept" section is this exact tradeoff.
+ *
+ * One more cost that tradeoff quietly bought: `TableHead`/`TableCell`'s own
+ * `align-middle` class (`vertical-align: middle`) only does anything on a
+ * real `display: table-cell` box. Once a row is `display: flex`, the browser
+ * treats a `table-cell` child as `block` instead, `vertical-align` becomes a
+ * no-op, and flex's own default (`align-items: stretch`) doesn't recenter
+ * the content — it just stretches the box, leaving content flush to the
+ * top. `alignItems: "center"` on both row styles below is what actually
+ * restores centering; the stock class was never doing it here.
  */
 /**
  * Scroll to top on a NEW filtered set, never on a re-sort of the same one.
@@ -102,10 +111,10 @@ export function JobsTable({
   const virtualizer = useVirtualizer({
     count: rows.length,
     getScrollElement: () => scrollRef.current,
-    // The dominant case is a single line per cell; Seniority (a "titled X"
-    // mismatch line, 197/841 rows) and Location (a workplace line, 372/841
-    // rows) can run to two. 34px is close for the common row and corrected
-    // for the rest by `measureElement` below, which is the whole reason
+    // The dominant case is a single line per cell; Seniority (a years line,
+    // when `yoe` is known) and Location (a workplace line, 372/841 rows) can
+    // run to two. 34px is close for the common row and corrected for the
+    // rest by `measureElement` below, which is the whole reason
     // `estimateSize` only needs to be close, not exact.
     //
     // The spec's snippet branches this on a `narrow` flag for a 132px card
@@ -129,7 +138,18 @@ export function JobsTable({
   return (
     <div
       ref={scrollRef}
-      className="min-h-0 flex-1 overflow-y-auto overflow-x-auto rounded-md border"
+      // `[&>[data-slot=table-container]]:overflow-visible` disarms the
+      // stock `Table` component's own wrapper div, which unconditionally
+      // renders `overflow-x-auto` (that div's classes aren't reachable
+      // through `Table`'s props, and it's CLI-managed stock — not a file to
+      // hand-edit). Left alone, that inner wrapper becomes a SECOND
+      // horizontal scroll boundary nested inside this one, and because the
+      // virtualized body is very tall, its scrollbar renders at the bottom
+      // of that (mostly off-screen) box — nowhere near the visible
+      // viewport. Making it `overflow-visible` lets the actual overflowing
+      // content escape into THIS div, which is the one that should own
+      // scrolling in both directions.
+      className="min-h-0 flex-1 overflow-x-auto overflow-y-auto rounded-md border [&>[data-slot=table-container]]:overflow-visible"
     >
       <Table style={{ display: "grid", tableLayout: "fixed", width: "100%" }}>
         <TableHeader
@@ -137,7 +157,10 @@ export function JobsTable({
           className="bg-background"
         >
           {table.getHeaderGroups().map((headerGroup) => (
-            <TableRow key={headerGroup.id} style={{ display: "flex", width: "100%" }}>
+            <TableRow
+              key={headerGroup.id}
+              style={{ display: "flex", width: "100%", alignItems: "center" }}
+            >
               {headerGroup.headers.map((header) => {
                 const meta = header.column.columnDef.meta;
                 const sorted = header.column.getIsSorted();
@@ -238,6 +261,7 @@ export function JobsTable({
                 className={onRowClick ? "cursor-pointer" : undefined}
                 style={{
                   display: "flex",
+                  alignItems: "center",
                   position: "absolute",
                   top: 0,
                   left: 0,
