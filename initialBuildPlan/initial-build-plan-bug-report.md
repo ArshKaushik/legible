@@ -1,0 +1,100 @@
+# Initial build plan — bug report
+
+Every defect found while building a phase, with how it was found and whether it is fixed.
+
+The **How found** column is the one worth reading. A bug caught by a gate is cheap; a bug that
+sat behind green gates is the reason the phase-check protocol exists. So far **five defects
+passed every automated gate** and were found only by deliberately probing for them.
+
+**Severity**
+
+| | |
+|---|---|
+| **severe** | Silent data loss, wrong output shipped, or a whole command crashing |
+| **medium** | Real defect with a workaround, or a check that does not check what it claims |
+| **minor** | Cosmetic, documentation, tooling friction, or self-inflicted during editing |
+
+**Status** — `fixed`, `pinned` (not our bug; a test locks the behaviour so a change is loud),
+`open` (deferred, with the phase that owns it).
+
+---
+
+## Phase 0a–0d — scaffold, preset, theming, routes
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 1 | Bespoke paper/ink theme built instead of shadcn's. I ported the prototype's CSS and argued for it in the plan; it was never asked for | severe | **User caught it.** No gate existed | fixed — preset `b1D0dxoG` re-applied, plan sections rewritten |
+| 2 | Preset resolved to `radix-mira`, not `base-mira`. The `--base` enum is `radix\|base\|aria`, not `base-ui` | medium | `components.json` read back after apply | fixed — `init -d -y --base base -f`, then re-apply |
+| 3 | Recharts rendered empty `<g>`. Marks animate from width 0 and a width-0 `Rectangle` returns `null`, so nothing appeared under headless capture | severe | **Looking at a screenshot.** Structural asserts passed for three rounds while the chart drew nothing | fixed — `isAnimationActive={false}` on every mark |
+| 4 | I blamed the hidden XAxis, then `reactCompiler`, then `react-is@16` for #3. All three were wrong | medium | Each hypothesis tested and falsified in turn | fixed — both wrong changes reverted; `react-is@19` kept as independently correct and flagged as *not* the cause |
+| 5 | `@theme inline` got `--font-sans: var(--font-sans)` — circular, resolves to nothing at parse time | medium | Fonts visibly not loading | fixed — `--font-geist-sans` indirection |
+| 6 | Dark-mode priority ramp derived from oklch lightness arithmetic. Compositing happens in **sRGB**, so the fix moved rank 2 *toward* rank 3 (gap 57→45) | medium | **Pixel-sampling the rendered output.** The reasoning looked sound | fixed — single-mechanism alpha ramp; measured 229/54/31/10 vs predicted 229/53.8/31.9/10 |
+| 7 | `sips --cropOffset` takes Y then X. Transposed args produced blank crops | minor | Blank images | fixed |
+| 8 | `text-[11px]` drift on `/system` | minor | **Audit check 27, on its first run** | fixed — `text-xs` |
+| 9 | `/system` hardcoded the priority distribution as literals | medium | Noticed the numbers would lie after any re-harvest | fixed — derived from `getJobs()` |
+
+## Toolchain
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 10 | `pnpm dev` failed with `ERR_PNPM_IGNORED_BUILDS: unrs-resolver`. `onlyBuiltDependencies` is the pnpm 10 key and is **silently ignored** by pnpm 11 | medium | **User reported it.** Two documented fixes failed before `pnpm config list` revealed the real key | fixed — `allowBuilds: {unrs-resolver: true}` in `pnpm-workspace.yaml` |
+| 11 | `pnpm refresh` crashed: `AttributeError: 'str' object has no attribute 'get'`. Board `anjuna` (index 873) returns `{"ok": false, ...}` rather than a list | severe | Ran the command | fixed — one-line `isinstance` guard in `harvest_all.py`, user-approved, backup at `.bak` |
+| 12 | I claimed `_qa/dashboard-content.json` was the source of record for prose. It is the pre-rewrite third-person version | minor | Diffed it | fixed — corrected in the plan |
+
+## Post-refresh (2026-09-15)
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 13 | `pnpm refresh` moved nine figures and left the README asserting the old ones (860→841, 844→825, 396→401, 32,900→33,082, date 09-10→09-15) | medium | Compared `meta.json` to the README by hand | fixed — plus **audit check 28** so it cannot recur |
+| 14 | **Audit check 28 v1 did not work.** It used `includes(figure)`, which stays true while any one of three occurrences is correct, so reverting one `841` to `860` passed | medium | **Negative-testing my own new check.** It reported `ok` when it should have failed | fixed — each figure now matched against the sentence that asserts it; also fails on a reworded sentence, since an unmatched regex is coverage silently lost |
+| 15 | Doc comments restated harvest counts. `priority.tsx` carried both "860 times" and the old `80/303/282/129/66` split | minor | Grepped `src/` for harvest figures | fixed — comments point at `/system`, which derives them |
+| 16 | README claimed the pipeline is "never modified" after `harvest_all.py` took the guard in #11 | minor | Re-read the claim | fixed — now states the one agreed exception and that the tree is not under git |
+
+## Phase 13a — the mechanical audit
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 17 | `pnpm lint` failed: 1 error + 12 warnings, pre-existing and unnoticed | minor | Ran `pnpm lint` for the first time | fixed |
+| 18 | My regex rewrite of `audit.mjs` corrupted the file — twice. `re.S` backtracked across lines, then an off-by-one paren | minor (self-inflicted) | `node --check` and the audit failing immediately | fixed — restored from git, redone line-by-line |
+
+## Phase 1a — paths, schema, errors
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 19 | **`Object.freeze` is shallow.** `DEFAULT_STATE.jobs` was writable, and `readState()` returns that exact object on ENOENT — so one `state.jobs[id] = …` mutates the module constant and every later "fresh" read in the process inherits it | severe | **Probing after green gates.** `tsc`, `lint`, 22 tests and the audit all passed with this present | fixed — `deepFreeze`, plus a test that attempts the mutation |
+| 20 | `formatIssues` dropped nested zod issues. A bad record key reports as `invalid_key` with the flat text "Invalid key in record" and hides the real constraint one level down — so the error screen would say a key is wrong but never what shape it should be | medium | **Two tests failed** asserting on key-format messages | fixed — `formatIssues` recurses |
+| 21 | `next build` had never been run at all | medium (process gap) | Asked what had *not* been checked | fixed — it passes; now part of the phase-check |
+| 22 | The plan said corpus ids are `corpus-<jd_id>`. The importer emits `corpus_` | minor | **Checked the real data instead of the plan.** Had I trusted the plan, the `JOB_ID` regex would have rejected 26 live rows | fixed — regex verified against all 841 ids |
+| 23 | zod silently drops a `__proto__` key: no issue raised, no prototype polluted | minor | Probing | **pinned** — safe behaviour, but silent; a test fails if a future zod passes the key through |
+
+## Phase 1b — the pure reducer
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 24 | `MyIdeasSchema` required `mine_<base36>`. The prototype writes **`mine-<epoch ms>`**, with a hyphen (`social.html:1033`) | medium | **Read the prototype instead of the plan.** Would have failed every existing idea at import | fixed — both forms accepted, so ids carry through verbatim |
+| 25 | `MyIdeasSchema` had a `note` field. A real user idea carries `why` and `li` (`social.html:1034-1037`) | medium | Same | fixed |
+| 26 | `patch.test.ts` imported `State` from `./patch`, which does not export it | minor | **`pnpm build` only.** 76 tests passed green — vitest strips types with esbuild rather than checking them | fixed — plus `pnpm typecheck`, since `pnpm test` structurally cannot catch this class |
+| 27 | Phase 1b's own verify command, `grep -c "Date.now" patch.ts`, returns **1** and always will — it matches the doc comment explaining why `Date.now` is banned | minor (spec bug) | Ran the spec's own command | fixed — **audit check 29** strips comments, also catches `new Date`/`crypto.randomUUID`/`process.*`, and requires every import to be type-only |
+| 28 | `done` exists in **two** localStorage namespaces meaning different things — moves in `skillgap`, posted ideas in `social`. An importer keying on the bare name merges them and loses both | medium (latent, phase 10) | Mapping every prototype key to its new home | fixed — recorded in `phase-10a.md` with line references, before it could bite |
+
+---
+
+## Open
+
+| # | Item | Severity | Owner |
+|---|---|---|---|
+| 29 | All ten routes prerender as **static**, reading harvest data at build time. Fine under `pnpm dev`; under `pnpm build && pnpm start` a later `pnpm refresh` would not appear | medium | **Phase 9** — status mutations need these routes dynamic anyway |
+
+---
+
+## What this table says about the process
+
+Nine of twenty-eight were caught by an automated gate. The rest came from four habits, each of
+which earned its place here:
+
+1. **Probe after the gates go green.** #19 and #21 were invisible to every check.
+2. **Negative-test every new check.** #14 — a check that reports `ok` when it should fail is
+   worse than no check, because it is trusted.
+3. **Read the source, not the plan.** #22, #24, #25, #28. The plan was wrong four times about
+   data that was sitting on disk the whole time.
+4. **Look at the rendered output.** #3 and #6 were both invisible to structural assertions.

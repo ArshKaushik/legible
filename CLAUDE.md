@@ -16,3 +16,18 @@ Rules:
 ## Git
 
 - Whenever the user asks to push to origin (e.g. "push origin", "push to origin", "commit and push"), FIRST update `README.md` to reflect what's being pushed (project structure, notable features, status) — then commit and push. Never push without bringing the README up to date in the same push.
+
+## Build phases
+
+The build plan is `initialBuildPlan/` — `BUDGET.md` indexes every phase with its model, effort
+and estimate.
+
+- **Finishing a phase or sub-phase means running the `phase-check` skill before starting the
+  next one.** Do not ask whether to run it; it is the close of every phase, not a favour. The
+  user should never have to ask "is everything working?"
+- Every defect found goes in `initialBuildPlan/initial-build-plan-bug-report.md`, including your
+  own mistakes and ones fixed within the same phase.
+- **The phase specs are drafts, not ground truth.** They have been wrong four times about data
+  sitting on disk. Verify shapes against `database/harvest/`, the `analysis/*.html` prototypes,
+  or the Python pipeline before implementing them, and cite the line number.
+- Gates go in the commit message as exit codes: `typecheck 0 · lint 0 · test N/N · audit N/N`.

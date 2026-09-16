@@ -109,6 +109,7 @@ src/lib/db/       paths, zod schema, typed errors, the pure reducer
 scripts/          import_harvest.py, audit.mjs
 database/         see above
 initialBuildPlan/ the build plan, split into runnable pieces
+.claude/skills/   phase-check — the verification protocol run at every phase boundary
 ```
 
 4,141 hand-written lines, plus 24 generated shadcn components.
@@ -117,7 +118,14 @@ initialBuildPlan/ the build plan, split into runnable pieces
 
 `initialBuildPlan/` breaks the remaining work into **13 phases and 32 sub-phases**, each small
 enough to run in one sitting. [`BUDGET.md`](initialBuildPlan/BUDGET.md) gives time, tokens, model
-and effort for every one.
+and effort for every one, and
+[`initial-build-plan-bug-report.md`](initialBuildPlan/initial-build-plan-bug-report.md) records
+every defect found while building, how it was found, and whether it is fixed.
+
+That second file exists because of what it measures: of 28 defects so far, **only nine were
+caught by an automated gate**. Five passed `tsc`, `lint`, the full test suite and the audit, and
+were found only by deliberately probing. So closing a phase runs a protocol, not just the
+tests — it is written down as the `phase-check` skill.
 
 The spine is **phase 1** (the file-backed state layer) and **phase 9** (server-side status).
 Together they are the point where you mark a role applied in Chrome, open Safari, and it is still
