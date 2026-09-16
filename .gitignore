@@ -58,3 +58,6 @@ graphify-out/manifest.json
 
 # scripts/screenshot.mjs output — throwaway verification artifacts, not build output
 /.screenshots/
+
+# Python bytecode cache from running scripts/*.py directly
+scripts/__pycache__/
