@@ -1,5 +1,7 @@
 "use client";
 
+import { useRef } from "react";
+import { useVirtualizer } from "@tanstack/react-virtual";
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react";
 import { flexRender, type Table as ReactTable } from "@tanstack/react-table";
 import {
@@ -14,23 +16,64 @@ import { cn } from "@/lib/utils";
 import type { JobWithStatus } from "@/lib/columns";
 
 /**
- * Stock `Table` primitives, `table-layout: fixed`, explicit widths from
- * `COLUMNS`. No sorting, filtering or virtualising — this is the shell those
- * attach to in phases 4, 5 and 7.
+ * Virtualised, so 841 rows costs O(viewport) DOM nodes, not O(841). This is
+ * what deletes the prototype's 400-row cap by construction — there is
+ * nothing left to slice, rather than a higher number to slice at.
  *
- * `table-layout: fixed` is what makes column widths hold: with the browser's
- * default `auto` layout, each column re-measures against whatever rows are
- * currently rendered, so widths visibly jitter the moment the row set changes
- * — exactly what phases 5 and 7 do on every keystroke. Fixed layout commits to
- * the widths declared in `COLUMNS` up front and never re-measures.
+ * A NATIVE `<table>` cannot have individually `position: absolute` rows —
+ * table layout does not support it, and a `<tr>` given `position: absolute`
+ * computes its own width independent of the table's column algorithm,
+ * breaking alignment with the header. The standard fix (TanStack's own
+ * virtualised-table recipe) keeps the semantic `<table>`/`<thead>`/`<tbody>`/
+ * `<tr>`/`<td>` tags — for accessibility and for `flexRender` to keep
+ * working unchanged — but overrides their CSS `display` to `grid`/`flex` so
+ * each row can be absolutely positioned within a `tbody` whose height is set
+ * to the virtualizer's own total size. Every cell's width is then set
+ * explicitly from `column.getSize()`, on both the header AND the body cells
+ * — under `display: grid`/`flex` there is no native table layout left to
+ * infer a body cell's width from its header.
+ *
+ * "`<table>` auto-layout is gone. Requires ... explicit column sizes" in the
+ * phase-7a spec's own "costs to accept" section is this exact tradeoff.
  */
 export function JobsTable({ table }: { table: ReactTable<JobWithStatus> }) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const rows = table.getRowModel().rows;
+
+  const virtualizer = useVirtualizer({
+    count: rows.length,
+    getScrollElement: () => scrollRef.current,
+    // The dominant case is a single line per cell; Seniority (a "titled X"
+    // mismatch line, 197/841 rows) and Location (a workplace line, 372/841
+    // rows) can run to two. 34px is close for the common row and corrected
+    // for the rest by `measureElement` below, which is the whole reason
+    // `estimateSize` only needs to be close, not exact.
+    //
+    // The spec's snippet branches this on a `narrow` flag for a 132px card
+    // row — that card layout does not exist yet (phase 11b builds it), so
+    // there is nothing to branch to. Deferred rather than stubbed out with
+    // an unreachable number.
+    estimateSize: () => 34,
+    overscan: 10,
+    // The row's stable id, not its index — an index would remap every row
+    // on a re-sort, throwing away position and defeating the whole point of
+    // this being keyed on identity: scroll surviving a status change
+    // (phase 9), which is exactly what re-sorting on index would also break.
+    getItemKey: (index) => rows[index]?.id ?? index,
+  });
+
+  const virtualRows = virtualizer.getVirtualItems();
+  const totalSize = virtualizer.getTotalSize();
+
   return (
-    <div className="overflow-x-auto rounded-md border">
-      <Table style={{ tableLayout: "fixed", width: "100%" }}>
-        <TableHeader>
+    <div
+      ref={scrollRef}
+      className="min-h-0 flex-1 overflow-y-auto overflow-x-auto rounded-md border"
+    >
+      <Table style={{ display: "grid", tableLayout: "fixed", width: "100%" }}>
+        <TableHeader style={{ display: "grid" }}>
           {table.getHeaderGroups().map((headerGroup) => (
-            <TableRow key={headerGroup.id}>
+            <TableRow key={headerGroup.id} style={{ display: "flex", width: "100%" }}>
               {headerGroup.headers.map((header) => {
                 const meta = header.column.columnDef.meta;
                 const sorted = header.column.getIsSorted();
@@ -41,7 +84,7 @@ export function JobsTable({ table }: { table: ReactTable<JobWithStatus> }) {
                 return (
                   <TableHead
                     key={header.id}
-                    style={{ width: header.getSize() }}
+                    style={{ width: header.getSize(), flexShrink: 0 }}
                     // aria-sort belongs on the cell, not the button: it
                     // describes the COLUMN's state to a screen reader
                     // walking the header row, which is how the sort is
@@ -113,26 +156,45 @@ export function JobsTable({ table }: { table: ReactTable<JobWithStatus> }) {
             </TableRow>
           ))}
         </TableHeader>
-        <TableBody>
-          {table.getRowModel().rows.map((row) => (
-            <TableRow key={row.id}>
-              {row.getVisibleCells().map((cell) => {
-                const meta = cell.column.columnDef.meta;
-                return (
-                  <TableCell
-                    key={cell.id}
-                    className={cn(
-                      "truncate",
-                      meta?.hideSm && "hidden sm:table-cell",
-                      meta?.numeric && "text-right tabular-nums"
-                    )}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                );
-              })}
-            </TableRow>
-          ))}
+        <TableBody
+          style={{ display: "grid", height: `${totalSize}px`, position: "relative" }}
+        >
+          {virtualRows.map((virtualRow) => {
+            const row = rows[virtualRow.index];
+            if (!row) return null;
+            return (
+              <TableRow
+                key={row.id}
+                data-index={virtualRow.index}
+                ref={virtualizer.measureElement}
+                style={{
+                  display: "flex",
+                  position: "absolute",
+                  top: 0,
+                  left: 0,
+                  width: "100%",
+                  transform: `translateY(${virtualRow.start}px)`,
+                }}
+              >
+                {row.getVisibleCells().map((cell) => {
+                  const meta = cell.column.columnDef.meta;
+                  return (
+                    <TableCell
+                      key={cell.id}
+                      style={{ width: cell.column.getSize(), flexShrink: 0 }}
+                      className={cn(
+                        "truncate",
+                        meta?.hideSm && "hidden sm:table-cell",
+                        meta?.numeric && "text-right tabular-nums"
+                      )}
+                    >
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  );
+                })}
+              </TableRow>
+            );
+          })}
         </TableBody>
       </Table>
     </div>

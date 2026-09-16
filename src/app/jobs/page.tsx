@@ -10,8 +10,18 @@ export default async function JobsPage() {
   const [jobs, facets] = await Promise.all([getJobs(), getFacets()]);
 
   return (
-    <div className="px-5 py-6 md:px-8 md:py-8">
-      <header className="mb-6 max-w-prose">
+    // The virtualiser needs a bounded, independently-scrolling region for the
+    // table (`getScrollElement` measures a real overflow container, not the
+    // whole window) — "own scroll container rather than window scroll" per
+    // the phase-7a spec. `h-[calc(100dvh-13rem)]` is a deliberate estimate,
+    // not a pixel-exact fit: 13rem approximates the header, filter bar,
+    // active-filter chips and sort bar above it, with slack rather than a
+    // precise measurement, since that combined height changes with how many
+    // filter chips happen to be showing. Flagged for a visual check — this
+    // is exactly the class of thing a structural check cannot catch, and the
+    // browser tool could not connect this session to verify it directly.
+    <div className="flex h-[calc(100dvh-13rem)] min-h-[24rem] flex-col px-5 py-6 md:px-8 md:py-8">
+      <header className="mb-6 max-w-prose shrink-0">
         <h1 className="text-2xl font-semibold">Open roles</h1>
         <p className="text-muted-foreground mt-2 text-base">
           Every design role reachable through a public job-board API, scored against your

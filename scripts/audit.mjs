@@ -180,6 +180,12 @@ console.log("\n  Legible — design-system audit\n");
     /h-\[3px\]/,           // Fit meter track/fill — the phase-3b spec's own
                             // "3px meter bar"; the scale's nearest steps
                             // (h-0.5=2px, h-1=4px) are both a visible miss
+    /h-\[calc\(100dvh-13rem\)\]/, // /jobs' virtualised scroll region (7a) —
+                            // an estimated remainder height, not a scale
+                            // step; no Tailwind size expresses "the viewport
+                            // minus everything above this specific region"
+    /min-h-\[24rem\]/,     // the same region's floor, so it does not
+                            // collapse on a very short viewport
     /^(?:has-|group-|data-|aria-|supports-|peer-)/, // variant syntax, not a value
   ];
   const hits = [];

@@ -120,7 +120,7 @@ export function JobsView({ jobs, facets }: { jobs: JobRow[]; facets: Facets }) {
   const rows = table.getRowModel().rows;
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex h-full min-h-0 flex-col gap-3">
       <FilterBar facets={facets} />
       <ActiveFilters
         filters={filters}

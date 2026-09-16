@@ -193,6 +193,14 @@ passed every automated gate** and were found only by deliberately probing for th
 | 74 | `setBits(null)` for the empty-query case sat as the first line inside the effect body — a real `react-hooks/set-state-in-effect` lint ERROR, not a warning. The value is fully derivable from `q` at render time and never needed to go through state at all | minor | `pnpm lint` failed outright, not just a new warning | fixed before writing any tests against it — restructured so only the cache-hit and fetch-success paths ever call `setState`; the empty-query `null` is computed directly in the return statement |
 | 75 | A mutation test's first attempt used a `-t` filter (`"least-significant-bit"`) that happened to select the one `hasBit` test whose indices (0–3) cannot distinguish `i & 7` from `i % 7` — they agree for every value under 7 | minor | Reading the test COUNT rather than the pass/fail colour: `1 passed | 5 skipped` on a mutation that should have failed something, the same habit as #30/#38/#40/#47/#59 | fixed — re-ran without the filter; two of the other five tests fail on the same mutation, confirming the suite as a whole does catch it |
 
+## Phase 7a — the virtualiser
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 76 | The spec's `estimateSize` snippet branches on a `narrow` flag for a 132px card row. That card layout does not exist — phase 11b builds it — so there is nothing to branch to yet | minor (deferred, not a bug) | Checked the sequencing (11b comes after 7a) before building a branch to a UI that isn't there | deferred explicitly rather than stubbed with an unreachable literal; noted in `jobs-table.tsx`'s own comment for whoever builds 11b |
+| 77 | **Verified rather than assumed: does `ref={virtualizer.measureElement}` on `TableRow` — a plain function component with no `forwardRef` and no destructured `ref` param — actually reach the real `<tr>` DOM node?** If it silently didn't, dynamic row-height correction would never run and every row would stay pinned at the 34px estimate, which is wrong for the ~40% of rows with a two-line cell | medium (would have been silent) | A DOM-mounted probe (`render()` + a ref callback), not inference from React 19's release notes | confirmed working — React 19's ref-as-prop support reaches `TableRow` correctly; the probe's callback received a real `HTMLTableRowElement` |
+| 78 | The virtualised table's `<tbody>` renders **zero rows during SSR** — `getScrollElement()` has no real element to measure before the client mounts, so `getVirtualItems()` returns empty and only the header `<tr>` ships in the initial HTML | minor (expected library behaviour, not a defect) | `curl`'d the live page and counted exactly 1 `data-slot="table-row"` — investigated rather than assumed a bug, and confirmed this is `@tanstack/react-virtual`'s standard, documented pattern (a `null`-until-mounted scroll ref) | not fixed — this is correct behaviour. Flagged because it means a brief empty-table window between paint and hydration, worth a real look rather than assumed invisible |
+
 ---
 
 ## Open
@@ -211,7 +219,7 @@ being free of known bugs are the same event, enforced rather than promised.
 
 ## What this table says about the process
 
-Eighteen of seventy-five were caught by an automated gate. The rest came from four habits, each of
+Eighteen of seventy-eight were caught by an automated gate. The rest came from four habits, each of
 which earned its place here:
 
 1. **Probe after the gates go green.** #19 and #21 were invisible to every check.
@@ -253,3 +261,7 @@ which earned its place here:
     was the query-level LRU; the bug was purely in which one ran first. Write the test for the
     ACTUAL sequence (refresh, then re-query something already cached), not just "does rebuilding
     work" and "does caching work" as two separate checks.
+14. **A component's DECLARED props don't tell you whether `ref` actually forwards — mount it and
+    check.** #77 — `TableRow` neither uses `forwardRef` nor destructures a `ref` parameter,
+    which in earlier React would have silently dropped it; confirming React 19 actually forwards
+    it here took one small jsdom test rather than trusting a changelog.

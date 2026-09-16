@@ -38,7 +38,7 @@ Node 24, pnpm 11.2.2, Python 3.10 for the harvest scripts.
 
 | Route | What | Status |
 |---|---|---|
-| `/jobs` | The 841-role board — sort, filter (including full-text search over descriptions), active-filter chips, empty state; no virtualiser yet | live |
+| `/jobs` | The 841-role board — sort, filter, search, virtualised (~40 DOM rows, not 841) | live |
 | `/pipeline` | Roles grouped by status you set | placeholder — same |
 | `/newgrad` | 9 companies enumerated via their own careers APIs | live |
 | `/funded` | 54 recently funded companies, 40 with no designer posted | live |
@@ -128,6 +128,7 @@ src/app/_actions/ the one mutation entry point
 src/lib/normalize.ts, archetypes.ts, columns.ts  the job-board table's data layer
 src/server/search-index.ts  the server-side search haystack + bitset (GET /api/search)
 src/lib/bitset.ts, use-search-bits.ts  the client half: decode + debounce + cancel + cache
+@tanstack/react-virtual  the job table renders ~40 DOM rows regardless of filtered count
 src/components/jobs/  the 12 cell renderers, one component per column
 scripts/          import_harvest.py, audit.mjs, replay.ts, verify-db.ts, next-phase.mjs
 database/         see above
@@ -135,7 +136,7 @@ initialBuildPlan/ the build plan, split into runnable pieces
 .claude/skills/   phase-check — the verification protocol run at every phase boundary
 ```
 
-11,133 hand-written lines, plus 24 generated shadcn components.
+11,211 hand-written lines, plus 24 generated shadcn components.
 
 ## What is next
 
