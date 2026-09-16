@@ -121,6 +121,31 @@ export function replay(base: State, records: readonly ChangeRecord[]): State {
   return { ...state, seq: last.seq, updatedAt: last.ts };
 }
 
+/**
+ * Deep value equality, independent of key order.
+ *
+ * `JSON.stringify(a) === JSON.stringify(b)` is the obvious comparison and it
+ * is WRONG here: `replay` rebuilds by spreading, which puts `seq` and
+ * `updatedAt` last, while a snapshot written from the schema has them near the
+ * front. The two states are identical and stringify differently.
+ *
+ * That mattered in practice — the predev gate reported "the log rebuilds to
+ * seq 3, the snapshot is at seq 3" and exited non-zero on a healthy database.
+ * A gate that fails when nothing is wrong is a gate you learn to skip.
+ */
+export function sameState(a: unknown, b: unknown): boolean {
+  return canonical(a) === canonical(b);
+}
+
+function canonical(value: unknown): string {
+  if (value === null || typeof value !== "object") return JSON.stringify(value) ?? "null";
+  if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
+  const entries = Object.entries(value as Record<string, unknown>)
+    .filter(([, v]) => v !== undefined)
+    .sort(([x], [y]) => (x < y ? -1 : x > y ? 1 : 0));
+  return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${canonical(v)}`).join(",")}}`;
+}
+
 /* ─ integrity ───────────────────────────────────────────────────────────── */
 
 export type IntegrityResult =

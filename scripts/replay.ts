@@ -11,7 +11,7 @@
 import { readChanges, maxSeq } from "@/lib/db/changes";
 import { CHANGES_PATH, STATE_PATH } from "@/lib/db/paths";
 import { DEFAULT_STATE, StateSchema, formatIssues } from "@/lib/db/schema";
-import { readStateFresh, replay } from "@/lib/db/state";
+import { readStateFresh, replay, sameState } from "@/lib/db/state";
 import { writeFileAtomic } from "@/lib/db/atomic";
 
 const write = process.argv.includes("--write");
@@ -57,7 +57,7 @@ try {
 }
 
 if (current) {
-  const same = JSON.stringify(current) === JSON.stringify(parsed.data);
+  const same = sameState(current, parsed.data);
   console.log(
     same
       ? "\n  The snapshot matches the log exactly."

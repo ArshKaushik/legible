@@ -24,7 +24,7 @@ you can open, diff and debug.
 
 ```bash
 pnpm install
-pnpm dev          # http://localhost:3000
+pnpm dev          # http://localhost:3000 — checks the database before starting
 ```
 
 Node 24, pnpm 11.2.2, Python 3.10 for the harvest scripts.
@@ -102,8 +102,9 @@ harvested and are named with the reason on `/method`: **IBM** and **Tractian**.
 
 ```bash
 pnpm run next      # the next unbuilt sub-phase, its model/effort, and bugs it owns
+pnpm run verify    # the database: schema, log/snapshot agreement, replay invariant
 pnpm run audit     # 13 mechanical checks, exits non-zero on any failure
-pnpm test          # vitest — 147 tests across the whole state layer
+pnpm test          # vitest — 150 tests across the whole state layer
 pnpm typecheck     # tsc --noEmit; vitest strips types, so it cannot catch these
 pnpm lint          # clean: 0 errors, 0 warnings
 ```
@@ -121,14 +122,16 @@ src/app/          routes; globals.css holds the preset output
 src/components/   ui/ is shadcn (24 components); the rest is app-level
 src/server/       harvest.ts — read-only, memoised on buildId
 src/lib/          statuses, nav, job shaping, contrast
-src/lib/db/       the state layer: schema, reducer, atomic writes, lock, log, replay
-scripts/          import_harvest.py, audit.mjs, replay.ts, next-phase.mjs
+src/lib/db.ts     the state layer's public surface (server-only)
+src/lib/db/       schema, reducer, atomic writes, lock, log, replay
+src/app/_actions/ the one mutation entry point
+scripts/          import_harvest.py, audit.mjs, replay.ts, verify-db.ts, next-phase.mjs
 database/         see above
 initialBuildPlan/ the build plan, split into runnable pieces
 .claude/skills/   phase-check — the verification protocol run at every phase boundary
 ```
 
-6,472 hand-written lines, plus 24 generated shadcn components.
+6,919 hand-written lines, plus 24 generated shadcn components.
 
 ## What is next
 

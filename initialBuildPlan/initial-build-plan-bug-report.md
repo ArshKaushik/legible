@@ -94,6 +94,17 @@ passed every automated gate** and were found only by deliberately probing for th
 | 35 | An assertion read `warn.mock.calls` **after** `mockRestore()`. vitest's `mockRestore` also resets the recorded calls, so the assertion compared against `""` and the test failed for a reason unrelated to the code under test | minor | The failure message said `expected '' to match /torn final line/` — the empty string, not a wrong string | fixed — capture the calls before restoring |
 | 36 | `changes.ts` could not import `@/server/harvest` for `buildRef`: that module opens with `import "server-only"` and pulls in React's `cache`, so `scripts/replay.ts` and the tests would throw outside a React server context | minor (design, caught before writing it) | Reading `harvest.ts` before depending on it | fixed — the job lookup is injected, with a default that reads `jobs.json` directly behind a `globalThis` memo. Recovery tooling that needs the framework healthy is not recovery tooling |
 
+## Phase 1e — barrel, server action, predev gate
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 37 | **The predev gate failed on a healthy database.** `verify-db.ts` and `replay.ts` compared states with `JSON.stringify`, which is key-order sensitive: zod's parse output is in SCHEMA order while `replay` preserves insertion order. It reported "the log rebuilds to seq 3, the snapshot is at seq 3" and exited non-zero | medium | Negative-testing the gate. Cases G1/G2 failed correctly; G3/G4 kept failing after the database was healthy again | fixed — `sameState()` compares canonically. A gate that fails when nothing is wrong is a gate you learn to skip, which is worse than not having one |
+| 38 | **Four build tests silently tested nothing.** The scratch route lived in `src/app/__scratch/` — a leading underscore makes it a Next *private folder*, excluded from routing — so the component was never compiled. I read four `✓ Compiled successfully` results as evidence | medium | Counting routes in the build output: nine listed, and `/scratch` was not among them | fixed — renamed to a real route; the barrel test then failed correctly, with the import chain named |
+| 39 | The barrel's server boundary was a doc comment. Measured: a client component importing it still builds, because Turbopack shakes out the unreachable half — so the rule was advisory, and one refactor from shipping `fs` to the browser with no error | minor | Probing the claim in my own comment rather than trusting it | fixed — `import "server-only"` makes it a build failure at the import site, verified |
+| 40 | `timeout` does not exist on macOS, so `timeout 25 pnpm dev` produced no output and I briefly read that as "predev never fires" | minor (self-inflicted) | The literal message `command not found: timeout` | fixed — backgrounded the process and killed the group instead. predev does fire, and a failing gate **does** block `next dev` |
+| 41 | Two tests failed for environment-dependent reasons, not for the code: one asserted `database/.backups` does not exist (real use creates it), the other asserted two stringifications differ (they agree or not depending on the patch sequence) | minor | They failed right after an end-to-end run that had legitimately created the directory | fixed — compare the listing before/after, and assert the property rather than an incidental difference |
+| 42 | `pnpm exec tsc --noEmit` fails after `rm -rf .next` with `Cannot find name 'LayoutProps'` — Next generates those globals into `.next/types`, so typechecking depends on a build having run | minor (tooling) | Clearing `.next` to work around a Turbopack internal error | documented — run `pnpm build` (or `pnpm dev`) before `pnpm typecheck` on a clean tree |
+
 ---
 
 ## Open
@@ -112,7 +123,7 @@ being free of known bugs are the same event, enforced rather than promised.
 
 ## What this table says about the process
 
-Ten of thirty-six were caught by an automated gate. The rest came from four habits, each of
+Eleven of forty-two were caught by an automated gate. The rest came from four habits, each of
 which earned its place here:
 
 1. **Probe after the gates go green.** #19 and #21 were invisible to every check.
@@ -123,3 +134,6 @@ which earned its place here:
 4. **Look at the rendered output.** #3 and #6 were both invisible to structural assertions.
 5. **Read the test counts, not the colour.** #30 — `18 skipped` is not `18 passed`, and a
    verification step that silently does not run is indistinguishable from one that passed.
+   #38 and #40 are the same failure in two other costumes: a route that was never built, and a
+   command that does not exist on this OS. **Before trusting a green result, confirm the thing
+   you meant to test actually ran.**

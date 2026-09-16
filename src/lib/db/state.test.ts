@@ -1,4 +1,4 @@
-import { chmod, mkdtemp, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
+import { chmod, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -29,6 +29,7 @@ import {
   readStateFresh,
   replay,
   resetMemo,
+  sameState,
 } from "./state";
 
 let dir: string;
@@ -202,6 +203,9 @@ describe("applyPatches", () => {
   });
 
   it("puts backups beside the snapshot it was given, not beside the default one", async () => {
+    const repoBackupsBefore = await readdir(join(process.cwd(), "database", ".backups")).catch(
+      () => [] as string[]
+    );
     // Regression: `backup()` used the module-level BACKUP_DIR, so a caller
     // pointed at one database silently filed its backups against another.
     // The tests, aimed at a tmpdir, were littering the real database/.backups.
@@ -210,8 +214,12 @@ describe("applyPatches", () => {
     const kept = await readdir(join(dir, ".backups"));
     expect(kept.length).toBeGreaterThan(0);
     expect(kept.every((f) => f.startsWith("state."))).toBe(true);
-    // and nothing landed in the repo's own database/
-    await expect(stat(join(process.cwd(), "database", ".backups"))).rejects.toThrow(/ENOENT/);
+    // and nothing landed in the repo's own database/. Compared as a listing
+    // rather than "the directory must not exist": real use creates it, and a
+    // test that depends on that is a test that fails for the wrong reason.
+    const repoBackups = join(process.cwd(), "database", ".backups");
+    const after = await readdir(repoBackups).catch(() => [] as string[]);
+    expect(after).toEqual(repoBackupsBefore);
   });
 
   it("keeps ten backups and no more", async () => {
@@ -381,6 +389,38 @@ describe("the replay invariant", () => {
 });
 
 /* ─ integrity ───────────────────────────────────────────────────────────── */
+
+describe("sameState", () => {
+  it("ignores key order, which JSON.stringify does not", () => {
+    // The bug this exists for: replay rebuilds by spreading, putting seq and
+    // updatedAt last, while a snapshot has them near the front. Identical
+    // states, different strings — and the predev gate failed on a healthy
+    // database because of it.
+    const a = { version: 1, seq: 3, jobs: { x_1: { status: "applied", note: "n" } } };
+    const b = { jobs: { x_1: { note: "n", status: "applied" } }, seq: 3, version: 1 };
+    expect(JSON.stringify(a)).not.toBe(JSON.stringify(b));
+    expect(sameState(a, b)).toBe(true);
+  });
+
+  it("still distinguishes genuinely different states", () => {
+    expect(sameState({ seq: 3 }, { seq: 4 })).toBe(false);
+    expect(sameState({ a: [1, 2] }, { a: [2, 1] })).toBe(false);
+    expect(sameState({ a: 1 }, { a: 1, b: 2 })).toBe(false);
+  });
+
+  it("holds for a real replay against a real snapshot", async () => {
+    // Whether the two stringify identically depends on the patch sequence --
+    // zod's parse output is in SCHEMA key order while replay preserves
+    // insertion order, so they agree by luck sometimes. Depending on that
+    // difference is what made the predev gate flaky; assert the property.
+    await apply([{ kind: "job.status", id: "greenhouse_1", status: "applied" },
+                 { kind: "job.note", id: "greenhouse_1", note: "n" },
+                 { kind: "move.set", id: "M1", done: true }]);
+    const onDisk = await readStateFresh(statePath);
+    const { records } = await readChanges(changesPath);
+    expect(sameState(replay(DEFAULT_STATE, records), onDisk)).toBe(true);
+  });
+});
 
 describe("checkIntegrity", () => {
   it("is ok on a fresh database", async () => {
