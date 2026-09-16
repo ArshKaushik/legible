@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/chart";
 
 /**
- * Where the 860 rows came from, by ATS platform.
+ * Where the board's rows came from, by ATS platform.
  *
  * Magnitude across one categorical dimension, nine values, long labels ->
  * horizontal bars. Single series, so no legend: the caption names it.

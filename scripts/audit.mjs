@@ -186,6 +186,50 @@ console.log("\n  Legible — design-system audit\n");
   hits.length ? fail(27, t, hits) : pass(27, t);
 }
 
+// 28 ─ the README quotes harvest figures in eight places, and `pnpm refresh`
+//      moves every one of them. CLAUDE.md requires the README to be current
+//      before a push; this makes that mechanical rather than remembered.
+//
+//      Each figure is matched IN CONTEXT, not with a bare includes(). A
+//      substring test passes as long as the number appears somewhere, so
+//      updating two of three occurrences of "841" would look clean -- which
+//      is exactly what the first version of this check let through. The
+//      capture group is the README's assertion; it must equal the harvest.
+{
+  const t = "README figures match the current harvest";
+  const meta = JSON.parse(
+    readFileSync(join(ROOT, "database/harvest/meta.json"), "utf8")
+  );
+  const readme = readFileSync(join(ROOT, "README.md"), "utf8");
+  const fmt = (v) =>
+    typeof v === "number" && v >= 1000 ? v.toLocaleString("en-US") : String(v);
+
+  // [label, key, regex with exactly one capture group]
+  const CLAIMS = [
+    ["lede", "n_jobs", /and ([\d,]+) live design roles/],
+    ["/jobs row", "n_jobs", /The ([\d,]+)-role board/],
+    ["/funded row", "n_funded", /\| ([\d,]+) recently funded companies/],
+    ["/companies row", "n_companies", /\| ([\d,]+) companies behind the board/],
+    ["harvest date", "pipelineGenerated", /Current harvest: \*\*([\d-]+)\*\*/],
+    ["harvest roles", "n_jobs", /Current harvest: \*\*[\d-]+\*\*, ([\d,]+) roles/],
+    ["harvest live", "n_live", /([\d,]+) live, [\d,]+ with\s*\n?\s*stated pay/],
+    ["harvest pay", "n_withcomp", /([\d,]+) with\s*\n?\s*stated pay/],
+    ["companies probed", "companies_probed", /from ([\d,]+) companies probed/],
+    ["jobs scanned", "jobs_scanned", /and ([\d,]+) open jobs scanned/],
+  ];
+
+  const bad = [];
+  for (const [label, key, re] of CLAIMS) {
+    const m = readme.match(re);
+    if (!m) {
+      bad.push(`${label}: sentence not found -- the README was reworded, so this claim is no longer checked`);
+    } else if (m[1] !== fmt(meta[key])) {
+      bad.push(`${label}: README says ${m[1]}, harvest says ${fmt(meta[key])} (${key})`);
+    }
+  }
+  bad.length ? fail(28, t, bad) : pass(28, t);
+}
+
 // 26 ─ live. Every nav link must resolve; five of them 404'd before 0d.
 const ROUTES = ["/jobs", "/pipeline", "/newgrad", "/funded", "/companies", "/method", "/system"];
 const t26 = "every nav route returns 200";

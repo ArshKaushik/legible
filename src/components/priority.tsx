@@ -2,7 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * Priority 1-5, rendered 860 times.
+ * Priority 1-5, rendered once per row of the board.
  *
  * Badge is the wrong primitive here: getting 20x20 out of `h-5 w-fit
  * rounded-full px-2` means overriding the three classes that make it a badge,
@@ -11,9 +11,11 @@ import { cn } from "@/lib/utils";
  * value.
  *
  * The ramp is PRESENCE, not hue: solid -> tint+ring -> flat+ring -> ring only
- * -> nothing. Ink budget tracks the distribution inversely (80/303/282/129/66),
- * so P1 at 9% of rows reads as scarce, while P2+P3 at 68% would be a
- * column-shaped smudge if filled.
+ * -> nothing. Ink budget tracks the priority distribution inversely, so P1
+ * reads as scarce while P2+P3 -- two thirds of rows -- would be a
+ * column-shaped smudge if filled. The live counts are on /system, which
+ * derives them from the harvest rather than restating them; a figure written
+ * here would be wrong the next time `pnpm refresh` runs.
  *
  * Every filled rank is an alpha step of ONE token (--primary), never a mix of
  * --primary tints and --muted. That matters because --primary inverts between

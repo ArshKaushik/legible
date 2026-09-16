@@ -1,7 +1,7 @@
 # Legible
 
 A local job board and skill-gap workbench, built from a September 2026 analysis of 49 job
-descriptions and 860 live design roles.
+descriptions and 841 live design roles.
 
 The name is the finding: **70% of the gap was legibility, not capability** — twelve of eighteen
 gaps were things already done at the level the market asks for, that no hiring manager could
@@ -38,7 +38,7 @@ Node 24, pnpm 11.2.2, Python 3.10 for the harvest scripts.
 
 | Route | What | Status |
 |---|---|---|
-| `/jobs` | The 860-role board | placeholder — needs the state layer |
+| `/jobs` | The 841-role board | placeholder — needs the state layer |
 | `/pipeline` | Roles grouped by status you set | placeholder — same |
 | `/newgrad` | 9 companies enumerated via their own careers APIs | live |
 | `/funded` | 54 recently funded companies, 40 with no designer posted | live |
@@ -74,10 +74,26 @@ impossible for a re-harvest to clobber your progress.
 pnpm refresh       # re-scrape every board, then reshape into database/harvest/
 ```
 
-The pipeline lives in `../jobs/_work/` and is **never modified** — `scripts/import_harvest.py`
-reads its output and reshapes it. Current harvest: **2026-09-10**, 860 roles, 844 live, 396 with
-stated pay, from 4,690 companies probed and 32,900 open jobs scanned. Two companies could not be
+The pipeline lives in `../jobs/_work/` and is read-only to this app — `scripts/import_harvest.py`
+reads its output and reshapes it, and nothing in `legible/` writes outside `legible/`. One
+exception, agreed explicitly: `harvest_all.py` gained a one-line `isinstance(jobs, list)` guard
+(backup at `harvest_all.py.bak`) because a dead Lever board returns `{"ok": false}` rather than a
+list, which crashed the whole refresh. That tree is not under git, so the `.bak` is the only
+revert path. Current harvest: **2026-09-15**, 841 roles, 825 live, 401 with
+stated pay, from 4,690 companies probed and 33,082 open jobs scanned. Two companies could not be
 harvested and are named with the reason on `/method`: **IBM** and **Tractian**.
+
+## Checks
+
+```bash
+pnpm run audit     # 11 mechanical checks, exits non-zero on any failure
+```
+
+These assert the *absence* of drift rather than the presence of a palette: no bespoke tokens, no
+raw colours, no un-tokenised `var()` reaching a chart, the preset intact, fonts resolving, no
+dual-axis charts, every mark non-animated, every nav route 200, and the figures quoted in this
+README still matching `database/harvest/meta.json`. That last one is why a `pnpm refresh` cannot
+quietly leave this file asserting last week's numbers.
 
 ## Layout
 
@@ -85,8 +101,8 @@ harvested and are named with the reason on `/method`: **IBM** and **Tractian**.
 src/app/          routes; globals.css holds the preset output
 src/components/   ui/ is shadcn (24 components); the rest is app-level
 src/server/       harvest.ts — read-only, memoised on buildId
-src/lib/          statuses, chips, columns, normalisation
-scripts/          import_harvest.py
+src/lib/          statuses, nav, job shaping, contrast
+scripts/          import_harvest.py, audit.mjs
 database/         see above
 initialBuildPlan/ the build plan, split into runnable pieces
 ```
