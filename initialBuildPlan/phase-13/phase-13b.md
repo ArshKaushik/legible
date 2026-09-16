@@ -2,6 +2,7 @@
 
 **Depends on:** 13a · **Unlocks:** —
 **Estimate:** 20–40K tokens · 10–20 min
+**Run with:** `/model sonnet` · `/effort high`
 
 ## Dark mode — DONE before phase 1
 

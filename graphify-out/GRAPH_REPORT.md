@@ -1,16 +1,16 @@
 # Graph Report - legible  (2026-09-15)
 
 ## Corpus Check
-- 106 files · ~29,743 words
+- 107 files · ~31,083 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 680 nodes · 768 edges · 44 communities (37 shown, 7 thin omitted)
+- 693 nodes · 780 edges · 45 communities (38 shown, 7 thin omitted)
 - Extraction: 98% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 11 edges (avg confidence: 0.81)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f761b8fa`
+- Built from commit: `ed1a966c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -26,6 +26,7 @@
 - [[_COMMUNITY_Runtime Dependencies|Runtime Dependencies]]
 - [[_COMMUNITY_Chart Primitives|Chart Primitives]]
 - [[_COMMUNITY_Harvest Import Script|Harvest Import Script]]
+- [[_COMMUNITY_Community 13|Community 13]]
 - [[_COMMUNITY_Table Primitive|Table Primitive]]
 - [[_COMMUNITY_Alert Primitive|Alert Primitive]]
 - [[_COMMUNITY_Tabs Primitive|Tabs Primitive]]
@@ -52,7 +53,7 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `compilerOptions` - 16 edges
-2. `scripts` - 9 edges
+2. `scripts` - 10 edges
 3. `Budget — every phase and sub-phase at a glance` - 9 edges
 4. `Button()` - 8 edges
 5. `Legible` - 8 edges
@@ -82,15 +83,15 @@
 - **create-next-app Default Scaffold Artifacts** — readme_nextjs_project, readme_create_next_app, readme_next_font_geist, public_next_logo, public_vercel_logo [INFERRED 0.85]
 - **16x16 Monochrome #666 UI Icon Set** — public_file_icon, public_globe_icon, public_window_icon [INFERRED 0.85]
 
-## Communities (44 total, 7 thin omitted)
+## Communities (45 total, 7 thin omitted)
 
 ### Community 0 - "Harvest Data Layer"
 Cohesion: 0.07
 Nodes (34): PageHeader(), FundedPage(), metadata, JobsPage(), metadata, Company, Facets, Fit (+26 more)
 
 ### Community 1 - "Command And Dialog Primitives"
-Cohesion: 0.05
-Nodes (18): ICON, LABEL, ORDER, ThemeToggle(), Button(), buttonVariants, Dialog(), DialogContent() (+10 more)
+Cohesion: 0.06
+Nodes (14): Button(), buttonVariants, Dialog(), DialogContent(), DialogDescription(), DialogHeader(), DialogTitle(), InputGroup() (+6 more)
 
 ### Community 2 - "Status Chips And Contrast"
 Cohesion: 0.08
@@ -109,8 +110,8 @@ Cohesion: 0.10
 Nodes (19): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+11 more)
 
 ### Community 6 - "App Shell And Nav"
-Cohesion: 0.12
-Nodes (12): geistMono, geistSans, metadata, viewport, NAV, NavCounts, NavGroup, NavItem (+4 more)
+Cohesion: 0.09
+Nodes (16): geistMono, geistSans, metadata, viewport, NAV, NavCounts, NavGroup, NavItem (+8 more)
 
 ### Community 7 - "Scaffold Docs And Brand Assets"
 Cohesion: 0.15
@@ -118,7 +119,7 @@ Nodes (16): Next.js Diverges From Model Training Data, generate-agent-files.js (
 
 ### Community 9 - "Runtime Dependencies"
 Cohesion: 0.05
-Nodes (39): dependencies, @base-ui/react, class-variance-authority, cmdk, cn, lucide-react, next, next-themes (+31 more)
+Nodes (40): dependencies, @base-ui/react, class-variance-authority, cmdk, cn, lucide-react, next, next-themes (+32 more)
 
 ### Community 10 - "Chart Primitives"
 Cohesion: 0.18
@@ -127,6 +128,10 @@ Nodes (11): ChartConfig, ChartContainer(), ChartContext, ChartContextProps, Char
 ### Community 11 - "Harvest Import Script"
 Cohesion: 0.23
 Nodes (12): atomic_write(), die(), legacy_key(), main(), norm_posted(), norm_workplace(), companies[] carries BOTH `team` (number, 102 rows) and `team_size`     (string,, Reproduces analysis/jobs.html:1065 exactly, so the migration can map     old loc (+4 more)
+
+### Community 13 - "Community 13"
+Cohesion: 0.17
+Nodes (5): appFiles, css, ROUTES, SRC, UI
 
 ### Community 14 - "Table Primitive"
 Cohesion: 0.07
@@ -197,7 +202,7 @@ Nodes (9): CompaniesPage(), metadata, getCompanies, Table(), TableBody(), TableC
   public/globe.svg · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **317 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+312 more)
+- **323 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+318 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -206,15 +211,15 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **What is the exact relationship between `Development Server (npm/yarn/pnpm/bun dev on :3000)` and `globe.svg — Globe / Web Icon`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **Why does `Button()` connect `Command And Dialog Primitives` to `Status Chips And Contrast`, `Badge Primitive`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+- **Why does `Button()` connect `Command And Dialog Primitives` to `Status Chips And Contrast`, `Badge Primitive`, `App Shell And Nav`?**
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **Why does `Badge()` connect `Status Chips And Contrast` to `Harvest Data Layer`, `Community 44`?**
-  _High betweenness centrality (0.005) - this node is a cross-community bridge._
+  _High betweenness centrality (0.004) - this node is a cross-community bridge._
 - **What connects `$schema`, `style`, `rsc` to the rest of the system?**
-  _322 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _328 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Harvest Data Layer` be split into smaller, more focused modules?**
   _Cohesion score 0.07293868921775898 - nodes in this community are weakly interconnected._
 - **Should `Command And Dialog Primitives` be split into smaller, more focused modules?**
-  _Cohesion score 0.050072568940493466 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05585106382978723 - nodes in this community are weakly interconnected._
 - **Should `Status Chips And Contrast` be split into smaller, more focused modules?**
   _Cohesion score 0.0782051282051282 - nodes in this community are weakly interconnected._

@@ -2,6 +2,7 @@
 
 **Depends on:** nothing · **Unlocks:** 1b, 1c
 **Estimate:** 25–40K tokens · 20–30 min
+**Run with:** `/model sonnet` · `/effort medium`
 
 ## Goal
 

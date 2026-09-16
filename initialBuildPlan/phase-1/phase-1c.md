@@ -2,6 +2,7 @@
 
 **Depends on:** 1a · **Unlocks:** 1d
 **Estimate:** 40–60K tokens · 30–45 min
+**Run with:** `/model opus` · `/effort max`
 
 ## Goal
 

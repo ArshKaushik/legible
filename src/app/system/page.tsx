@@ -87,7 +87,7 @@ function Swatch({ bg, fg }: { bg: string; fg: string }) {
       >
         Aa
       </div>
-      <p className="bg-card border-t px-2 py-1.5 font-mono text-[11px]">
+      <p className="bg-card border-t px-2 py-1.5 font-mono text-xs">
         --{bg}
       </p>
     </div>
@@ -274,7 +274,7 @@ export default async function SystemPage() {
                   className="h-12 rounded-md border"
                   style={{ background: `var(--${c})` }}
                 />
-                <p className="text-muted-foreground mt-1 font-mono text-[11px]">
+                <p className="text-muted-foreground mt-1 font-mono text-xs">
                   {c}
                 </p>
               </div>

@@ -1,0 +1,210 @@
+#!/usr/bin/env node
+/**
+ * Design-system audit — phase 13a.
+ *
+ * Makes the rules mechanical so they cannot drift. Static checks always run;
+ * the live check is skipped with a notice when no dev server is up, so this
+ * works in CI too.
+ *
+ *   pnpm run audit
+ */
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+
+const ROOT = new URL("..", import.meta.url).pathname;
+const SRC = join(ROOT, "src");
+const UI = join(SRC, "components", "ui");
+
+let failed = 0;
+const pass = (n, t) => console.log(`  \x1b[32mok  \x1b[0m ${String(n).padStart(2)}  ${t}`);
+const fail = (n, t, d) => {
+  failed++;
+  console.log(`  \x1b[31mFAIL\x1b[0m ${String(n).padStart(2)}  ${t}`);
+  for (const line of [].concat(d)) console.log(`          ${line}`);
+};
+const skip = (n, t, why) =>
+  console.log(`  \x1b[33mskip\x1b[0m ${String(n).padStart(2)}  ${t} — ${why}`);
+
+/** Every source file, optionally excluding stock shadcn output. */
+function files(dir, { includeUi = false } = {}) {
+  const out = [];
+  (function walk(d) {
+    for (const e of readdirSync(d)) {
+      const p = join(d, e);
+      if (statSync(p).isDirectory()) {
+        if (!includeUi && p === UI) continue;
+        walk(p);
+      } else if (/\.(tsx?|css)$/.test(p)) out.push(p);
+    }
+  })(dir);
+  return out;
+}
+const read = (p) => ({ path: relative(ROOT, p), text: readFileSync(p, "utf8") });
+const appFiles = files(SRC).map(read);
+const css = readFileSync(join(SRC, "app", "globals.css"), "utf8");
+
+/** Hits with file:line, ignoring // and /* comment lines. */
+function scan(pattern, list = appFiles, { skipComments = true } = {}) {
+  const hits = [];
+  for (const { path, text } of list) {
+    text.split("\n").forEach((line, i) => {
+      const t = line.trim();
+      if (skipComments && (t.startsWith("//") || t.startsWith("*") || t.startsWith("/*"))) return;
+      const m = line.match(pattern);
+      if (m) hits.push(`${path}:${i + 1}  ${m[0]}`);
+    });
+  }
+  return hits;
+}
+
+console.log("\n  Legible — design-system audit\n");
+
+// 18 ─ no bespoke tokens survive from the pre-preset theme.
+//      `nums` needs a guard: `tabular-nums` is stock Tailwind and legitimate.
+{
+  const t = "no bespoke tokens (the pre-preset theme is fully gone)";
+  const hits = scan(
+    /\b(?:text-(?:ink|ink-2|ink-3|micro|ui|body|reading)|bg-(?:paper|plane|leg|cap|ok)(?:-wash)?|border-rule(?:-2)?|ring-(?:leg|rule)|w-panel|max-w-jd)\b|(?<!tabular-)\bnums\b/
+  );
+  hits.length ? fail(18, t, hits) : pass(18, t);
+}
+
+// 19 ─ no raw colours. Two legal exceptions, both deliberate:
+//      - globals.css declares --success, the ONE addition beyond the preset.
+//        Everything else there must be oklch, i.e. preset output. A second raw
+//        hex token would mean a second undocumented addition.
+//      - /system holds the two colour claims, which exist to be measured.
+{
+  const t = "no raw colours (one documented token, two measured claims)";
+  const CLAIMS = new Set(["#e7000b", "#2f6b4f", "#ffffff"]);
+  const hits = scan(/#[0-9a-fA-F]{6}\b|rgba?\([^)]*\)/).filter((h) => {
+    const v = h.split(/\s+/).pop().toLowerCase();
+    if (h.includes("app/system/page.tsx") && CLAIMS.has(v)) return false;
+    return true;
+  }).filter((h) => !h.includes("globals.css"));
+
+  // globals.css gets its own, stricter rule.
+  css.split("\n").forEach((line, i) => {
+    const m = line.match(/#[0-9a-fA-F]{6}\b|rgba?\([^)]*\)/);
+    if (!m) return;
+    if (line.trim().startsWith("/*") || line.trim().startsWith("*")) return;
+    if (/^\s*--success(-foreground)?:/.test(line)) return;  // the one addition
+    hits.push(`globals.css:${i + 1}  ${m[0]}  (only --success may be a raw literal)`);
+  });
+  hits.length ? fail(19, t, hits) : pass(19, t);
+}
+
+// 20 ─ colour reaching a chart must be a shadcn token or a ChartStyle-injected
+//      --color-*. A raw bespoke var() fails SILENTLY when the token changes,
+//      which is how the axis ticks vanished in phase 0.
+{
+  const t = "no non-shadcn var() reaching a chart";
+  const OK = /^--(?:color-|chart-|muted-foreground|accent|border|foreground|background|primary|card|ring|destructive|success)/;
+  const hits = [];
+  for (const { path, text } of appFiles) {
+    for (const m of text.matchAll(/(?:fill|stroke)[:=]\s*[{"]?"?var\((--[a-z0-9-]+)\)/g)) {
+      if (!OK.test(m[1])) hits.push(`${path}  ${m[1]}`);
+    }
+  }
+  hits.length ? fail(20, t, hits) : pass(20, t);
+}
+
+// 21 ─ the preset is what defines the design system; drift here is silent.
+{
+  const t = "components.json matches preset b1D0dxoG";
+  const c = JSON.parse(readFileSync(join(ROOT, "components.json"), "utf8"));
+  const want = { style: "base-mira", baseColor: "neutral", iconLibrary: "lucide" };
+  const got = { style: c.style, baseColor: c.tailwind.baseColor, iconLibrary: c.iconLibrary };
+  const bad = Object.entries(want).filter(([k, v]) => got[k] !== v);
+  bad.length ? fail(21, t, bad.map(([k, v]) => `${k}: want ${v}, got ${got[k]}`)) : pass(21, t);
+}
+
+// 22 ─ @theme inline resolves at PARSE time, so a self-referential font var
+//      emits nothing. And the font classNames must sit on <html>.
+{
+  const t = "fonts resolve (no circular var, variables on <html>)";
+  const bad = [];
+  if (/--font-sans:\s*var\(--font-sans\)/.test(css))
+    bad.push("globals.css: --font-sans: var(--font-sans) is circular");
+  const layout = readFileSync(join(SRC, "app", "layout.tsx"), "utf8");
+  if (!/<html[^>]*className=\{cn\([^)]*\.variable/s.test(layout))
+    bad.push("layout.tsx: font variables are not on <html>");
+  bad.length ? fail(22, t, bad) : pass(22, t);
+}
+
+// 23 ─ the flat 4px radius broke stock input-group (calc(var(--radius) - 5px)
+//      computed to -1px). The preset's radius must win.
+{
+  const t = "radius is the preset's, not the old flat 4px";
+  /--radius:\s*4px/.test(css) ? fail(23, t, ["globals.css still sets --radius: 4px"]) : pass(23, t);
+}
+
+// 24 ─ two y-scales make the crossover an artifact of how you scaled the axes.
+{
+  const t = "no dual-axis charts";
+  const hits = scan(/yAxisId/);
+  hits.length ? fail(24, t, hits) : pass(24, t);
+}
+
+// 25 ─ Recharts grows marks from width 0, and a width-0 Rectangle returns null.
+//      Checking the cause beats diffing two renders.
+{
+  const t = "every chart mark has isAnimationActive={false}";
+  const bad = [];
+  for (const { path, text } of appFiles) {
+    for (const m of text.matchAll(/<(Bar|Line|Area|Scatter|Pie|Radar)\b([\s\S]*?)\/?>/g)) {
+      if (!/isAnimationActive=\{false\}/.test(m[2])) bad.push(`${path}  <${m[1]}> animates`);
+    }
+  }
+  bad.length ? fail(25, t, bad) : pass(25, t);
+}
+
+// 27 ─ arbitrary values, with a documented exception list. Anything not here is
+//      drift and should use the scale.
+{
+  const t = "no undocumented arbitrary values";
+  const EXCEPT = [
+    /grid-cols-\[/,        // layout grids have no scale equivalent
+    /min-h-\[\d+dvh\]|min-h-\[\d+vh\]/, // viewport-relative
+    /text-\[0\.625rem\]/,  // mirrors base-mira's own badge size
+    /border-\[CanvasText\]/, // forced-colors system keyword
+    /h-\[260px\]/,         // chart height — candidate to tokenise
+    /^(?:has-|group-|data-|aria-|supports-|peer-)/, // variant syntax, not a value
+  ];
+  const hits = [];
+  for (const { path, text } of appFiles) {
+    text.split("\n").forEach((line, i) => {
+      const tr = line.trim();
+      if (tr.startsWith("//") || tr.startsWith("*")) return;
+      for (const m of line.matchAll(/[a-z][a-z-]*-\[[^\]]+\]/g)) {
+        const v = m[0];
+        if (EXCEPT.some((r) => r.test(v))) continue;
+        hits.push(`${path}:${i + 1}  ${v}`);
+      }
+    });
+  }
+  hits.length ? fail(27, t, hits) : pass(27, t);
+}
+
+// 26 ─ live. Every nav link must resolve; five of them 404'd before 0d.
+const ROUTES = ["/jobs", "/pipeline", "/newgrad", "/funded", "/companies", "/method", "/system"];
+const t26 = "every nav route returns 200";
+try {
+  const codes = await Promise.all(
+    ROUTES.map(async (r) => {
+      const res = await fetch(`http://localhost:3000${r}`, { signal: AbortSignal.timeout(20000) });
+      return [r, res.status];
+    })
+  );
+  const bad = codes.filter(([, c]) => c !== 200);
+  bad.length ? fail(26, t26, bad.map(([r, c]) => `${r} -> ${c}`)) : pass(26, t26);
+} catch {
+  skip(26, t26, "no dev server on :3000");
+}
+
+console.log(
+  failed
+    ? `\n  \x1b[31m${failed} check(s) failed\x1b[0m\n`
+    : "\n  \x1b[32mall checks passed\x1b[0m\n"
+);
+process.exit(failed ? 1 : 0);

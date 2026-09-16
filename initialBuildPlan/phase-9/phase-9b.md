@@ -2,6 +2,7 @@
 
 **Depends on:** 9a, 8b · **Unlocks:** 9c
 **Estimate:** 30–50K tokens · 20–30 min
+**Run with:** `/model sonnet` · `/effort high`
 
 ## Build
 

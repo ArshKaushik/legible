@@ -2,6 +2,7 @@
 
 **Depends on:** — · **Unlocks:** 13b
 **Estimate:** 20–40K tokens · 10–20 min
+**Run with:** `/model haiku` · `/effort medium`
 
 ## Build
 

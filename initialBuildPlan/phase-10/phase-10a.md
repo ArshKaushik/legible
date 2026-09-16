@@ -2,6 +2,7 @@
 
 **Depends on:** 9b · **Unlocks:** 10b
 **Estimate:** 30–50K tokens · 20–30 min
+**Run with:** `/model opus` · `/effort high`
 
 ## Build
 

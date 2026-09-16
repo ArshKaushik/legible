@@ -2,6 +2,7 @@
 
 **Depends on:** 12a · **Unlocks:** —
 **Estimate:** 15–30K tokens · 10–20 min
+**Run with:** `/model sonnet` · `/effort medium`
 
 ## Build
 

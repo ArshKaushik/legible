@@ -76,7 +76,7 @@ Mark the **Done** column as each sub-phase lands, so this file doubles as the tr
 | 12a | The histogram | 10–20m | 15–30K | Sonnet | medium |   |
 | 12b | Brushable filter wiring | 10–20m | 15–30K | Sonnet | medium |   |
 | **13** | **Design audit** | **20–40m** | **40–80K** | | |   |
-| 13a | Mechanical checks + lint rules | 10–20m | 20–40K | **Haiku** | medium |   |
+| 13a | Mechanical checks + lint rules | 10–20m | 20–40K | **Haiku** | medium | ✅ |
 | 13b | A11y, dark mode, screenshot pass | 10–20m | 20–40K | Sonnet | high | 🔶 |
 | | **Job board total** | **~8–12h** | **~875–1,500K** | | |   |
 

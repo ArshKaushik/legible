@@ -2,6 +2,7 @@
 
 **Depends on:** 1d · **Unlocks:** phase 9
 **Estimate:** 20–35K tokens · 20–30 min
+**Run with:** `/model opus` · `/effort medium`
 
 ## Goal
 
