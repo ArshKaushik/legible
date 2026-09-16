@@ -80,7 +80,7 @@ Mark the **Done** column as each sub-phase lands, so this file doubles as the tr
 | 11a | Row keyboard navigation | 8–12m | 30–55K | Sonnet | high | ✅ | Roving-tabindex row navigation — arrows, `j`/`k`, Home/End, PageUp/Down, Enter/Escape, `/` — plus the explicit ARIA roles the virtualised grid's own `display:flex` override was silently stripping. |
 | 11b | ~~Card list for narrow screens~~ | ~~8–12m~~ | ~~30–55K~~ | — | — | ⛔ | Cut 2026-09-16 — desktop-only tool, mobile out of scope. See phase-11b.md. |
 | **12** | **Fit histogram** | **8–16m** | **30–60K** |  |  |  | The obvious missing chart on a board whose whole premise is a fit score. |
-| 12a | The histogram | 4–8m | 15–30K | Sonnet | medium |  | The distribution of fit across every role, so the score has a context instead of being a bare number per row. |
+| 12a | The histogram | 4–8m | 15–30K | Sonnet | medium | ✅ | The distribution of fit across every role, so the score has a context instead of being a bare number per row — with a dark-mode colour fix the spec's literal token assignment would have shipped inverted. |
 | 12b | Brushable filter wiring | 4–8m | 15–30K | Sonnet | medium |  | Make it draggable so it doubles as the fit filter, replacing a slider that shows you nothing about what you are cutting. |
 | **13** | **Design audit** | **8–16m** | **40–80K** |  |  | 🔶 | Catching drift mechanically, before the phase-2 port doubles the surface area. |
 | 13a | Mechanical checks + lint rules | 8m ✱ | 20–40K | **Haiku** | medium | ✅ | The design-system rules as a script that exits non-zero, so drift fails at the command line rather than in review. Now 13 checks. |

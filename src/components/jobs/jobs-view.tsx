@@ -22,6 +22,7 @@ import {
 } from "@/lib/sort";
 import { ActiveFilters, EmptyFilterState } from "./active-filters";
 import { FilterBar } from "./filter-bar";
+import { FitHistogram } from "./fit-histogram";
 import { JobsTable } from "./jobs-table";
 import { RoleSheet } from "./role-sheet";
 import { SortBar } from "./sort-bar";
@@ -91,6 +92,19 @@ export function JobsView({
   // no-op filter until now for want of that field.
   const data = useMemo(
     () => withStatus.filter((row, i) => rowPasses(row, i, filters, bits)),
+    [withStatus, filters, bits]
+  );
+
+  // The histogram's own set: every OTHER filter applied, but NOT the fit
+  // threshold — `{ ...filters, fit: 0 }` is the one difference from `data`
+  // above. Computed separately rather than derived from `data` because the
+  // whole point is showing rows `data` has already excluded; the excluded
+  // bars would always read zero otherwise.
+  const fitAgnosticFits = useMemo(
+    () =>
+      withStatus
+        .filter((row, i) => rowPasses(row, i, { ...filters, fit: 0 }, bits))
+        .map((row) => row.fit),
     [withStatus, filters, bits]
   );
 
@@ -168,6 +182,11 @@ export function JobsView({
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
       <FilterBar facets={facets} />
+      {/* Between the filters and the table, near the fit slider it will
+          replace in 12b — a shrink-to-fit chart, not a scroll-competing
+          one, since the table below is where the actual screen real
+          estate belongs. */}
+      <FitHistogram fits={fitAgnosticFits} threshold={filters.fit} />
       <ActiveFilters
         filters={filters}
         defaults={defaults}

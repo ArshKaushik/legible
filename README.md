@@ -38,7 +38,7 @@ Node 24, pnpm 11.2.2, Python 3.10 for the harvest scripts.
 
 | Route | What | Status |
 |---|---|---|
-| `/jobs` | The 841-role board — sort, filter, search, virtualised (~40 DOM rows, not 841); click a row for the detail panel (19-row audit view, fit breakdown, company tab) and set a status or note there, saved to disk and visible in every browser. Fully keyboard-navigable: arrows/`j`/`k`/Home/End/Page Up/Down move a roving focus ring, Enter opens the panel, Escape closes it, `/` jumps to search | live |
+| `/jobs` | The 841-role board — sort, filter, search, virtualised (~40 DOM rows, not 841); click a row for the detail panel (19-row audit view, fit breakdown, company tab) and set a status or note there, saved to disk and visible in every browser. Fully keyboard-navigable: arrows/`j`/`k`/Home/End/Page Up/Down move a roving focus ring, Enter opens the panel, Escape closes it, `/` jumps to search. A fit-score histogram sits above the table showing what the current threshold excludes, in the same bold/muted split in both light and dark mode | live |
 | `/pipeline` | Every role you have touched, grouped by pipeline stage, with the applied date and your note | live |
 | `/newgrad` | 9 companies enumerated via their own careers APIs | live |
 | `/funded` | 54 recently funded companies, 40 with no designer posted | live |
