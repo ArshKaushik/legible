@@ -68,10 +68,10 @@ Mark the **Done** column as each sub-phase lands, so this file doubles as the tr
 | 8a | Route + Sheet shell | 8–12m | 30–50K | Sonnet | medium | ✅ | The panel shell and its route, with the description fetched lazily instead of shipped with every row. |
 | 8b | Role tab | 8–12m | 30–50K | Sonnet | medium | ✅ | The full description, the fit breakdown, and the start-date signals for that one requisition. |
 | 8c | Company tab | 8–12m | 30–50K | Sonnet | medium | ✅ | Funding, team size and the company's other open roles, from the sparse company records. |
-| **9** | **Status, server-side — the payoff** | **22–34m** | **85–145K** |  |  |  | The moment the whole rebuild exists for: mark a role applied in Chrome, open Safari, it is still there. |
+| **9** | **Status, server-side — the payoff** | **22–34m** | **85–145K** |  |  | ✅ | The moment the whole rebuild exists for: mark a role applied in Chrome, open Safari, it is still there. |
 | 9a | Action + provider + optimistic | 8–12m | 30–50K | **Opus** | high | ✅ | Wires the server action to a client provider with optimistic updates, running the same pure reducer on both sides. |
 | 9b | `StatusSelect`, column, hide actioned | 8–12m | 30–50K | Sonnet | high | ✅ | The status picker, the status column and `hide actioned` — all driven from `statuses.ts`, so adding a status is one edit. |
-| 9c | `/pipeline` view | 6–10m | 25–45K | Sonnet | medium |  | The same rows grouped by the status you set, which is the view that answers "what do I owe anyone today". |
+| 9c | `/pipeline` view | 6–10m | 25–45K | Sonnet | medium | ✅ | The same rows grouped by the status you set, which is the view that answers "what do I owe anyone today". |
 | **10** | **Migration** | **24–36m** | **90–150K** |  |  |  | Bringing your existing localStorage progress across without inventing any of it. |
 | 10a | Export snippet + import script | 8–12m | 30–50K | **Opus** | high |  | A console snippet that dumps the old storage, and a dry-run importer mapping seven key families into the new shape. |
 | 10b | `/import` conflict UI | 10–14m | 35–55K | **Opus** | high |  | The screen for the 44 ambiguous legacy keys, showing each old record beside its candidates so you decide rather than a heuristic guessing. |

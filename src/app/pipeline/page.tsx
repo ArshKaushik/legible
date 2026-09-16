@@ -1,18 +1,28 @@
 import type { Metadata } from "next";
-import { ListChecks } from "lucide-react";
-import { ComingSoon } from "@/components/coming-soon";
+import { PageHeader } from "@/components/page-header";
+import { PipelineView } from "@/components/pipeline/pipeline-view";
+import { getJobs } from "@/server/harvest";
 
 export const metadata: Metadata = { title: "Pipeline" };
 
-export default function PipelinePage() {
+/**
+ * The same rows as `/jobs`, grouped by the status you set.
+ *
+ * Server-rendered rows, client-side grouping: the harvest half is a plain
+ * `getJobs()` read, and the status half comes from the provider the root
+ * layout already seeded — so this route costs no second state fetch, and a
+ * status set on `/jobs` is already here when you navigate across.
+ */
+export default async function PipelinePage() {
+  const jobs = await getJobs();
+
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
-      <ComingSoon
-        icon={ListChecks}
-        title="Nothing to track yet"
-        description="This groups roles by the status you've set — saved, reaching out, applied, screening, onsite. It needs statuses to exist first, and those land with the board."
-        blockedOn="the same state layer as Open roles"
+      <PageHeader
+        title="Pipeline"
+        lede="Every role you have touched, grouped by where it is. In pipeline order, not alphabetical — so the page reads as a funnel. Untouched roles stay on the board."
       />
+      <PipelineView jobs={jobs} />
     </div>
   );
 }
