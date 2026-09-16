@@ -77,6 +77,15 @@ passed every automated gate** and were found only by deliberately probing for th
 | 27 | Phase 1b's own verify command, `grep -c "Date.now" patch.ts`, returns **1** and always will — it matches the doc comment explaining why `Date.now` is banned | minor (spec bug) | Ran the spec's own command | fixed — **audit check 29** strips comments, also catches `new Date`/`crypto.randomUUID`/`process.*`, and requires every import to be type-only |
 | 28 | `done` exists in **two** localStorage namespaces meaning different things — moves in `skillgap`, posted ideas in `social`. An importer keying on the bare name merges them and loses both | medium (latent, phase 10) | Mapping every prototype key to its new home | fixed — recorded in `phase-10a.md` with line references, before it could bite |
 
+## Phase 1c — atomic writes and the two-tier lock
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 30 | **A mutation test silently did not run.** `vitest -t "four processes"` matched nothing — the test is named "…4 processes…" — and reported `18 skipped`, which reads a lot like a pass at a glance. The mutation it was meant to check (tier 2 removed, the one the spec singles out) went unverified | medium | Reading the counts instead of the colour. `18 skipped (18)` next to four other results that said `1 failed` | fixed — re-ran with a matching filter; the cross-process test does fail when tier 2 is removed |
+| 31 | The spec says "**both** `.then(ok, err)` pairs matter — a rejected write must not poison every subsequent write." Not true as stated: they are *individually redundant*. Removing either alone still does not wedge the queue; only removing both does | minor (spec + my comment repeated the claim) | **Mutation-testing.** M3 removed the first handler and the wedge test **passed**, which meant either the test or the claim was wrong. Isolating it (M11/M12) showed it was the claim | fixed — both handlers kept, since each then holds on its own terms rather than by depending on the other line; comment and `phase-1c.md` now state what is actually true |
+| 32 | `writeFileAtomic` and `appendLineDurable` failed with a raw `ENOENT` naming a `.tmp` file when the database directory was missing, while `withLock` silently creates it — so a first run off the locked path would produce a baffling error about a file nobody asked for | minor | **Probing after green gates.** 17 + 18 tests passed without covering a missing directory | fixed — kept strict rather than auto-creating (a silent `mkdir` lets a mistyped path file your progress where you will never look), but the error now names the missing directory |
+| 33 | Node 24 strips TypeScript natively but refuses extensionless relative imports, and `esbuild` is not resolvable (pnpm does not hoist; Vite 7 ships rolldown) — so the 4 worker processes could not load the real `lock.ts` | minor (tooling) | Trying it | fixed — a 12-line `node:module` `registerHooks` resolver, preloaded with `--import`. No new dependency, and the workers load the actual source rather than a copy |
+
 ---
 
 ## Open
@@ -95,7 +104,7 @@ being free of known bugs are the same event, enforced rather than promised.
 
 ## What this table says about the process
 
-Nine of twenty-eight were caught by an automated gate. The rest came from four habits, each of
+Nine of thirty-three were caught by an automated gate. The rest came from four habits, each of
 which earned its place here:
 
 1. **Probe after the gates go green.** #19 and #21 were invisible to every check.
@@ -104,3 +113,5 @@ which earned its place here:
 3. **Read the source, not the plan.** #22, #24, #25, #28. The plan was wrong four times about
    data that was sitting on disk the whole time.
 4. **Look at the rendered output.** #3 and #6 were both invisible to structural assertions.
+5. **Read the test counts, not the colour.** #30 — `18 skipped` is not `18 passed`, and a
+   verification step that silently does not run is indistinguishable from one that passed.

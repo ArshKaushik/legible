@@ -70,6 +70,13 @@ database/
 `state.json` and `changes.jsonl` sit *outside* `harvest/` on purpose: it makes it structurally
 impossible for a re-harvest to clobber your progress.
 
+Nothing ever opens `state.json` for writing. It is replaced by `rename(2)`, from a temp file in
+the same directory, fsynced first — so a crash leaves either the old complete file or the new
+one, never a truncated one. Writers are serialised twice over: a `globalThis`-pinned queue inside
+the process, because `next dev` evaluates a module more than once, and an `O_EXCL` lockfile
+across processes, for the second `pnpm dev` or the import script in another terminal. A lock
+timeout throws rather than writing unlocked.
+
 ```bash
 pnpm refresh       # re-scrape every board, then reshape into database/harvest/
 ```
@@ -88,7 +95,7 @@ harvested and are named with the reason on `/method`: **IBM** and **Tractian**.
 ```bash
 pnpm run next      # the next unbuilt sub-phase, its model/effort, and bugs it owns
 pnpm run audit     # 13 mechanical checks, exits non-zero on any failure
-pnpm test          # vitest — 76 tests across the schema and the reducer
+pnpm test          # vitest — 119 tests: schema, reducer, atomic writes, locking
 pnpm typecheck     # tsc --noEmit; vitest strips types, so it cannot catch these
 pnpm lint          # clean: 0 errors, 0 warnings
 ```
@@ -106,14 +113,14 @@ src/app/          routes; globals.css holds the preset output
 src/components/   ui/ is shadcn (24 components); the rest is app-level
 src/server/       harvest.ts — read-only, memoised on buildId
 src/lib/          statuses, nav, job shaping, contrast
-src/lib/db/       paths, zod schema, typed errors, the pure reducer
+src/lib/db/       paths, schema, errors, the pure reducer, atomic writes, the lock
 scripts/          import_harvest.py, audit.mjs
 database/         see above
 initialBuildPlan/ the build plan, split into runnable pieces
 .claude/skills/   phase-check — the verification protocol run at every phase boundary
 ```
 
-4,141 hand-written lines, plus 24 generated shadcn components.
+5,346 hand-written lines, plus 24 generated shadcn components.
 
 ## What is next
 

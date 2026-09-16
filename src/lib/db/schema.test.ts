@@ -127,6 +127,22 @@ describe("StateSchema", () => {
     expect(issues({ ...FIXTURE, moves: { M1: false } }).length).toBeGreaterThan(0);
   });
 
+  it("rejects a note over the 4,000-character cap", () => {
+    // The cap exists so one pasted job description cannot produce a log line
+    // big enough to stop appending atomically. A change record carries the
+    // whole `from` AND `to`, so the note appears twice in one line.
+    const long = "x".repeat(4_001);
+    expect(
+      issues({ ...FIXTURE, jobs: { greenhouse_1: { status: "applied", note: long } } }).length
+    ).toBeGreaterThan(0);
+    expect(
+      StateSchema.safeParse({
+        ...FIXTURE,
+        jobs: { greenhouse_1: { status: "applied", note: "x".repeat(4_000) } },
+      }).success
+    ).toBe(true);
+  });
+
   it("rejects an empty note rather than treating it as a cleared one", () => {
     expect(
       issues({ ...FIXTURE, jobs: { greenhouse_1: { status: "applied", note: "" } } }).length

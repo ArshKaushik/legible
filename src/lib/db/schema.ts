@@ -57,6 +57,9 @@ const STATUS = z.enum(STATUS_VALUES as readonly [JobStatus, ...JobStatus[]]);
 
 /* ─ containers ──────────────────────────────────────────────────────────── */
 
+/** A note is bounded so one pasted job description cannot unbound a log line. */
+export const MAX_NOTE_CHARS = 4_000;
+
 /**
  * What you recorded about one requisition.
  *
@@ -64,12 +67,21 @@ const STATUS = z.enum(STATUS_VALUES as readonly [JobStatus, ...JobStatus[]]);
  * the patch layer deletes whole entries rather than writing empty leaves.
  * The refine enforces the same idea one level up — an entry carrying only an
  * `updatedAt` is a ghost record, and ghosts inflate every count in the UI.
+ *
+ * The `max` is not a UI preference, it is what keeps the append-only log
+ * atomic. A change record carries the WHOLE `from` and `to` value, so an
+ * unbounded note appears twice in one line; a single `write(2)` on an
+ * `O_APPEND` file is what the kernel serialises against other writers, and a
+ * line large enough to risk a short write stops being one record.
+ * `appendLineDurable` enforces the hard ceiling; this keeps ordinary use far
+ * below it and fails at the point where the text is entered rather than at
+ * the point where it is written.
  */
 export const JobRecordSchema = z
   .strictObject({
     status: STATUS.optional(),
     applied: ISO_DATE.optional(),
-    note: z.string().min(1).optional(),
+    note: z.string().min(1).max(MAX_NOTE_CHARS).optional(),
     updatedAt: ISO_TS.optional(),
   })
   .refine(

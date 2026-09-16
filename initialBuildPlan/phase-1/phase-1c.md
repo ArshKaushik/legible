@@ -40,8 +40,13 @@ function enqueue<T>(fn: () => Promise<T>): Promise<T> {
 }
 ```
 
-Both `.then(ok, err)` pairs matter — a rejected write must not poison every subsequent write.
-That is the bug people ship with this pattern.
+A rejected write must not poison every subsequent write — the bug people ship with this pattern.
+
+**Corrected while building:** the two handlers are *individually redundant*. Mutation-testing
+showed that removing either one alone still does not wedge the queue (the tail normalises a
+rejected `prev`; `prev.then(fn, fn)` survives a rejected tail). Only removing **both** wedges it.
+Keep both regardless — each then holds on its own terms rather than by depending on the other
+line — and note the tail's handler does independently prevent an unhandled rejection.
 
 **Tier 2, an `O_EXCL` lockfile** at `database/.state.lock`, acquired *inside* the queue. Handles a
 second process — the import script in another terminal, or a forgotten second `pnpm dev`.
