@@ -60,7 +60,7 @@ Mark the **Done** column as each sub-phase lands, so this file doubles as the tr
 | 5c | Reset, count, empty state | 6–10m | 20–35K | Sonnet | medium | ✅ | Reset, a live result count, and an empty state that names which filter is hiding everything rather than showing a blank table. |
 | **6** | **Search** | **12–20m** | **50–90K** |  |  |  | Free-text search that stays instant without shipping 4.8MB of descriptions to the browser. |
 | 6a | Server haystack + bitset route | 6–10m | 25–45K | Sonnet | high | ✅ | The server keeps a prebuilt lowercased haystack and answers with a 108-byte bitset, so a response is the same size whether it matches 3 rows or 800. |
-| 6b | Client hook, composed into filter | 6–10m | 25–45K | Sonnet | high |  | Debounced and cancellable, keeping the previous result applied while a request is in flight so the table never flashes empty mid-keystroke. |
+| 6b | Client hook, composed into filter | 6–10m | 25–45K | Sonnet | high | ✅ | Debounced and cancellable, keeping the previous result applied while a request is in flight so the table never flashes empty mid-keystroke. |
 | **7** | **Virtualisation** | **12–20m** | **50–90K** |  |  |  | Render only what is on screen, which is what lets the 400-row cap go. |
 | 7a | `useVirtualizer` + fixed layout | 6–10m | 25–45K | Sonnet | high |  | Makes a keystroke cost O(viewport) instead of O(860 rows), and deletes the 400-row cap by construction rather than by raising it. |
 | 7b | Sticky header, cap removal | 6–10m | 25–45K | Sonnet | medium |  | Sticky header, and checking that scroll position and row identity survive a re-sort. |

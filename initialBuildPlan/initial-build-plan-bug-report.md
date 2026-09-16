@@ -186,6 +186,13 @@ passed every automated gate** and were found only by deliberately probing for th
 | 72 | **`searchBits` checked the query-level LRU cache BEFORE calling `haystack()`**, so a cache hit never reached the buildId-freshness check at all. A query cached under an old harvest build would stay stuck serving stale results — silently, for as long as it survived in the 200-entry LRU — even though the haystack-rebuild logic and its `lru.clear()` were both individually correct | severe (would have been silent, data-facing) | My own buildId-invalidation test failed: expected `popcount 2` after a simulated refresh, got `1` — the stale, pre-refresh answer. Traced to the two cache checks running in the wrong order | fixed — `haystack()` (and its freshness check) now runs before the query cache is ever consulted. Mutation-tested: reverting the order reproduces the exact failure the test caught |
 | 73 | A mutation dropping `loc` from the haystack string survived every existing test untouched, because the one test that inspects bit-for-bit correctness (`"bit i is set exactly..."`) deliberately only recomputes `co`/`t`/`desc` as a documented subset, and no other test happened to depend on a `loc`-only match | minor | Mutation-testing after the suite was green, not stopping at "it passed" | fixed — a dedicated fixture test with a `loc`-only distinguishing match closes the gap; confirmed it now fails on the same mutation |
 
+## Phase 6b — client wiring
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 74 | `setBits(null)` for the empty-query case sat as the first line inside the effect body — a real `react-hooks/set-state-in-effect` lint ERROR, not a warning. The value is fully derivable from `q` at render time and never needed to go through state at all | minor | `pnpm lint` failed outright, not just a new warning | fixed before writing any tests against it — restructured so only the cache-hit and fetch-success paths ever call `setState`; the empty-query `null` is computed directly in the return statement |
+| 75 | A mutation test's first attempt used a `-t` filter (`"least-significant-bit"`) that happened to select the one `hasBit` test whose indices (0–3) cannot distinguish `i & 7` from `i % 7` — they agree for every value under 7 | minor | Reading the test COUNT rather than the pass/fail colour: `1 passed | 5 skipped` on a mutation that should have failed something, the same habit as #30/#38/#40/#47/#59 | fixed — re-ran without the filter; two of the other five tests fail on the same mutation, confirming the suite as a whole does catch it |
+
 ---
 
 ## Open
@@ -204,7 +211,7 @@ being free of known bugs are the same event, enforced rather than promised.
 
 ## What this table says about the process
 
-Sixteen of seventy-three were caught by an automated gate. The rest came from four habits, each of
+Eighteen of seventy-five were caught by an automated gate. The rest came from four habits, each of
 which earned its place here:
 
 1. **Probe after the gates go green.** #19 and #21 were invisible to every check.

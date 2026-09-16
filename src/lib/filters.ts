@@ -5,6 +5,7 @@ import {
   parseAsStringLiteral,
 } from "nuqs";
 import { archetypeLabel } from "./archetypes";
+import { hasBit } from "./bitset";
 import type { Facets, JobRow } from "./job";
 import { statusIsOpen, type JobStatus } from "./statuses";
 
@@ -125,10 +126,11 @@ export function rowPasses(
     if (row.days == null || row.days > filters.fresh) return false;
   }
   if (filters.hideDone && !statusIsOpen(row.status ?? null)) return false;
-  if (bits) {
-    const has = (bits[index >> 3] >> (index & 7)) & 1;
-    if (!has) return false;
-  }
+  // Uses `hasBit` (`bitset.ts`) rather than inlining the bit math a second
+  // time — this line used to duplicate it directly; the formula now exists
+  // in exactly one place, shared with the client-side check `/api/search`'s
+  // response feeds into `useSearchBits`.
+  if (bits && !hasBit(bits, index)) return false;
   return true;
 }
 

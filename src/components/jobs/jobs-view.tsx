@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import {
   getCoreRowModel,
   getFilteredRowModel,
@@ -11,6 +11,7 @@ import {
 } from "@tanstack/react-table";
 import type { Facets, JobRow } from "@/lib/job";
 import { defaultFilters, buildFilterParsers, rowPasses } from "@/lib/filters";
+import { useSearchBits } from "@/lib/use-search-bits";
 import {
   DEFAULT_SORTING,
   MAX_SORT_LEVELS,
@@ -45,14 +46,16 @@ export function JobsView({ jobs, facets }: { jobs: JobRow[]; facets: Facets }) {
   // of them.
   const defaults = useMemo(() => defaultFilters(buildFilterParsers(facets)), [facets]);
 
-  // `filters.q` is not read here. Free-text search is a server bitset
-  // (phase 6); until it lands, `bits` stays `null` and `rowPasses`'s `bits`
-  // clause is a no-op — the search box updates the URL (so the state exists
-  // and is shareable) but does not yet change which rows are shown. That is
-  // a deliberate phase boundary, not an oversight: rebuilding a client-side
-  // search index here would duplicate the exact 272KB-gzip / 5x-payload
-  // approach the master plan already rejected.
-  const bits: Uint8Array | null = null;
+  // `useDeferredValue` lets React finish painting the search input (which
+  // reads `filters.q` directly, synchronously, over in `FilterBar` — see
+  // 5b) before starting the expensive re-render a bitset change triggers.
+  // `useSearchBits` owns its OWN separate 150ms debounce on top of this —
+  // two different concerns, not one mechanism doing double duty. This is
+  // the phase-6 payoff: a substring that only appears in a job DESCRIPTION
+  // now matches, which a client-side index could not do without shipping
+  // the full 4.8MB corpus (the master plan's own rejected design).
+  const deferredQ = useDeferredValue(filters.q);
+  const bits = useSearchBits(deferredQ);
 
   // One AND-chain over the pre-sort data, per 5a — not 14 columnFilters.
   // `i` is the index into the FULL, unfiltered `jobs` array, matching how
