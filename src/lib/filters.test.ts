@@ -5,6 +5,7 @@ import type { Facets, JobRow } from "./job";
 import {
   buildFilterParsers,
   defaultFilters,
+  describeActiveFilters,
   rowPasses,
   type Filters,
   type FilterableJob,
@@ -180,5 +181,49 @@ describe("the default-filter pass count against the real harvest", () => {
     const passed = raw.jobs.filter((j, i) => rowPasses(j, i, defaults, null));
     expect(passed.length).toBe(600);
     expect(raw.jobs.length).toBe(841);
+  });
+});
+
+describe("describeActiveFilters", () => {
+  it("is empty when every filter is at its default", () => {
+    expect(describeActiveFilters(DEFAULTS, DEFAULTS)).toEqual([]);
+  });
+
+  it("lists exactly the keys that differ from default, in a fixed order", () => {
+    const filters: Filters = { ...DEFAULTS, fam: "product", fit: 90, hideDone: true };
+    const active = describeActiveFilters(filters, DEFAULTS);
+    expect(active.map((f) => f.key)).toEqual(["fam", "fit", "hideDone"]);
+  });
+
+  it("gives arch a real label, not the bare code", () => {
+    const filters: Filters = { ...DEFAULTS, arch: "D" };
+    const [chip] = describeActiveFilters(filters, DEFAULTS);
+    expect(chip.display).toMatch(/Design engineer/);
+  });
+
+  it("formats fit/comp/fresh with their own units", () => {
+    const filters: Filters = { ...DEFAULTS, fit: 90, comp: 150_000, fresh: 30 };
+    const active = describeActiveFilters(filters, DEFAULTS);
+    const byKey = Object.fromEntries(active.map((f) => [f.key, f.display]));
+    expect(byKey.fit).toBe("≥ 90");
+    expect(byKey.comp).toBe("≥ $150K");
+    expect(byKey.fresh).toBe("last 30d");
+  });
+
+  it("hideDone carries no value beyond being on", () => {
+    const filters: Filters = { ...DEFAULTS, hideDone: true };
+    const [chip] = describeActiveFilters(filters, DEFAULTS);
+    expect(chip.display).toBeNull();
+  });
+
+  it("clearing a filter back to its OWN default, not a hardcoded literal, removes exactly one chip", () => {
+    // The drift this whole mechanism exists to prevent: `fit: 0` vs
+    // `fit: 60` being two different ideas of "off". Clearing must use
+    // `defaults[key]`, never a literal, so a single-filter clear and
+    // `setFilters(null)` can never disagree about what "off" means.
+    const filters: Filters = { ...DEFAULTS, fit: 90, fam: "product" };
+    const cleared = { ...filters, fit: DEFAULTS.fit };
+    const active = describeActiveFilters(cleared, DEFAULTS);
+    expect(active.map((f) => f.key)).toEqual(["fam"]);
   });
 });

@@ -4,6 +4,7 @@ import {
   parseAsString,
   parseAsStringLiteral,
 } from "nuqs";
+import { archetypeLabel } from "./archetypes";
 import type { Facets, JobRow } from "./job";
 import { statusIsOpen, type JobStatus } from "./statuses";
 
@@ -129,4 +130,93 @@ export function rowPasses(
     if (!has) return false;
   }
   return true;
+}
+
+/* ─ active-filter chips ─────────────────────────────────────────────────── */
+
+/**
+ * Human labels for every filter key, kept in one place so `FilterBar`'s own
+ * control labels and the active-filter chip row cannot say two different
+ * things about the same key — the same reasoning as `DESC_FIRST` being
+ * derived rather than restated in `sort.ts`.
+ */
+export const FILTER_LABELS: Record<keyof Filters, string> = {
+  q: "search",
+  fam: "family",
+  arch: "archetype",
+  sen: "seniority",
+  plat: "platform",
+  fric: "friction",
+  kind: "kind",
+  spons: "sponsor",
+  ai: "AI-facing",
+  wp: "workplace",
+  live: "status",
+  fit: "fit",
+  fresh: "posted",
+  comp: "comp",
+  hideDone: "hide actioned",
+};
+
+/** One active filter, ready to render as a removable chip. */
+export type ActiveFilter = {
+  key: keyof Filters;
+  label: string;
+  /** What to show after the label — omitted entirely for `hideDone`, which
+   *  has no value beyond being on. */
+  display: string | null;
+};
+
+/**
+ * Every filter currently off its default, in a fixed order matching
+ * `FILTER_LABELS` — not the object's own key order, which JS does not
+ * guarantee for a type built from a generic `Record`.
+ *
+ * A chip's `×` clears exactly that key back to `defaults[key]` — never to
+ * `""`/`0` as a hardcoded literal, which is exactly the `fit: 0` vs
+ * `fit: 60` drift the spec's own reset-filters section calls out. Reusing
+ * `defaults` here is what makes a single-filter clear and "reset filters"
+ * (`setFilters(null)`) agree by construction rather than by two people
+ * remembering to keep two numbers in sync.
+ */
+export function describeActiveFilters(
+  filters: Filters,
+  defaults: Filters
+): ActiveFilter[] {
+  const order: (keyof Filters)[] = [
+    "q", "fam", "arch", "sen", "plat", "fric", "kind", "spons",
+    "ai", "wp", "live", "fit", "fresh", "comp", "hideDone",
+  ];
+
+  const out: ActiveFilter[] = [];
+  for (const key of order) {
+    if (filters[key] === defaults[key]) continue;
+
+    const label = FILTER_LABELS[key];
+    let display: string | null;
+    switch (key) {
+      case "arch":
+        display = archetypeLabel(filters.arch);
+        break;
+      case "fit":
+        display = `≥ ${filters.fit}`;
+        break;
+      case "comp":
+        display = `≥ $${Math.round((filters.comp as number) / 1000)}K`;
+        break;
+      case "fresh":
+        display = `last ${filters.fresh}d`;
+        break;
+      case "hideDone":
+        display = null;
+        break;
+      case "q":
+        display = `"${filters.q}"`;
+        break;
+      default:
+        display = String(filters[key]);
+    }
+    out.push({ key, label, display });
+  }
+  return out;
 }

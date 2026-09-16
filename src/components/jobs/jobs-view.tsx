@@ -10,12 +10,13 @@ import {
   type SortingState,
 } from "@tanstack/react-table";
 import type { Facets, JobRow } from "@/lib/job";
-import { rowPasses } from "@/lib/filters";
+import { defaultFilters, buildFilterParsers, rowPasses } from "@/lib/filters";
 import {
   DEFAULT_SORTING,
   MAX_SORT_LEVELS,
   resolveSorting,
 } from "@/lib/sort";
+import { ActiveFilters, EmptyFilterState } from "./active-filters";
 import { FilterBar } from "./filter-bar";
 import { JobsTable } from "./jobs-table";
 import { SortBar } from "./sort-bar";
@@ -36,7 +37,13 @@ export function JobsView({ jobs, facets }: { jobs: JobRow[]; facets: Facets }) {
   // This is its own subscriber to the same nuqs keys `FilterBar` reads — see
   // `use-job-filters.ts`'s doc comment for why that is two calls, not one
   // piece of state passed down as a prop.
-  const [filters] = useJobFilters(facets);
+  const [filters, setFilters] = useJobFilters(facets);
+  // `defaultFilters` is the same call `useJobFilters` makes internally to
+  // seed nuqs — reusing it here (rather than a second literal) is what
+  // keeps a single filter's "clear" (`onClear` below) and the reset button
+  // returning to EXACTLY the same values, never a hand-copied approximation
+  // of them.
+  const defaults = useMemo(() => defaultFilters(buildFilterParsers(facets)), [facets]);
 
   // `filters.q` is not read here. Free-text search is a server bitset
   // (phase 6); until it lands, `bits` stays `null` and `rowPasses`'s `bits`
@@ -107,11 +114,29 @@ export function JobsView({ jobs, facets }: { jobs: JobRow[]; facets: Facets }) {
     maxMultiSortColCount: MAX_SORT_LEVELS,
   });
 
+  const rows = table.getRowModel().rows;
+
   return (
     <div className="flex flex-col gap-3">
       <FilterBar facets={facets} />
+      <ActiveFilters
+        filters={filters}
+        defaults={defaults}
+        count={rows.length}
+        total={jobs.length}
+        onClear={(key) => setFilters({ [key]: defaults[key] })}
+        onReset={() => setFilters(null)}
+      />
       <SortBar table={table} soft={soft} />
-      <JobsTable table={table} />
+      {rows.length === 0 ? (
+        <EmptyFilterState
+          filters={filters}
+          defaults={defaults}
+          onReset={() => setFilters(null)}
+        />
+      ) : (
+        <JobsTable table={table} />
+      )}
     </div>
   );
 }

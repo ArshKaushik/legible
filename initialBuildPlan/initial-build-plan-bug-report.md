@@ -169,6 +169,14 @@ passed every automated gate** and were found only by deliberately probing for th
 | 65 | **`next build` failed for the first time in this project**: `useSearchParams() should be wrapped in a suspense boundary at page "/jobs"`. nuqs's Next adapter calls `useSearchParams()` internally, which Next refuses to statically prerender without a `<Suspense>` boundary above it | medium | Ran `pnpm build` as part of the gate suite, not skipped because `pnpm dev`/`pnpm test` were already green | fixed — `<JobsView>` wrapped in `<Suspense>` with a `Skeleton` fallback in `page.tsx`. The fallback is for the static-export code path; the real page reads the search string synchronously on first client paint |
 | 66 | jsdom + `@testing-library/react` had to be added as devDependencies — the first time this build has needed them. `renderToStaticMarkup` (used for every interactive test since 3b) skips React's effect phase entirely, and nuqs's URL-sync machinery runs through effects; a `setFilters` call after `renderToStaticMarkup` produced a state update with zero `onUrlUpdate` events, confirmed by probing before adding anything | minor (scope, justified) | Probed the actual limitation before reaching for a new dependency, rather than assuming one was needed | added — scoped to `// @vitest-environment jsdom` per file; the rest of the suite stays on the lighter `node` environment |
 
+## Phase 5c — reset, count, and the empty state
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 67 | The spec's regression numbers ("620", "636") and empty-state example ("`fam=research`") needed checking against the current harvest rather than trusted outright — `fam: "research"` looked at first glance like it might be another stale example (it was truncated out of an earlier `print()` of the facet list in this session), and the reset target had already moved from 620 to 600 in 5a/5b | minor | Recomputed both directly: `research` is a real, current `fam` value (9 values total, only 8 were visible in an earlier truncated listing), and `fam=research + fit>=95` genuinely yields 0 of 841 live rows today | confirmed accurate as written — `research` needed no correction, only the count (620→600, matching 5a/5b) |
+| 68 | A first pass at `ActiveFilters` left a literal `ROLE_COUNT_PLACEHOLDER = ""` spliced into the count label instead of a real `total` prop — a leftover from restructuring the component mid-write | minor (self-inflicted) | Reviewing my own draft before running anything | fixed before it was ever tested — `total` added as a real prop from `jobs.length` |
+| 69 | Verifying the live count label with a plain regex found nothing on either the default page or a filtered one, looking like the label had not rendered at all | minor (verification, not a bug) | React inserts `<!-- -->` comment markers between adjacent interpolated JSX expressions, splitting `{count} of {total} roles` into `600<!-- --> of <!-- -->841<!-- --> roles` — invisible to a regex expecting contiguous text. Same family as the `grep -c` single-line and `<tr` substring mistakes earlier in this build | not a bug — re-verified with a comment-tolerant pattern, both counts (600/841 default, 510/841 for `fam=product`) matched an independent Python recount exactly |
+
 ---
 
 ## Open
@@ -187,7 +195,7 @@ being free of known bugs are the same event, enforced rather than promised.
 
 ## What this table says about the process
 
-Fifteen of sixty-six were caught by an automated gate. The rest came from four habits, each of
+Fifteen of sixty-nine were caught by an automated gate. The rest came from four habits, each of
 which earned its place here:
 
 1. **Probe after the gates go green.** #19 and #21 were invisible to every check.
@@ -220,3 +228,7 @@ which earned its place here:
     code path is actually reachable before concluding the test is weak. Sometimes the language
     itself already makes two forms equivalent, and the right fix is a comment, not a new test.
 11. **When a bug survives every reasonable reset (DOM, URL, module registry) but only in combination, look at the exact SHAPE of the code, not the environment.** #64's actual cause was two separate `act()` calls per transition instead of one — a code-pattern bug that happened to only manifest under specific cross-test timing, which is why resetting state around it kept failing to help.
+12. **React's hydration comments break naive text regexes.** #69 is the fifth instance of a
+    verification method itself being the false negative (after `grep -c`, `<tr` substring
+    counting, and two others) — always re-check with a comment-tolerant pattern or an
+    independent recount before concluding a rendered value is missing.

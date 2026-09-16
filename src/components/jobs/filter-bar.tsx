@@ -14,7 +14,7 @@ import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { ARCHETYPE_CODES, archetypeLabel } from "@/lib/archetypes";
-import { defaultFilters, buildFilterParsers } from "@/lib/filters";
+import { defaultFilters, buildFilterParsers, FILTER_LABELS } from "@/lib/filters";
 import { HIDDEN_BY_ACTIONED, KEPT_BY_ACTIONED } from "@/lib/statuses";
 import { cn } from "@/lib/utils";
 import type { Facets } from "@/lib/job";
@@ -100,50 +100,50 @@ export function FilterBar({ facets }: { facets: Facets }) {
       </div>
 
       <FilterSelect
-        label="family"
+        label={FILTER_LABELS.fam}
         value={filters.fam}
         options={facets.fam ?? []}
         onChange={(v) => setFilters({ fam: v })}
       />
       <FilterSelect
-        label="archetype"
+        label={FILTER_LABELS.arch}
         value={filters.arch}
         options={ARCHETYPE_CODES}
         labelFor={(code) => `${code} — ${archetypeLabel(code)}`}
         onChange={(v) => setFilters({ arch: v })}
       />
       <FilterSelect
-        label="seniority"
+        label={FILTER_LABELS.sen}
         value={filters.sen}
         options={facets.sen ?? []}
         onChange={(v) => setFilters({ sen: v })}
       />
       <FilterSelect
-        label="platform"
+        label={FILTER_LABELS.plat}
         value={filters.plat}
         options={facets.plat ?? []}
         onChange={(v) => setFilters({ plat: v })}
       />
       <FilterSelect
-        label="friction"
+        label={FILTER_LABELS.fric}
         value={filters.fric}
         options={facets.fric ?? []}
         onChange={(v) => setFilters({ fric: v })}
       />
       <FilterSelect
-        label="kind"
+        label={FILTER_LABELS.kind}
         value={filters.kind}
         options={facets.kind ?? []}
         onChange={(v) => setFilters({ kind: v })}
       />
       <FilterSelect
-        label="sponsor"
+        label={FILTER_LABELS.spons}
         value={filters.spons}
         options={facets.spons ?? []}
         onChange={(v) => setFilters({ spons: v })}
       />
       <FilterSelect
-        label="AI-facing"
+        label={FILTER_LABELS.ai}
         value={filters.ai}
         options={AI_FACING}
         onChange={(v) => setFilters({ ai: v })}
@@ -151,19 +151,19 @@ export function FilterBar({ facets }: { facets: Facets }) {
       {/* `wp` — the workplace control the prototype evaluated in `pass()` but
           never actually exposed a select for (bug #9). */}
       <FilterSelect
-        label="workplace"
+        label={FILTER_LABELS.wp}
         value={filters.wp}
         options={WORKPLACE}
         onChange={(v) => setFilters({ wp: v })}
       />
       <FilterSelect
-        label="status"
+        label={FILTER_LABELS.live}
         value={filters.live}
         options={facets.live ?? []}
         onChange={(v) => setFilters({ live: v })}
       />
       <FilterSelect
-        label="posted"
+        label={FILTER_LABELS.fresh}
         value={filters.fresh === 0 ? "" : String(filters.fresh)}
         options={FRESH_PRESETS}
         labelFor={(o) => `last ${o}d`}
