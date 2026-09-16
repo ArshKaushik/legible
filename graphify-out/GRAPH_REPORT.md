@@ -1,16 +1,16 @@
 # Graph Report - legible  (2026-09-15)
 
 ## Corpus Check
-- 106 files · ~29,216 words
+- 106 files · ~29,743 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 678 nodes · 766 edges · 44 communities (37 shown, 7 thin omitted)
+- 680 nodes · 768 edges · 44 communities (37 shown, 7 thin omitted)
 - Extraction: 98% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 11 edges (avg confidence: 0.81)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d3ad7349`
+- Built from commit: `f761b8fa`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -53,9 +53,9 @@
 ## God Nodes (most connected - your core abstractions)
 1. `compilerOptions` - 16 edges
 2. `scripts` - 9 edges
-3. `Button()` - 8 edges
-4. `Legible` - 8 edges
-5. `Budget — every phase and sub-phase at a glance` - 8 edges
+3. `Budget — every phase and sub-phase at a glance` - 9 edges
+4. `Button()` - 8 edges
+5. `Legible` - 8 edges
 6. `main()` - 7 edges
 7. `Badge()` - 7 edges
 8. `getMeta` - 7 edges
@@ -182,7 +182,7 @@ Nodes (5): Phase 0 — Scaffold, design system, and the seven routes, The correc
 
 ### Community 42 - "Community 42"
 Cohesion: 0.08
-Nodes (21): Beyond the job board, Budget — every phase and sub-phase at a glance, Split by model, The principle behind the model column, The table, Three ways to spend it, What breaks these numbers, Where to put the cheap wins (+13 more)
+Nodes (23): Beyond the job board, Budget — every phase and sub-phase at a glance, Split by model, The principle behind the model column, The table, Three ways to spend it, What breaks these numbers, What can run before phase 1 (+15 more)
 
 ### Community 43 - "Community 43"
 Cohesion: 0.50
@@ -197,7 +197,7 @@ Nodes (9): CompaniesPage(), metadata, getCompanies, Table(), TableBody(), TableC
   public/globe.svg · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **316 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+311 more)
+- **317 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+312 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -211,7 +211,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `Badge()` connect `Status Chips And Contrast` to `Harvest Data Layer`, `Community 44`?**
   _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **What connects `$schema`, `style`, `rsc` to the rest of the system?**
-  _321 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _322 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Harvest Data Layer` be split into smaller, more focused modules?**
   _Cohesion score 0.07293868921775898 - nodes in this community are weakly interconnected._
 - **Should `Command And Dialog Primitives` be split into smaller, more focused modules?**

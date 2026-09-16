@@ -3893,7 +3893,7 @@
       "label": "Beyond the job board",
       "file_type": "document",
       "source_file": "initialBuildPlan/BUDGET.md",
-      "source_location": "L79",
+      "source_location": "L83",
       "_origin": "ast",
       "id": "initialbuildplan_budget_beyond_the_job_board",
       "community": 42,
@@ -3903,7 +3903,7 @@
       "label": "Split by model",
       "file_type": "document",
       "source_file": "initialBuildPlan/BUDGET.md",
-      "source_location": "L88",
+      "source_location": "L92",
       "_origin": "ast",
       "id": "initialbuildplan_budget_split_by_model",
       "community": 42,
@@ -3913,17 +3913,37 @@
       "label": "Three ways to spend it",
       "file_type": "document",
       "source_file": "initialBuildPlan/BUDGET.md",
-      "source_location": "L104",
+      "source_location": "L108",
       "_origin": "ast",
       "id": "initialbuildplan_budget_three_ways_to_spend_it",
       "community": 42,
       "norm_label": "three ways to spend it"
     },
     {
+      "label": "What can run before phase 1",
+      "file_type": "document",
+      "source_file": "initialBuildPlan/BUDGET.md",
+      "source_location": "L122",
+      "_origin": "ast",
+      "id": "initialbuildplan_budget_what_can_run_before_phase_1",
+      "community": 42,
+      "norm_label": "what can run before phase 1"
+    },
+    {
+      "label": "What it costs you",
+      "file_type": "document",
+      "source_file": "initialBuildPlan/BUDGET.md",
+      "source_location": "L148",
+      "_origin": "ast",
+      "id": "initialbuildplan_budget_what_it_costs_you",
+      "community": 42,
+      "norm_label": "what it costs you"
+    },
+    {
       "label": "Where to put the cheap wins",
       "file_type": "document",
       "source_file": "initialBuildPlan/BUDGET.md",
-      "source_location": "L118",
+      "source_location": "L169",
       "_origin": "ast",
       "id": "initialbuildplan_budget_where_to_put_the_cheap_wins",
       "community": 42,
@@ -3933,7 +3953,7 @@
       "label": "What breaks these numbers",
       "file_type": "document",
       "source_file": "initialBuildPlan/BUDGET.md",
-      "source_location": "L129",
+      "source_location": "L180",
       "_origin": "ast",
       "id": "initialbuildplan_budget_what_breaks_these_numbers",
       "community": 42,
@@ -11774,9 +11794,9 @@
       "source_file": "README.md",
       "source_location": "L99",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme",
-      "target": "initialbuildplan_budget",
-      "confidence_score": 1.0
+      "target": "initialbuildplan_budget"
     },
     {
       "relation": "contains",
@@ -11784,9 +11804,9 @@
       "source_file": "README.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme",
-      "target": "readme_legible",
-      "confidence_score": 1.0
+      "target": "readme_legible"
     },
     {
       "relation": "contains",
@@ -11794,9 +11814,9 @@
       "source_file": "README.md",
       "source_location": "L61",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme_legible",
-      "target": "readme_data",
-      "confidence_score": 1.0
+      "target": "readme_data"
     },
     {
       "relation": "contains",
@@ -11804,9 +11824,9 @@
       "source_file": "README.md",
       "source_location": "L49",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme_legible",
-      "target": "readme_design_system",
-      "confidence_score": 1.0
+      "target": "readme_design_system"
     },
     {
       "relation": "contains",
@@ -11814,9 +11834,9 @@
       "source_file": "README.md",
       "source_location": "L82",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme_legible",
-      "target": "readme_layout",
-      "confidence_score": 1.0
+      "target": "readme_layout"
     },
     {
       "relation": "contains",
@@ -11824,9 +11844,9 @@
       "source_file": "README.md",
       "source_location": "L37",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme_legible",
-      "target": "readme_routes",
-      "confidence_score": 1.0
+      "target": "readme_routes"
     },
     {
       "relation": "contains",
@@ -11834,9 +11854,9 @@
       "source_file": "README.md",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme_legible",
-      "target": "readme_running_it",
-      "confidence_score": 1.0
+      "target": "readme_running_it"
     },
     {
       "relation": "contains",
@@ -11844,9 +11864,9 @@
       "source_file": "README.md",
       "source_location": "L96",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme_legible",
-      "target": "readme_what_is_next",
-      "confidence_score": 1.0
+      "target": "readme_what_is_next"
     },
     {
       "relation": "contains",
@@ -11854,9 +11874,9 @@
       "source_file": "README.md",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme_legible",
-      "target": "readme_why_it_exists",
-      "confidence_score": 1.0
+      "target": "readme_why_it_exists"
     },
     {
       "relation": "contains",
@@ -11942,11 +11962,31 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "initialBuildPlan/BUDGET.md",
+      "source_location": "L122",
+      "weight": 1.0,
+      "source": "initialbuildplan_budget_budget_every_phase_and_sub_phase_at_a_glance",
+      "target": "initialbuildplan_budget_what_can_run_before_phase_1",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "initialBuildPlan/BUDGET.md",
       "source_location": "L118",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "initialbuildplan_budget_budget_every_phase_and_sub_phase_at_a_glance",
       "target": "initialbuildplan_budget_where_to_put_the_cheap_wins"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "initialBuildPlan/BUDGET.md",
+      "source_location": "L148",
+      "weight": 1.0,
+      "source": "initialbuildplan_budget_what_can_run_before_phase_1",
+      "target": "initialbuildplan_budget_what_it_costs_you",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -14754,5 +14794,5 @@
       "source_file": "public/file.svg"
     }
   ],
-  "built_at_commit": "d3ad7349481308084081bec09dbfba3e3fcbeb52"
+  "built_at_commit": "f761b8faba69764a2493db5ab3e337a6d0c4b719"
 }

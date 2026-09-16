@@ -177,7 +177,7 @@ export default async function SystemPage() {
 
         <Section
           title="Status — ten states"
-          lede="Driven from STATUSES in src/lib/statuses.ts, which also drives the picker, the pipeline grouping and the sort order. In the 860-row table these render icon-only; full labels appear here, in the picker and in the detail sheet."
+          lede={`Driven from STATUSES in src/lib/statuses.ts, which also drives the picker, the pipeline grouping and the sort order. In the ${jobs.length}-row table these render icon-only; full labels appear here, in the picker and in the detail sheet.`}
         >
           <div className="flex flex-col gap-5">
             <div className="flex flex-wrap items-center gap-2">
