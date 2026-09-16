@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { PriorityCell } from "@/components/priority";
 import { StatusBadge } from "@/components/status-badge";
-import { compRange, deadlineLabel, postedLabel } from "@/lib/normalize";
+import { compRange, postedLabel } from "@/lib/normalize";
 import { statusLabel } from "@/lib/statuses";
 import type { JobWithStatus } from "@/lib/columns";
 
@@ -165,12 +165,6 @@ export function PlatformValue({ job }: { job: JobWithStatus }) {
 
 export function PostedValue({ job }: { job: JobWithStatus }) {
   return <span className="text-muted-foreground text-xs tabular-nums">{postedLabel(job)}</span>;
-}
-
-/* ─ Deadline ────────────────────────────────────────────────────────────── */
-
-export function DeadlineValue({ job }: { job: JobWithStatus }) {
-  return <span className="text-muted-foreground text-xs">{deadlineLabel(job)}</span>;
 }
 
 /* ─ Fit ─────────────────────────────────────────────────────────────────── */

@@ -52,3 +52,24 @@ Every cell renders against a fixture row with **all-null optional fields** witho
 ```bash
 pnpm exec vitest run src/components/jobs/cells.test.tsx
 ```
+
+
+---
+
+### Correction, applied during 3c
+
+**Deadline was merged into Posted, dropping the table to 11 columns.** Looking at the rendered
+table (per this phase's own "screenshot, looked at" requirement — the user did the looking, since
+the browser extension wasn't available this session) showed the Deadline column displaying the
+exact same staleness word Posted already carried, on every row. `dl` (a real stated deadline) is
+non-null on 0 of the current 841 rows.
+
+This was not a new discovery: the original master plan's own "judgement calls, flagged rather
+than decided" section named this exact redundancy and suggested the same fix ("One 'Posted'
+column reading '27d · aging' says everything both say"), but deliberately left it as a decision
+rather than applying it. Surfacing it here, confirming it with the user, and merging it is that
+decision being made.
+
+`postedLabel()` still shows a real `dl` when one exists (`"{days}d · due {dl}"`), so the merge
+does not silently drop deadline data if the harvest ever produces one again — see
+`src/lib/normalize.ts`.

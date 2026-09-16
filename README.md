@@ -38,7 +38,7 @@ Node 24, pnpm 11.2.2, Python 3.10 for the harvest scripts.
 
 | Route | What | Status |
 |---|---|---|
-| `/jobs` | The 841-role board | placeholder — needs the state layer |
+| `/jobs` | The 841-role board, 11 columns, no filters/sorting/virtualiser yet | live |
 | `/pipeline` | Roles grouped by status you set | placeholder — same |
 | `/newgrad` | 9 companies enumerated via their own careers APIs | live |
 | `/funded` | 54 recently funded companies, 40 with no designer posted | live |
@@ -104,7 +104,7 @@ harvested and are named with the reason on `/method`: **IBM** and **Tractian**.
 pnpm run next      # the next unbuilt sub-phase, its model/effort, and bugs it owns
 pnpm run verify    # the database: schema, log/snapshot agreement, replay invariant
 pnpm run audit     # 13 mechanical checks, exits non-zero on any failure
-pnpm test          # vitest — 207 tests: state layer, table data, cell renderers
+pnpm test          # vitest — 204 tests: state layer, table data, cell renderers
 pnpm typecheck     # tsc --noEmit; vitest strips types, so it cannot catch these
 pnpm lint          # clean: 0 errors, 0 warnings
 ```
@@ -133,7 +133,7 @@ initialBuildPlan/ the build plan, split into runnable pieces
 .claude/skills/   phase-check — the verification protocol run at every phase boundary
 ```
 
-7,807 hand-written lines, plus 24 generated shadcn components.
+7,986 hand-written lines, plus 24 generated shadcn components.
 
 ## What is next
 

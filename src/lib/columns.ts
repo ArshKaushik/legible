@@ -3,10 +3,18 @@ import type { JobRow } from "./job";
 import { statusRank, type JobStatus } from "./statuses";
 
 /**
- * The twelve columns of the job board, and nothing else yet — no cells, no
+ * The eleven columns of the job board, and nothing else yet — no cells, no
  * sorting UI, no filtering. This module exists purely to fix the accessor
  * layer once, in one place, so widths, sort keys and the eventual cell
  * renderers cannot drift apart the way they did in the prototype.
+ *
+ * Originally twelve: Posted and Deadline were separate columns, folded into
+ * one during 3c after looking at the rendered table showed Deadline
+ * displaying the exact same staleness word Posted already carried. `dl`, a
+ * real stated deadline, is non-null on 0 of the current 841 rows — the
+ * master plan's own "judgement calls" section flagged this redundancy and
+ * left the merge as a decision rather than deciding it. See
+ * `postedLabel()` in `normalize.ts` for the merged text.
  *
  * `JobRow["status"]` does not exist on the harvest row — status is user
  * state, not harvest data — so the column reads it off a second argument via
@@ -17,17 +25,17 @@ import { statusRank, type JobStatus } from "./statuses";
 /** Column ids, in table order. Exported so 3b/3c cannot silently drop one. */
 export const COLUMN_ORDER = [
   "pri", "co", "t", "sen", "loc", "comp",
-  "plat", "days", "dl", "fit", "status", "live",
+  "plat", "days", "fit", "status", "live",
 ] as const;
 
 export type ColumnId = (typeof COLUMN_ORDER)[number];
 
 /**
- * `meta.hideSm` marks the four columns the prototype hid below its `sm`
- * breakpoint (`analysis/jobs.html` — `td.hide-sm` on Seniority, Location,
- * Posted and Deadline). Phase 11b promotes exactly these four into the
- * narrow-screen card's detail list, so this flag is the single source both
- * the table and the card read from.
+ * `meta.hideSm` marks the three columns the prototype hid below its `sm`
+ * breakpoint (`analysis/jobs.html` — `td.hide-sm` on Seniority, Location and
+ * Posted; Deadline was the fourth, folded into Posted during 3c). Phase 11b
+ * promotes exactly these three into the narrow-screen card's detail list, so
+ * this flag is the single source both the table and the card read from.
  */
 declare module "@tanstack/react-table" {
   // Declaration merging requires matching the library's own type parameters
@@ -134,19 +142,12 @@ export const COLUMNS: ColumnDef<JobWithStatus, unknown>[] = [
     // Ported from `sortKey()`'s `days → days == null ? 9999 : days` — a
     // never-posted row sorts to the end rather than to the top as `0` would.
     accessorFn: (row: JobWithStatus) => row.days ?? 9999,
-    size: 80,
+    // Widened from 80: the merged text ("27d · aging", or "27d · due
+    // 2026-10-01" on the rare row with a real dl) needs more room than a
+    // bare "Nd" did. Deadline's freed 110px folds in here.
+    size: 140,
     sortDescFirst: false,
     meta: { hideSm: true, numeric: true },
-  },
-  {
-    id: "dl",
-    header: "Deadline",
-    // Ported from `sortKey()`'s `dl → j.dl || "9999-99-99"` — an ISO-shaped
-    // sentinel so a missing deadline still compares correctly against a real
-    // date string without a separate numeric branch.
-    accessorFn: (row: JobWithStatus) => row.dl ?? "9999-99-99",
-    size: 110,
-    meta: { hideSm: true },
   },
   {
     id: "fit",
@@ -173,6 +174,6 @@ export const COLUMNS: ColumnDef<JobWithStatus, unknown>[] = [
 // A column without an accessorKey/accessorFn is a TypeScript error under
 // ColumnDef's own types, which is what makes the status bug above
 // structurally unrepeatable rather than merely fixed once.
-if (COLUMNS.length !== 12) {
-  throw new Error(`COLUMNS must have exactly 12 entries, has ${COLUMNS.length}`);
+if (COLUMNS.length !== 11) {
+  throw new Error(`COLUMNS must have exactly 11 entries, has ${COLUMNS.length}`);
 }

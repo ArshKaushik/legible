@@ -3,11 +3,14 @@ import { COLUMN_ORDER, COLUMNS, type JobWithStatus } from "./columns";
 import { STATUS_VALUES, statusRank } from "./statuses";
 
 describe("COLUMNS", () => {
-  it("has exactly 12 columns, in the prototype's order", () => {
-    expect(COLUMNS).toHaveLength(12);
+  it("has exactly 11 columns", () => {
+    // Originally 12: Posted and Deadline merged during 3c after looking at
+    // the rendered table showed Deadline repeating Posted's staleness word
+    // verbatim (dl is non-null on 0 of 841 rows).
+    expect(COLUMNS).toHaveLength(11);
     expect(COLUMNS.map((c) => c.id)).toEqual([
       "pri", "co", "t", "sen", "loc", "comp",
-      "plat", "days", "dl", "fit", "status", "live",
+      "plat", "days", "fit", "status", "live",
     ]);
     expect(COLUMN_ORDER).toEqual(COLUMNS.map((c) => c.id));
   });
@@ -24,9 +27,10 @@ describe("COLUMNS", () => {
     }
   });
 
-  it("marks exactly the four columns the prototype hid at sm — sen, loc, days, dl", () => {
+  it("marks exactly the three columns the prototype hid at sm — sen, loc, days", () => {
+    // Deadline was the fourth before the 3c merge folded it into Posted.
     const hidden = COLUMNS.filter((c) => c.meta?.hideSm).map((c) => c.id);
-    expect(hidden.sort()).toEqual(["days", "dl", "loc", "sen"]);
+    expect(hidden.sort()).toEqual(["days", "loc", "sen"]);
   });
 
   it("declares fit and comp desc-first, and leaves pri/days at the table default", () => {
@@ -73,13 +77,6 @@ describe("column accessors, evaluated against real rows", () => {
     const accessor = accessorFor("days");
     expect(accessor(row({ days: 5 }), 0)).toBe(5);
     expect(accessor(row({ days: null }), 0)).toBe(9999);
-  });
-
-  it("dl sorts a missing deadline after every real ISO date", () => {
-    const accessor = accessorFor("dl");
-    expect(accessor(row({ dl: "2026-10-01" }), 0)).toBe("2026-10-01");
-    const missing = accessor(row({ dl: null }), 0) as string;
-    expect(missing > "2026-12-31").toBe(true);
   });
 
   it("loc reads null as an empty string, not undefined", () => {

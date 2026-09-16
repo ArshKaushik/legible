@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compRange, deadlineLabel, postedLabel, teamLabel } from "./normalize";
+import { compRange, postedLabel, teamLabel } from "./normalize";
 
 describe("compRange", () => {
   it("shows a range when both bounds are known", () => {
@@ -30,39 +30,38 @@ describe("compRange", () => {
   });
 });
 
-describe("deadlineLabel", () => {
-  it("prefers a real deadline when present", () => {
-    expect(deadlineLabel({ dl: "2026-10-01", stale: "fresh" })).toBe("2026-10-01");
-  });
-
-  it("falls back to the staleness band — the common case", () => {
-    // 0 of 841 current rows have `dl` set, so this fallback is not an edge
-    // case, it is what the column shows almost everywhere.
-    expect(deadlineLabel({ dl: null, stale: "aging" })).toBe("aging");
-  });
-
-  it("falls back to an em dash when neither is known", () => {
-    expect(deadlineLabel({ dl: null, stale: null })).toBe("—");
-  });
-});
-
 describe("postedLabel", () => {
-  it("combines days and staleness", () => {
-    expect(postedLabel({ days: 27, stale: "aging" })).toBe("27d · aging");
+  // Merged with the former deadlineLabel during 3c: looking at the rendered
+  // table showed Deadline displaying the exact same staleness word Posted
+  // already carried, because `dl` (a real stated deadline) is non-null on
+  // 0 of the current 841 rows. The master plan's own "judgement calls"
+  // section flagged this redundancy and left the merge as a decision.
+
+  it("combines days and staleness — the common case (0 of 841 rows have a real dl)", () => {
+    expect(postedLabel({ days: 27, stale: "aging", dl: null })).toBe("27d · aging");
   });
 
   it("omits the staleness band when it is not set", () => {
-    expect(postedLabel({ days: 3, stale: null })).toBe("3d");
+    expect(postedLabel({ days: 3, stale: null, dl: null })).toBe("3d");
   });
 
   it("shows an em dash for a never-posted row", () => {
-    expect(postedLabel({ days: null, stale: null })).toBe("—");
+    expect(postedLabel({ days: null, stale: null, dl: null })).toBe("—");
   });
 
   it("still shows 0d for a role posted today, not a falsy fallback", () => {
     // days: 0 is a real, meaningful value and must not be treated as absent
     // the way compRange's lo: 0 legitimately is.
-    expect(postedLabel({ days: 0, stale: "fresh" })).toBe("0d · fresh");
+    expect(postedLabel({ days: 0, stale: "fresh", dl: null })).toBe("0d · fresh");
+  });
+
+  it("prefers a real deadline over the staleness word when one exists", () => {
+    // The rare/future case: a real dl is a stronger signal than "62d old,
+    // stale", and the merge must not silently drop it if the harvest ever
+    // produces one again.
+    expect(postedLabel({ days: 62, stale: "stale", dl: "2026-10-01" })).toBe(
+      "62d · due 2026-10-01"
+    );
   });
 });
 

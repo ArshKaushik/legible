@@ -24,30 +24,25 @@ export function compRange(job: Pick<JobRow, "lo" | "hi">): string | null {
 }
 
 /**
- * The Deadline column's text.
+ * `"27d · aging"` — the single Posted/Deadline column's text.
  *
- * `dl` is a real deadline and wins when present, but it is non-null on 0 of
- * the current 841 rows (1 of 860 at the plan's original measurement — the
- * field has since gone empty entirely). `stale` is what actually renders for
- * nearly every row, so the fallback path is not a rare case, it is the
- * default one.
- */
-export function deadlineLabel(job: Pick<JobRow, "dl" | "stale">): string {
-  if (job.dl) return job.dl;
-  return job.stale ?? "—";
-}
-
-/**
- * `"27d · aging"` — days open plus the staleness band in one string.
+ * Originally two columns, merged during 3c: `dl` (a real stated deadline) is
+ * non-null on 0 of the current 841 rows (1 of 860 at the plan's original
+ * measurement), so a separate Deadline column showed nothing but the exact
+ * same staleness word Posted already carried — confirmed by looking at the
+ * rendered table, not by reasoning about it. The master plan's own
+ * "judgement calls, flagged rather than decided" section called this exact
+ * redundancy out and suggested this merge; it was left for a real decision
+ * rather than auto-applied.
  *
- * The original plan flagged the Posted and Deadline columns as 99.9% the same
- * number twice (`dl` non-null on ~0 rows, both columns otherwise derived from
- * `days`), and both were `.hide-sm` so mobile lost both. This does not merge
- * the columns — that is a phase-3c/11b layout decision — but it does stop
- * Posted from being a bare, unlabelled integer.
+ * `dl`, on the rare/future row that has one, still wins and is labelled
+ * explicitly — a real stated deadline is a stronger, more actionable signal
+ * than "62d old, stale", and merging the columns must not silently drop it
+ * if the harvest ever produces one again.
  */
-export function postedLabel(job: Pick<JobRow, "days" | "stale">): string {
+export function postedLabel(job: Pick<JobRow, "days" | "stale" | "dl">): string {
   if (job.days == null) return "—";
+  if (job.dl) return `${job.days}d · due ${job.dl}`;
   return job.stale ? `${job.days}d · ${job.stale}` : `${job.days}d`;
 }
 

@@ -129,6 +129,13 @@ passed every automated gate** and were found only by deliberately probing for th
 | 50 | `LiveValue` can return `null` (the `live` case renders nothing) but the test file's `CELLS` array was typed as `React.ReactElement`, not `ReactElement \| null` | minor | `pnpm exec tsc --noEmit` — vitest's 207/207 green run did not see this, same class as #26 in 1b | fixed — widened the array's element type |
 | 51 | Audit check 27 flagged `h-[3px]` on the Fit meter as an undocumented arbitrary value. It is not drift: the phase-3b spec asks for exactly "a 3px meter bar", and Tailwind's nearest scale steps (`h-0.5`=2px, `h-1`=4px) both miss visibly | minor | `pnpm run audit` failing after the cell was otherwise complete | fixed — added as a narrow, commented exception; negative-tested that a different arbitrary height (`h-[7px]`) still fails |
 
+## Phase 3c — table shell
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 52 | **Deadline and Posted showed duplicate content on every row.** `dl` (a real stated deadline) is non-null on 0 of 841 rows, so the Deadline column always fell back to the same staleness word Posted already displayed | medium | **User looked at a real screenshot of the running page and caught it** — the exact verification step this phase's spec calls for, working as intended. Not visible from any structural check: both cells render exactly what their code says to render | fixed — merged into one Posted column (`"62d · stale"`); `postedLabel()` still prefers a real `dl` when present (`"62d · due 2026-10-01"`), so the merge cannot silently drop deadline data if the harvest ever produces one again. Table drops from 12 to 11 columns. This exact merge was suggested — and deliberately left undecided — in the original master plan's "judgement calls" section |
+| 53 | The Claude in Chrome browser extension would not connect this session, blocking the model-driven screenshot step entirely | minor (environment) | `tabs_context_mcp` returned "not connected" repeatedly, and `list_connected_browsers` returned an empty list even after the user attempted to grant Screen Recording permission | worked around — user opened the page in Brave directly and reported what they saw, which is what caught #52. Not fixed; the extension may need a full browser restart or a permission re-grant outside this session |
+
 ---
 
 ## Open
@@ -147,7 +154,7 @@ being free of known bugs are the same event, enforced rather than promised.
 
 ## What this table says about the process
 
-Fourteen of fifty-one were caught by an automated gate. The rest came from four habits, each of
+Fourteen of fifty-three were caught by an automated gate. The rest came from four habits, each of
 which earned its place here:
 
 1. **Probe after the gates go green.** #19 and #21 were invisible to every check.
@@ -165,3 +172,7 @@ which earned its place here:
    installed a v9 with a rewritten API; the spec (and every later phase referencing
    `SortingState`/`sortDescFirst`) was written against v8. Pin the version the plan actually
    targets rather than silently adapting the plan to whatever installs.
+7. **A structural check cannot catch a redundancy between two correct-by-themselves cells.**
+   #52 — both Posted and Deadline rendered exactly what their code said to; the problem was only
+   visible by reading them side by side on a real row, which is why "look at a screenshot" stays
+   a phase-closing requirement even after 200+ tests pass.

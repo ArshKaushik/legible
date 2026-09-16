@@ -4,7 +4,6 @@ import type { JobWithStatus } from "@/lib/columns";
 import {
   CompValue,
   CompanyValue,
-  DeadlineValue,
   FitValue,
   LiveValue,
   LocationValue,
@@ -49,7 +48,6 @@ const CELLS: [string, (props: { job: JobWithStatus }) => React.ReactElement | nu
   ["Comp", CompValue],
   ["Platform", PlatformValue],
   ["Posted", PostedValue],
-  ["Deadline", DeadlineValue],
   ["Fit", FitValue],
   ["Live", LiveValue],
 ];
@@ -170,11 +168,25 @@ describe("Platform", () => {
   });
 });
 
-describe("Deadline", () => {
-  it("falls back to the staleness word — the common case (0 of 841 rows have a real dl)", () => {
-    expect(html(<DeadlineValue job={{ ...NULL_ROW, dl: null, stale: "aging" }} />)).toContain(
-      "aging"
+describe("Posted", () => {
+  // Formerly split across Posted and Deadline; merged during 3c after
+  // looking at the rendered table showed Deadline repeating the exact same
+  // staleness word Posted already carried (dl non-null on 0 of 841 rows).
+  it("shows days and the staleness word — the common case", () => {
+    expect(html(<PostedValue job={{ ...NULL_ROW, days: 62, stale: "stale", dl: null }} />)).toContain(
+      "62d"
     );
+    expect(html(<PostedValue job={{ ...NULL_ROW, days: 62, stale: "stale", dl: null }} />)).toContain(
+      "stale"
+    );
+  });
+
+  it("prefers a real deadline over the staleness word when one exists", () => {
+    const out = html(
+      <PostedValue job={{ ...NULL_ROW, days: 62, stale: "stale", dl: "2026-10-01" }} />
+    );
+    expect(out).toContain("due 2026-10-01");
+    expect(out).not.toContain("stale");
   });
 });
 
