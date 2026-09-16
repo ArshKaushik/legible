@@ -296,10 +296,15 @@ console.log("\n  Legible — design-system audit\n");
   const budget = readFileSync(join(PLAN, "BUDGET.md"), "utf8");
 
   // BUDGET rows look like: | 1a | ... | ✅ |   (only ✅ counts as done)
+  // Read the Done column BY INDEX, not as the end of the line: BUDGET.md gained
+  // a trailing description column, and "last cell" silently became the prose.
   const subphases = new Map();
   for (const line of budget.split("\n")) {
     const m = line.match(/^\|\s*([0-9]+[a-z])\s*\|(.*)\|\s*$/);
-    if (m) subphases.set(m[1], m[2].trimEnd().endsWith("✅"));
+    if (!m) continue;
+    const cells = m[2].split("|").map((c) => c.trim());
+    const done = cells[5] ?? "";                       // what · time · tokens · model · effort · DONE
+    subphases.set(m[1], done.includes("✅"));
   }
 
   // Everything under the final "## Open" heading.

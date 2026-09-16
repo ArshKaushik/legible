@@ -1,7 +1,13 @@
 # Budget — every phase and sub-phase at a glance
 
-Estimates, model and effort for all 13 phases and their 32 sub-phases. Ranges are wide on purpose;
-see *What breaks these numbers* at the bottom.
+Time, tokens, model and effort for all 13 phases and their 32 sub-phases.
+
+**✱ marks a measured time, not an estimate.** Those are taken from the gap between git commits,
+so they include the minute or two between a hand-off and the next instruction — the real working
+time is a little lower. Every unmeasured row has been rescaled to match: the first six sub-phases
+came in at about **40% of the original estimate**, so the remaining ones are the old numbers times
+0.4. The token figures have NOT been rescaled, because nothing has measured them yet; treat them
+as the loose upper bounds they were.
 
 ## The principle behind the model column
 
@@ -28,64 +34,65 @@ one. That is the actual mechanism by which this saves usage — not the model sw
 ## The table
 
 Mark the **Done** column as each sub-phase lands, so this file doubles as the tracker.
+`pnpm run next` reads this table, so the next phase's model and effort never need a lookup here.
 
 `✅` complete · `🔶` partially done · blank = not started
 
-| # | What it is | Time | Tokens | Model | Effort | Done |
-|---|---|---|---|---|---|:--:|
-| **1** | **Data layer — the actual fix** | **2–3h** | **155–245K** | | |   |
-| 1a | Paths, zod schema, `DEFAULT_STATE` | 20–30m | 25–40K | Sonnet | medium |✅ |
-| 1b | `patch.ts` — the pure reducer | 30–45m | 30–50K | **Opus** | high |✅ |
-| 1c | Atomic writes + two-tier lock | 30–45m | 40–60K | **Opus** | **max** |✅ |
-| 1d | Read/write path, log, replay invariant | 35–50m | 40–60K | **Opus** | **max** |✅ |
-| 1e | Barrel, server action, predev gate | 20–30m | 20–35K | **Opus** | medium |✅ |
-| **2** | ~~Static views~~ — done in 0d | — | — | — | — | ✅ |
-| **3** | **Table, plain** | **45–70m** | **85–145K** | | |   |
-| 3a | Normalisation + 12 column defs | 20–35m | 30–50K | Sonnet | medium |   |
-| 3b | The 12 cell renderers | 20–35m | 30–50K | Sonnet | medium |   |
-| 3c | Table shell + `JobsView` | 20–30m | 25–45K | Sonnet | medium |   |
-| **4** | **Sorting** | **30–50m** | **60–100K** | | |   |
-| 4a | `sort.ts` + the adapter | 20–30m | 30–50K | **Opus** | high |   |
-| 4b | `SortBar` + 11-case matrix | 20–30m | 30–50K | Sonnet | medium |   |
-| **5** | **Filters + URL state** | **45–75m** | **80–135K** | | |   |
-| 5a | Parsers + `rowPasses` predicate | 20–30m | 30–50K | Sonnet | high |   |
-| 5b | The 15 controls | 20–30m | 30–50K | Sonnet | medium |   |
-| 5c | Reset, count, empty state | 15–25m | 20–35K | Sonnet | medium |   |
-| **6** | **Search** | **30–50m** | **50–90K** | | |   |
-| 6a | Server haystack + bitset route | 15–25m | 25–45K | Sonnet | high |   |
-| 6b | Client hook, composed into filter | 15–25m | 25–45K | Sonnet | high |   |
-| **7** | **Virtualisation** | **30–50m** | **50–90K** | | |   |
-| 7a | `useVirtualizer` + fixed layout | 15–25m | 25–45K | Sonnet | high |   |
-| 7b | Sticky header, cap removal | 15–25m | 25–45K | Sonnet | medium |   |
-| **8** | **Detail panel** | **60–90m** | **90–150K** | | |   |
-| 8a | Route + Sheet shell | 20–30m | 30–50K | Sonnet | medium |   |
-| 8b | Role tab | 20–30m | 30–50K | Sonnet | medium |   |
-| 8c | Company tab | 20–30m | 30–50K | Sonnet | medium |   |
-| **9** | **Status, server-side — the payoff** | **55–85m** | **85–145K** | | |   |
-| 9a | Action + provider + optimistic | 20–30m | 30–50K | **Opus** | high |   |
-| 9b | `StatusSelect`, column, hide actioned | 20–30m | 30–50K | Sonnet | high |   |
-| 9c | `/pipeline` view | 15–25m | 25–45K | Sonnet | medium |   |
-| **10** | **Migration** | **60–90m** | **90–150K** | | |   |
-| 10a | Export snippet + import script | 20–30m | 30–50K | **Opus** | high |   |
-| 10b | `/import` conflict UI | 25–35m | 35–55K | **Opus** | high |   |
-| 10c | Apply and verify | 15–25m | 25–45K | Sonnet | medium |   |
-| **11** | **Keyboard + responsive** | **40–60m** | **60–110K** | | |   |
-| 11a | Row keyboard navigation | 20–30m | 30–55K | Sonnet | high |   |
-| 11b | Card list for narrow screens | 20–30m | 30–55K | Sonnet | medium |   |
-| **12** | **Fit histogram** | **20–40m** | **30–60K** | | |   |
-| 12a | The histogram | 10–20m | 15–30K | Sonnet | medium |   |
-| 12b | Brushable filter wiring | 10–20m | 15–30K | Sonnet | medium |   |
-| **13** | **Design audit** | **20–40m** | **40–80K** | | |   |
-| 13a | Mechanical checks + lint rules | 10–20m | 20–40K | **Haiku** | medium | ✅ |
-| 13b | A11y, dark mode, screenshot pass | 10–20m | 20–40K | Sonnet | high | 🔶 |
-| | **Job board total** | **~8–12h** | **~875–1,500K** | | |   |
+| # | What it is | Time | Tokens | Model | Effort | Done | What it does |
+|---|---|---|---|---|---|:--:|---|
+| **1** | **Data layer — the actual fix** | **~1h** ✱ | **155–245K** |  |  | ✅ | The file-backed state layer that fixes the original bug: progress lives in a file, not in one browser's localStorage. |
+| 1a | Paths, zod schema, `DEFAULT_STATE` | 20m ✱ | 25–40K | Sonnet | medium | ✅ | Every path in one module, and a schema strict enough that a malformed `state.json` fails loudly instead of resetting you to empty. |
+| 1b | `patch.ts` — the pure reducer | 8m ✱ | 30–50K | **Opus** | high | ✅ | One pure function with no clock or filesystem, so the browser and the server run the identical reducer and an optimistic update cannot drift from what gets saved. |
+| 1c | Atomic writes + two-tier lock | 13m ✱ | 40–60K | **Opus** | **max** | ✅ | `rename(2)` is the only thing that ever touches `state.json`, and two tiers of locking stop a second `pnpm dev` from interleaving writes. |
+| 1d | Read/write path, log, replay invariant | 12m ✱ | 40–60K | **Opus** | **max** | ✅ | Makes the append-only log the real database: replaying it rebuilds `state.json` exactly, so a crash mid-write heals itself on the next read. |
+| 1e | Barrel, server action, predev gate | 11m ✱ | 20–35K | **Opus** | medium | ✅ | One public surface and one mutation entry point, plus a database check that runs at `pnpm dev` rather than failing at your first click. |
+| **2** | ~~Static views~~ — done in 0d | — | — | — | — | ✅ | Already built: `/newgrad`, `/funded` and `/companies` render on the server with zero client JavaScript. |
+| **3** | **Table, plain** | **24–40m** | **85–145K** |  |  |  | The 860-row board rendered for the first time — every column visible, nothing interactive yet. |
+| 3a | Normalisation + 12 column defs | 8–14m | 30–50K | Sonnet | medium |  | Turns a raw harvest row into what the table needs, and declares all 12 columns in one place so widths and sort keys cannot drift apart. |
+| 3b | The 12 cell renderers | 8–14m | 30–50K | Sonnet | medium |  | Priority, status, fit, pay, posted and the rest — each cell doing exactly one job, using the components built in phase 0. |
+| 3c | Table shell + `JobsView` | 8–12m | 25–45K | Sonnet | medium |  | The table itself with fixed layout, rendering every row. No sorting, filtering or virtualising yet, so the column treatments can be judged on their own. |
+| **4** | **Sorting** | **16–24m** | **60–100K** |  |  |  | Multi-level sort, because the order is the information on a board like this. |
+| 4a | `sort.ts` + the adapter | 8–12m | 30–50K | **Opus** | high |  | TanStack's multi-sort behind a small adapter, including the two traps: `sortDescFirst` is inferred from column type, and the removal flags are coupled. |
+| 4b | `SortBar` + 11-case matrix | 8–12m | 30–50K | Sonnet | medium |  | The sort chips, verified against 11 cases covering click, shift-click, flip, remove and snapping back to the default. |
+| **5** | **Filters + URL state** | **22–34m** | **80–135K** |  |  |  | All 14 filters, with the URL as the source of truth so a filtered view is a link you can keep. |
+| 5a | Parsers + `rowPasses` predicate | 8–12m | 30–50K | Sonnet | high |  | One `useMemo` predicate for every filter, with defaults declared exactly once — which kills the bug where `reset` disagrees with first load. |
+| 5b | The 15 controls | 8–12m | 30–50K | Sonnet | medium |  | The controls themselves, including the archetype select and the workplace filter that the prototype evaluates but never exposes. |
+| 5c | Reset, count, empty state | 6–10m | 20–35K | Sonnet | medium |  | Reset, a live result count, and an empty state that names which filter is hiding everything rather than showing a blank table. |
+| **6** | **Search** | **12–20m** | **50–90K** |  |  |  | Free-text search that stays instant without shipping 4.8MB of descriptions to the browser. |
+| 6a | Server haystack + bitset route | 6–10m | 25–45K | Sonnet | high |  | The server keeps a prebuilt lowercased haystack and answers with a 108-byte bitset, so a response is the same size whether it matches 3 rows or 800. |
+| 6b | Client hook, composed into filter | 6–10m | 25–45K | Sonnet | high |  | Debounced and cancellable, keeping the previous result applied while a request is in flight so the table never flashes empty mid-keystroke. |
+| **7** | **Virtualisation** | **12–20m** | **50–90K** |  |  |  | Render only what is on screen, which is what lets the 400-row cap go. |
+| 7a | `useVirtualizer` + fixed layout | 6–10m | 25–45K | Sonnet | high |  | Makes a keystroke cost O(viewport) instead of O(860 rows), and deletes the 400-row cap by construction rather than by raising it. |
+| 7b | Sticky header, cap removal | 6–10m | 25–45K | Sonnet | medium |  | Sticky header, and checking that scroll position and row identity survive a re-sort. |
+| **8** | **Detail panel** | **24–36m** | **90–150K** |  |  |  | The side panel, where the 5.5KB description is fetched only when you open it. |
+| 8a | Route + Sheet shell | 8–12m | 30–50K | Sonnet | medium |  | The panel shell and its route, with the description fetched lazily instead of shipped with every row. |
+| 8b | Role tab | 8–12m | 30–50K | Sonnet | medium |  | The full description, the fit breakdown, and the start-date signals for that one requisition. |
+| 8c | Company tab | 8–12m | 30–50K | Sonnet | medium |  | Funding, team size and the company's other open roles, from the sparse company records. |
+| **9** | **Status, server-side — the payoff** | **22–34m** | **85–145K** |  |  |  | The moment the whole rebuild exists for: mark a role applied in Chrome, open Safari, it is still there. |
+| 9a | Action + provider + optimistic | 8–12m | 30–50K | **Opus** | high |  | Wires the server action to a client provider with optimistic updates, running the same pure reducer on both sides. |
+| 9b | `StatusSelect`, column, hide actioned | 8–12m | 30–50K | Sonnet | high |  | The status picker, the status column and `hide actioned` — all driven from `statuses.ts`, so adding a status is one edit. |
+| 9c | `/pipeline` view | 6–10m | 25–45K | Sonnet | medium |  | The same rows grouped by the status you set, which is the view that answers "what do I owe anyone today". |
+| **10** | **Migration** | **24–36m** | **90–150K** |  |  |  | Bringing your existing localStorage progress across without inventing any of it. |
+| 10a | Export snippet + import script | 8–12m | 30–50K | **Opus** | high |  | A console snippet that dumps the old storage, and a dry-run importer mapping seven key families into the new shape. |
+| 10b | `/import` conflict UI | 10–14m | 35–55K | **Opus** | high |  | The screen for the 44 ambiguous legacy keys, showing each old record beside its candidates so you decide rather than a heuristic guessing. |
+| 10c | Apply and verify | 6–10m | 25–45K | Sonnet | medium |  | Run the import for real, then prove nothing was dropped and nothing was invented. |
+| **11** | **Keyboard + responsive** | **16–24m** | **60–110K** |  |  |  | Making it usable without a mouse, and on a phone. |
+| 11a | Row keyboard navigation | 8–12m | 30–55K | Sonnet | high |  | Arrow-key row navigation with roving tabindex — specified in the prototype's comments but never actually built. |
+| 11b | Card list for narrow screens | 8–12m | 30–55K | Sonnet | medium |  | A card layout showing four fields the current table hides entirely below 640px. |
+| **12** | **Fit histogram** | **8–16m** | **30–60K** |  |  |  | The obvious missing chart on a board whose whole premise is a fit score. |
+| 12a | The histogram | 4–8m | 15–30K | Sonnet | medium |  | The distribution of fit across every role, so the score has a context instead of being a bare number per row. |
+| 12b | Brushable filter wiring | 4–8m | 15–30K | Sonnet | medium |  | Make it draggable so it doubles as the fit filter, replacing a slider that shows you nothing about what you are cutting. |
+| **13** | **Design audit** | **8–16m** | **40–80K** |  |  | 🔶 | Catching drift mechanically, before the phase-2 port doubles the surface area. |
+| 13a | Mechanical checks + lint rules | 8m ✱ | 20–40K | **Haiku** | medium | ✅ | The design-system rules as a script that exits non-zero, so drift fails at the command line rather than in review. Now 13 checks. |
+| 13b | A11y, dark mode, screenshot pass | 4–8m | 20–40K | Sonnet | high | 🔶 | Keyboard-only pass, dark mode, and screenshot diffs at 1440px and 390px — the things only looking can catch. |
+|  | **Job board total** | **~4–6h** | **~875–1,500K** |  |  |  | Of which roughly one hour is already done. |
 
 ## Beyond the job board
 
-| Phase | What | Time | Tokens | Model | Effort | Done |
-|---|---|---|---|---|---|:--:|
-| `social.html` | 5 views, 22 ideas, 5 books, **zero charts**, data already clean | 1.5–2.5h | 120–200K | Sonnet | medium |   |
-| `dashboard.html` | 13 views, 10 charts, 22KB elicitation blob, prose that cannot be regenerated | 4–7h | 300–500K | **Opus** | high |   |
+| Phase | What | Time | Tokens | Model | Effort | Done | What it does |
+|---|---|---|---|---|---|:--:|---|
+| `social.html` | 5 views, 22 ideas, 5 books, **zero charts**, data already clean | 35–60m | 120–200K | Sonnet | medium |   | The easy port. Its data is already clean structured JSON and it has no charts at all, so it is a layout exercise on an established system. |
+| `dashboard.html` | 13 views, 10 charts, 22KB elicitation blob, prose that cannot be regenerated | 1.5–3h | 300–500K | **Opus** | high |   | The hard one: the prose has no generator left, the elicitation section is raw HTML needing re-parsing, and three charts have their data hardcoded in the function body. |
 
 ---
 

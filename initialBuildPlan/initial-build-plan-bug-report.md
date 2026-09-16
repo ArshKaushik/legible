@@ -105,6 +105,13 @@ passed every automated gate** and were found only by deliberately probing for th
 | 41 | Two tests failed for environment-dependent reasons, not for the code: one asserted `database/.backups` does not exist (real use creates it), the other asserted two stringifications differ (they agree or not depending on the patch sequence) | minor | They failed right after an end-to-end run that had legitimately created the directory | fixed — compare the listing before/after, and assert the property rather than an incidental difference |
 | 42 | `pnpm exec tsc --noEmit` fails after `rm -rf .next` with `Cannot find name 'LayoutProps'` — Next generates those globals into `.next/types`, so typechecking depends on a build having run | minor (tooling) | Clearing `.next` to work around a Turbopack internal error | documented — run `pnpm build` (or `pnpm dev`) before `pnpm typecheck` on a clean tree |
 
+## Tracking
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 43 | **Audit check 30 silently stopped checking.** It read the *last* cell of a `BUDGET.md` row as the Done marker. Adding a description column after Done made the last cell prose, so every sub-phase parsed as not-done and the check could never fail | medium | Noticing the parser's assumption while adding the column — it still printed `ok`, which is exactly what it would print if it were working | fixed — reads the Done column by index; re-negative-tested, including the 🔶 near-miss |
+| 44 | The estimates in `BUDGET.md` were roughly **2.5× the real time**. The first six sub-phases came in at about 40% of estimate, so a "35–50m" phase was ~12m | minor | **User noticed**, from doing the work | fixed — completed rows now carry measured times (✱), the rest are rescaled by 0.4. Token figures deliberately left alone, since nothing has measured them |
+
 ---
 
 ## Open
@@ -123,7 +130,7 @@ being free of known bugs are the same event, enforced rather than promised.
 
 ## What this table says about the process
 
-Eleven of forty-two were caught by an automated gate. The rest came from four habits, each of
+Eleven of forty-four were caught by an automated gate. The rest came from four habits, each of
 which earned its place here:
 
 1. **Probe after the gates go green.** #19 and #21 were invisible to every check.
