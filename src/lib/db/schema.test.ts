@@ -181,6 +181,24 @@ describe("DEFAULT_STATE", () => {
     expect(Object.isFrozen(DEFAULT_STATE)).toBe(true);
   });
 
+  it("is frozen at EVERY level, not just the root", () => {
+    // Object.freeze is shallow. readState() returns this exact object when
+    // state.json is absent, so a writable .jobs means one caller doing
+    // `state.jobs[id] = ...` poisons every later "fresh" read in the process.
+    for (const key of ["jobs", "moves", "checks", "posted", "myIdeas", "weeks", "chapters"] as const) {
+      expect(Object.isFrozen(DEFAULT_STATE[key]), key).toBe(true);
+    }
+  });
+
+  it("does not retain a mutation attempted against it", () => {
+    try {
+      (DEFAULT_STATE.jobs as Record<string, unknown>).zz_1 = { status: "applied" };
+    } catch {
+      // strict mode throws; non-strict silently no-ops. Either is fine.
+    }
+    expect(Object.keys(DEFAULT_STATE.jobs)).toHaveLength(0);
+  });
+
   it("carries seq 0 and an epoch timestamp, not a clock read", () => {
     expect(DEFAULT_STATE.seq).toBe(0);
     expect(DEFAULT_STATE.updatedAt).toBe("1970-01-01T00:00:00.000Z");
@@ -223,5 +241,35 @@ describe("JOB_ID against the real harvest", () => {
     const prefixes = new Set(rows.map((r) => r.id.split("_")[0]));
     // ashby, greenhouse, amazon, meta, corpus, smartrecruiters, lever, workday
     expect(prefixes.size).toBeGreaterThanOrEqual(8);
+  });
+});
+
+/**
+ * Pins zod's handling of `__proto__`, which is neither obvious nor documented
+ * here by accident.
+ *
+ * `JSON.parse('{"__proto__":{}}')` produces a real own, enumerable key — it is
+ * visible to Object.keys and survives a spread. zod DROPS it rather than
+ * validating it, so no issue is raised and no prototype is polluted. Dropping
+ * is the safe behaviour, but it is silent, and silence is the failure mode
+ * this whole layer exists to remove. Pinning it means a future zod that starts
+ * passing the key through shows up as a failing test rather than as a
+ * polluted Object.prototype.
+ */
+describe("__proto__ in a parsed state file", () => {
+  it("is dropped, not written through to the prototype", () => {
+    const jobs = JSON.parse(
+      '{"__proto__":{"status":"applied"},"greenhouse_1":{"status":"applied"}}'
+    );
+    const result = StateSchema.safeParse({ ...DEFAULT_STATE, jobs });
+    expect(result.success).toBe(true);
+    if (!result.success) return;
+
+    expect(Object.keys(result.data.jobs)).toEqual(["greenhouse_1"]);
+    expect(
+      Object.prototype.hasOwnProperty.call(result.data.jobs, "__proto__")
+    ).toBe(false);
+    // the actual danger: nothing leaked onto the shared prototype
+    expect(({} as Record<string, unknown>).status).toBeUndefined();
   });
 });

@@ -161,6 +161,27 @@ export type State = z.infer<typeof StateSchema>;
 export type JobRecord = z.infer<typeof JobRecordSchema>;
 
 /**
+ * Freeze every level, not just the root.
+ *
+ * `Object.freeze` is shallow, so a frozen `DEFAULT_STATE` still hands out a
+ * writable `.jobs`. That matters because `readState()` returns this exact
+ * object when `state.json` is absent: one caller doing `state.jobs[id] = …`
+ * would mutate the module-level constant, and every later "fresh" read in the
+ * same process would inherit it. A process-wide leak, from code that looks
+ * local.
+ *
+ * It also makes the phase-1b reducer's purity enforceable rather than
+ * aspirational — a reducer that mutates its input throws here instead of
+ * quietly succeeding.
+ */
+function deepFreeze<T>(o: T): T {
+  if (o === null || typeof o !== "object" || Object.isFrozen(o)) return o;
+  Object.freeze(o);
+  for (const v of Object.values(o as Record<string, unknown>)) deepFreeze(v);
+  return o;
+}
+
+/**
  * The value a missing `state.json` reads as — and only a missing one. A file
  * that exists but fails to parse throws instead, which is the whole difference
  * between this and the prototype's silent reset.
@@ -169,7 +190,7 @@ export type JobRecord = z.infer<typeof JobRecordSchema>;
  * constant: a module-level clock read would make two imports disagree and put
  * a non-deterministic value into every test fixture.
  */
-export const DEFAULT_STATE: State = Object.freeze({
+export const DEFAULT_STATE: State = deepFreeze({
   version: CURRENT_VERSION,
   seq: 0,
   updatedAt: "1970-01-01T00:00:00.000Z",
@@ -180,7 +201,7 @@ export const DEFAULT_STATE: State = Object.freeze({
   myIdeas: {},
   weeks: {},
   chapters: {},
-}) as State;
+} as State);
 
 /**
  * zod issues as `path: message` lines, for `StateCorruptError`.
