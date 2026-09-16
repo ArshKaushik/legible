@@ -87,6 +87,8 @@ harvested and are named with the reason on `/method`: **IBM** and **Tractian**.
 
 ```bash
 pnpm run audit     # 11 mechanical checks, exits non-zero on any failure
+pnpm test          # vitest — the schema suite, and more as the state layer lands
+pnpm lint          # clean: 0 errors, 0 warnings
 ```
 
 These assert the *absence* of drift rather than the presence of a palette: no bespoke tokens, no
@@ -102,12 +104,13 @@ src/app/          routes; globals.css holds the preset output
 src/components/   ui/ is shadcn (24 components); the rest is app-level
 src/server/       harvest.ts — read-only, memoised on buildId
 src/lib/          statuses, nav, job shaping, contrast
+src/lib/db/       paths, zod schema, typed errors — the state layer
 scripts/          import_harvest.py, audit.mjs
 database/         see above
 initialBuildPlan/ the build plan, split into runnable pieces
 ```
 
-2,261 hand-written lines, plus 24 generated shadcn components.
+3,134 hand-written lines, plus 24 generated shadcn components.
 
 ## What is next
 

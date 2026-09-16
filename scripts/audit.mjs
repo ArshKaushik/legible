@@ -66,7 +66,8 @@ console.log("\n  Legible — design-system audit\n");
   const hits = scan(
     /\b(?:text-(?:ink|ink-2|ink-3|micro|ui|body|reading)|bg-(?:paper|plane|leg|cap|ok)(?:-wash)?|border-rule(?:-2)?|ring-(?:leg|rule)|w-panel|max-w-jd)\b|(?<!tabular-)\bnums\b/
   );
-  hits.length ? fail(18, t, hits) : pass(18, t);
+  if (hits.length) fail(18, t, hits);
+  else pass(18, t);
 }
 
 // 19 ─ no raw colours. Two legal exceptions, both deliberate:
@@ -91,7 +92,8 @@ console.log("\n  Legible — design-system audit\n");
     if (/^\s*--success(-foreground)?:/.test(line)) return;  // the one addition
     hits.push(`globals.css:${i + 1}  ${m[0]}  (only --success may be a raw literal)`);
   });
-  hits.length ? fail(19, t, hits) : pass(19, t);
+  if (hits.length) fail(19, t, hits);
+  else pass(19, t);
 }
 
 // 20 ─ colour reaching a chart must be a shadcn token or a ChartStyle-injected
@@ -106,7 +108,8 @@ console.log("\n  Legible — design-system audit\n");
       if (!OK.test(m[1])) hits.push(`${path}  ${m[1]}`);
     }
   }
-  hits.length ? fail(20, t, hits) : pass(20, t);
+  if (hits.length) fail(20, t, hits);
+  else pass(20, t);
 }
 
 // 21 ─ the preset is what defines the design system; drift here is silent.
@@ -116,7 +119,8 @@ console.log("\n  Legible — design-system audit\n");
   const want = { style: "base-mira", baseColor: "neutral", iconLibrary: "lucide" };
   const got = { style: c.style, baseColor: c.tailwind.baseColor, iconLibrary: c.iconLibrary };
   const bad = Object.entries(want).filter(([k, v]) => got[k] !== v);
-  bad.length ? fail(21, t, bad.map(([k, v]) => `${k}: want ${v}, got ${got[k]}`)) : pass(21, t);
+  if (bad.length) fail(21, t, bad.map(([k, v]) => `${k}: want ${v}, got ${got[k]}`));
+  else pass(21, t);
 }
 
 // 22 ─ @theme inline resolves at PARSE time, so a self-referential font var
@@ -129,21 +133,24 @@ console.log("\n  Legible — design-system audit\n");
   const layout = readFileSync(join(SRC, "app", "layout.tsx"), "utf8");
   if (!/<html[^>]*className=\{cn\([^)]*\.variable/s.test(layout))
     bad.push("layout.tsx: font variables are not on <html>");
-  bad.length ? fail(22, t, bad) : pass(22, t);
+  if (bad.length) fail(22, t, bad);
+  else pass(22, t);
 }
 
 // 23 ─ the flat 4px radius broke stock input-group (calc(var(--radius) - 5px)
 //      computed to -1px). The preset's radius must win.
 {
   const t = "radius is the preset's, not the old flat 4px";
-  /--radius:\s*4px/.test(css) ? fail(23, t, ["globals.css still sets --radius: 4px"]) : pass(23, t);
+  if (/--radius:\s*4px/.test(css)) fail(23, t, ["globals.css still sets --radius: 4px"]);
+  else pass(23, t);
 }
 
 // 24 ─ two y-scales make the crossover an artifact of how you scaled the axes.
 {
   const t = "no dual-axis charts";
   const hits = scan(/yAxisId/);
-  hits.length ? fail(24, t, hits) : pass(24, t);
+  if (hits.length) fail(24, t, hits);
+  else pass(24, t);
 }
 
 // 25 ─ Recharts grows marks from width 0, and a width-0 Rectangle returns null.
@@ -156,7 +163,8 @@ console.log("\n  Legible — design-system audit\n");
       if (!/isAnimationActive=\{false\}/.test(m[2])) bad.push(`${path}  <${m[1]}> animates`);
     }
   }
-  bad.length ? fail(25, t, bad) : pass(25, t);
+  if (bad.length) fail(25, t, bad);
+  else pass(25, t);
 }
 
 // 27 ─ arbitrary values, with a documented exception list. Anything not here is
@@ -183,7 +191,8 @@ console.log("\n  Legible — design-system audit\n");
       }
     });
   }
-  hits.length ? fail(27, t, hits) : pass(27, t);
+  if (hits.length) fail(27, t, hits);
+  else pass(27, t);
 }
 
 // 28 ─ the README quotes harvest figures in eight places, and `pnpm refresh`
@@ -227,7 +236,8 @@ console.log("\n  Legible — design-system audit\n");
       bad.push(`${label}: README says ${m[1]}, harvest says ${fmt(meta[key])} (${key})`);
     }
   }
-  bad.length ? fail(28, t, bad) : pass(28, t);
+  if (bad.length) fail(28, t, bad);
+  else pass(28, t);
 }
 
 // 26 ─ live. Every nav link must resolve; five of them 404'd before 0d.
@@ -241,7 +251,8 @@ try {
     })
   );
   const bad = codes.filter(([, c]) => c !== 200);
-  bad.length ? fail(26, t26, bad.map(([r, c]) => `${r} -> ${c}`)) : pass(26, t26);
+  if (bad.length) fail(26, t26, bad.map(([r, c]) => `${r} -> ${c}`));
+  else pass(26, t26);
 } catch {
   skip(26, t26, "no dev server on :3000");
 }
