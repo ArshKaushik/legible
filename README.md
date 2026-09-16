@@ -46,7 +46,7 @@ Node 24, pnpm 11.2.2, Python 3.10 for the harvest scripts.
 | `/method` | What the data covers, and what it misses by name | live |
 | `/import` | The records the migration could not place — each old note beside its candidate requisitions, so you decide which one it belonged to | live |
 | `/system` | Every token, variant and chart in the design system | live |
-| `/social` | Five-view posting tracker (Start here, Idea bank, Book track, Twelve weeks, Playbook), ported from `analysis/social.html`. Start here and Playbook are live; Idea bank, Book track and Twelve weeks are `@shadcn/empty` placeholders naming what's missing, filled in by phases 14b–14d | partial |
+| `/social` | Five-view posting tracker (Start here, Idea bank, Book track, Twelve weeks, Playbook), ported from `analysis/social.html`. Start here, Idea bank and Playbook are live — the idea bank filters by pillar/platform/minutes, groups by pillar, opens a detail panel with LinkedIn/X/Why tabs and a "mark as posted" control, and a dialog to add your own idea, all saved to disk. Book track and Twelve weeks are `@shadcn/empty` placeholders, filled in by phases 14c–14d | partial |
 
 ## Design system
 

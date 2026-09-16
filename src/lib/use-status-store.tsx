@@ -21,6 +21,7 @@ import { applyStatePatches } from "@/app/_actions/state";
 import { applyPatch, type Patch } from "@/lib/db/patch";
 import type { State } from "@/lib/db/schema";
 import type { JobStatus } from "@/lib/statuses";
+import { mergeIdeas, type Idea } from "@/lib/social";
 // Pure, and deliberately in their own module: this one imports the server
 // action, so anything reaching them through here could not be imported
 // outside a server-component graph. See `status-merge.ts`.
@@ -54,6 +55,9 @@ type StatusStore = {
   setStatus: (id: string, status: JobStatus | null) => void;
   setNote: (id: string, note: string) => void;
   setApplied: (id: string, date: string | null) => void;
+  setPosted: (id: string, done: boolean) => void;
+  addIdea: (title: string, why?: string, li?: string) => void;
+  removeIdea: (id: string) => void;
   /** True while a write is in flight — 9b's select reads this. */
   pending: boolean;
 };
@@ -126,6 +130,31 @@ export function StatusProvider({
   );
   const setApplied = useCallback(
     (id: string, date: string | null) => apply([{ kind: "job.applied", id, date }]),
+    [apply]
+  );
+  const setPosted = useCallback(
+    (id: string, done: boolean) => apply([{ kind: "post.set", id, done }]),
+    [apply]
+  );
+  const addIdea = useCallback(
+    (title: string, why?: string, li?: string) =>
+      // Client-generated so a retry after a flaky response is a no-op rather
+      // than a duplicate (`idea.add`'s own reducer comment) — base36 time
+      // plus a random suffix, since two adds in the same millisecond are
+      // otherwise indistinguishable ids.
+      apply([
+        {
+          kind: "idea.add",
+          id: `mine-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
+          title,
+          why,
+          li,
+        },
+      ]),
+    [apply]
+  );
+  const removeIdea = useCallback(
+    (id: string) => apply([{ kind: "idea.remove", id }]),
     [apply]
   );
 
@@ -202,9 +231,12 @@ export function StatusProvider({
       setStatus,
       setNote,
       setApplied,
+      setPosted,
+      addIdea,
+      removeIdea,
       pending,
     }),
-    [optimistic, setStatus, setNote, setApplied, pending]
+    [optimistic, setStatus, setNote, setApplied, setPosted, addIdea, removeIdea, pending]
   );
 
   return <StatusContext.Provider value={value}>{children}</StatusContext.Provider>;
@@ -236,4 +268,40 @@ export function useSetStatus() {
     () => ({ setStatus, setNote, setApplied, pending }),
     [setStatus, setNote, setApplied, pending]
   );
+}
+
+/** One idea's posted record — `{at}` (plus an optional hand-edited `note`),
+ *  or `null` when never marked posted. */
+export function usePosted(id: string | null) {
+  const { state } = useStore();
+  return id === null ? null : (state.posted[id] ?? null);
+}
+
+/** The whole `posted` map — for a filter predicate that needs a plain
+ *  `(id) => boolean` lookup without calling a hook once per row. */
+export function usePostedMap(): State["posted"] {
+  return useStore().state.posted;
+}
+
+/** The single writer for `post.set`, plus whether one is in flight. */
+export function useSetPosted() {
+  const { setPosted, pending } = useStore();
+  return useMemo(() => ({ setPosted, pending }), [setPosted, pending]);
+}
+
+/**
+ * The harvest's 22 ideas plus whatever the user has added, merged and
+ * ordered — see `mergeIdeas`'s own doc comment for why the merge itself is
+ * pure and lives in `@/lib/social` rather than here. Reactive: a new idea
+ * appears in this list the moment `addIdea` resolves, no reload needed.
+ */
+export function useIdeas(harvestIdeas: Idea[]): Idea[] {
+  const { state } = useStore();
+  return useMemo(() => mergeIdeas(harvestIdeas, state.myIdeas), [harvestIdeas, state.myIdeas]);
+}
+
+/** `idea.add` / `idea.remove`, plus whether one is in flight. */
+export function useIdeaActions() {
+  const { addIdea, removeIdea, pending } = useStore();
+  return useMemo(() => ({ addIdea, removeIdea, pending }), [addIdea, removeIdea, pending]);
 }

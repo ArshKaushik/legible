@@ -73,3 +73,51 @@ pnpm exec vitest run src/app/social
 pnpm exec tsc --noEmit
 # cross-browser: mark one idea posted in Chrome, reload the route in Safari, confirm it shows posted
 ```
+
+---
+
+## Built — annotations against the spec
+
+Done. Gates: `typecheck 0 · lint 0 (4 known incompatible-library warnings, pre-existing) ·
+test 641/641 · audit 13/13 · build 0`.
+
+### Where the store lives
+
+`src/lib/use-status-store.tsx` — already the one app-wide provider for the whole unified `State`
+object, not a jobs-only store despite its name — gained `usePosted`, `usePostedMap`, `useSetPosted`,
+`useIdeas` (the reactive harvest+`myIdeas` merge) and `useIdeaActions` (`addIdea`/`removeIdea`),
+alongside the existing job hooks. No second provider, no second `apply()` — the same optimistic
+write path phase 9 built now carries `post.set`/`idea.add`/`idea.remove` too. `mergeIdeas` itself
+(the harvest+`myIdeas` combine, with the render-time constants for a hand-added idea) is a pure
+function in `src/lib/social.ts`, unit-tested with no provider needed.
+
+### One real bug found and fixed: #144
+
+The `li`/`x` empty-draft message was hardcoded to "No X version," which the prototype could get
+away with (every harvest `li` is non-empty, and a manually-added idea had both `li` AND `x` always
+empty, so the LI tab could never actually reach that branch there) but this phase's own add-idea
+dialog — which makes `li` a real optional field — could not. Fixed to name whichever tab is
+actually empty; see the bug report for the full trace.
+
+### Two audit findings, fixed before commit
+
+- Tag badges shipped with an undocumented arbitrary value (`text-[0.6rem]`, one hundredth of a rem
+  off the audit's own documented `text-[0.625rem]` exception) — check 27 caught it. Removed
+  entirely; `Badge`'s own base class already sets that size, so the override did nothing but drift.
+- `mark-posted-button.test.tsx`'s first draft used the same static-resolve mock every other social
+  test uses, and failed on its own second assertion: a real click-twice-and-check-it-flips-back
+  test needs the mock to actually apply patches, not always hand back `DEFAULT_STATE`. Fixed with a
+  small mock that runs patches through the real `applyPatch` reducer against a per-test
+  `serverState`.
+
+### Verify — live
+
+```
+typecheck 0 · lint 0 · test 641/641 (41 new) · audit 13/13 · build 0
+Playwright probes against a live pnpm dev, then cleaned up via idea.remove / post.set(done:false):
+  - open a row, correct title + default LinkedIn tab, mark posted, RELOAD, still posted
+  - hide-posted filter hides the now-posted idea live
+  - add-your-own idea appears immediately, tagged "yours", and SURVIVES A RELOAD
+  - filter state is linkable: setting "under 20 min" produces ?mins=20 in the URL
+  - de-identified banner and empty-x "No X version" message both confirmed live
+```

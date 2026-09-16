@@ -40,6 +40,8 @@ export type Idea = {
   /** Present on a handful of ideas only — absent means no de-identification note applies. */
   deident?: boolean;
   template?: boolean;
+  /** Set only on ideas synthesised from `state.myIdeas` by `mergeIdeas` — absent on every harvest idea. */
+  mine?: boolean;
 };
 
 export type Book = {
@@ -77,3 +79,48 @@ export type SocialHarvest = {
   ideas: Idea[];
   weeks: Week[];
 };
+
+/** One `myIdeas` map entry — the shape `patch.ts`'s `idea.add` reducer
+ *  actually writes (`title`, `createdAt`, `order`, optional `why`/`li`). */
+export type MyIdea = {
+  title: string;
+  createdAt: string;
+  order: number;
+  why?: string;
+  li?: string;
+};
+
+/**
+ * `IDEAS.concat(state.mine)` (`social.html:846`), typed. The five fields the
+ * prototype's own `addIdea()` hardcoded for every manual add — `pillar`,
+ * `mins`, `platform`, `source`, `companies` — are render-time constants here
+ * too, for the same reason `MyIdeasSchema` never persists them
+ * (`schema.ts:132–135`): they are identical for every hand-added idea, so
+ * there is nothing per-idea to read back. Sorted by `order`, since a map has
+ * no inherent iteration guarantee and `order` is the field that exists
+ * specifically to fix that (`schema.ts:118–120`).
+ */
+export function mergeIdeas(harvestIdeas: Idea[], myIdeas: Record<string, MyIdea>): Idea[] {
+  const mine = Object.entries(myIdeas)
+    .sort(([, a], [, b]) => a.order - b.order)
+    .map(
+      ([id, idea]): Idea => ({
+        id,
+        pillar: "A",
+        mins: 20,
+        repeat: false,
+        platform: ["linkedin", "x"],
+        title: idea.title,
+        source: "You",
+        closes: "",
+        why: idea.why ?? "",
+        companies: [],
+        li: idea.li ?? "",
+        x: "",
+        chars_li: (idea.li ?? "").length,
+        chars_x: 0,
+        mine: true,
+      })
+    );
+  return harvestIdeas.concat(mine);
+}
