@@ -106,14 +106,32 @@ or `open` with the phase that owns it.
 - Correct the phase's own `.md` if the spec turned out wrong
 - Commit, with the gate results in the message: `typecheck 0 · lint 0 · test N/N · audit N/N`
 
+## 7. Hand off the next phase
+
+Run `pnpm run next` and **put its model and effort in your closing message, every time.** The
+user must never have to open `BUDGET.md` to find out how to run you.
+
+Give the two commands as separate lines, and say explicitly that each goes in its own message
+with nothing else in it. `/model` consumes the whole rest of the message as the model name, so
+`/model opus /effort max do phase 1c` searches for a model literally called
+`opus /effort max do phase 1c` — a real failure that has already happened once here.
+
+If `pnpm run next` reports open bugs the next phase owns, name them in the hand-off too. They
+are part of that phase's work (step 0), not a separate errand.
+
 ## Report back in this shape
 
 State plainly what is green, what was found, and what is deferred. If nothing was found, say
-what you probed for — an unqualified "all good" is not a result.
+what you probed for — an unqualified "all good" is not a result. Always end with the hand-off.
 
 > Gates: typecheck 0 · lint 0 · 76/76 · audit 13/13 · build ok
 > Found: 2 medium (both fixed, logged as #24, #25), 1 minor
 > Probed and clean: freeze depth, JSON round-trip, ENOENT vs corrupt
 > Closed from Open: #29, which this phase owned
 > Still deferred: none
-> Ready for 1c.
+>
+> Next: 1c — atomic writes + two-tier lock (30–45m, 40–60K)
+> Send each on its own, as its own message:
+>     /model opus
+>     /effort max
+>     do phase 1c

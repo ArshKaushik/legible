@@ -86,6 +86,7 @@ harvested and are named with the reason on `/method`: **IBM** and **Tractian**.
 ## Checks
 
 ```bash
+pnpm run next      # the next unbuilt sub-phase, its model/effort, and bugs it owns
 pnpm run audit     # 13 mechanical checks, exits non-zero on any failure
 pnpm test          # vitest — 76 tests across the schema and the reducer
 pnpm typecheck     # tsc --noEmit; vitest strips types, so it cannot catch these

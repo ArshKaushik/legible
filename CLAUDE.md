@@ -35,3 +35,7 @@ and estimate.
   sitting on disk. Verify shapes against `database/harvest/`, the `analysis/*.html` prototypes,
   or the Python pipeline before implementing them, and cite the line number.
 - Gates go in the commit message as exit codes: `typecheck 0 · lint 0 · test N/N · audit N/N`.
+- **End every phase by running `pnpm run next` and quoting its model and effort to the user**,
+  as two separate `/model` and `/effort` lines, each to be sent in its own message with nothing
+  else in it. `/model` swallows the rest of the message as the model name, so combining them
+  fails. The user should never need to open `BUDGET.md` to know how to run the next phase.
