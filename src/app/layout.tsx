@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Rail } from "@/components/rail/rail";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
@@ -39,23 +40,27 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="min-h-dvh">
-        <ThemeProvider>
-          <TooltipProvider delay={200}>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:text-primary-foreground"
-          >
-            Skip to content
-          </a>
-          <div className="flex min-h-dvh flex-col md:flex-row">
-            <Rail />
-            <main id="main" className="min-w-0 flex-1">
-              {children}
-            </main>
-          </div>
-          <Toaster position="bottom-right" />
-          </TooltipProvider>
-        </ThemeProvider>
+        {/* NuqsAdapter — easy to miss in Next 16's App Router. Every
+            useQueryState/useQueryStates call in the tree needs this above it. */}
+        <NuqsAdapter>
+          <ThemeProvider>
+            <TooltipProvider delay={200}>
+              <a
+                href="#main"
+                className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:text-primary-foreground"
+              >
+                Skip to content
+              </a>
+              <div className="flex min-h-dvh flex-col md:flex-row">
+                <Rail />
+                <main id="main" className="min-w-0 flex-1">
+                  {children}
+                </main>
+              </div>
+              <Toaster position="bottom-right" />
+            </TooltipProvider>
+          </ThemeProvider>
+        </NuqsAdapter>
       </body>
     </html>
   );

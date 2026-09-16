@@ -3,24 +3,28 @@
 import { useMemo, useState } from "react";
 import {
   getCoreRowModel,
+  getFilteredRowModel,
   getSortedRowModel,
   useReactTable,
   type OnChangeFn,
   type SortingState,
 } from "@tanstack/react-table";
-import type { JobRow } from "@/lib/job";
+import type { Facets, JobRow } from "@/lib/job";
+import { rowPasses } from "@/lib/filters";
 import {
   DEFAULT_SORTING,
   MAX_SORT_LEVELS,
   resolveSorting,
 } from "@/lib/sort";
+import { FilterBar } from "./filter-bar";
 import { JobsTable } from "./jobs-table";
 import { SortBar } from "./sort-bar";
 import { TABLE_COLUMNS } from "./table-columns";
+import { useJobFilters } from "./use-job-filters";
 
 /**
- * The orchestrator. Holds sort state and the table instance; filter state and
- * the virtualiser (phases 5 and 7) attach here later.
+ * The orchestrator. Holds sort state and the table instance; the virtualiser
+ * (phase 7) attaches here later.
  *
  * Explicitly NOT shadcn's "data-table" recipe: that pattern wires
  * `getPaginationRowModel`, and pagination is rejected on product grounds —
@@ -28,15 +32,30 @@ import { TABLE_COLUMNS } from "./table-columns";
  * information, and paging at 50 breaks scanning down until the rows stop
  * being worth your time.
  */
-export function JobsView({ jobs }: { jobs: JobRow[] }) {
-  // JobRow has no `status` field — that is user state, added by phase 9's
-  // provider. Until then every row is untouched, which the status column
-  // already renders correctly.
-  const data = useMemo(() => jobs, [jobs]);
+export function JobsView({ jobs, facets }: { jobs: JobRow[]; facets: Facets }) {
+  // This is its own subscriber to the same nuqs keys `FilterBar` reads — see
+  // `use-job-filters.ts`'s doc comment for why that is two calls, not one
+  // piece of state passed down as a prop.
+  const [filters] = useJobFilters(facets);
 
-  // Phase 5 swaps this for `useQueryState(sortParser)` once <NuqsAdapter> is
-  // mounted; `sortParser` already exists and is tested, so that is a one-line
-  // change rather than a re-think.
+  // `filters.q` is not read here. Free-text search is a server bitset
+  // (phase 6); until it lands, `bits` stays `null` and `rowPasses`'s `bits`
+  // clause is a no-op — the search box updates the URL (so the state exists
+  // and is shareable) but does not yet change which rows are shown. That is
+  // a deliberate phase boundary, not an oversight: rebuilding a client-side
+  // search index here would duplicate the exact 272KB-gzip / 5x-payload
+  // approach the master plan already rejected.
+  const bits: Uint8Array | null = null;
+
+  // One AND-chain over the pre-sort data, per 5a — not 14 columnFilters.
+  // `i` is the index into the FULL, unfiltered `jobs` array, matching how
+  // phase 6's bitset addresses rows: by position in the harvest, not by
+  // position among rows that already passed every other filter.
+  const data = useMemo(
+    () => jobs.filter((row, i) => rowPasses(row, i, filters, bits)),
+    [jobs, filters, bits]
+  );
+
   const [sorting, setSorting] = useState<SortingState>(DEFAULT_SORTING);
   const [soft, setSoft] = useState(true);
 
@@ -60,6 +79,13 @@ export function JobsView({ jobs }: { jobs: JobRow[] }) {
     onSortingChange,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
+    // Registered but idle: no `columnFilters` state is ever set, so this
+    // model is a pass-through. Filtering happens above, in the `data` memo,
+    // per 5a's own reasoning — one predicate is faster and stays
+    // unit-testable in isolation, against 12 columnFilters. Registering
+    // this now means a future per-column filter UI does not need the table
+    // restructured to add it.
+    getFilteredRowModel: getFilteredRowModel(),
 
     // THE TRAP. TanStack infers `sortDescFirst` from the first row's value
     // type, and `getAutoSortDir()` returns 'asc' only for STRINGS — every
@@ -83,6 +109,7 @@ export function JobsView({ jobs }: { jobs: JobRow[] }) {
 
   return (
     <div className="flex flex-col gap-3">
+      <FilterBar facets={facets} />
       <SortBar table={table} soft={soft} />
       <JobsTable table={table} />
     </div>

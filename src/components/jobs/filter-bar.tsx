@@ -1,0 +1,246 @@
+"use client";
+
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
+import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { ARCHETYPE_CODES, archetypeLabel } from "@/lib/archetypes";
+import { defaultFilters, buildFilterParsers } from "@/lib/filters";
+import { HIDDEN_BY_ACTIONED, KEPT_BY_ACTIONED } from "@/lib/statuses";
+import { cn } from "@/lib/utils";
+import type { Facets } from "@/lib/job";
+import { useJobFilters } from "./use-job-filters";
+
+/**
+ * Sixteen controls (the spec's own table lists fifteen and omits `fresh` —
+ * see the correction on `phase-5b.md`): free text, ten categorical selects,
+ * a "posted within" select the prototype had and the spec's table dropped,
+ * a slider, a comp floor select, a checkbox, and reset.
+ *
+ * Reads its own state from nuqs (`useJobFilters`) rather than taking props,
+ * so a keystroke in the search box does not re-render the ten selects that
+ * read everything BUT `q` — each control only re-renders when the slice of
+ * `filters` it actually displays changes, because they all come from the
+ * same `[filters, setFilters]` pair returned by one hook call rather than
+ * being threaded down through a parent that re-renders on every change.
+ */
+
+const WORKPLACE = ["remote", "hybrid", "onsite"];
+const AI_FACING = ["yes", "no"];
+/** Ported from the prototype's own preset list (`jobs.html` — `sel("posted", "fresh", …)`). */
+const FRESH_PRESETS = ["7", "30", "90"];
+const COMP_PRESETS: [string, string][] = [
+  ["0", "any"],
+  ["120000", "$120K"],
+  ["150000", "$150K"],
+  ["180000", "$180K"],
+  ["220000", "$220K"],
+];
+
+function FilterSelect({
+  label,
+  value,
+  options,
+  onChange,
+  labelFor,
+}: {
+  label: string;
+  value: string;
+  options: readonly string[];
+  onChange: (v: string) => void;
+  labelFor?: (v: string) => string;
+}) {
+  return (
+    <div className="flex flex-col gap-1">
+      <span className="text-muted-foreground text-xs">{label}</span>
+      <Select value={value} onValueChange={(v) => onChange(v as string)}>
+        <SelectTrigger size="sm" className="h-7 min-w-28 text-xs">
+          <SelectValue placeholder="any" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="">any</SelectItem>
+          {options.map((o) => (
+            <SelectItem key={o} value={o}>
+              {labelFor ? labelFor(o) : o}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  );
+}
+
+export function FilterBar({ facets }: { facets: Facets }) {
+  const [filters, setFilters] = useJobFilters(facets);
+  const defaults = defaultFilters(buildFilterParsers(facets));
+
+  return (
+    <div className="flex flex-wrap items-end gap-3 border-b pb-3">
+      <div className="flex flex-col gap-1">
+        <Label htmlFor="job-search" className="text-muted-foreground text-xs">
+          search
+        </Label>
+        <Input
+          id="job-search"
+          type="search"
+          placeholder="title, company, description…"
+          className="h-7 w-48 text-xs"
+          value={filters.q}
+          onChange={(e) => setFilters({ q: e.target.value })}
+        />
+      </div>
+
+      <FilterSelect
+        label="family"
+        value={filters.fam}
+        options={facets.fam ?? []}
+        onChange={(v) => setFilters({ fam: v })}
+      />
+      <FilterSelect
+        label="archetype"
+        value={filters.arch}
+        options={ARCHETYPE_CODES}
+        labelFor={(code) => `${code} — ${archetypeLabel(code)}`}
+        onChange={(v) => setFilters({ arch: v })}
+      />
+      <FilterSelect
+        label="seniority"
+        value={filters.sen}
+        options={facets.sen ?? []}
+        onChange={(v) => setFilters({ sen: v })}
+      />
+      <FilterSelect
+        label="platform"
+        value={filters.plat}
+        options={facets.plat ?? []}
+        onChange={(v) => setFilters({ plat: v })}
+      />
+      <FilterSelect
+        label="friction"
+        value={filters.fric}
+        options={facets.fric ?? []}
+        onChange={(v) => setFilters({ fric: v })}
+      />
+      <FilterSelect
+        label="kind"
+        value={filters.kind}
+        options={facets.kind ?? []}
+        onChange={(v) => setFilters({ kind: v })}
+      />
+      <FilterSelect
+        label="sponsor"
+        value={filters.spons}
+        options={facets.spons ?? []}
+        onChange={(v) => setFilters({ spons: v })}
+      />
+      <FilterSelect
+        label="AI-facing"
+        value={filters.ai}
+        options={AI_FACING}
+        onChange={(v) => setFilters({ ai: v })}
+      />
+      {/* `wp` — the workplace control the prototype evaluated in `pass()` but
+          never actually exposed a select for (bug #9). */}
+      <FilterSelect
+        label="workplace"
+        value={filters.wp}
+        options={WORKPLACE}
+        onChange={(v) => setFilters({ wp: v })}
+      />
+      <FilterSelect
+        label="status"
+        value={filters.live}
+        options={facets.live ?? []}
+        onChange={(v) => setFilters({ live: v })}
+      />
+      <FilterSelect
+        label="posted"
+        value={filters.fresh === 0 ? "" : String(filters.fresh)}
+        options={FRESH_PRESETS}
+        labelFor={(o) => `last ${o}d`}
+        onChange={(v) => setFilters({ fresh: v === "" ? defaults.fresh : Number(v) })}
+      />
+
+      <div className="flex flex-col gap-1">
+        <span className="text-muted-foreground text-xs">fit ≥ {filters.fit}</span>
+        <Slider
+          value={[filters.fit]}
+          min={0}
+          max={95}
+          step={5}
+          className="w-32"
+          // The stock wrapper's `onValueChange` type is the union
+          // `number | readonly number[]` regardless of what shape `value`
+          // was given, since the component isn't declared generic over the
+          // primitive's own `Value` parameter — so TS cannot narrow it from
+          // the call site alone. At runtime, passing an ARRAY to `value`
+          // guarantees Base UI reports back an array; the guard makes that
+          // safe for the type checker too, without touching the stock file.
+          onValueChange={(v) => setFilters({ fit: Array.isArray(v) ? v[0] : v })}
+        />
+      </div>
+
+      <div className="flex flex-col gap-1">
+        <span className="text-muted-foreground text-xs">comp ≥</span>
+        <Select
+          value={String(filters.comp)}
+          onValueChange={(v) => setFilters({ comp: Number(v) })}
+        >
+          <SelectTrigger size="sm" className="h-7 text-xs">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {COMP_PRESETS.map(([value, label]) => (
+              <SelectItem key={value} value={value}>
+                {label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <Label
+              htmlFor="hide-actioned"
+              className={cn(
+                "flex h-7 cursor-pointer items-center gap-1.5 rounded-md border px-2 text-xs",
+                filters.hideDone && "bg-primary text-primary-foreground border-primary"
+              )}
+            />
+          }
+        >
+          <Checkbox
+            id="hide-actioned"
+            checked={filters.hideDone}
+            onCheckedChange={(checked) => setFilters({ hideDone: checked })}
+          />
+          hide actioned
+        </TooltipTrigger>
+        <TooltipContent className="max-w-64">
+          Hides {HIDDEN_BY_ACTIONED.join(", ")}. Keeps {KEPT_BY_ACTIONED.join(", ")}.
+        </TooltipContent>
+      </Tooltip>
+
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        className="h-7 text-xs"
+        onClick={() => setFilters(null)}
+      >
+        reset filters
+      </Button>
+    </div>
+  );
+}

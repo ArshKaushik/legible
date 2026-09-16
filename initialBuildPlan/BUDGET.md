@@ -56,7 +56,7 @@ Mark the **Done** column as each sub-phase lands, so this file doubles as the tr
 | 4b | `SortBar` + 11-case matrix | 8–12m | 30–50K | Sonnet | medium | ✅ | The sort chips, verified against 11 cases covering click, shift-click, flip, remove and snapping back to the default. |
 | **5** | **Filters + URL state** | **22–34m** | **80–135K** |  |  |  | All 14 filters, with the URL as the source of truth so a filtered view is a link you can keep. |
 | 5a | Parsers + `rowPasses` predicate | 8–12m | 30–50K | Sonnet | high | ✅ | One `useMemo` predicate for every filter, with defaults declared exactly once — which kills the bug where `reset` disagrees with first load. |
-| 5b | The 15 controls | 8–12m | 30–50K | Sonnet | medium |  | The controls themselves, including the archetype select and the workplace filter that the prototype evaluates but never exposes. |
+| 5b | The 16 controls | 8–12m | 30–50K | Sonnet | medium | ✅ | The controls themselves, including the archetype select, the workplace filter, and `fresh` — three the prototype either never exposed or the spec's own table omitted. |
 | 5c | Reset, count, empty state | 6–10m | 20–35K | Sonnet | medium |  | Reset, a live result count, and an empty state that names which filter is hiding everything rather than showing a blank table. |
 | **6** | **Search** | **12–20m** | **50–90K** |  |  |  | Free-text search that stays instant without shipping 4.8MB of descriptions to the browser. |
 | 6a | Server haystack + bitset route | 6–10m | 25–45K | Sonnet | high |  | The server keeps a prebuilt lowercased haystack and answers with a 108-byte bitset, so a response is the same size whether it matches 3 rows or 800. |

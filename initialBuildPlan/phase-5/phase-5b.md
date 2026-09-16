@@ -8,6 +8,12 @@
 
 **`src/components/jobs/filter-bar.tsx`** — 15 controls, all stock shadcn:
 
+**Correction, found while building: it is 16, not 15.** This table omits `fresh` ("posted
+within") entirely, even though `filterParsers`/`rowPasses` (5a) fully implement it and the
+prototype had a real, working `Select` for it (`jobs.html` — `sel("posted", "fresh",
+["7","30","90"], o => "last " + o + "d")`). Added as an 11th `Select`, using the prototype's own
+preset values and label format, so every filter the data layer supports is actually reachable.
+
 | Control | Component |
 |---|---|
 | free-text `q` | `Input type="search"` |

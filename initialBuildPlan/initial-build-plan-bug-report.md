@@ -160,6 +160,15 @@ passed every automated gate** and were found only by deliberately probing for th
 | 61 | `ai` and `wp` (workplace) have no precomputed facet in `database/harvest/jobs.json` — `ai` is a two-value `JobRow` field the importer never aggregates, and `wp` is exactly the filter bug #9 flagged as missing from the prototype entirely | minor | Checked `Facets`' actual keys (`fam, arch, sen, plat, fric, live, kind, spons` — 8, not 10) before writing `buildFilterParsers`, rather than assuming `FACETS.ai` existed | fixed — both use a literal array, same pattern the spec already used for `wp` |
 | 62 | A mutation on the `comp` filter's `row.lo &&` truthiness guard produced **no observable test failure** — not a false negative, a genuine redundancy: `null >= X` and `undefined >= X` both coerce to `false` in JS for any positive `X`, so the guard is provably unreachable-changing | minor (verified, not a bug) | Mutation-testing found a mutation that didn't fail anything, and I checked why rather than assuming the test was weak | documented in a comment rather than silently left; kept for fidelity to the prototype's exact `!(j.lo && j.lo >= F.comp)` form, which a future reader would otherwise reasonably try to "simplify" into something that actually differs |
 
+## Phase 5b — the filter bar
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 63 | **The spec's own control table omits `fresh`.** It lists 15 controls (q, 10 selects, fit, comp, hideDone, reset) but `fresh` ("posted within") is a fully-specified filter in 5a's `filterParsers`/`rowPasses` (already tested there) and was a REAL, working `Select` in the prototype (`sel("posted","fresh",["7","30","90"],...)`). Following the spec literally would have shipped a filter with data-layer support and zero way to reach it | medium | Read the prototype's actual `filterBar()` function before trusting the spec's control count, the same habit that caught the sortDescFirst undercount in 4a | fixed — added as the 16th control, using the prototype's own preset values and label format (`"last Nd"`). Spec corrected |
+| 64 | **A cross-test failure with no thrown error anywhere.** Four `use-job-filters` tests failed only when run together in one file — never individually — with a later test's `Probe` component's first render simply never committing (`waitFor` timed out) and no exception, no `console.error`, no unhandled rejection. Traced through: DOM reset, URL reset, module-registry reset (`vi.resetModules()`) all failed to fix it | medium | Bisected test-by-test rather than accepting "flaky" — narrowed to the exact pair of tests, then to the exact code shape shared by every failing test: two SEPARATE `act()` calls per state transition (`act(() => setFilters(...))` followed by a second, later `await act(async () => { sleep })`), rather than one `act()` wrapping the whole transition | fixed — every transition collapsed into a single `await act(async () => { setFilters(...); await sleep })`. Verified stable across 3 consecutive full-suite runs, not just once |
+| 65 | **`next build` failed for the first time in this project**: `useSearchParams() should be wrapped in a suspense boundary at page "/jobs"`. nuqs's Next adapter calls `useSearchParams()` internally, which Next refuses to statically prerender without a `<Suspense>` boundary above it | medium | Ran `pnpm build` as part of the gate suite, not skipped because `pnpm dev`/`pnpm test` were already green | fixed — `<JobsView>` wrapped in `<Suspense>` with a `Skeleton` fallback in `page.tsx`. The fallback is for the static-export code path; the real page reads the search string synchronously on first client paint |
+| 66 | jsdom + `@testing-library/react` had to be added as devDependencies — the first time this build has needed them. `renderToStaticMarkup` (used for every interactive test since 3b) skips React's effect phase entirely, and nuqs's URL-sync machinery runs through effects; a `setFilters` call after `renderToStaticMarkup` produced a state update with zero `onUrlUpdate` events, confirmed by probing before adding anything | minor (scope, justified) | Probed the actual limitation before reaching for a new dependency, rather than assuming one was needed | added — scoped to `// @vitest-environment jsdom` per file; the rest of the suite stays on the lighter `node` environment |
+
 ---
 
 ## Open
@@ -178,7 +187,7 @@ being free of known bugs are the same event, enforced rather than promised.
 
 ## What this table says about the process
 
-Fourteen of sixty-two were caught by an automated gate. The rest came from four habits, each of
+Fifteen of sixty-six were caught by an automated gate. The rest came from four habits, each of
 which earned its place here:
 
 1. **Probe after the gates go green.** #19 and #21 were invisible to every check.
@@ -210,3 +219,4 @@ which earned its place here:
 10. **A mutation that survives is not automatically a gap.** #62 — check whether the mutated
     code path is actually reachable before concluding the test is weak. Sometimes the language
     itself already makes two forms equivalent, and the right fix is a comment, not a new test.
+11. **When a bug survives every reasonable reset (DOM, URL, module registry) but only in combination, look at the exact SHAPE of the code, not the environment.** #64's actual cause was two separate `act()` calls per transition instead of one — a code-pattern bug that happened to only manifest under specific cross-test timing, which is why resetting state around it kept failing to help.
