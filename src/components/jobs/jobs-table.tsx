@@ -171,7 +171,28 @@ export function JobsTable({
                 return (
                   <TableHead
                     key={header.id}
-                    style={{ width: header.getSize(), flexShrink: 0 }}
+                    // The row's `alignItems: "center"` (above) cannot reach
+                    // this: stock `TableHead` carries an explicit `h-10`, so
+                    // every header cell is ALREADY exactly the row's own
+                    // height — there is no leftover space at the ROW level
+                    // for centering to redistribute. The actual top-aligned
+                    // content lives ONE LEVEL DEEPER, inside this now-40px
+                    // block box, where the button/text sits in normal block
+                    // flow (top-down) rather than centered. Measured, not
+                    // guessed: a probe found the sort button flush to the
+                    // cell's own top edge, unchanged by the row-level fix.
+                    // Making the CELL ITSELF `flex`+`alignItems:"center"` is
+                    // what actually centers its content; `justifyContent`
+                    // replaces `text-right` for numeric columns, since a
+                    // flex item's position comes from `justify-content`,
+                    // not `text-align`, once the parent is `display: flex`.
+                    style={{
+                      width: header.getSize(),
+                      flexShrink: 0,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: meta?.numeric ? "flex-end" : undefined,
+                    }}
                     // aria-sort belongs on the cell, not the button: it
                     // describes the COLUMN's state to a screen reader
                     // walking the header row, which is how the sort is
@@ -191,8 +212,7 @@ export function JobsTable({
                       // which is why the modifier felt broken in the
                       // prototype (jobs.html never set this).
                       "truncate select-none",
-                      meta?.hideSm && "hidden sm:table-cell",
-                      meta?.numeric && "text-right"
+                      meta?.hideSm && "hidden sm:table-cell"
                     )}
                   >
                     {header.isPlaceholder ? null : canSort ? (
