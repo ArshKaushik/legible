@@ -45,7 +45,13 @@ const PatchSchema = z.discriminatedUnion("kind", [
     month: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
     value: z.enum(["pass", "fail"]).nullable(),
   }),
-  z.strictObject({ kind: z.literal("post.set"), id: z.string().min(1), done: z.boolean() }),
+  z.strictObject({
+    kind: z.literal("post.set"),
+    id: z.string().min(1),
+    done: z.boolean(),
+    // Only the importer sends this; the UI omits it and gets today.
+    at: IsoDate.optional(),
+  }),
   z.strictObject({
     kind: z.literal("idea.add"),
     id: z.string().regex(/^mine[-_][0-9a-z]+$/),

@@ -64,6 +64,27 @@ count rather than dropping it silently.
 `patch.ts` reproduces both. An importer that re-stamps `at`/`applied` to the import date would
 overwrite the one fact those fields exist to record.
 
+> **Four of the line-referenced claims above were wrong or incomplete**, each in a way that would
+> have silently misfiled real progress. Checked against the prototypes rather than trusted
+> (bug-report #116–#119):
+>
+> - **Job keys carry an `s:` prefix** — `arsh.jobs.v1.s:<co>|<title>` (`jobs.html:1066-1067`), not
+>   `arsh.jobs.v1.<key>`. Without it every job key falls through to "unrecognised" and the import
+>   reports success having migrated no job progress at all.
+> - **`post.set` had no way to carry a date**, so importing posted ideas would have stamped the
+>   import date over the day you actually posted — the exact thing this spec forbids. Added an
+>   optional `at`, mirroring `job.applied` alongside `job.status`'s auto-stamp; an existing record
+>   is still never rewritten.
+> - **`why` is a constant**, not user input: `addIdea` writes the same sentence for every idea
+>   (`social.html:1035`) and nothing edits it afterwards. Carried only when it differs, so an
+>   untouched store gains no invented prose.
+> - **Social `done` never holds `{at, note}`** — `setDone` writes `{at}` only. The spec was
+>   repeating the prototype's own inaccurate comment at `social.html:818`.
+>
+> Two further notes: the applied-date preserve rule is at `jobs.html:1238`, not 1181; and a second
+> `--merge` run now skips what the state already says (#120), because the export snippet tells you
+> to run it in every browser profile, so re-importing is an expected path rather than a mistake.
+
 ## Done means
 
 Dry run prints a full itemised plan and leaves `state.json` and `changes.jsonl`

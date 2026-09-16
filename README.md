@@ -80,6 +80,7 @@ timeout throws rather than writing unlocked.
 ```bash
 pnpm refresh       # re-scrape every board, then reshape into database/harvest/
 pnpm replay        # rebuild state.json from changes.jsonl alone (--write to apply)
+pnpm import:legacy # carry localStorage progress across; DRY RUN unless --write
 ```
 
 The log is the database and the snapshot is a cache, not a figure of speech:
@@ -106,7 +107,7 @@ pnpm run verify    # the database: schema, log/snapshot agreement, replay invari
 pnpm run audit     # 13 mechanical checks, exits non-zero on any failure
 pnpm run sweep     # every route x 2 desktop widths x light/dark: console errors,
                    #   hydration mismatches, overflow, focus rings, screenshots
-pnpm test          # vitest — 418 tests: state layer, table data, cells, sorting, filters, search, detail panel, status, pipeline
+pnpm test          # vitest — 463 tests: state layer, table data, cells, sorting, filters, search, detail panel, status, pipeline, migration
 pnpm typecheck     # tsc --noEmit; vitest strips types, so it cannot catch these
 pnpm lint          # clean: 0 errors, 0 warnings
 ```
@@ -133,13 +134,14 @@ src/lib/bitset.ts, use-search-bits.ts  the client half: decode + debounce + canc
 @tanstack/react-virtual  the job table renders ~40 DOM rows regardless of filtered count
 src/components/jobs/  the 12 cell renderers, one component per column
 scripts/          import_harvest.py, audit.mjs, replay.ts, verify-db.ts, next-phase.mjs,
-                  screenshot.mjs, visual-sweep.mjs
+                  screenshot.mjs, visual-sweep.mjs,
+                  export-localstorage.js + import-localstorage.ts (the migration)
 database/         see above
 initialBuildPlan/ the build plan, split into runnable pieces
 .claude/skills/   phase-check — the verification protocol run at every phase boundary
 ```
 
-13,520 hand-written lines, plus 24 generated shadcn components.
+14,939 hand-written lines, plus 24 generated shadcn components.
 
 ## What is next
 

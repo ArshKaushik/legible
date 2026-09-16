@@ -310,6 +310,34 @@ height at the new offset — much milder than the reset #105 fixed, and inherent
 `measureElement`), and the detail panel's status control scrolls out of view once you read down
 the description, which would argue for hoisting it into the sheet header.
 
+## Phase 10a — export snippet and import dry run
+
+The spec cites prototype line numbers so none of it has to be re-derived. Every claim was checked
+against the actual files anyway, per the standing rule — and four were wrong or incomplete in ways
+that would have silently misfiled real progress.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 116 | **The spec omits the `s:` prefix on job keys.** The real key is `arsh.jobs.v1.s:<company>\|<title>` (`jobs.html:1066-1067`: `lsGet("s:" + key(j))`), not `arsh.jobs.v1.<key>` | high (every job key would have fallen through to "unrecognised" — the importer would have reported success while migrating zero job progress) | Read `jobs.html:1062-1067` before writing the matcher rather than trusting the spec's summary | fixed — `JOB_KEY = /^arsh\.jobs\.v1\.s:(.+)$/`, with the omission noted at the constant. The bare remainder is what `oldkeys.json` is keyed by, which `import_harvest.py:121-126` builds with the same whitespace-collapsing normalisation (deliberately in Python, because JS and Python disagree on Unicode `\s`) |
+| 117 | **`post.set` could not carry a date, so importing posted ideas would have stamped the import date** over the one fact the field records (`social.html:822-824` stored the day you actually posted). The spec forbids exactly this but the patch union had no way to comply | high (would have overwritten every posting date with "today" and looked like a clean import) | Traced the write path end to end before mapping the family: `post.set` had only `{id, done}`, and the reducer's `dateOf(ctx.now)` is right for a click and wrong for a replay | fixed — added an optional `at` to `post.set`, mirroring how `job.applied` already sits alongside `job.status`'s auto-stamp. An EXISTING record is still never rewritten, so an import cannot clobber a hand-set date and a click cannot clobber an imported one. Four tests in `patch.test.ts` pin that down |
+| 118 | The spec says a hand-added idea's real fields are `title`, `why` and `li`. In fact `addIdea` writes a CONSTANT into `why` for every idea — `"Your own. Written down before it evaporated."` (`social.html:1035`) — and `li`/`x` start empty, with no edit path anywhere in the file (every other `.why`/`.li` reference is a read) | medium (would have imported boilerplate into `state.json` as if the user had written it) | Grepped for every `.why`/`.li` write in the prototype and found none after creation | fixed — `why`/`li` are carried only when non-empty AND different from the creation constant, so a hand-edited store loses nothing and an untouched one gains no invented prose. The count of skipped render-time defaults is reported |
+| 119 | The spec's table says social `done` holds `{at, note}`. It never does: `setDone` writes `{at}` only. The spec was copying the prototype's OWN comment at `social.html:818`, which is inaccurate about the code three lines below it | low (harmless here, but the note field cannot be expressed by `post.set` at all, so believing the spec would have meant either a schema failure or a silent drop) | Compared the comment against the write | fixed — `{at}` is the expected shape; an unexpected field on a posted record is reported with its value rather than dropped, since a hand-edited store could have one |
+| 120 | A second `--write --merge` run re-applied all 17 patches, bumping `seq` 17 → 34, refreshing every `updatedAt` and appending 17 log lines that changed no value. My own refusal message claimed "an unchanged value is a no-op", which the reducer cannot deliver: `writeJob` stamps `updatedAt` on every write, so an identical status still produces a different record | medium (not data loss, but log churn, an `updatedAt` that lies about when you last touched a role, and a message that overstated the guarantee) | Ran the re-import and diffed: `state.json` differed and `seq` had doubled | fixed — `isRedundant`/`partitionRedundant` compare only meaningful fields and skip what the state already says. Re-verified: a second run reports "0 patches to apply, 17 skipped", and `state.json` and `changes.jsonl` are byte-identical afterwards. Re-running is an EXPECTED path — the export snippet tells you to run it in every browser profile — so silence on the second run is the correct behaviour, not a nicety |
+
+**Verified live, against real harvest keys** (a fixture built from `oldkeys.json`, including a real
+2-way Stripe collision and a deliberately absent requisition):
+
+- the spec's own check passes — `md5` of both `state.json` and `changes.jsonl` is unchanged by a
+  dry run, and on a fresh database neither file is even created
+- an `applied` status with no date imports with NO date: the log shows the auto-stamp at seq 5 and
+  the correcting `job.applied null` at seq 6, so nothing was invented
+- an `applied` status WITH a date keeps `2026-08-03`, not today
+- a posted idea keeps `at: 2026-08-12`; one with no usable date is imported and disclosed
+- the real collision group applies nothing and lands in `import-pending.json` for 10b
+- `--write` without `--merge` over existing progress refuses and exits non-zero
+- **the replay invariant survives the import**: "34 record(s) rebuild the snapshot exactly", with
+  all 34 lines carrying `actor: "import"` — which is 10c's headline assertion, already holding
+
 ---
 
 ## Open

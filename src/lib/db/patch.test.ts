@@ -384,6 +384,35 @@ describe("idempotence", () => {
     expect(again.next).toBe(withPost);
   });
 
+  // `at` exists for the migration: the reducer's own auto-stamp is right for
+  // a click and destroys the date when replaying history (`social.html:824`
+  // recorded when you actually posted).
+  it("post.set takes an explicit `at` for a NEW record", () => {
+    const r = applyPatch(
+      DEFAULT_STATE,
+      { kind: "post.set", id: "a7", done: true, at: "2026-08-12" },
+      ctx
+    );
+    expect(r.next.posted.a7).toEqual({ at: "2026-08-12" });
+    // And it is the value that lands in the log, not today's date.
+    expect(r.change.to).toEqual({ at: "2026-08-12" });
+  });
+
+  it("an explicit `at` still cannot rewrite an EXISTING record", () => {
+    const again = applyPatch(
+      withPost,
+      { kind: "post.set", id: "a7", done: true, at: "2020-01-01" },
+      ctx
+    );
+    expect(again.next.posted.a7.at).toBe(TODAY);
+    expect(again.next).toBe(withPost);
+  });
+
+  it("falls back to today when `at` is omitted, which is the UI path", () => {
+    const r = applyPatch(DEFAULT_STATE, { kind: "post.set", id: "a9", done: true }, ctx);
+    expect(r.next.posted.a9).toEqual({ at: TODAY });
+  });
+
   it("re-applying the same absolute value is a no-op", () => {
     // Every patch is `set`, never `toggle`, so this has to hold.
     const again = applyPatch(withMove, { kind: "move.set", id: "M1", done: true }, ctx);

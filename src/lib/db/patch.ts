@@ -32,7 +32,15 @@ export type Patch =
   | { kind: "job.note"; id: string; note: string }
   | { kind: "move.set"; id: string; done: boolean }
   | { kind: "check.set"; month: string; value: "pass" | "fail" | null }
-  | { kind: "post.set"; id: string; done: boolean }
+  /**
+   * `at` exists for the migration and nothing else. The reducer normally
+   * stamps today's date on a NEW posted record, which is right for a click
+   * but destroys the one fact the field records when importing history —
+   * `social.html:824` wrote the date you actually posted. This is the same
+   * shape `job.applied` already has alongside `job.status`'s auto-stamp: an
+   * explicit date wins, and an EXISTING record is still never rewritten.
+   */
+  | { kind: "post.set"; id: string; done: boolean; at?: string }
   | { kind: "idea.add"; id: string; title: string; why?: string; li?: string }
   | { kind: "idea.remove"; id: string }
   | { kind: "week.set"; week: string; shipped?: boolean; result?: string }
@@ -368,7 +376,10 @@ function reduce(
       const current = state.posted[patch.id];
       return {
         target,
-        next: setPath(state, target, current ?? { at: dateOf(ctx.now) }),
+        // `patch.at` only ever applies to a NEW record — an existing one is
+        // preserved either way, so an import cannot rewrite a date you set
+        // by hand, and a click cannot rewrite an imported one.
+        next: setPath(state, target, current ?? { at: patch.at ?? dateOf(ctx.now) }),
       };
     }
 
