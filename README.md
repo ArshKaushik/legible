@@ -104,7 +104,7 @@ harvested and are named with the reason on `/method`: **IBM** and **Tractian**.
 pnpm run next      # the next unbuilt sub-phase, its model/effort, and bugs it owns
 pnpm run verify    # the database: schema, log/snapshot agreement, replay invariant
 pnpm run audit     # 13 mechanical checks, exits non-zero on any failure
-pnpm test          # vitest — 150 tests across the whole state layer
+pnpm test          # vitest — 173 tests: state layer, normalisation, columns
 pnpm typecheck     # tsc --noEmit; vitest strips types, so it cannot catch these
 pnpm lint          # clean: 0 errors, 0 warnings
 ```
@@ -125,13 +125,14 @@ src/lib/          statuses, nav, job shaping, contrast
 src/lib/db.ts     the state layer's public surface (server-only)
 src/lib/db/       schema, reducer, atomic writes, lock, log, replay
 src/app/_actions/ the one mutation entry point
+src/lib/normalize.ts, archetypes.ts, columns.ts  the job-board table's data layer
 scripts/          import_harvest.py, audit.mjs, replay.ts, verify-db.ts, next-phase.mjs
 database/         see above
 initialBuildPlan/ the build plan, split into runnable pieces
 .claude/skills/   phase-check — the verification protocol run at every phase boundary
 ```
 
-6,919 hand-written lines, plus 24 generated shadcn components.
+7,375 hand-written lines, plus 24 generated shadcn components.
 
 ## What is next
 

@@ -112,6 +112,15 @@ passed every automated gate** and were found only by deliberately probing for th
 | 43 | **Audit check 30 silently stopped checking.** It read the *last* cell of a `BUDGET.md` row as the Done marker. Adding a description column after Done made the last cell prose, so every sub-phase parsed as not-done and the check could never fail | medium | Noticing the parser's assumption while adding the column — it still printed `ok`, which is exactly what it would print if it were working | fixed — reads the Done column by index; re-negative-tested, including the 🔶 near-miss |
 | 44 | The estimates in `BUDGET.md` were roughly **2.5× the real time**. The first six sub-phases came in at about 40% of estimate, so a "35–50m" phase was ~12m | minor | **User noticed**, from doing the work | fixed — completed rows now carry measured times (✱), the rest are rescaled by 0.4. Token figures deliberately left alone, since nothing has measured them |
 
+## Phase 3a — normalisation and column definitions
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 45 | **`pnpm add @tanstack/react-table` installed 9.2.4**, a major rewrite with a different `ColumnDef`/`ColumnMeta` generic signature (`TFeatures` type parameter, `meta` wired per-table). Every later phase (4a's adapter, `SortingState`, `sortDescFirst`) is written against the well-known v8 API | medium | `tsc --noEmit` failed immediately with generic-arity errors that did not match anything in the spec | fixed — pinned to `8.21.3`. Rewriting the rest of the plan for v9 was out of scope for one sub-phase |
+| 46 | The spec's own verify command, `node -e "…assert 12 columns…"`, cannot run: `columns.tsx` has no JSX in it, so the `.tsx` extension was needless, and plain `node`'s native type-stripping does not handle `.tsx` at all | minor | Running the spec's command literally, rather than assuming it would work | fixed — renamed to `columns.ts`. Both the column-count guard and the accessor tests now run under plain `node`, not only vitest |
+| 47 | **A mutation test's `-t` filter matched nothing** for the `pri`/`sortDescFirst` case and reported `9 skipped (9)` — the fourth time in this build a filter has silently selected zero tests | minor | Reading the count, per the bug report's own habit #5 | fixed — matched against the test's real title; the mutation is caught |
+| 48 | My own test invented a 3-argument call signature for `accessorFn` (`(row, index, rows)`), copying a `sortingFn`-shaped call rather than the real one. `tsc` caught it immediately — `AccessorFn` in v8 is `(originalRow, index) => value`, two arguments | minor (self-inflicted) | `tsc --noEmit` on the test file | fixed — calls now match the real signature |
+
 ---
 
 ## Open
@@ -130,7 +139,7 @@ being free of known bugs are the same event, enforced rather than promised.
 
 ## What this table says about the process
 
-Eleven of forty-four were caught by an automated gate. The rest came from four habits, each of
+Twelve of forty-eight were caught by an automated gate. The rest came from four habits, each of
 which earned its place here:
 
 1. **Probe after the gates go green.** #19 and #21 were invisible to every check.
@@ -142,5 +151,9 @@ which earned its place here:
 5. **Read the test counts, not the colour.** #30 — `18 skipped` is not `18 passed`, and a
    verification step that silently does not run is indistinguishable from one that passed.
    #38 and #40 are the same failure in two other costumes: a route that was never built, and a
-   command that does not exist on this OS. **Before trusting a green result, confirm the thing
-   you meant to test actually ran.**
+   command that does not exist on this OS. #47 is a fourth. **Before trusting a green result,
+   confirm the thing you meant to test actually ran.**
+6. **A dependency can resolve to a different major than the plan assumed.** #45 — `pnpm add`
+   installed a v9 with a rewritten API; the spec (and every later phase referencing
+   `SortingState`/`sortDescFirst`) was written against v8. Pin the version the plan actually
+   targets rather than silently adapting the plan to whatever installs.
