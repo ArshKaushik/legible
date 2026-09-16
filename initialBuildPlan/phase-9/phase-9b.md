@@ -36,6 +36,23 @@ Plus:
 - a status change **does not reset table scroll**
 - sorting by Status actually reorders
 
+> **What the live run actually found (bug-report #105–109).** The acceptance test below was run
+> for real, with Playwright, and it caught a genuine regression this phase introduced: merging
+> status into rows makes a new array, and 7b had made the filtered array's IDENTITY the
+> scroll-reset signal — so every status change scrolled the board to the top, which is precisely
+> what "a status change does not reset table scroll" forbids. Fixed by naming the real signal
+> (`resetScrollOn`, memoised on `filters`/`bits`) instead of inferring it from array identity.
+> Re-measured: **900 → 900 → 900** across open, write and close, with a filter change still
+> resetting to 0 and a sort still never firing the hook.
+>
+> Two further notes from that run, both worth keeping for anyone testing this table:
+> `[data-index]` also matches Base UI's slider thumb, and Playwright auto-scrolls an off-screen
+> row into view before clicking — with ~10 rows of virtualiser overscan above the viewport, that
+> reads exactly like the sheet stealing the table's scroll. Pick a row inside the visible rect.
+>
+> Also dropped the `<dl>`'s Status row: with a real control at the top of the panel it was the
+> same word twice (#106). The corpus note it carried became its own `In your corpus` row.
+
 ## Verify
 
 ```bash

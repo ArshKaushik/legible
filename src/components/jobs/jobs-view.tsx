@@ -9,9 +9,12 @@ import {
   type OnChangeFn,
   type SortingState,
 } from "@tanstack/react-table";
+import type { JobWithStatus } from "@/lib/columns";
 import type { Company, Facets, JobRow } from "@/lib/job";
 import { defaultFilters, buildFilterParsers, rowPasses } from "@/lib/filters";
 import { useSearchBits } from "@/lib/use-search-bits";
+import { mergeStatus } from "@/lib/status-merge";
+import { useStatusMap } from "@/lib/use-status-store";
 import {
   DEFAULT_SORTING,
   MAX_SORT_LEVELS,
@@ -66,14 +69,38 @@ export function JobsView({
   const deferredQ = useDeferredValue(filters.q);
   const bits = useSearchBits(deferredQ);
 
-  // One AND-chain over the pre-sort data, per 5a — not 14 columnFilters.
-  // `i` is the index into the FULL, unfiltered `jobs` array, matching how
-  // phase 6's bitset addresses rows: by position in the harvest, not by
-  // position among rows that already passed every other filter.
-  const data = useMemo(
-    () => jobs.filter((row, i) => rowPasses(row, i, filters, bits)),
-    [jobs, filters, bits]
+  // Status is merged in CLIENT-side, never joined into the RSC payload — a
+  // server join would mean `revalidatePath` on every toggle, which re-ships
+  // the 54KB row payload to change one cell. An 841-element map is ~0.2ms.
+  //
+  // Identity is what makes this cheap AND scroll-safe: the map only changes
+  // when a status actually changes, and `getRowId`/`getItemKey` (3c, 7a) key
+  // rows by the stable id, so the virtualiser keeps its offset across the
+  // new array. That is phase 9's own acceptance test.
+  const statusMap = useStatusMap();
+  const withStatus = useMemo<JobWithStatus[]>(
+    () => mergeStatus(jobs, statusMap),
+    [jobs, statusMap]
   );
+
+  // One AND-chain over the pre-sort data, per 5a — not 14 columnFilters.
+  // `i` is the index into the FULL, unfiltered array, matching how phase 6's
+  // bitset addresses rows: by position in the harvest, not by position among
+  // rows that already passed every other filter. `hide actioned` reads
+  // `row.status`, so this must run over the status-merged rows — it was a
+  // no-op filter until now for want of that field.
+  const data = useMemo(
+    () => withStatus.filter((row, i) => rowPasses(row, i, filters, bits)),
+    [withStatus, filters, bits]
+  );
+
+  // The scroll-reset signal, and ONLY that: a new object exactly when the
+  // filters or the search bitset change. It used to be `data`'s own
+  // identity, which held until phase 9 — merging status in also makes a new
+  // array, so a status change reset scroll to the top, which is the one
+  // thing phase 9's acceptance test says must not happen. Naming the real
+  // signal is cheaper than keeping the coincidence true.
+  const resetScrollOn = useMemo(() => ({ filters, bits }), [filters, bits]);
 
   const [sorting, setSorting] = useState<SortingState>(DEFAULT_SORTING);
   const [soft, setSoft] = useState(true);
@@ -81,10 +108,12 @@ export function JobsView({
   // The FULL job, not just its id: the sheet's title/company render
   // instantly from data already on the client, and only desc/fitc/pric/
   // start/startx are lazily fetched (`use-job-detail.ts`). Looked up from
-  // `jobs` (the unfiltered array), not `data`, so the sheet stays answerable
-  // even if the user changes a filter while it is open.
+  // `withStatus` (the unfiltered array), not `data`, so the sheet stays
+  // answerable even if the user changes a filter while it is open — and so
+  // the role tab's Status row reads the live status rather than a stale
+  // pre-merge row.
   const [openId, setOpenId] = useState<string | null>(null);
-  const openJob = openId ? (jobs.find((j) => j.id === openId) ?? null) : null;
+  const openJob = openId ? (withStatus.find((j) => j.id === openId) ?? null) : null;
 
   const onSortingChange: OnChangeFn<SortingState> = (updater) => {
     const next = typeof updater === "function" ? updater(sorting) : updater;
@@ -155,11 +184,11 @@ export function JobsView({
           onReset={() => setFilters(null)}
         />
       ) : (
-        <JobsTable table={table} data={data} onRowClick={setOpenId} />
+        <JobsTable table={table} resetScrollOn={resetScrollOn} onRowClick={setOpenId} />
       )}
       <RoleSheet
         job={openJob}
-        jobs={jobs}
+        jobs={withStatus}
         companies={companies}
         onOpenChange={(open) => !open && setOpenId(null)}
       />

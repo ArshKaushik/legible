@@ -95,7 +95,7 @@ function TableProbe({ onRowClick }: { onRowClick: (id: string) => void }) {
     getRowId: (r) => r.id,
     getCoreRowModel: getCoreRowModel(),
   });
-  return <JobsTable table={table} data={ROWS} onRowClick={onRowClick} />;
+  return <JobsTable table={table} resetScrollOn={ROWS} onRowClick={onRowClick} />;
 }
 
 describe("JobsTable row click", () => {

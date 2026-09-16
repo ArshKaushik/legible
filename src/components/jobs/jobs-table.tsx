@@ -47,9 +47,9 @@ import type { JobWithStatus } from "@/lib/columns";
  */
 /**
  * Scroll to top on a NEW filtered set, never on a re-sort of the same one.
- * `dep` is `JobsTable`'s `data` prop — see its own doc comment for why an
- * identity check on THAT array is the whole mechanism, with no separate
- * "did the filter or the sort change" flag anywhere.
+ * `dep` is `JobsTable`'s `resetScrollOn` prop — see its doc comment for why
+ * that is now an explicit filter/search signal rather than the filtered
+ * array's identity, which phase 9 turned into a false positive.
  *
  * Extracted from the component and exported specifically so it is testable
  * against a mock `{ scrollToOffset }` object — jsdom has no real layout
@@ -81,7 +81,7 @@ export function useScrollToTopOnChange(
 
 export function JobsTable({
   table,
-  data,
+  resetScrollOn,
   onRowClick,
 }: {
   table: ReactTable<JobWithStatus>;
@@ -90,20 +90,25 @@ export function JobsTable({
    *  detail panel does not also trigger alongside a link navigation. */
   onRowClick?: (id: string) => void;
   /**
-   * The pre-sort filtered rows — the SAME reference `table`'s own `data`
-   * option was built from, passed separately rather than read back off
-   * `table.options.data` purely for clarity about what actually drives the
-   * scroll-reset effect below.
+   * The scroll-reset signal: a new reference means "a different QUESTION was
+   * asked of the data", so jump back to the top.
    *
-   * Its identity is the scroll-reset signal: `jobs-view.tsx` recomputes this
-   * array with a NEW reference whenever `filters` or `bits` changes, and
-   * reuses the SAME reference across a sort-only update (`getSortedRowModel`
-   * reorders downstream of this array without touching it). That is exactly
-   * "reset scroll on filter change, preserve on sort change" — for free,
-   * from an identity check, rather than a second piece of state tracking
-   * which kind of change just happened.
+   * This used to be the filtered `data` array itself, on the reasoning that
+   * its identity changed exactly when `filters` or `bits` changed. Phase 9
+   * broke that assumption: merging status into rows also produces a new
+   * array, so setting a status scrolled the board back to the top — and a
+   * status change preserving scroll is phase 9's own acceptance test. The
+   * live check caught it (`before=901 after=0`); no unit test could, because
+   * jsdom has no scroll physics (see #81) and the hook itself was behaving
+   * exactly as written.
+   *
+   * So the signal is now explicit rather than inferred from a coincidence of
+   * array identity: `jobs-view.tsx` passes an object memoised on `filters`
+   * and `bits` alone. A sort still preserves scroll (sorting happens
+   * downstream in `getSortedRowModel`, and does not touch this), and so now
+   * does a status change.
    */
-  data: JobWithStatus[];
+  resetScrollOn: unknown;
 }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const rows = table.getRowModel().rows;
@@ -133,7 +138,7 @@ export function JobsTable({
   const virtualRows = virtualizer.getVirtualItems();
   const totalSize = virtualizer.getTotalSize();
 
-  useScrollToTopOnChange(virtualizer, data);
+  useScrollToTopOnChange(virtualizer, resetScrollOn);
 
   return (
     <div

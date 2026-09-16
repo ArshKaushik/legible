@@ -1,9 +1,29 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
-import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, render as rtlRender, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { JobRow } from "@/lib/job";
+import { DEFAULT_STATE } from "@/lib/db/schema";
+import { StatusProvider } from "@/lib/use-status-store";
 import { RoleSheet } from "./role-sheet";
+
+// `StatusSelect`/`NotesField` reach the server action, which imports the
+// `server-only` barrel — real in the app (the RSC boundary handles it), but
+// vitest resolves the actual module and the marker throws. Mocked here
+// rather than globally so each file's expectations stay visible, and because
+// a component test must never touch the real database.
+vi.mock("@/app/_actions/state", () => ({
+  applyStatePatches: vi.fn().mockResolvedValue({ ok: true, state: DEFAULT_STATE }),
+}));
+vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
+
+/** Every render needs the provider those two controls read from. */
+const render = (ui: React.ReactElement) =>
+  rtlRender(ui, {
+    wrapper: ({ children }) => (
+      <StatusProvider initialState={DEFAULT_STATE}>{children}</StatusProvider>
+    ),
+  });
 
 afterEach(() => cleanup());
 

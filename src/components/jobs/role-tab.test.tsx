@@ -1,10 +1,30 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
-import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { cleanup, render as rtlRender, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { DEFAULT_STATE } from "@/lib/db/schema";
+import { StatusProvider } from "@/lib/use-status-store";
 import type { JobWithStatus } from "@/lib/columns";
 import type { JobDetailState } from "@/lib/use-job-detail";
 import { RoleTab } from "./role-tab";
+
+// `StatusSelect`/`NotesField` reach the server action, which imports the
+// `server-only` barrel — real in the app (the RSC boundary handles it), but
+// vitest resolves the actual module and the marker throws. Mocked here
+// rather than globally so each file's expectations stay visible, and because
+// a component test must never touch the real database.
+vi.mock("@/app/_actions/state", () => ({
+  applyStatePatches: vi.fn().mockResolvedValue({ ok: true, state: DEFAULT_STATE }),
+}));
+vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
+
+/** Every render needs the provider those two controls read from. */
+const render = (ui: React.ReactElement) =>
+  rtlRender(ui, {
+    wrapper: ({ children }) => (
+      <StatusProvider initialState={DEFAULT_STATE}>{children}</StatusProvider>
+    ),
+  });
 
 afterEach(() => cleanup());
 
@@ -45,8 +65,10 @@ describe("RoleTab", () => {
     // Priority and Fit are never null on a JobRow, so they always render.
     expect(screen.getByText("3")).toBeInTheDocument();
     expect(screen.getByText("33")).toBeInTheDocument();
-    // Status has no dedicated null — it falls back to "untouched", not a skip.
-    expect(screen.getByText("untouched")).toBeInTheDocument();
+    // Status is shown ONCE now, by the interactive select at the top — the
+    // `<dl>` no longer repeats it (9b).
+    expect(screen.getByRole("combobox")).toHaveTextContent("untouched");
+    expect(screen.queryByText("Status")).not.toBeInTheDocument();
   });
 
   it("skips a row whose value is null, undefined, or empty", () => {
@@ -90,13 +112,14 @@ describe("RoleTab", () => {
     expect(screen.queryByText(/^D$/)).not.toBeInTheDocument();
   });
 
-  it("appends the corpus note only when alsocorpus is set", () => {
+  it("shows the corpus provenance row only when alsocorpus is set", () => {
     render(<RoleTab job={FULL_JOB} detail={READY_EMPTY} />);
-    expect(screen.getByText("untouched · from your 49-JD corpus")).toBeInTheDocument();
+    expect(screen.getByText("In your corpus")).toBeInTheDocument();
+    expect(screen.getByText("one of the 49 JDs you screenshotted")).toBeInTheDocument();
 
     cleanup();
     render(<RoleTab job={NULL_JOB} detail={READY_EMPTY} />);
-    expect(screen.queryByText(/from your 49-JD corpus/)).not.toBeInTheDocument();
+    expect(screen.queryByText("In your corpus")).not.toBeInTheDocument();
   });
 
   describe("fit breakdown", () => {
@@ -140,10 +163,17 @@ describe("RoleTab", () => {
     });
   });
 
-  it("renders a disabled notes textarea, not yet wired (that's 9b)", () => {
+  it("renders a LIVE notes field — 9b wired it, so it must not be disabled", () => {
     render(<RoleTab job={NULL_JOB} detail={READY_EMPTY} />);
-    const textarea = screen.getByPlaceholderText("Notes wiring lands in phase 9b.");
-    expect(textarea).toBeDisabled();
+    const textarea = screen.getByRole("textbox");
+    expect(textarea).toBeEnabled();
+    expect(textarea).toHaveAccessibleName("Notes");
+  });
+
+  it("renders a live status control, not 9b's placeholder text", () => {
+    render(<RoleTab job={NULL_JOB} detail={READY_EMPTY} />);
+    expect(screen.getByRole("combobox", { name: "Status" })).toBeInTheDocument();
+    expect(screen.queryByText(/phase 9b/)).not.toBeInTheDocument();
   });
 
   it("links to the posting when a url exists, and says so plainly when it doesn't", () => {

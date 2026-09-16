@@ -21,6 +21,12 @@ import { applyStatePatches } from "@/app/_actions/state";
 import { applyPatch, type Patch } from "@/lib/db/patch";
 import type { State } from "@/lib/db/schema";
 import type { JobStatus } from "@/lib/statuses";
+// Pure, and deliberately in their own module: this one imports the server
+// action, so anything reaching them through here could not be imported
+// outside a server-component graph. See `status-merge.ts`.
+import { statusMapOf, shouldAdopt, type StatusMap } from "@/lib/status-merge";
+
+export { mergeStatus, statusMapOf, shouldAdopt, type StatusMap } from "@/lib/status-merge";
 
 /**
  * The one client-side owner of user state.
@@ -36,33 +42,6 @@ import type { JobStatus } from "@/lib/statuses";
  * rows with a `useMemo` — which, combined with `getRowId`/`getItemKey` from
  * 3c and 7a, is what keeps a status change from resetting scroll position.
  */
-
-/** Status by job id. `null` is an explicit "untouched", same as absent. */
-export type StatusMap = Record<string, JobStatus | null>;
-
-/**
- * The projection `JobsView` merges into rows. Separate from the full state
- * because the table only needs this slice, and a memo over it should not
- * invalidate when an unrelated note changes.
- */
-export function statusMapOf(state: State): StatusMap {
-  const out: StatusMap = {};
-  for (const [id, record] of Object.entries(state.jobs)) {
-    out[id] = record.status ?? null;
-  }
-  return out;
-}
-
-/**
- * Adopt another writer's state only when it is strictly newer.
- *
- * Equal `seq` means the same write arriving twice (a tab that both got the
- * broadcast and then polled), and lower means a stale poll answered after a
- * newer one — adopting either would undo a write that already landed here.
- */
-export function shouldAdopt(incomingSeq: number, localSeq: number): boolean {
-  return incomingSeq > localSeq;
-}
 
 const CHANNEL = "legible.state";
 /** ~20 bytes per poll, paused while the tab is hidden. */

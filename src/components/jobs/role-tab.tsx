@@ -1,17 +1,16 @@
 import { ExternalLink } from "lucide-react";
 import { PriorityCell } from "@/components/priority";
-import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Textarea } from "@/components/ui/textarea";
 import { archetypeLabel } from "@/lib/archetypes";
 import type { JobWithStatus } from "@/lib/columns";
 import type { Fit } from "@/lib/job";
 import { compRange } from "@/lib/normalize";
-import { statusLabel } from "@/lib/statuses";
 import { cn } from "@/lib/utils";
 import type { JobDetailState } from "@/lib/use-job-detail";
 import { fitClass } from "./cells";
 import { Row } from "./dl-row";
+import { NotesField } from "./notes-field";
+import { StatusSelect } from "./status-select";
 
 /**
  * The 19-row audit view: everything the scoring pipeline knows about one
@@ -137,7 +136,6 @@ function FitBreakdown({ job }: { job: JobWithStatus }) {
 }
 
 export function RoleTab({ job, detail }: { job: JobWithStatus; detail: JobDetailState }) {
-  const statusText = job.status ? statusLabel(job.status) : "untouched";
   return (
     <div className="flex flex-col gap-4 pt-3 pb-6">
       <div className="flex items-center justify-between gap-3">
@@ -154,9 +152,7 @@ export function RoleTab({ job, detail }: { job: JobWithStatus; detail: JobDetail
         ) : (
           <span className="text-muted-foreground text-sm">No posting link on file</span>
         )}
-        {/* The status Select itself lands in 9b — this slot is left for it
-            rather than built as a second, throwaway control here. */}
-        <span className="text-muted-foreground text-xs">status control: phase 9b</span>
+        <StatusSelect id={job.id} />
       </div>
 
       <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-1.5 text-sm">
@@ -178,18 +174,25 @@ export function RoleTab({ job, detail }: { job: JobWithStatus; detail: JobDetail
         <Row label="Friction" value={job.fric} />
         <Row label="Posted" value={postedRowValue(job)} />
         <Row label="Deadline" value={deadlineRowValue(job)} />
+        {/* No Status row: 9b put a real, interactive StatusSelect at the top
+            of this panel, so restating the same word in the list below it is
+            the redundancy the Seniority cell was already trimmed for (#98).
+            The corpus provenance was the only OTHER thing that row carried,
+            and it is a fact about where the row came from rather than about
+            status — so it gets its own row, and skips entirely on the 818
+            rows where it is false. */}
         <Row
-          label="Status"
-          value={job.alsocorpus ? `${statusText} · from your 49-JD corpus` : statusText}
+          label="In your corpus"
+          value={job.alsocorpus ? "one of the 49 JDs you screenshotted" : null}
         />
       </dl>
 
       <FitBreakdown job={job} />
 
-      <div className="flex flex-col gap-1.5">
-        <Label htmlFor="role-notes">Notes</Label>
-        <Textarea id="role-notes" disabled placeholder="Notes wiring lands in phase 9b." />
-      </div>
+      {/* `key` so switching rows remounts with a fresh draft — see
+          `notes-field.tsx` for why that is the seeding mechanism rather than
+          an effect that would fight the person typing. */}
+      <NotesField key={job.id} id={job.id} />
 
       {detail.status === "loading" || detail.status === "idle" ? (
         // The description's real measure, not a spinner — a spinner tells
