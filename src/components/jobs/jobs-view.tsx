@@ -15,6 +15,7 @@ import {
   resolveSorting,
 } from "@/lib/sort";
 import { JobsTable } from "./jobs-table";
+import { SortBar } from "./sort-bar";
 import { TABLE_COLUMNS } from "./table-columns";
 
 /**
@@ -80,9 +81,10 @@ export function JobsView({ jobs }: { jobs: JobRow[] }) {
     maxMultiSortColCount: MAX_SORT_LEVELS,
   });
 
-  // `soft` is read by 4b, which only offers "reset sort" once the sort is a
-  // real choice rather than the untouched default.
-  void soft;
-
-  return <JobsTable table={table} />;
+  return (
+    <div className="flex flex-col gap-3">
+      <SortBar table={table} soft={soft} />
+      <JobsTable table={table} />
+    </div>
+  );
 }

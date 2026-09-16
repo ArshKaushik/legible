@@ -54,7 +54,13 @@ export function JobsTable({ table }: { table: ReactTable<JobWithStatus> }) {
                           : undefined
                     }
                     className={cn(
-                      "truncate",
+                      // select-none: shift-click on a table is the browser's
+                      // extend-text-selection gesture. Without this, a
+                      // shift-click to stack a sort level also highlights
+                      // every header between the last click and this one —
+                      // which is why the modifier felt broken in the
+                      // prototype (jobs.html never set this).
+                      "truncate select-none",
                       meta?.hideSm && "hidden sm:table-cell",
                       meta?.numeric && "text-right"
                     )}

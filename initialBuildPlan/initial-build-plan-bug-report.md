@@ -144,6 +144,14 @@ passed every automated gate** and were found only by deliberately probing for th
 | 55 | **My own first draft of the sort tests could not fail on this phase's central risk.** All 22 drove sorting through *controlled* state, which bypasses `getFirstSortDir()` entirely — so every one of them passed whether or not the trap was handled | medium (self-inflicted) | Asking "what would still pass if I deleted the fix?" before trusting a green run | fixed — added `firstSortDirs()` and `clickColumn()` probes that read the real table instance; deleting the table-level option now fails 3 tests |
 | 56 | `@tanstack/table-core` cannot be imported directly in tests — pnpm does not hoist it and it is not a direct dependency | minor (tooling) | A probe test failed with "Cannot find package" | worked around — `@tanstack/react-table` re-exports what is needed, and hooks run under `renderToStaticMarkup`, so the real sort pipeline is testable in Node with no new dependency and no jsdom |
 
+## Phase 4b — sort bar and the test matrix
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 57 | **A chip-label click is not the same call as a header click.** TanStack's non-multi toggle REPLACES the whole sort unless the column is already the sort's own last entry, which would silently discard other levels when flipping an earlier chip in a stack. The spec's target line implies "flips just that level" without naming the mechanism | medium | Reading `RowSorting.js`'s branch logic (`"Normal mode"` vs `"Multi-mode"`) before writing the function, rather than assuming `toggleSorting()` alone was correct | fixed — `flipLevel` always passes `multi: true`, which takes the in-place map branch regardless of the column's position. Mutation-tested: forcing `multi: false` fails case 9 |
+| 58 | **`reset sort` calling `setSorting(DEFAULT_SORTING)` looks equivalent to `setSorting([])` and is not.** `resolveSorting` only treats an empty array as "restore the soft default"; handing it a non-empty array identical to the default is treated as an explicit re-choice (`soft: false`), so the button would immediately re-render itself instead of disappearing | medium | Worked through `resolveSorting`'s contract before writing `resetSort`, rather than after shipping a version that looked right | fixed — `resetSort` calls `setSorting([])`, reusing the exact mechanism "removing the last level" already relies on. Mutation-tested |
+| 59 | Case 11's first draft re-tested `resolveSorting` (already covered in 4a) rather than the actual new thing in 4b — the `!soft` render guard on the reset button | minor | Re-reading my own test after it passed and asking whether it tested what the case name claimed | fixed — renders `<SortBar>` with both `soft` values and asserts the button's presence directly |
+
 ---
 
 ## Open
@@ -162,7 +170,7 @@ being free of known bugs are the same event, enforced rather than promised.
 
 ## What this table says about the process
 
-Fourteen of fifty-six were caught by an automated gate. The rest came from four habits, each of
+Fourteen of fifty-nine were caught by an automated gate. The rest came from four habits, each of
 which earned its place here:
 
 1. **Probe after the gates go green.** #19 and #21 were invisible to every check.
@@ -187,3 +195,7 @@ which earned its place here:
 8. **Ask what would still pass if you deleted the fix.** #55 — a suite can be green, thorough,
    and structurally incapable of failing on the exact risk the phase exists to address. Driving
    a feature through controlled state tests the output while bypassing the decision.
+9. **A function that "looks equivalent" to the right one usually is not.** #57 and #58 are
+   both this: `toggleSorting()` without `multi` and `setSorting(DEFAULT_SORTING)` both read as
+   correct at a glance and both take a different branch than intended. Work through the
+   library's actual branch logic before trusting an API call reads as obviously right.
