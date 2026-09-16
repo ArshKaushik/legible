@@ -79,7 +79,15 @@ timeout throws rather than writing unlocked.
 
 ```bash
 pnpm refresh       # re-scrape every board, then reshape into database/harvest/
+pnpm replay        # rebuild state.json from changes.jsonl alone (--write to apply)
 ```
+
+The log is the database and the snapshot is a cache, not a figure of speech:
+`replay(DEFAULT_STATE, changes.jsonl)` deep-equals `state.json`, asserted after 500 randomised
+patches. Delete `state.json` and `pnpm replay -- --write` brings it back byte-identical. Every
+record carries the **whole** previous and next value rather than a diff, so a crash between the
+log append and the snapshot rename heals automatically on the next read — and because the log is
+always written first, the one unrepairable direction cannot occur.
 
 The pipeline lives in `../jobs/_work/` and is read-only to this app — `scripts/import_harvest.py`
 reads its output and reshapes it, and nothing in `legible/` writes outside `legible/`. One
@@ -95,7 +103,7 @@ harvested and are named with the reason on `/method`: **IBM** and **Tractian**.
 ```bash
 pnpm run next      # the next unbuilt sub-phase, its model/effort, and bugs it owns
 pnpm run audit     # 13 mechanical checks, exits non-zero on any failure
-pnpm test          # vitest — 119 tests: schema, reducer, atomic writes, locking
+pnpm test          # vitest — 147 tests across the whole state layer
 pnpm typecheck     # tsc --noEmit; vitest strips types, so it cannot catch these
 pnpm lint          # clean: 0 errors, 0 warnings
 ```
@@ -113,14 +121,14 @@ src/app/          routes; globals.css holds the preset output
 src/components/   ui/ is shadcn (24 components); the rest is app-level
 src/server/       harvest.ts — read-only, memoised on buildId
 src/lib/          statuses, nav, job shaping, contrast
-src/lib/db/       paths, schema, errors, the pure reducer, atomic writes, the lock
-scripts/          import_harvest.py, audit.mjs
+src/lib/db/       the state layer: schema, reducer, atomic writes, lock, log, replay
+scripts/          import_harvest.py, audit.mjs, replay.ts, next-phase.mjs
 database/         see above
 initialBuildPlan/ the build plan, split into runnable pieces
 .claude/skills/   phase-check — the verification protocol run at every phase boundary
 ```
 
-5,346 hand-written lines, plus 24 generated shadcn components.
+6,472 hand-written lines, plus 24 generated shadcn components.
 
 ## What is next
 

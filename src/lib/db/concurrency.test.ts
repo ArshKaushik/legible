@@ -315,27 +315,11 @@ describe("tier 2 — the lockfile", () => {
 describe("tier 2 — four separate processes", () => {
   it("200 writes across 4 processes stay contiguous", async () => {
     const fixtures = await mkdtemp(join(tmpdir(), "legible-worker-"));
-    const hook = join(fixtures, "resolve-ts.mjs");
+    // The real resolver, not a copy: these workers must load the actual
+    // lock.ts, and the hook they use should be the same one `pnpm run replay`
+    // depends on, so a break in it surfaces here too.
+    const hook = join(HERE, "..", "..", "..", "scripts", "ts-resolve.mjs");
     const worker = join(fixtures, "worker.mjs");
-
-    await writeFile(
-      hook,
-      `import { registerHooks } from "node:module";
-import { existsSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-registerHooks({
-  resolve(specifier, context, next) {
-    if (specifier.startsWith(".") && !/\\.[a-z]+$/i.test(specifier)) {
-      try {
-        const u = new URL(specifier + ".ts", context.parentURL);
-        if (existsSync(fileURLToPath(u))) return next(specifier + ".ts", context);
-      } catch {}
-    }
-    return next(specifier, context);
-  },
-});
-`
-    );
 
     await writeFile(
       worker,

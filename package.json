@@ -13,6 +13,7 @@
     "harvest": "cd .. && zsh jobs/_work/refresh.sh",
     "build:data": "cd .. && python3 jobs/_work/consolidate.py && python3 jobs/_work/score.py && python3 jobs/_work/merge.py && python3 jobs/_work/gendata.py",
     "import:db": "python3 scripts/import_harvest.py",
+    "replay": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/ts-resolve.mjs scripts/replay.ts",
     "refresh": "pnpm run harvest && pnpm run build:data && pnpm run import:db",
     "audit": "node scripts/audit.mjs",
     "next": "node scripts/next-phase.mjs"

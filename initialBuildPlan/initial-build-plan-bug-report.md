@@ -86,6 +86,14 @@ passed every automated gate** and were found only by deliberately probing for th
 | 32 | `writeFileAtomic` and `appendLineDurable` failed with a raw `ENOENT` naming a `.tmp` file when the database directory was missing, while `withLock` silently creates it — so a first run off the locked path would produce a baffling error about a file nobody asked for | minor | **Probing after green gates.** 17 + 18 tests passed without covering a missing directory | fixed — kept strict rather than auto-creating (a silent `mkdir` lets a mistyped path file your progress where you will never look), but the error now names the missing directory |
 | 33 | Node 24 strips TypeScript natively but refuses extensionless relative imports, and `esbuild` is not resolvable (pnpm does not hoist; Vite 7 ships rolldown) — so the 4 worker processes could not load the real `lock.ts` | minor (tooling) | Trying it | fixed — a 12-line `node:module` `registerHooks` resolver, preloaded with `--import`. No new dependency, and the workers load the actual source rather than a copy |
 
+## Phase 1d — read/write path and the replay invariant
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 34 | **`backup()` ignored the `statePath` it was given** and used the module-level `BACKUP_DIR`, so a caller pointed at one database filed its backups against another. The test suite, aimed at a tmpdir, was writing real files into the repo's `database/.backups/` | medium | A test failed on `readdir` of a directory that did not exist — then `ls database/.backups` showed 12 files the tests had just written there | fixed — derived from `dirname(statePath)`; same for the `mkdir`. Regression test asserts backups land beside the given snapshot AND that the repo's `database/.backups` stays absent |
+| 35 | An assertion read `warn.mock.calls` **after** `mockRestore()`. vitest's `mockRestore` also resets the recorded calls, so the assertion compared against `""` and the test failed for a reason unrelated to the code under test | minor | The failure message said `expected '' to match /torn final line/` — the empty string, not a wrong string | fixed — capture the calls before restoring |
+| 36 | `changes.ts` could not import `@/server/harvest` for `buildRef`: that module opens with `import "server-only"` and pulls in React's `cache`, so `scripts/replay.ts` and the tests would throw outside a React server context | minor (design, caught before writing it) | Reading `harvest.ts` before depending on it | fixed — the job lookup is injected, with a default that reads `jobs.json` directly behind a `globalThis` memo. Recovery tooling that needs the framework healthy is not recovery tooling |
+
 ---
 
 ## Open
@@ -104,7 +112,7 @@ being free of known bugs are the same event, enforced rather than promised.
 
 ## What this table says about the process
 
-Nine of thirty-three were caught by an automated gate. The rest came from four habits, each of
+Ten of thirty-six were caught by an automated gate. The rest came from four habits, each of
 which earned its place here:
 
 1. **Probe after the gates go green.** #19 and #21 were invisible to every check.
