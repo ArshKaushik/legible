@@ -121,6 +121,14 @@ passed every automated gate** and were found only by deliberately probing for th
 | 47 | **A mutation test's `-t` filter matched nothing** for the `pri`/`sortDescFirst` case and reported `9 skipped (9)` — the fourth time in this build a filter has silently selected zero tests | minor | Reading the count, per the bug report's own habit #5 | fixed — matched against the test's real title; the mutation is caught |
 | 48 | My own test invented a 3-argument call signature for `accessorFn` (`(row, index, rows)`), copying a `sortingFn`-shaped call rather than the real one. `tsc` caught it immediately — `AccessorFn` in v8 is `(originalRow, index) => value`, two arguments | minor (self-inflicted) | `tsc --noEmit` on the test file | fixed — calls now match the real signature |
 
+## Phase 3b — cell renderers
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 49 | The test file used `.tsx` but `vitest.config.mts` only included `src/**/*.test.ts` — a `.test.tsx` suite would have silently matched zero tests | medium (caught before it bit) | Checked the config before writing the first `.tsx` test, rather than discovering an "0 tests" report later | fixed — `include` widened to also match `.test.tsx` |
+| 50 | `LiveValue` can return `null` (the `live` case renders nothing) but the test file's `CELLS` array was typed as `React.ReactElement`, not `ReactElement \| null` | minor | `pnpm exec tsc --noEmit` — vitest's 207/207 green run did not see this, same class as #26 in 1b | fixed — widened the array's element type |
+| 51 | Audit check 27 flagged `h-[3px]` on the Fit meter as an undocumented arbitrary value. It is not drift: the phase-3b spec asks for exactly "a 3px meter bar", and Tailwind's nearest scale steps (`h-0.5`=2px, `h-1`=4px) both miss visibly | minor | `pnpm run audit` failing after the cell was otherwise complete | fixed — added as a narrow, commented exception; negative-tested that a different arbitrary height (`h-[7px]`) still fails |
+
 ---
 
 ## Open
@@ -139,7 +147,7 @@ being free of known bugs are the same event, enforced rather than promised.
 
 ## What this table says about the process
 
-Twelve of forty-eight were caught by an automated gate. The rest came from four habits, each of
+Fourteen of fifty-one were caught by an automated gate. The rest came from four habits, each of
 which earned its place here:
 
 1. **Probe after the gates go green.** #19 and #21 were invisible to every check.

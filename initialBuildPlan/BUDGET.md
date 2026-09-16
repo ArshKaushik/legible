@@ -49,7 +49,7 @@ Mark the **Done** column as each sub-phase lands, so this file doubles as the tr
 | **2** | ~~Static views~~ — done in 0d | — | — | — | — | ✅ | Already built: `/newgrad`, `/funded` and `/companies` render on the server with zero client JavaScript. |
 | **3** | **Table, plain** | **24–40m** | **85–145K** |  |  |  | The 860-row board rendered for the first time — every column visible, nothing interactive yet. |
 | 3a | Normalisation + 12 column defs | 8–14m | 30–50K | Sonnet | medium | ✅ | Turns a raw harvest row into what the table needs, and declares all 12 columns in one place so widths and sort keys cannot drift apart. |
-| 3b | The 12 cell renderers | 8–14m | 30–50K | Sonnet | medium |  | Priority, status, fit, pay, posted and the rest — each cell doing exactly one job, using the components built in phase 0. |
+| 3b | The 12 cell renderers | 8–14m | 30–50K | Sonnet | medium | ✅ | Priority, status, fit, pay, posted and the rest — each cell doing exactly one job, using the components built in phase 0. |
 | 3c | Table shell + `JobsView` | 8–12m | 25–45K | Sonnet | medium |  | The table itself with fixed layout, rendering every row. No sorting, filtering or virtualising yet, so the column treatments can be judged on their own. |
 | **4** | **Sorting** | **16–24m** | **60–100K** |  |  |  | Multi-level sort, because the order is the information on a board like this. |
 | 4a | `sort.ts` + the adapter | 8–12m | 30–50K | **Opus** | high |  | TanStack's multi-sort behind a small adapter, including the two traps: `sortDescFirst` is inferred from column type, and the removal flags are coupled. |

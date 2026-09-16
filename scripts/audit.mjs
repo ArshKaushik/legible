@@ -177,6 +177,9 @@ console.log("\n  Legible — design-system audit\n");
     /text-\[0\.625rem\]/,  // mirrors base-mira's own badge size
     /border-\[CanvasText\]/, // forced-colors system keyword
     /h-\[260px\]/,         // chart height — candidate to tokenise
+    /h-\[3px\]/,           // Fit meter track/fill — the phase-3b spec's own
+                            // "3px meter bar"; the scale's nearest steps
+                            // (h-0.5=2px, h-1=4px) are both a visible miss
     /^(?:has-|group-|data-|aria-|supports-|peer-)/, // variant syntax, not a value
   ];
   const hits = [];
