@@ -32,6 +32,38 @@ about both:
 Applies through the **same** locked/logged/atomic `applyPatches` path with `actor: 'import'`. The
 import is not a special case.
 
+### Verified against the prototype while building 1b
+
+Line references, so none of this has to be re-derived:
+
+| Old key | Namespace | Shape at the source | New home |
+|---|---|---|---|
+| per-job keys | `arsh.jobs.v1.` | one key per job, `(co+"\|"+t).toLowerCase()` | `jobs` |
+| `done` | `arsh.skillgap.v1.` | `{M1: true}`, delete to clear (`dashboard.html:2678`) | `moves` |
+| `checks` | `arsh.skillgap.v1.` | `{"Sep 2026": "pass"}` (`DATA.months[].m`) | `checks` |
+| `done` | `arsh.social.v1.` | `{a7: {at, note}}` (`social.html:819`) | `posted` |
+| `mine` | `arsh.social.v1.` | an **array** (`social.html:819`) | `myIdeas` |
+| `log` | `arsh.social.v1.` | `{week: {shipped, result}}` (`social.html:1217`) | `weeks` |
+| `books` | `arsh.social.v1.` | `{book: {chapter: 1}}` (`social.html:1157`) | `chapters` |
+
+**`done` exists in two namespaces and means two different things** — moves in `skillgap`, posted
+ideas in `social`. The importer must key on the FULL prefixed key. Keying on the bare name merges
+your six plan ticks into your posted-idea log, and both are lost.
+
+**Idea ids are `mine-<epoch ms>`, with a hyphen** (`social.html:1033`), not the `mine_` this plan
+originally assumed. `MyIdeasSchema` accepts both so old ids carry through verbatim; do not rewrite
+them, since a rewritten id is a record you can no longer match.
+
+**A user idea's real fields are `title`, `why`, `li`** (`social.html:1034-1037`). The rest of that
+literal — `pillar`, `mins`, `platform`, `source`, `closes`, `x`, `mine`, `companies` — is the same
+constant for every hand-added idea, so it is render-time default and is not migrated. Report the
+count rather than dropping it silently.
+
+**`posted` and `applied` both preserve an existing date.** `social.html:824` is
+`state.done[id] = state.done[id] || {at: today}` and `jobs.html:1181` does the same for `applied`;
+`patch.ts` reproduces both. An importer that re-stamps `at`/`applied` to the import date would
+overwrite the one fact those fields exist to record.
+
 ## Done means
 
 Dry run prints a full itemised plan and leaves `state.json` and `changes.jsonl`
