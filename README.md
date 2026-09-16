@@ -1,36 +1,104 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Legible
 
-## Getting Started
+A local job board and skill-gap workbench, built from a September 2026 analysis of 49 job
+descriptions and 860 live design roles.
 
-First, run the development server:
+The name is the finding: **70% of the gap was legibility, not capability** — twelve of eighteen
+gaps were things already done at the level the market asks for, that no hiring manager could
+verify in ninety seconds.
+
+## Why it exists
+
+The analysis produced three self-contained HTML dashboards, still in `../analysis/`. They work,
+and they are kept as the proof of concept. But they are opened as `file://` documents and keep
+every piece of state in `localStorage` — which is scoped per browser profile *and* per origin. Open
+the same file in a different browser and every applied status, note and tick is gone. They were
+never in a file anywhere.
+
+**The framework is not the fix.** A statically exported Next.js app opened as a file has the same
+problem, because no browser can write to disk. What fixes it is a local server writing JSON into
+`database/`, so any browser on this machine reads the same state — and that state is a text file
+you can open, diff and debug.
+
+## Running it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Node 24, pnpm 11.2.2, Python 3.10 for the harvest scripts.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> pnpm blocks dependency postinstall scripts and **exits non-zero**, which kills `pnpm dev` before
+> it reaches `next dev`. `pnpm-workspace.yaml` declares `allowBuilds: { unrs-resolver: true }` to
+> permit it. Note `allowBuilds` is the pnpm 11 key — `onlyBuiltDependencies` is the pnpm 10 form
+> and is silently ignored.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Routes
 
-## Learn More
+| Route | What | Status |
+|---|---|---|
+| `/jobs` | The 860-role board | placeholder — needs the state layer |
+| `/pipeline` | Roles grouped by status you set | placeholder — same |
+| `/newgrad` | 9 companies enumerated via their own careers APIs | live |
+| `/funded` | 54 recently funded companies, 40 with no designer posted | live |
+| `/companies` | 304 companies behind the board | live |
+| `/method` | What the data covers, and what it misses by name | live |
+| `/system` | Every token, variant and chart in the design system | live |
 
-To learn more about Next.js, take a look at the following resources:
+## Design system
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**shadcn, via preset `b1D0dxoG`** — `base-mira` (Base UI), neutral, Geist, small radius, lucide.
+Components *and* theming. There is exactly **one** addition beyond the preset: `--success`,
+mirroring the `--destructive` recipe, because the neutral palette ships a negative pole and no
+positive one — so "offer" would otherwise render identically to "applied".
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`/system` is not a scratch page. It carries the signal budget, every variant, and a **greyscale
+proof**: the ten status badges rendered twice, the second copy with all colour removed. The claim
+of the design is that identity is carried by glyph and fill weight rather than hue, and that panel
+is where the claim is tested.
 
-## Deploy on Vercel
+## Data
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+database/
+├── harvest/        machine-generated. disposable, rebuildable, gitignored.
+├── state.json      your truth — statuses, notes, applied dates
+└── changes.jsonl   append-only log, one JSON per line
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`state.json` and `changes.jsonl` sit *outside* `harvest/` on purpose: it makes it structurally
+impossible for a re-harvest to clobber your progress.
+
+```bash
+pnpm refresh       # re-scrape every board, then reshape into database/harvest/
+```
+
+The pipeline lives in `../jobs/_work/` and is **never modified** — `scripts/import_harvest.py`
+reads its output and reshapes it. Current harvest: **2026-09-10**, 860 roles, 844 live, 396 with
+stated pay, from 4,690 companies probed and 32,900 open jobs scanned. Two companies could not be
+harvested and are named with the reason on `/method`: **IBM** and **Tractian**.
+
+## Layout
+
+```
+src/app/          routes; globals.css holds the preset output
+src/components/   ui/ is shadcn (24 components); the rest is app-level
+src/server/       harvest.ts — read-only, memoised on buildId
+src/lib/          statuses, chips, columns, normalisation
+scripts/          import_harvest.py
+database/         see above
+initialBuildPlan/ the build plan, split into runnable pieces
+```
+
+2,261 hand-written lines, plus 24 generated shadcn components.
+
+## What is next
+
+`initialBuildPlan/` breaks the remaining work into **13 phases and 32 sub-phases**, each small
+enough to run in one sitting. [`BUDGET.md`](initialBuildPlan/BUDGET.md) gives time, tokens, model
+and effort for every one.
+
+The spine is **phase 1** (the file-backed state layer) and **phase 9** (server-side status).
+Together they are the point where you mark a role applied in Chrome, open Safari, and it is still
+there — which is the entire reason this exists.

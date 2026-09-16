@@ -1416,7 +1416,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "theme_theme_toggle",
-      "community": 6,
+      "community": 1,
       "norm_label": "theme-toggle.tsx"
     },
     {
@@ -1426,7 +1426,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "theme_theme_toggle_order",
-      "community": 6,
+      "community": 1,
       "norm_label": "order"
     },
     {
@@ -1436,7 +1436,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "theme_theme_toggle_icon",
-      "community": 6,
+      "community": 1,
       "norm_label": "icon"
     },
     {
@@ -1446,7 +1446,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "theme_theme_toggle_label",
-      "community": 6,
+      "community": 1,
       "norm_label": "label"
     },
     {
@@ -1456,7 +1456,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "theme_theme_toggle_themetoggle",
-      "community": 6,
+      "community": 1,
       "norm_label": "themetoggle()"
     },
     {
@@ -3766,38 +3766,88 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "readme",
-      "community": 13,
+      "community": 42,
       "norm_label": "readme.md"
     },
     {
-      "label": "Getting Started",
+      "label": "Legible",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L3",
+      "source_location": "L1",
       "_origin": "ast",
-      "id": "readme_getting_started",
-      "community": 13,
-      "norm_label": "getting started"
+      "id": "readme_legible",
+      "community": 42,
+      "norm_label": "legible"
     },
     {
-      "label": "Learn More",
+      "label": "Why it exists",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L10",
+      "_origin": "ast",
+      "id": "readme_why_it_exists",
+      "community": 42,
+      "norm_label": "why it exists"
+    },
+    {
+      "label": "Running it",
       "file_type": "document",
       "source_file": "README.md",
       "source_location": "L23",
       "_origin": "ast",
-      "id": "readme_learn_more",
-      "community": 13,
-      "norm_label": "learn more"
+      "id": "readme_running_it",
+      "community": 42,
+      "norm_label": "running it"
     },
     {
-      "label": "Deploy on Vercel",
+      "label": "Routes",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L32",
+      "source_location": "L37",
       "_origin": "ast",
-      "id": "readme_deploy_on_vercel",
-      "community": 13,
-      "norm_label": "deploy on vercel"
+      "id": "readme_routes",
+      "community": 42,
+      "norm_label": "routes"
+    },
+    {
+      "label": "Design system",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L49",
+      "_origin": "ast",
+      "id": "readme_design_system",
+      "community": 42,
+      "norm_label": "design system"
+    },
+    {
+      "label": "Data",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L61",
+      "_origin": "ast",
+      "id": "readme_data",
+      "community": 42,
+      "norm_label": "data"
+    },
+    {
+      "label": "Layout",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L82",
+      "_origin": "ast",
+      "id": "readme_layout",
+      "community": 42,
+      "norm_label": "layout"
+    },
+    {
+      "label": "What is next",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L96",
+      "_origin": "ast",
+      "id": "readme_what_is_next",
+      "community": 42,
+      "norm_label": "what is next"
     },
     {
       "label": "BUDGET.md",
@@ -8599,9 +8649,9 @@
       "source_file": "src/app/system/page.tsx",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "system_page",
-      "target": "server_harvest_getjobs",
-      "confidence_score": 1.0
+      "target": "server_harvest_getjobs"
     },
     {
       "relation": "imports",
@@ -11719,24 +11769,64 @@
       "target": "claude_graphify"
     },
     {
-      "relation": "contains",
+      "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L32",
+      "source_location": "L99",
       "weight": 1.0,
-      "confidence_score": 1.0,
       "source": "readme",
-      "target": "readme_deploy_on_vercel"
+      "target": "initialbuildplan_budget",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L3",
+      "source_location": "L1",
       "weight": 1.0,
-      "confidence_score": 1.0,
       "source": "readme",
-      "target": "readme_getting_started"
+      "target": "readme_legible",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L61",
+      "weight": 1.0,
+      "source": "readme_legible",
+      "target": "readme_data",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L49",
+      "weight": 1.0,
+      "source": "readme_legible",
+      "target": "readme_design_system",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L82",
+      "weight": 1.0,
+      "source": "readme_legible",
+      "target": "readme_layout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L37",
+      "weight": 1.0,
+      "source": "readme_legible",
+      "target": "readme_routes",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -11744,9 +11834,29 @@
       "source_file": "README.md",
       "source_location": "L23",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "readme",
-      "target": "readme_learn_more"
+      "source": "readme_legible",
+      "target": "readme_running_it",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L96",
+      "weight": 1.0,
+      "source": "readme_legible",
+      "target": "readme_what_is_next",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "readme_legible",
+      "target": "readme_why_it_exists",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -11754,9 +11864,9 @@
       "source_file": "initialBuildPlan/BUDGET.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "initialbuildplan_budget",
-      "target": "initialbuildplan_budget_budget_every_phase_and_sub_phase_at_a_glance",
-      "confidence_score": 1.0
+      "target": "initialbuildplan_budget_budget_every_phase_and_sub_phase_at_a_glance"
     },
     {
       "relation": "references",
@@ -11764,9 +11874,9 @@
       "source_file": "initialBuildPlan/README.md",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "initialbuildplan_readme",
-      "target": "initialbuildplan_budget",
-      "confidence_score": 1.0
+      "target": "initialbuildplan_budget"
     },
     {
       "relation": "contains",
@@ -11774,9 +11884,9 @@
       "source_file": "initialBuildPlan/BUDGET.md",
       "source_location": "L79",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "initialbuildplan_budget_budget_every_phase_and_sub_phase_at_a_glance",
-      "target": "initialbuildplan_budget_beyond_the_job_board",
-      "confidence_score": 1.0
+      "target": "initialbuildplan_budget_beyond_the_job_board"
     },
     {
       "relation": "contains",
@@ -11784,9 +11894,9 @@
       "source_file": "initialBuildPlan/BUDGET.md",
       "source_location": "L88",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "initialbuildplan_budget_budget_every_phase_and_sub_phase_at_a_glance",
-      "target": "initialbuildplan_budget_split_by_model",
-      "confidence_score": 1.0
+      "target": "initialbuildplan_budget_split_by_model"
     },
     {
       "relation": "contains",
@@ -11794,9 +11904,9 @@
       "source_file": "initialBuildPlan/BUDGET.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "initialbuildplan_budget_budget_every_phase_and_sub_phase_at_a_glance",
-      "target": "initialbuildplan_budget_the_principle_behind_the_model_column",
-      "confidence_score": 1.0
+      "target": "initialbuildplan_budget_the_principle_behind_the_model_column"
     },
     {
       "relation": "contains",
@@ -11804,9 +11914,9 @@
       "source_file": "initialBuildPlan/BUDGET.md",
       "source_location": "L28",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "initialbuildplan_budget_budget_every_phase_and_sub_phase_at_a_glance",
-      "target": "initialbuildplan_budget_the_table",
-      "confidence_score": 1.0
+      "target": "initialbuildplan_budget_the_table"
     },
     {
       "relation": "contains",
@@ -11814,9 +11924,9 @@
       "source_file": "initialBuildPlan/BUDGET.md",
       "source_location": "L104",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "initialbuildplan_budget_budget_every_phase_and_sub_phase_at_a_glance",
-      "target": "initialbuildplan_budget_three_ways_to_spend_it",
-      "confidence_score": 1.0
+      "target": "initialbuildplan_budget_three_ways_to_spend_it"
     },
     {
       "relation": "contains",
@@ -11824,9 +11934,9 @@
       "source_file": "initialBuildPlan/BUDGET.md",
       "source_location": "L129",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "initialbuildplan_budget_budget_every_phase_and_sub_phase_at_a_glance",
-      "target": "initialbuildplan_budget_what_breaks_these_numbers",
-      "confidence_score": 1.0
+      "target": "initialbuildplan_budget_what_breaks_these_numbers"
     },
     {
       "relation": "contains",
@@ -11834,9 +11944,9 @@
       "source_file": "initialBuildPlan/BUDGET.md",
       "source_location": "L118",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "initialbuildplan_budget_budget_every_phase_and_sub_phase_at_a_glance",
-      "target": "initialbuildplan_budget_where_to_put_the_cheap_wins",
-      "confidence_score": 1.0
+      "target": "initialbuildplan_budget_where_to_put_the_cheap_wins"
     },
     {
       "relation": "contains",
@@ -14644,5 +14754,5 @@
       "source_file": "public/file.svg"
     }
   ],
-  "built_at_commit": "b231789dbbcdd151289b466c50fb626e3da71803"
+  "built_at_commit": "d3ad7349481308084081bec09dbfba3e3fcbeb52"
 }

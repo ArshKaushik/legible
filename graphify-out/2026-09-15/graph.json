@@ -866,7 +866,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "companies_page",
-      "community": 0,
+      "community": 44,
       "norm_label": "page.tsx"
     },
     {
@@ -876,7 +876,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "companies_page_metadata",
-      "community": 0,
+      "community": 44,
       "norm_label": "metadata"
     },
     {
@@ -886,7 +886,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "companies_page_companiespage",
-      "community": 0,
+      "community": 44,
       "norm_label": "companiespage()"
     },
     {
@@ -936,7 +936,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "jobs_page",
-      "community": 10,
+      "community": 0,
       "norm_label": "page.tsx"
     },
     {
@@ -946,7 +946,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "jobs_page_metadata",
-      "community": 10,
+      "community": 0,
       "norm_label": "metadata"
     },
     {
@@ -956,7 +956,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "jobs_page_jobspage",
-      "community": 10,
+      "community": 0,
       "norm_label": "jobspage()"
     },
     {
@@ -1026,7 +1026,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "method_page",
-      "community": 10,
+      "community": 0,
       "norm_label": "page.tsx"
     },
     {
@@ -1036,7 +1036,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "method_page_metadata",
-      "community": 10,
+      "community": 0,
       "norm_label": "metadata"
     },
     {
@@ -1056,7 +1056,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "method_page_block",
-      "community": 10,
+      "community": 0,
       "norm_label": "block()"
     },
     {
@@ -1066,7 +1066,7 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "method_page_methodpage",
-      "community": 10,
+      "community": 0,
       "norm_label": "methodpage()"
     },
     {
@@ -1246,7 +1246,7 @@
       "source_location": "L97",
       "_origin": "ast",
       "id": "system_page_systempage",
-      "community": 10,
+      "community": 2,
       "norm_label": "systempage()"
     },
     {
@@ -1416,7 +1416,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "theme_theme_toggle",
-      "community": 1,
+      "community": 6,
       "norm_label": "theme-toggle.tsx"
     },
     {
@@ -1426,7 +1426,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "theme_theme_toggle_order",
-      "community": 1,
+      "community": 6,
       "norm_label": "order"
     },
     {
@@ -1436,7 +1436,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "theme_theme_toggle_icon",
-      "community": 1,
+      "community": 6,
       "norm_label": "icon"
     },
     {
@@ -1446,7 +1446,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "theme_theme_toggle_label",
-      "community": 1,
+      "community": 6,
       "norm_label": "label"
     },
     {
@@ -1456,7 +1456,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "theme_theme_toggle_themetoggle",
-      "community": 1,
+      "community": 6,
       "norm_label": "themetoggle()"
     },
     {
@@ -2756,7 +2756,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_table",
-      "community": 0,
+      "community": 44,
       "norm_label": "table.tsx"
     },
     {
@@ -2766,7 +2766,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "ui_table_table",
-      "community": 0,
+      "community": 44,
       "norm_label": "table()"
     },
     {
@@ -2776,7 +2776,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "ui_table_tableheader",
-      "community": 0,
+      "community": 44,
       "norm_label": "tableheader()"
     },
     {
@@ -2786,7 +2786,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "ui_table_tablebody",
-      "community": 0,
+      "community": 44,
       "norm_label": "tablebody()"
     },
     {
@@ -2796,7 +2796,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "ui_table_tablefooter",
-      "community": 0,
+      "community": 44,
       "norm_label": "tablefooter()"
     },
     {
@@ -2806,7 +2806,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "ui_table_tablerow",
-      "community": 0,
+      "community": 44,
       "norm_label": "tablerow()"
     },
     {
@@ -2816,7 +2816,7 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "ui_table_tablehead",
-      "community": 0,
+      "community": 44,
       "norm_label": "tablehead()"
     },
     {
@@ -2826,7 +2826,7 @@
       "source_location": "L80",
       "_origin": "ast",
       "id": "ui_table_tablecell",
-      "community": 0,
+      "community": 44,
       "norm_label": "tablecell()"
     },
     {
@@ -2836,7 +2836,7 @@
       "source_location": "L93",
       "_origin": "ast",
       "id": "ui_table_tablecaption",
-      "community": 0,
+      "community": 44,
       "norm_label": "tablecaption()"
     },
     {
@@ -3386,7 +3386,7 @@
       "source_location": "L82",
       "_origin": "ast",
       "id": "server_harvest_getmeta",
-      "community": 10,
+      "community": 0,
       "norm_label": "getmeta"
     },
     {
@@ -3416,7 +3416,7 @@
       "source_location": "L96",
       "_origin": "ast",
       "id": "server_harvest_getjobs",
-      "community": 0,
+      "community": 2,
       "norm_label": "getjobs"
     },
     {
@@ -3446,7 +3446,7 @@
       "source_location": "L113",
       "_origin": "ast",
       "id": "server_harvest_getcompanies",
-      "community": 0,
+      "community": 44,
       "norm_label": "getcompanies"
     },
     {
@@ -3506,7 +3506,7 @@
       "source_location": "L145",
       "_origin": "ast",
       "id": "server_harvest_assertintegrity",
-      "community": 10,
+      "community": 0,
       "norm_label": "assertintegrity"
     },
     {
@@ -3800,6 +3800,96 @@
       "norm_label": "deploy on vercel"
     },
     {
+      "label": "BUDGET.md",
+      "file_type": "document",
+      "source_file": "initialBuildPlan/BUDGET.md",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "initialbuildplan_budget",
+      "community": 42,
+      "norm_label": "budget.md"
+    },
+    {
+      "label": "Budget \u2014 every phase and sub-phase at a glance",
+      "file_type": "document",
+      "source_file": "initialBuildPlan/BUDGET.md",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "initialbuildplan_budget_budget_every_phase_and_sub_phase_at_a_glance",
+      "community": 42,
+      "norm_label": "budget \u2014 every phase and sub-phase at a glance"
+    },
+    {
+      "label": "The principle behind the model column",
+      "file_type": "document",
+      "source_file": "initialBuildPlan/BUDGET.md",
+      "source_location": "L6",
+      "_origin": "ast",
+      "id": "initialbuildplan_budget_the_principle_behind_the_model_column",
+      "community": 42,
+      "norm_label": "the principle behind the model column"
+    },
+    {
+      "label": "The table",
+      "file_type": "document",
+      "source_file": "initialBuildPlan/BUDGET.md",
+      "source_location": "L28",
+      "_origin": "ast",
+      "id": "initialbuildplan_budget_the_table",
+      "community": 42,
+      "norm_label": "the table"
+    },
+    {
+      "label": "Beyond the job board",
+      "file_type": "document",
+      "source_file": "initialBuildPlan/BUDGET.md",
+      "source_location": "L79",
+      "_origin": "ast",
+      "id": "initialbuildplan_budget_beyond_the_job_board",
+      "community": 42,
+      "norm_label": "beyond the job board"
+    },
+    {
+      "label": "Split by model",
+      "file_type": "document",
+      "source_file": "initialBuildPlan/BUDGET.md",
+      "source_location": "L88",
+      "_origin": "ast",
+      "id": "initialbuildplan_budget_split_by_model",
+      "community": 42,
+      "norm_label": "split by model"
+    },
+    {
+      "label": "Three ways to spend it",
+      "file_type": "document",
+      "source_file": "initialBuildPlan/BUDGET.md",
+      "source_location": "L104",
+      "_origin": "ast",
+      "id": "initialbuildplan_budget_three_ways_to_spend_it",
+      "community": 42,
+      "norm_label": "three ways to spend it"
+    },
+    {
+      "label": "Where to put the cheap wins",
+      "file_type": "document",
+      "source_file": "initialBuildPlan/BUDGET.md",
+      "source_location": "L118",
+      "_origin": "ast",
+      "id": "initialbuildplan_budget_where_to_put_the_cheap_wins",
+      "community": 42,
+      "norm_label": "where to put the cheap wins"
+    },
+    {
+      "label": "What breaks these numbers",
+      "file_type": "document",
+      "source_file": "initialBuildPlan/BUDGET.md",
+      "source_location": "L129",
+      "_origin": "ast",
+      "id": "initialbuildplan_budget_what_breaks_these_numbers",
+      "community": 42,
+      "norm_label": "what breaks these numbers"
+    },
+    {
       "label": "README.md",
       "file_type": "document",
       "source_file": "initialBuildPlan/README.md",
@@ -3833,7 +3923,7 @@
       "label": "Status",
       "file_type": "document",
       "source_file": "initialBuildPlan/README.md",
-      "source_location": "L22",
+      "source_location": "L25",
       "_origin": "ast",
       "id": "initialbuildplan_readme_status",
       "community": 42,
@@ -3843,7 +3933,7 @@
       "label": "The short path",
       "file_type": "document",
       "source_file": "initialBuildPlan/README.md",
-      "source_location": "L41",
+      "source_location": "L44",
       "_origin": "ast",
       "id": "initialbuildplan_readme_the_short_path",
       "community": 42,
@@ -3853,7 +3943,7 @@
       "label": "Conventions every sub-phase follows",
       "file_type": "document",
       "source_file": "initialBuildPlan/README.md",
-      "source_location": "L49",
+      "source_location": "L52",
       "_origin": "ast",
       "id": "initialbuildplan_readme_conventions_every_sub_phase_follows",
       "community": 42,
@@ -8034,9 +8124,9 @@
       "source_file": "src/app/layout.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_layout",
-      "target": "theme_theme_provider",
-      "confidence_score": 1.0
+      "target": "theme_theme_provider"
     },
     {
       "relation": "imports",
@@ -8045,9 +8135,9 @@
       "source_file": "src/app/layout.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_layout",
-      "target": "theme_theme_provider_themeprovider",
-      "confidence_score": 1.0
+      "target": "theme_theme_provider_themeprovider"
     },
     {
       "relation": "imports_from",
@@ -8507,6 +8597,17 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/app/system/page.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "system_page",
+      "target": "server_harvest_getjobs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/system/page.tsx",
       "source_location": "L7",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -8712,6 +8813,17 @@
       "weight": 1.0,
       "source": "system_page_swatch",
       "target": "lib_contrast_verdict"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/app/system/page.tsx",
+      "source_location": "L107",
+      "weight": 1.0,
+      "source": "system_page_systempage",
+      "target": "server_harvest_getjobs"
     },
     {
       "relation": "calls",
@@ -8935,9 +9047,9 @@
       "source_file": "src/components/rail/rail.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rail_rail",
-      "target": "theme_theme_toggle",
-      "confidence_score": 1.0
+      "target": "theme_theme_toggle"
     },
     {
       "relation": "imports",
@@ -8946,9 +9058,9 @@
       "source_file": "src/components/rail/rail.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rail_rail",
-      "target": "theme_theme_toggle_themetoggle",
-      "confidence_score": 1.0
+      "target": "theme_theme_toggle_themetoggle"
     },
     {
       "relation": "contains",
@@ -9084,9 +9196,9 @@
       "source_file": "src/components/theme/theme-provider.tsx",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "theme_theme_provider",
-      "target": "theme_theme_provider_themeprovider",
-      "confidence_score": 1.0
+      "target": "theme_theme_provider_themeprovider"
     },
     {
       "relation": "contains",
@@ -9094,9 +9206,9 @@
       "source_file": "src/components/theme/theme-toggle.tsx",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "theme_theme_toggle",
-      "target": "theme_theme_toggle_icon",
-      "confidence_score": 1.0
+      "target": "theme_theme_toggle_icon"
     },
     {
       "relation": "contains",
@@ -9104,9 +9216,9 @@
       "source_file": "src/components/theme/theme-toggle.tsx",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "theme_theme_toggle",
-      "target": "theme_theme_toggle_label",
-      "confidence_score": 1.0
+      "target": "theme_theme_toggle_label"
     },
     {
       "relation": "contains",
@@ -9114,9 +9226,9 @@
       "source_file": "src/components/theme/theme-toggle.tsx",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "theme_theme_toggle",
-      "target": "theme_theme_toggle_order",
-      "confidence_score": 1.0
+      "target": "theme_theme_toggle_order"
     },
     {
       "relation": "contains",
@@ -9124,9 +9236,9 @@
       "source_file": "src/components/theme/theme-toggle.tsx",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "theme_theme_toggle",
-      "target": "theme_theme_toggle_themetoggle",
-      "confidence_score": 1.0
+      "target": "theme_theme_toggle_themetoggle"
     },
     {
       "relation": "imports_from",
@@ -9135,9 +9247,9 @@
       "source_file": "src/components/theme/theme-toggle.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "theme_theme_toggle",
-      "target": "ui_button",
-      "confidence_score": 1.0
+      "target": "ui_button"
     },
     {
       "relation": "imports",
@@ -9146,9 +9258,9 @@
       "source_file": "src/components/theme/theme-toggle.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "theme_theme_toggle",
-      "target": "ui_button_button",
-      "confidence_score": 1.0
+      "target": "ui_button_button"
     },
     {
       "relation": "contains",
@@ -11639,12 +11751,102 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "initialBuildPlan/BUDGET.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "initialbuildplan_budget",
+      "target": "initialbuildplan_budget_budget_every_phase_and_sub_phase_at_a_glance",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "initialBuildPlan/README.md",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "initialbuildplan_readme",
+      "target": "initialbuildplan_budget",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "initialBuildPlan/BUDGET.md",
+      "source_location": "L79",
+      "weight": 1.0,
+      "source": "initialbuildplan_budget_budget_every_phase_and_sub_phase_at_a_glance",
+      "target": "initialbuildplan_budget_beyond_the_job_board",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "initialBuildPlan/BUDGET.md",
+      "source_location": "L88",
+      "weight": 1.0,
+      "source": "initialbuildplan_budget_budget_every_phase_and_sub_phase_at_a_glance",
+      "target": "initialbuildplan_budget_split_by_model",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "initialBuildPlan/BUDGET.md",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "initialbuildplan_budget_budget_every_phase_and_sub_phase_at_a_glance",
+      "target": "initialbuildplan_budget_the_principle_behind_the_model_column",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "initialBuildPlan/BUDGET.md",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "initialbuildplan_budget_budget_every_phase_and_sub_phase_at_a_glance",
+      "target": "initialbuildplan_budget_the_table",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "initialBuildPlan/BUDGET.md",
+      "source_location": "L104",
+      "weight": 1.0,
+      "source": "initialbuildplan_budget_budget_every_phase_and_sub_phase_at_a_glance",
+      "target": "initialbuildplan_budget_three_ways_to_spend_it",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "initialBuildPlan/BUDGET.md",
+      "source_location": "L129",
+      "weight": 1.0,
+      "source": "initialbuildplan_budget_budget_every_phase_and_sub_phase_at_a_glance",
+      "target": "initialbuildplan_budget_what_breaks_these_numbers",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "initialBuildPlan/BUDGET.md",
+      "source_location": "L118",
+      "weight": 1.0,
+      "source": "initialbuildplan_budget_budget_every_phase_and_sub_phase_at_a_glance",
+      "target": "initialbuildplan_budget_where_to_put_the_cheap_wins",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "initialBuildPlan/README.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "initialbuildplan_readme",
-      "target": "initialbuildplan_readme_legible_initial_build_plan",
-      "confidence_score": 1.0
+      "target": "initialbuildplan_readme_legible_initial_build_plan"
     },
     {
       "relation": "contains",
@@ -11652,9 +11854,9 @@
       "source_file": "initialBuildPlan/README.md",
       "source_location": "L49",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "initialbuildplan_readme_legible_initial_build_plan",
-      "target": "initialbuildplan_readme_conventions_every_sub_phase_follows",
-      "confidence_score": 1.0
+      "target": "initialbuildplan_readme_conventions_every_sub_phase_follows"
     },
     {
       "relation": "contains",
@@ -11662,9 +11864,9 @@
       "source_file": "initialBuildPlan/README.md",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "initialbuildplan_readme_legible_initial_build_plan",
-      "target": "initialbuildplan_readme_layout",
-      "confidence_score": 1.0
+      "target": "initialbuildplan_readme_layout"
     },
     {
       "relation": "contains",
@@ -11672,9 +11874,9 @@
       "source_file": "initialBuildPlan/README.md",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "initialbuildplan_readme_legible_initial_build_plan",
-      "target": "initialbuildplan_readme_status",
-      "confidence_score": 1.0
+      "target": "initialbuildplan_readme_status"
     },
     {
       "relation": "contains",
@@ -11682,9 +11884,9 @@
       "source_file": "initialBuildPlan/README.md",
       "source_location": "L41",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "initialbuildplan_readme_legible_initial_build_plan",
-      "target": "initialbuildplan_readme_the_short_path",
-      "confidence_score": 1.0
+      "target": "initialbuildplan_readme_the_short_path"
     },
     {
       "relation": "contains",
@@ -11692,9 +11894,9 @@
       "source_file": "initialBuildPlan/phase-0.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "initialbuildplan_phase_0",
-      "target": "initialbuildplan_phase_0_phase_0_scaffold_design_system_and_the_seven_routes",
-      "confidence_score": 1.0
+      "target": "initialbuildplan_phase_0_phase_0_scaffold_design_system_and_the_seven_routes"
     },
     {
       "relation": "contains",
@@ -11702,9 +11904,9 @@
       "source_file": "initialBuildPlan/phase-0.md",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "initialbuildplan_phase_0_phase_0_scaffold_design_system_and_the_seven_routes",
-      "target": "initialbuildplan_phase_0_the_correction_and_why_it_matters_later",
-      "confidence_score": 1.0
+      "target": "initialbuildplan_phase_0_the_correction_and_why_it_matters_later"
     },
     {
       "relation": "contains",
@@ -11712,9 +11914,9 @@
       "source_file": "initialBuildPlan/phase-0.md",
       "source_location": "L37",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "initialbuildplan_phase_0_phase_0_scaffold_design_system_and_the_seven_routes",
-      "target": "initialbuildplan_phase_0_three_bugs_found_here_that_will_recur",
-      "confidence_score": 1.0
+      "target": "initialbuildplan_phase_0_three_bugs_found_here_that_will_recur"
     },
     {
       "relation": "contains",
@@ -11722,9 +11924,9 @@
       "source_file": "initialBuildPlan/phase-0.md",
       "source_location": "L46",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "initialbuildplan_phase_0_phase_0_scaffold_design_system_and_the_seven_routes",
-      "target": "initialbuildplan_phase_0_what_phase_0_deliberately_did_not_do",
-      "confidence_score": 1.0
+      "target": "initialbuildplan_phase_0_what_phase_0_deliberately_did_not_do"
     },
     {
       "relation": "contains",
@@ -11732,9 +11934,9 @@
       "source_file": "initialBuildPlan/phase-0.md",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "initialbuildplan_phase_0_phase_0_scaffold_design_system_and_the_seven_routes",
-      "target": "initialbuildplan_phase_0_what_was_built",
-      "confidence_score": 1.0
+      "target": "initialbuildplan_phase_0_what_was_built"
     },
     {
       "relation": "contains",
@@ -11742,9 +11944,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1",
-      "target": "phase_1_phase_1_phase_1_the_data_layer",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1_phase_1_the_data_layer"
     },
     {
       "relation": "references",
@@ -11752,9 +11954,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1.md",
       "source_location": "L45",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1",
-      "target": "phase_1_phase_1a",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1a"
     },
     {
       "relation": "references",
@@ -11762,9 +11964,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1.md",
       "source_location": "L46",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1",
-      "target": "phase_1_phase_1b",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1b"
     },
     {
       "relation": "references",
@@ -11772,9 +11974,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1.md",
       "source_location": "L47",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1",
-      "target": "phase_1_phase_1c",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1c"
     },
     {
       "relation": "references",
@@ -11782,9 +11984,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1.md",
       "source_location": "L48",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1",
-      "target": "phase_1_phase_1d",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1d"
     },
     {
       "relation": "references",
@@ -11792,9 +11994,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1.md",
       "source_location": "L49",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1",
-      "target": "phase_1_phase_1e",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1e"
     },
     {
       "relation": "contains",
@@ -11802,9 +12004,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1.md",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1_phase_1_the_data_layer",
-      "target": "phase_1_phase_1_goal",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1_goal"
     },
     {
       "relation": "contains",
@@ -11812,9 +12014,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1.md",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1_phase_1_the_data_layer",
-      "target": "phase_1_phase_1_module_map",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1_module_map"
     },
     {
       "relation": "contains",
@@ -11822,9 +12024,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1.md",
       "source_location": "L63",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1_phase_1_the_data_layer",
-      "target": "phase_1_phase_1_risks",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1_risks"
     },
     {
       "relation": "contains",
@@ -11832,9 +12034,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1.md",
       "source_location": "L41",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1_phase_1_the_data_layer",
-      "target": "phase_1_phase_1_sub_phases",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1_sub_phases"
     },
     {
       "relation": "contains",
@@ -11842,9 +12044,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1.md",
       "source_location": "L51",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1_phase_1_the_data_layer",
-      "target": "phase_1_phase_1_the_three_rules_that_make_this_work",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1_the_three_rules_that_make_this_work"
     },
     {
       "relation": "contains",
@@ -11852,9 +12054,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1.md",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1_phase_1_the_data_layer",
-      "target": "phase_1_phase_1_why_the_split_lands_where_it_does",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1_why_the_split_lands_where_it_does"
     },
     {
       "relation": "contains",
@@ -11862,9 +12064,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1a.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1a",
-      "target": "phase_1_phase_1a_phase_1a_paths_and_schema",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1a_phase_1a_paths_and_schema"
     },
     {
       "relation": "contains",
@@ -11872,9 +12074,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1a.md",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1a_phase_1a_paths_and_schema",
-      "target": "phase_1_phase_1a_build",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1a_build"
     },
     {
       "relation": "contains",
@@ -11882,9 +12084,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1a.md",
       "source_location": "L45",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1a_phase_1a_paths_and_schema",
-      "target": "phase_1_phase_1a_done_means",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1a_done_means"
     },
     {
       "relation": "contains",
@@ -11892,9 +12094,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1a.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1a_phase_1a_paths_and_schema",
-      "target": "phase_1_phase_1a_goal",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1a_goal"
     },
     {
       "relation": "contains",
@@ -11902,9 +12104,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1a.md",
       "source_location": "L35",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1a_phase_1a_paths_and_schema",
-      "target": "phase_1_phase_1a_three_schema_decisions_that_are_load_bearing",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1a_three_schema_decisions_that_are_load_bearing"
     },
     {
       "relation": "contains",
@@ -11912,9 +12114,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1a.md",
       "source_location": "L55",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1a_phase_1a_paths_and_schema",
-      "target": "phase_1_phase_1a_verify",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1a_verify"
     },
     {
       "relation": "contains",
@@ -11922,9 +12124,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1b.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1b",
-      "target": "phase_1_phase_1b_phase_1b_the_pure_reducer",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1b_phase_1b_the_pure_reducer"
     },
     {
       "relation": "contains",
@@ -11932,9 +12134,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1b.md",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1b_phase_1b_the_pure_reducer",
-      "target": "phase_1_phase_1b_build",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1b_build"
     },
     {
       "relation": "contains",
@@ -11942,9 +12144,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1b.md",
       "source_location": "L50",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1b_phase_1b_the_pure_reducer",
-      "target": "phase_1_phase_1b_done_means",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1b_done_means"
     },
     {
       "relation": "contains",
@@ -11952,9 +12154,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1b.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1b_phase_1b_the_pure_reducer",
-      "target": "phase_1_phase_1b_goal",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1b_goal"
     },
     {
       "relation": "contains",
@@ -11962,9 +12164,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1b.md",
       "source_location": "L38",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1b_phase_1b_the_pure_reducer",
-      "target": "phase_1_phase_1b_rules_to_encode",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1b_rules_to_encode"
     },
     {
       "relation": "contains",
@@ -11972,9 +12174,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1b.md",
       "source_location": "L60",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1b_phase_1b_the_pure_reducer",
-      "target": "phase_1_phase_1b_verify",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1b_verify"
     },
     {
       "relation": "contains",
@@ -11982,9 +12184,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1c.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1c",
-      "target": "phase_1_phase_1c_phase_1c_atomic_writes_and_the_two_tier_lock",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1c_phase_1c_atomic_writes_and_the_two_tier_lock"
     },
     {
       "relation": "contains",
@@ -11992,9 +12194,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1c.md",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1c_phase_1c_atomic_writes_and_the_two_tier_lock",
-      "target": "phase_1_phase_1c_build",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1c_build"
     },
     {
       "relation": "contains",
@@ -12002,9 +12204,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1c.md",
       "source_location": "L52",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1c_phase_1c_atomic_writes_and_the_two_tier_lock",
-      "target": "phase_1_phase_1c_done_means",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1c_done_means"
     },
     {
       "relation": "contains",
@@ -12012,9 +12214,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1c.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1c_phase_1c_atomic_writes_and_the_two_tier_lock",
-      "target": "phase_1_phase_1c_goal",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1c_goal"
     },
     {
       "relation": "contains",
@@ -12022,9 +12224,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1c.md",
       "source_location": "L69",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1c_phase_1c_atomic_writes_and_the_two_tier_lock",
-      "target": "phase_1_phase_1c_verify",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1c_verify"
     },
     {
       "relation": "contains",
@@ -12032,9 +12234,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1d.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1d",
-      "target": "phase_1_phase_1d_phase_1d_read_write_path_and_the_replay_invariant",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1d_phase_1d_read_write_path_and_the_replay_invariant"
     },
     {
       "relation": "contains",
@@ -12042,9 +12244,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1d.md",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1d_phase_1d_read_write_path_and_the_replay_invariant",
-      "target": "phase_1_phase_1d_build",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1d_build"
     },
     {
       "relation": "contains",
@@ -12052,9 +12254,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1d.md",
       "source_location": "L70",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1d_phase_1d_read_write_path_and_the_replay_invariant",
-      "target": "phase_1_phase_1d_done_means",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1d_done_means"
     },
     {
       "relation": "contains",
@@ -12062,9 +12264,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1d.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1d_phase_1d_read_write_path_and_the_replay_invariant",
-      "target": "phase_1_phase_1d_goal",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1d_goal"
     },
     {
       "relation": "contains",
@@ -12072,9 +12274,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1d.md",
       "source_location": "L82",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1d_phase_1d_read_write_path_and_the_replay_invariant",
-      "target": "phase_1_phase_1d_verify",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1d_verify"
     },
     {
       "relation": "contains",
@@ -12082,9 +12284,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1e.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1e",
-      "target": "phase_1_phase_1e_phase_1e_barrel_server_action_and_the_predev_gate",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1e_phase_1e_barrel_server_action_and_the_predev_gate"
     },
     {
       "relation": "contains",
@@ -12092,9 +12294,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1e.md",
       "source_location": "L46",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1e_phase_1e_barrel_server_action_and_the_predev_gate",
-      "target": "phase_1_phase_1e_also_here",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1e_also_here"
     },
     {
       "relation": "contains",
@@ -12102,9 +12304,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1e.md",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1e_phase_1e_barrel_server_action_and_the_predev_gate",
-      "target": "phase_1_phase_1e_build",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1e_build"
     },
     {
       "relation": "contains",
@@ -12112,9 +12314,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1e.md",
       "source_location": "L51",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1e_phase_1e_barrel_server_action_and_the_predev_gate",
-      "target": "phase_1_phase_1e_done_means",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1e_done_means"
     },
     {
       "relation": "contains",
@@ -12122,9 +12324,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1e.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1e_phase_1e_barrel_server_action_and_the_predev_gate",
-      "target": "phase_1_phase_1e_goal",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1e_goal"
     },
     {
       "relation": "contains",
@@ -12132,9 +12334,9 @@
       "source_file": "initialBuildPlan/phase-1/phase-1e.md",
       "source_location": "L60",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_1_phase_1e_phase_1e_barrel_server_action_and_the_predev_gate",
-      "target": "phase_1_phase_1e_verify",
-      "confidence_score": 1.0
+      "target": "phase_1_phase_1e_verify"
     },
     {
       "relation": "contains",
@@ -12142,9 +12344,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10",
-      "target": "phase_10_phase_10_phase_10_migration",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10_phase_10_migration"
     },
     {
       "relation": "references",
@@ -12152,9 +12354,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10.md",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10",
-      "target": "phase_10_phase_10a",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10a"
     },
     {
       "relation": "references",
@@ -12162,9 +12364,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10.md",
       "source_location": "L24",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10",
-      "target": "phase_10_phase_10b",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10b"
     },
     {
       "relation": "references",
@@ -12172,9 +12374,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10.md",
       "source_location": "L25",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10",
-      "target": "phase_10_phase_10c",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10c"
     },
     {
       "relation": "contains",
@@ -12182,9 +12384,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10.md",
       "source_location": "L27",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10_phase_10_migration",
-      "target": "phase_10_phase_10_already_in_place",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10_already_in_place"
     },
     {
       "relation": "contains",
@@ -12192,9 +12394,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10_phase_10_migration",
-      "target": "phase_10_phase_10_goal",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10_goal"
     },
     {
       "relation": "contains",
@@ -12202,9 +12404,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10.md",
       "source_location": "L19",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10_phase_10_migration",
-      "target": "phase_10_phase_10_sub_phases",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10_sub_phases"
     },
     {
       "relation": "contains",
@@ -12212,9 +12414,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10.md",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10_phase_10_migration",
-      "target": "phase_10_phase_10_the_problem_this_has_to_solve_honestly",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10_the_problem_this_has_to_solve_honestly"
     },
     {
       "relation": "contains",
@@ -12222,9 +12424,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10a.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10a",
-      "target": "phase_10_phase_10a_phase_10a_export_and_import_dry_run",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10a_phase_10a_export_and_import_dry_run"
     },
     {
       "relation": "contains",
@@ -12232,9 +12434,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10a.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10a_phase_10a_export_and_import_dry_run",
-      "target": "phase_10_phase_10a_build",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10a_build"
     },
     {
       "relation": "contains",
@@ -12242,9 +12444,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10a.md",
       "source_location": "L34",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10a_phase_10a_export_and_import_dry_run",
-      "target": "phase_10_phase_10a_done_means",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10a_done_means"
     },
     {
       "relation": "contains",
@@ -12252,9 +12454,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10a.md",
       "source_location": "L39",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10a_phase_10a_export_and_import_dry_run",
-      "target": "phase_10_phase_10a_verify",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10a_verify"
     },
     {
       "relation": "contains",
@@ -12262,9 +12464,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10b.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10b",
-      "target": "phase_10_phase_10b_phase_10b_the_conflict_ui",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10b_phase_10b_the_conflict_ui"
     },
     {
       "relation": "contains",
@@ -12272,9 +12474,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10b.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10b_phase_10b_the_conflict_ui",
-      "target": "phase_10_phase_10b_build",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10b_build"
     },
     {
       "relation": "contains",
@@ -12282,9 +12484,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10b.md",
       "source_location": "L34",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10b_phase_10b_the_conflict_ui",
-      "target": "phase_10_phase_10b_done_means",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10b_done_means"
     },
     {
       "relation": "contains",
@@ -12292,9 +12494,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10b.md",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10b_phase_10b_the_conflict_ui",
-      "target": "phase_10_phase_10b_scale_check",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10b_scale_check"
     },
     {
       "relation": "contains",
@@ -12302,9 +12504,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10b.md",
       "source_location": "L24",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10b_phase_10b_the_conflict_ui",
-      "target": "phase_10_phase_10b_the_one_opt_in_shortcut",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10b_the_one_opt_in_shortcut"
     },
     {
       "relation": "contains",
@@ -12312,9 +12514,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10b.md",
       "source_location": "L38",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10b_phase_10b_the_conflict_ui",
-      "target": "phase_10_phase_10b_verify",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10b_verify"
     },
     {
       "relation": "contains",
@@ -12322,9 +12524,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10c.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10c",
-      "target": "phase_10_phase_10c_phase_10c_apply_and_verify",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10c_phase_10c_apply_and_verify"
     },
     {
       "relation": "contains",
@@ -12332,9 +12534,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10c.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10c_phase_10c_apply_and_verify",
-      "target": "phase_10_phase_10c_build",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10c_build"
     },
     {
       "relation": "contains",
@@ -12342,9 +12544,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10c.md",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10c_phase_10c_apply_and_verify",
-      "target": "phase_10_phase_10c_done_means",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10c_done_means"
     },
     {
       "relation": "contains",
@@ -12352,9 +12554,9 @@
       "source_file": "initialBuildPlan/phase-10/phase-10c.md",
       "source_location": "L25",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_10_phase_10c_phase_10c_apply_and_verify",
-      "target": "phase_10_phase_10c_verify",
-      "confidence_score": 1.0
+      "target": "phase_10_phase_10c_verify"
     },
     {
       "relation": "contains",
@@ -12362,9 +12564,9 @@
       "source_file": "initialBuildPlan/phase-11/phase-11.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_11_phase_11",
-      "target": "phase_11_phase_11_phase_11_keyboard_and_responsive",
-      "confidence_score": 1.0
+      "target": "phase_11_phase_11_phase_11_keyboard_and_responsive"
     },
     {
       "relation": "references",
@@ -12372,9 +12574,9 @@
       "source_file": "initialBuildPlan/phase-11/phase-11.md",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_11_phase_11",
-      "target": "phase_11_phase_11a",
-      "confidence_score": 1.0
+      "target": "phase_11_phase_11a"
     },
     {
       "relation": "references",
@@ -12382,9 +12584,9 @@
       "source_file": "initialBuildPlan/phase-11/phase-11.md",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_11_phase_11",
-      "target": "phase_11_phase_11b",
-      "confidence_score": 1.0
+      "target": "phase_11_phase_11b"
     },
     {
       "relation": "contains",
@@ -12392,9 +12594,9 @@
       "source_file": "initialBuildPlan/phase-11/phase-11.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_11_phase_11_phase_11_keyboard_and_responsive",
-      "target": "phase_11_phase_11_goal",
-      "confidence_score": 1.0
+      "target": "phase_11_phase_11_goal"
     },
     {
       "relation": "contains",
@@ -12402,9 +12604,9 @@
       "source_file": "initialBuildPlan/phase-11/phase-11.md",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_11_phase_11_phase_11_keyboard_and_responsive",
-      "target": "phase_11_phase_11_sub_phases",
-      "confidence_score": 1.0
+      "target": "phase_11_phase_11_sub_phases"
     },
     {
       "relation": "contains",
@@ -12412,9 +12614,9 @@
       "source_file": "initialBuildPlan/phase-11/phase-11.md",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_11_phase_11_phase_11_keyboard_and_responsive",
-      "target": "phase_11_phase_11_two_gaps_being_closed",
-      "confidence_score": 1.0
+      "target": "phase_11_phase_11_two_gaps_being_closed"
     },
     {
       "relation": "contains",
@@ -12422,9 +12624,9 @@
       "source_file": "initialBuildPlan/phase-11/phase-11a.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_11_phase_11a",
-      "target": "phase_11_phase_11a_phase_11a_keyboard_navigation",
-      "confidence_score": 1.0
+      "target": "phase_11_phase_11a_phase_11a_keyboard_navigation"
     },
     {
       "relation": "contains",
@@ -12432,9 +12634,9 @@
       "source_file": "initialBuildPlan/phase-11/phase-11a.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_11_phase_11a_phase_11a_keyboard_navigation",
-      "target": "phase_11_phase_11a_build",
-      "confidence_score": 1.0
+      "target": "phase_11_phase_11a_build"
     },
     {
       "relation": "contains",
@@ -12442,9 +12644,9 @@
       "source_file": "initialBuildPlan/phase-11/phase-11a.md",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_11_phase_11a_phase_11a_keyboard_navigation",
-      "target": "phase_11_phase_11a_done_means",
-      "confidence_score": 1.0
+      "target": "phase_11_phase_11a_done_means"
     },
     {
       "relation": "contains",
@@ -12452,9 +12654,9 @@
       "source_file": "initialBuildPlan/phase-11/phase-11a.md",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_11_phase_11a_phase_11a_keyboard_navigation",
-      "target": "phase_11_phase_11a_the_virtualisation_specific_trap",
-      "confidence_score": 1.0
+      "target": "phase_11_phase_11a_the_virtualisation_specific_trap"
     },
     {
       "relation": "contains",
@@ -12462,9 +12664,9 @@
       "source_file": "initialBuildPlan/phase-11/phase-11a.md",
       "source_location": "L38",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_11_phase_11a_phase_11a_keyboard_navigation",
-      "target": "phase_11_phase_11a_verify",
-      "confidence_score": 1.0
+      "target": "phase_11_phase_11a_verify"
     },
     {
       "relation": "contains",
@@ -12472,9 +12674,9 @@
       "source_file": "initialBuildPlan/phase-11/phase-11b.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_11_phase_11b",
-      "target": "phase_11_phase_11b_phase_11b_responsive_cards",
-      "confidence_score": 1.0
+      "target": "phase_11_phase_11b_phase_11b_responsive_cards"
     },
     {
       "relation": "contains",
@@ -12482,9 +12684,9 @@
       "source_file": "initialBuildPlan/phase-11/phase-11b.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_11_phase_11b_phase_11b_responsive_cards",
-      "target": "phase_11_phase_11b_build",
-      "confidence_score": 1.0
+      "target": "phase_11_phase_11b_build"
     },
     {
       "relation": "contains",
@@ -12492,9 +12694,9 @@
       "source_file": "initialBuildPlan/phase-11/phase-11b.md",
       "source_location": "L38",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_11_phase_11b_phase_11b_responsive_cards",
-      "target": "phase_11_phase_11b_done_means",
-      "confidence_score": 1.0
+      "target": "phase_11_phase_11b_done_means"
     },
     {
       "relation": "contains",
@@ -12502,9 +12704,9 @@
       "source_file": "initialBuildPlan/phase-11/phase-11b.md",
       "source_location": "L33",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_11_phase_11b_phase_11b_responsive_cards",
-      "target": "phase_11_phase_11b_the_inversion",
-      "confidence_score": 1.0
+      "target": "phase_11_phase_11b_the_inversion"
     },
     {
       "relation": "contains",
@@ -12512,9 +12714,9 @@
       "source_file": "initialBuildPlan/phase-11/phase-11b.md",
       "source_location": "L43",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_11_phase_11b_phase_11b_responsive_cards",
-      "target": "phase_11_phase_11b_verify",
-      "confidence_score": 1.0
+      "target": "phase_11_phase_11b_verify"
     },
     {
       "relation": "contains",
@@ -12522,9 +12724,9 @@
       "source_file": "initialBuildPlan/phase-11/phase-11b.md",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_11_phase_11b_phase_11b_responsive_cards",
-      "target": "phase_11_phase_11b_why_not_the_data_k_css_trick",
-      "confidence_score": 1.0
+      "target": "phase_11_phase_11b_why_not_the_data_k_css_trick"
     },
     {
       "relation": "contains",
@@ -12532,9 +12734,9 @@
       "source_file": "initialBuildPlan/phase-12/phase-12.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_12_phase_12",
-      "target": "phase_12_phase_12_phase_12_the_fit_histogram",
-      "confidence_score": 1.0
+      "target": "phase_12_phase_12_phase_12_the_fit_histogram"
     },
     {
       "relation": "references",
@@ -12542,9 +12744,9 @@
       "source_file": "initialBuildPlan/phase-12/phase-12.md",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_12_phase_12",
-      "target": "phase_12_phase_12a",
-      "confidence_score": 1.0
+      "target": "phase_12_phase_12a"
     },
     {
       "relation": "references",
@@ -12552,9 +12754,9 @@
       "source_file": "initialBuildPlan/phase-12/phase-12.md",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_12_phase_12",
-      "target": "phase_12_phase_12b",
-      "confidence_score": 1.0
+      "target": "phase_12_phase_12b"
     },
     {
       "relation": "contains",
@@ -12562,9 +12764,9 @@
       "source_file": "initialBuildPlan/phase-12/phase-12.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_12_phase_12_phase_12_the_fit_histogram",
-      "target": "phase_12_phase_12_goal",
-      "confidence_score": 1.0
+      "target": "phase_12_phase_12_goal"
     },
     {
       "relation": "contains",
@@ -12572,9 +12774,9 @@
       "source_file": "initialBuildPlan/phase-12/phase-12.md",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_12_phase_12_phase_12_the_fit_histogram",
-      "target": "phase_12_phase_12_rules_inherited_from_phase_0",
-      "confidence_score": 1.0
+      "target": "phase_12_phase_12_rules_inherited_from_phase_0"
     },
     {
       "relation": "contains",
@@ -12582,9 +12784,9 @@
       "source_file": "initialBuildPlan/phase-12/phase-12.md",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_12_phase_12_phase_12_the_fit_histogram",
-      "target": "phase_12_phase_12_sub_phases",
-      "confidence_score": 1.0
+      "target": "phase_12_phase_12_sub_phases"
     },
     {
       "relation": "contains",
@@ -12592,9 +12794,9 @@
       "source_file": "initialBuildPlan/phase-12/phase-12a.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_12_phase_12a",
-      "target": "phase_12_phase_12a_phase_12a_the_histogram",
-      "confidence_score": 1.0
+      "target": "phase_12_phase_12a_phase_12a_the_histogram"
     },
     {
       "relation": "contains",
@@ -12602,9 +12804,9 @@
       "source_file": "initialBuildPlan/phase-12/phase-12a.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_12_phase_12a_phase_12a_the_histogram",
-      "target": "phase_12_phase_12a_build",
-      "confidence_score": 1.0
+      "target": "phase_12_phase_12a_build"
     },
     {
       "relation": "contains",
@@ -12612,9 +12814,9 @@
       "source_file": "initialBuildPlan/phase-12/phase-12a.md",
       "source_location": "L19",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_12_phase_12a_phase_12a_the_histogram",
-      "target": "phase_12_phase_12a_done_means",
-      "confidence_score": 1.0
+      "target": "phase_12_phase_12a_done_means"
     },
     {
       "relation": "contains",
@@ -12622,9 +12824,9 @@
       "source_file": "initialBuildPlan/phase-12/phase-12a.md",
       "source_location": "L25",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_12_phase_12a_phase_12a_the_histogram",
-      "target": "phase_12_phase_12a_verify",
-      "confidence_score": 1.0
+      "target": "phase_12_phase_12a_verify"
     },
     {
       "relation": "contains",
@@ -12632,9 +12834,9 @@
       "source_file": "initialBuildPlan/phase-12/phase-12b.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_12_phase_12b",
-      "target": "phase_12_phase_12b_phase_12b_brushable",
-      "confidence_score": 1.0
+      "target": "phase_12_phase_12b_phase_12b_brushable"
     },
     {
       "relation": "contains",
@@ -12642,9 +12844,9 @@
       "source_file": "initialBuildPlan/phase-12/phase-12b.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_12_phase_12b_phase_12b_brushable",
-      "target": "phase_12_phase_12b_build",
-      "confidence_score": 1.0
+      "target": "phase_12_phase_12b_build"
     },
     {
       "relation": "contains",
@@ -12652,9 +12854,9 @@
       "source_file": "initialBuildPlan/phase-12/phase-12b.md",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_12_phase_12b_phase_12b_brushable",
-      "target": "phase_12_phase_12b_done_means",
-      "confidence_score": 1.0
+      "target": "phase_12_phase_12b_done_means"
     },
     {
       "relation": "contains",
@@ -12662,9 +12864,9 @@
       "source_file": "initialBuildPlan/phase-12/phase-12b.md",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_12_phase_12b_phase_12b_brushable",
-      "target": "phase_12_phase_12b_verify",
-      "confidence_score": 1.0
+      "target": "phase_12_phase_12b_verify"
     },
     {
       "relation": "contains",
@@ -12672,9 +12874,9 @@
       "source_file": "initialBuildPlan/phase-13/phase-13.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_13_phase_13",
-      "target": "phase_13_phase_13_phase_13_design_audit",
-      "confidence_score": 1.0
+      "target": "phase_13_phase_13_phase_13_design_audit"
     },
     {
       "relation": "references",
@@ -12682,9 +12884,9 @@
       "source_file": "initialBuildPlan/phase-13/phase-13.md",
       "source_location": "L19",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_13_phase_13",
-      "target": "phase_13_phase_13a",
-      "confidence_score": 1.0
+      "target": "phase_13_phase_13a"
     },
     {
       "relation": "references",
@@ -12692,9 +12894,9 @@
       "source_file": "initialBuildPlan/phase-13/phase-13.md",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_13_phase_13",
-      "target": "phase_13_phase_13b",
-      "confidence_score": 1.0
+      "target": "phase_13_phase_13b"
     },
     {
       "relation": "contains",
@@ -12702,9 +12904,9 @@
       "source_file": "initialBuildPlan/phase-13/phase-13.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_13_phase_13_phase_13_design_audit",
-      "target": "phase_13_phase_13_goal",
-      "confidence_score": 1.0
+      "target": "phase_13_phase_13_goal"
     },
     {
       "relation": "contains",
@@ -12712,9 +12914,9 @@
       "source_file": "initialBuildPlan/phase-13/phase-13.md",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_13_phase_13_phase_13_design_audit",
-      "target": "phase_13_phase_13_sub_phases",
-      "confidence_score": 1.0
+      "target": "phase_13_phase_13_sub_phases"
     },
     {
       "relation": "contains",
@@ -12722,9 +12924,9 @@
       "source_file": "initialBuildPlan/phase-13/phase-13.md",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_13_phase_13_phase_13_design_audit",
-      "target": "phase_13_phase_13_why_now",
-      "confidence_score": 1.0
+      "target": "phase_13_phase_13_why_now"
     },
     {
       "relation": "contains",
@@ -12732,9 +12934,9 @@
       "source_file": "initialBuildPlan/phase-13/phase-13a.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_13_phase_13a",
-      "target": "phase_13_phase_13a_phase_13a_mechanical_checks",
-      "confidence_score": 1.0
+      "target": "phase_13_phase_13a_phase_13a_mechanical_checks"
     },
     {
       "relation": "contains",
@@ -12742,9 +12944,9 @@
       "source_file": "initialBuildPlan/phase-13/phase-13a.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_13_phase_13a_phase_13a_mechanical_checks",
-      "target": "phase_13_phase_13a_build",
-      "confidence_score": 1.0
+      "target": "phase_13_phase_13a_build"
     },
     {
       "relation": "contains",
@@ -12752,9 +12954,9 @@
       "source_file": "initialBuildPlan/phase-13/phase-13a.md",
       "source_location": "L24",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_13_phase_13a_phase_13a_mechanical_checks",
-      "target": "phase_13_phase_13a_done_means",
-      "confidence_score": 1.0
+      "target": "phase_13_phase_13a_done_means"
     },
     {
       "relation": "contains",
@@ -12762,9 +12964,9 @@
       "source_file": "initialBuildPlan/phase-13/phase-13a.md",
       "source_location": "L28",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_13_phase_13a_phase_13a_mechanical_checks",
-      "target": "phase_13_phase_13a_verify",
-      "confidence_score": 1.0
+      "target": "phase_13_phase_13a_verify"
     },
     {
       "relation": "contains",
@@ -12772,9 +12974,9 @@
       "source_file": "initialBuildPlan/phase-13/phase-13b.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_13_phase_13b",
-      "target": "phase_13_phase_13b_phase_13b_accessibility_dark_mode_and_looking_at_it",
-      "confidence_score": 1.0
+      "target": "phase_13_phase_13b_phase_13b_accessibility_dark_mode_and_looking_at_it"
     },
     {
       "relation": "contains",
@@ -12782,9 +12984,9 @@
       "source_file": "initialBuildPlan/phase-13/phase-13b.md",
       "source_location": "L30",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_13_phase_13b_phase_13b_accessibility_dark_mode_and_looking_at_it",
-      "target": "phase_13_phase_13b_accessibility_pass",
-      "confidence_score": 1.0
+      "target": "phase_13_phase_13b_accessibility_pass"
     },
     {
       "relation": "contains",
@@ -12792,9 +12994,9 @@
       "source_file": "initialBuildPlan/phase-13/phase-13b.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_13_phase_13b_phase_13b_accessibility_dark_mode_and_looking_at_it",
-      "target": "phase_13_phase_13b_dark_mode_done_before_phase_1",
-      "confidence_score": 1.0
+      "target": "phase_13_phase_13b_dark_mode_done_before_phase_1"
     },
     {
       "relation": "contains",
@@ -12802,9 +13004,9 @@
       "source_file": "initialBuildPlan/phase-13/phase-13b.md",
       "source_location": "L42",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_13_phase_13b_phase_13b_accessibility_dark_mode_and_looking_at_it",
-      "target": "phase_13_phase_13b_done_means",
-      "confidence_score": 1.0
+      "target": "phase_13_phase_13b_done_means"
     },
     {
       "relation": "contains",
@@ -12812,9 +13014,9 @@
       "source_file": "initialBuildPlan/phase-13/phase-13b.md",
       "source_location": "L47",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_13_phase_13b_phase_13b_accessibility_dark_mode_and_looking_at_it",
-      "target": "phase_13_phase_13b_verify",
-      "confidence_score": 1.0
+      "target": "phase_13_phase_13b_verify"
     },
     {
       "relation": "contains",
@@ -12822,9 +13024,9 @@
       "source_file": "initialBuildPlan/phase-2/phase-2.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_2_phase_2",
-      "target": "phase_2_phase_2_phase_2_static_views",
-      "confidence_score": 1.0
+      "target": "phase_2_phase_2_phase_2_static_views"
     },
     {
       "relation": "contains",
@@ -12832,9 +13034,9 @@
       "source_file": "initialBuildPlan/phase-2/phase-2.md",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_2_phase_2_phase_2_static_views",
-      "target": "phase_2_phase_2_what_shipped",
-      "confidence_score": 1.0
+      "target": "phase_2_phase_2_what_shipped"
     },
     {
       "relation": "contains",
@@ -12842,9 +13044,9 @@
       "source_file": "initialBuildPlan/phase-2/phase-2.md",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_2_phase_2_phase_2_static_views",
-      "target": "phase_2_phase_2_why_this_folder_still_exists",
-      "confidence_score": 1.0
+      "target": "phase_2_phase_2_why_this_folder_still_exists"
     },
     {
       "relation": "contains",
@@ -12852,9 +13054,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3",
-      "target": "phase_3_phase_3_phase_3_the_table_plain",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3_phase_3_the_table_plain"
     },
     {
       "relation": "references",
@@ -12862,9 +13064,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3.md",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3",
-      "target": "phase_3_phase_3a",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3a"
     },
     {
       "relation": "references",
@@ -12872,9 +13074,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3.md",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3",
-      "target": "phase_3_phase_3b",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3b"
     },
     {
       "relation": "references",
@@ -12882,9 +13084,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3.md",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3",
-      "target": "phase_3_phase_3c",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3c"
     },
     {
       "relation": "contains",
@@ -12892,9 +13094,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3.md",
       "source_location": "L25",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3_phase_3_the_table_plain",
-      "target": "phase_3_phase_3_decisions_already_made",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3_decisions_already_made"
     },
     {
       "relation": "contains",
@@ -12902,9 +13104,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3_phase_3_the_table_plain",
-      "target": "phase_3_phase_3_goal",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3_goal"
     },
     {
       "relation": "contains",
@@ -12912,9 +13114,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3.md",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3_phase_3_the_table_plain",
-      "target": "phase_3_phase_3_sub_phases",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3_sub_phases"
     },
     {
       "relation": "contains",
@@ -12922,9 +13124,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3.md",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3_phase_3_the_table_plain",
-      "target": "phase_3_phase_3_why_it_can_run_before_phase_1",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3_why_it_can_run_before_phase_1"
     },
     {
       "relation": "contains",
@@ -12932,9 +13134,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3a.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3a",
-      "target": "phase_3_phase_3a_phase_3a_normalisation_and_column_definitions",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3a_phase_3a_normalisation_and_column_definitions"
     },
     {
       "relation": "contains",
@@ -12942,9 +13144,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3a.md",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3a_phase_3a_normalisation_and_column_definitions",
-      "target": "phase_3_phase_3a_build",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3a_build"
     },
     {
       "relation": "contains",
@@ -12952,9 +13154,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3a.md",
       "source_location": "L41",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3a_phase_3a_normalisation_and_column_definitions",
-      "target": "phase_3_phase_3a_done_means",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3a_done_means"
     },
     {
       "relation": "contains",
@@ -12962,9 +13164,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3a.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3a_phase_3a_normalisation_and_column_definitions",
-      "target": "phase_3_phase_3a_goal",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3a_goal"
     },
     {
       "relation": "contains",
@@ -12972,9 +13174,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3a.md",
       "source_location": "L35",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3a_phase_3a_normalisation_and_column_definitions",
-      "target": "phase_3_phase_3a_the_trap",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3a_the_trap"
     },
     {
       "relation": "contains",
@@ -12982,9 +13184,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3a.md",
       "source_location": "L47",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3a_phase_3a_normalisation_and_column_definitions",
-      "target": "phase_3_phase_3a_verify",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3a_verify"
     },
     {
       "relation": "contains",
@@ -12992,9 +13194,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3b.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3b",
-      "target": "phase_3_phase_3b_phase_3b_cell_renderers",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3b_phase_3b_cell_renderers"
     },
     {
       "relation": "contains",
@@ -13002,9 +13204,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3b.md",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3b_phase_3b_cell_renderers",
-      "target": "phase_3_phase_3b_build",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3b_build"
     },
     {
       "relation": "contains",
@@ -13012,9 +13214,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3b.md",
       "source_location": "L44",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3b_phase_3b_cell_renderers",
-      "target": "phase_3_phase_3b_done_means",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3b_done_means"
     },
     {
       "relation": "contains",
@@ -13022,9 +13224,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3b.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3b_phase_3b_cell_renderers",
-      "target": "phase_3_phase_3b_goal",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3b_goal"
     },
     {
       "relation": "contains",
@@ -13032,9 +13234,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3b.md",
       "source_location": "L38",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3b_phase_3b_cell_renderers",
-      "target": "phase_3_phase_3b_the_tsen_call",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3b_the_tsen_call"
     },
     {
       "relation": "contains",
@@ -13042,9 +13244,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3b.md",
       "source_location": "L30",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3b_phase_3b_cell_renderers",
-      "target": "phase_3_phase_3b_two_things_from_the_design_pass_worth_honouring",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3b_two_things_from_the_design_pass_worth_honouring"
     },
     {
       "relation": "contains",
@@ -13052,9 +13254,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3b.md",
       "source_location": "L49",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3b_phase_3b_cell_renderers",
-      "target": "phase_3_phase_3b_verify",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3b_verify"
     },
     {
       "relation": "contains",
@@ -13062,9 +13264,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3c.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3c",
-      "target": "phase_3_phase_3c_phase_3c_table_shell",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3c_phase_3c_table_shell"
     },
     {
       "relation": "contains",
@@ -13072,9 +13274,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3c.md",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3c_phase_3c_table_shell",
-      "target": "phase_3_phase_3c_build",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3c_build"
     },
     {
       "relation": "contains",
@@ -13082,9 +13284,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3c.md",
       "source_location": "L39",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3c_phase_3c_table_shell",
-      "target": "phase_3_phase_3c_done_means",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3c_done_means"
     },
     {
       "relation": "contains",
@@ -13092,9 +13294,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3c.md",
       "source_location": "L34",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3c_phase_3c_table_shell",
-      "target": "phase_3_phase_3c_expect_it_to_feel_slow",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3c_expect_it_to_feel_slow"
     },
     {
       "relation": "contains",
@@ -13102,9 +13304,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3c.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3c_phase_3c_table_shell",
-      "target": "phase_3_phase_3c_goal",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3c_goal"
     },
     {
       "relation": "contains",
@@ -13112,9 +13314,9 @@
       "source_file": "initialBuildPlan/phase-3/phase-3c.md",
       "source_location": "L47",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_3_phase_3c_phase_3c_table_shell",
-      "target": "phase_3_phase_3c_verify",
-      "confidence_score": 1.0
+      "target": "phase_3_phase_3c_verify"
     },
     {
       "relation": "contains",
@@ -13122,9 +13324,9 @@
       "source_file": "initialBuildPlan/phase-4/phase-4.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_4_phase_4",
-      "target": "phase_4_phase_4_phase_4_sorting",
-      "confidence_score": 1.0
+      "target": "phase_4_phase_4_phase_4_sorting"
     },
     {
       "relation": "references",
@@ -13132,9 +13334,9 @@
       "source_file": "initialBuildPlan/phase-4/phase-4.md",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_4_phase_4",
-      "target": "phase_4_phase_4a",
-      "confidence_score": 1.0
+      "target": "phase_4_phase_4a"
     },
     {
       "relation": "references",
@@ -13142,9 +13344,9 @@
       "source_file": "initialBuildPlan/phase-4/phase-4.md",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_4_phase_4",
-      "target": "phase_4_phase_4b",
-      "confidence_score": 1.0
+      "target": "phase_4_phase_4b"
     },
     {
       "relation": "contains",
@@ -13152,9 +13354,9 @@
       "source_file": "initialBuildPlan/phase-4/phase-4.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_4_phase_4_phase_4_sorting",
-      "target": "phase_4_phase_4_goal",
-      "confidence_score": 1.0
+      "target": "phase_4_phase_4_goal"
     },
     {
       "relation": "contains",
@@ -13162,9 +13364,9 @@
       "source_file": "initialBuildPlan/phase-4/phase-4.md",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_4_phase_4_phase_4_sorting",
-      "target": "phase_4_phase_4_sub_phases",
-      "confidence_score": 1.0
+      "target": "phase_4_phase_4_sub_phases"
     },
     {
       "relation": "contains",
@@ -13172,9 +13374,9 @@
       "source_file": "initialBuildPlan/phase-4/phase-4.md",
       "source_location": "L25",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_4_phase_4_phase_4_sorting",
-      "target": "phase_4_phase_4_the_history_worth_knowing",
-      "confidence_score": 1.0
+      "target": "phase_4_phase_4_the_history_worth_knowing"
     },
     {
       "relation": "contains",
@@ -13182,9 +13384,9 @@
       "source_file": "initialBuildPlan/phase-4/phase-4.md",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_4_phase_4_phase_4_sorting",
-      "target": "phase_4_phase_4_why_tanstack_s_built_in_not_custom_state",
-      "confidence_score": 1.0
+      "target": "phase_4_phase_4_why_tanstack_s_built_in_not_custom_state"
     },
     {
       "relation": "contains",
@@ -13192,9 +13394,9 @@
       "source_file": "initialBuildPlan/phase-4/phase-4a.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_4_phase_4a",
-      "target": "phase_4_phase_4a_phase_4a_sort_state_and_the_adapter",
-      "confidence_score": 1.0
+      "target": "phase_4_phase_4a_phase_4a_sort_state_and_the_adapter"
     },
     {
       "relation": "contains",
@@ -13202,9 +13404,9 @@
       "source_file": "initialBuildPlan/phase-4/phase-4a.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_4_phase_4a_phase_4a_sort_state_and_the_adapter",
-      "target": "phase_4_phase_4a_build",
-      "confidence_score": 1.0
+      "target": "phase_4_phase_4a_build"
     },
     {
       "relation": "contains",
@@ -13212,9 +13414,9 @@
       "source_file": "initialBuildPlan/phase-4/phase-4a.md",
       "source_location": "L43",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_4_phase_4a_phase_4a_sort_state_and_the_adapter",
-      "target": "phase_4_phase_4a_done_means",
-      "confidence_score": 1.0
+      "target": "phase_4_phase_4a_done_means"
     },
     {
       "relation": "contains",
@@ -13222,9 +13424,9 @@
       "source_file": "initialBuildPlan/phase-4/phase-4a.md",
       "source_location": "L32",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_4_phase_4a_phase_4a_sort_state_and_the_adapter",
-      "target": "phase_4_phase_4a_two_traps",
-      "confidence_score": 1.0
+      "target": "phase_4_phase_4a_two_traps"
     },
     {
       "relation": "contains",
@@ -13232,9 +13434,9 @@
       "source_file": "initialBuildPlan/phase-4/phase-4a.md",
       "source_location": "L47",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_4_phase_4a_phase_4a_sort_state_and_the_adapter",
-      "target": "phase_4_phase_4a_verify",
-      "confidence_score": 1.0
+      "target": "phase_4_phase_4a_verify"
     },
     {
       "relation": "contains",
@@ -13242,9 +13444,9 @@
       "source_file": "initialBuildPlan/phase-4/phase-4b.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_4_phase_4b",
-      "target": "phase_4_phase_4b_phase_4b_sort_bar_and_the_test_matrix",
-      "confidence_score": 1.0
+      "target": "phase_4_phase_4b_phase_4b_sort_bar_and_the_test_matrix"
     },
     {
       "relation": "contains",
@@ -13252,9 +13454,9 @@
       "source_file": "initialBuildPlan/phase-4/phase-4b.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_4_phase_4b_phase_4b_sort_bar_and_the_test_matrix",
-      "target": "phase_4_phase_4b_build",
-      "confidence_score": 1.0
+      "target": "phase_4_phase_4b_build"
     },
     {
       "relation": "contains",
@@ -13262,9 +13464,9 @@
       "source_file": "initialBuildPlan/phase-4/phase-4b.md",
       "source_location": "L39",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_4_phase_4b_phase_4b_sort_bar_and_the_test_matrix",
-      "target": "phase_4_phase_4b_done_means",
-      "confidence_score": 1.0
+      "target": "phase_4_phase_4b_done_means"
     },
     {
       "relation": "contains",
@@ -13272,9 +13474,9 @@
       "source_file": "initialBuildPlan/phase-4/phase-4b.md",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_4_phase_4b_phase_4b_sort_bar_and_the_test_matrix",
-      "target": "phase_4_phase_4b_the_test_matrix_all_eleven",
-      "confidence_score": 1.0
+      "target": "phase_4_phase_4b_the_test_matrix_all_eleven"
     },
     {
       "relation": "contains",
@@ -13282,9 +13484,9 @@
       "source_file": "initialBuildPlan/phase-4/phase-4b.md",
       "source_location": "L43",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_4_phase_4b_phase_4b_sort_bar_and_the_test_matrix",
-      "target": "phase_4_phase_4b_verify",
-      "confidence_score": 1.0
+      "target": "phase_4_phase_4b_verify"
     },
     {
       "relation": "contains",
@@ -13292,9 +13494,9 @@
       "source_file": "initialBuildPlan/phase-5/phase-5.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_5_phase_5",
-      "target": "phase_5_phase_5_phase_5_filters_and_url_state",
-      "confidence_score": 1.0
+      "target": "phase_5_phase_5_phase_5_filters_and_url_state"
     },
     {
       "relation": "references",
@@ -13302,9 +13504,9 @@
       "source_file": "initialBuildPlan/phase-5/phase-5.md",
       "source_location": "L24",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_5_phase_5",
-      "target": "phase_5_phase_5a",
-      "confidence_score": 1.0
+      "target": "phase_5_phase_5a"
     },
     {
       "relation": "references",
@@ -13312,9 +13514,9 @@
       "source_file": "initialBuildPlan/phase-5/phase-5.md",
       "source_location": "L25",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_5_phase_5",
-      "target": "phase_5_phase_5b",
-      "confidence_score": 1.0
+      "target": "phase_5_phase_5b"
     },
     {
       "relation": "references",
@@ -13322,9 +13524,9 @@
       "source_file": "initialBuildPlan/phase-5/phase-5.md",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_5_phase_5",
-      "target": "phase_5_phase_5c",
-      "confidence_score": 1.0
+      "target": "phase_5_phase_5c"
     },
     {
       "relation": "contains",
@@ -13332,9 +13534,9 @@
       "source_file": "initialBuildPlan/phase-5/phase-5.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_5_phase_5_phase_5_filters_and_url_state",
-      "target": "phase_5_phase_5_goal",
-      "confidence_score": 1.0
+      "target": "phase_5_phase_5_goal"
     },
     {
       "relation": "contains",
@@ -13342,9 +13544,9 @@
       "source_file": "initialBuildPlan/phase-5/phase-5.md",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_5_phase_5_phase_5_filters_and_url_state",
-      "target": "phase_5_phase_5_sub_phases",
-      "confidence_score": 1.0
+      "target": "phase_5_phase_5_sub_phases"
     },
     {
       "relation": "contains",
@@ -13352,9 +13554,9 @@
       "source_file": "initialBuildPlan/phase-5/phase-5.md",
       "source_location": "L28",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_5_phase_5_phase_5_filters_and_url_state",
-      "target": "phase_5_phase_5_two_filters_that_do_not_exist_today",
-      "confidence_score": 1.0
+      "target": "phase_5_phase_5_two_filters_that_do_not_exist_today"
     },
     {
       "relation": "contains",
@@ -13362,9 +13564,9 @@
       "source_file": "initialBuildPlan/phase-5/phase-5.md",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_5_phase_5_phase_5_filters_and_url_state",
-      "target": "phase_5_phase_5_why_nuqs",
-      "confidence_score": 1.0
+      "target": "phase_5_phase_5_why_nuqs"
     },
     {
       "relation": "contains",
@@ -13372,9 +13574,9 @@
       "source_file": "initialBuildPlan/phase-5/phase-5a.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_5_phase_5a",
-      "target": "phase_5_phase_5a_phase_5a_parsers_and_the_predicate",
-      "confidence_score": 1.0
+      "target": "phase_5_phase_5a_phase_5a_parsers_and_the_predicate"
     },
     {
       "relation": "contains",
@@ -13382,9 +13584,9 @@
       "source_file": "initialBuildPlan/phase-5/phase-5a.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_5_phase_5a_phase_5a_parsers_and_the_predicate",
-      "target": "phase_5_phase_5a_build",
-      "confidence_score": 1.0
+      "target": "phase_5_phase_5a_build"
     },
     {
       "relation": "contains",
@@ -13392,9 +13594,9 @@
       "source_file": "initialBuildPlan/phase-5/phase-5a.md",
       "source_location": "L36",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_5_phase_5a_phase_5a_parsers_and_the_predicate",
-      "target": "phase_5_phase_5a_done_means",
-      "confidence_score": 1.0
+      "target": "phase_5_phase_5a_done_means"
     },
     {
       "relation": "contains",
@@ -13402,9 +13604,9 @@
       "source_file": "initialBuildPlan/phase-5/phase-5a.md",
       "source_location": "L41",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_5_phase_5a_phase_5a_parsers_and_the_predicate",
-      "target": "phase_5_phase_5a_verify",
-      "confidence_score": 1.0
+      "target": "phase_5_phase_5a_verify"
     },
     {
       "relation": "contains",
@@ -13412,9 +13614,9 @@
       "source_file": "initialBuildPlan/phase-5/phase-5b.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_5_phase_5b",
-      "target": "phase_5_phase_5b_phase_5b_the_filter_bar",
-      "confidence_score": 1.0
+      "target": "phase_5_phase_5b_phase_5b_the_filter_bar"
     },
     {
       "relation": "contains",
@@ -13422,9 +13624,9 @@
       "source_file": "initialBuildPlan/phase-5/phase-5b.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_5_phase_5b_phase_5b_the_filter_bar",
-      "target": "phase_5_phase_5b_build",
-      "confidence_score": 1.0
+      "target": "phase_5_phase_5b_build"
     },
     {
       "relation": "contains",
@@ -13432,9 +13634,9 @@
       "source_file": "initialBuildPlan/phase-5/phase-5b.md",
       "source_location": "L35",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_5_phase_5b_phase_5b_the_filter_bar",
-      "target": "phase_5_phase_5b_done_means",
-      "confidence_score": 1.0
+      "target": "phase_5_phase_5b_done_means"
     },
     {
       "relation": "contains",
@@ -13442,9 +13644,9 @@
       "source_file": "initialBuildPlan/phase-5/phase-5b.md",
       "source_location": "L27",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_5_phase_5b_phase_5b_the_filter_bar",
-      "target": "phase_5_phase_5b_two_behaviours_to_get_right",
-      "confidence_score": 1.0
+      "target": "phase_5_phase_5b_two_behaviours_to_get_right"
     },
     {
       "relation": "contains",
@@ -13452,9 +13654,9 @@
       "source_file": "initialBuildPlan/phase-5/phase-5b.md",
       "source_location": "L40",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_5_phase_5b_phase_5b_the_filter_bar",
-      "target": "phase_5_phase_5b_verify",
-      "confidence_score": 1.0
+      "target": "phase_5_phase_5b_verify"
     },
     {
       "relation": "contains",
@@ -13462,9 +13664,9 @@
       "source_file": "initialBuildPlan/phase-5/phase-5c.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_5_phase_5c",
-      "target": "phase_5_phase_5c_phase_5c_reset_count_and_the_empty_state",
-      "confidence_score": 1.0
+      "target": "phase_5_phase_5c_phase_5c_reset_count_and_the_empty_state"
     },
     {
       "relation": "contains",
@@ -13472,9 +13674,9 @@
       "source_file": "initialBuildPlan/phase-5/phase-5c.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_5_phase_5c_phase_5c_reset_count_and_the_empty_state",
-      "target": "phase_5_phase_5c_build",
-      "confidence_score": 1.0
+      "target": "phase_5_phase_5c_build"
     },
     {
       "relation": "contains",
@@ -13482,9 +13684,9 @@
       "source_file": "initialBuildPlan/phase-5/phase-5c.md",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_5_phase_5c_phase_5c_reset_count_and_the_empty_state",
-      "target": "phase_5_phase_5c_done_means",
-      "confidence_score": 1.0
+      "target": "phase_5_phase_5c_done_means"
     },
     {
       "relation": "contains",
@@ -13492,9 +13694,9 @@
       "source_file": "initialBuildPlan/phase-5/phase-5c.md",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_5_phase_5c_phase_5c_reset_count_and_the_empty_state",
-      "target": "phase_5_phase_5c_verify",
-      "confidence_score": 1.0
+      "target": "phase_5_phase_5c_verify"
     },
     {
       "relation": "contains",
@@ -13502,9 +13704,9 @@
       "source_file": "initialBuildPlan/phase-6/phase-6.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_6_phase_6",
-      "target": "phase_6_phase_6_phase_6_search",
-      "confidence_score": 1.0
+      "target": "phase_6_phase_6_phase_6_search"
     },
     {
       "relation": "references",
@@ -13512,9 +13714,9 @@
       "source_file": "initialBuildPlan/phase-6/phase-6.md",
       "source_location": "L30",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_6_phase_6",
-      "target": "phase_6_phase_6a",
-      "confidence_score": 1.0
+      "target": "phase_6_phase_6a"
     },
     {
       "relation": "references",
@@ -13522,9 +13724,9 @@
       "source_file": "initialBuildPlan/phase-6/phase-6.md",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_6_phase_6",
-      "target": "phase_6_phase_6b",
-      "confidence_score": 1.0
+      "target": "phase_6_phase_6b"
     },
     {
       "relation": "contains",
@@ -13532,9 +13734,9 @@
       "source_file": "initialBuildPlan/phase-6/phase-6.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_6_phase_6_phase_6_search",
-      "target": "phase_6_phase_6_goal",
-      "confidence_score": 1.0
+      "target": "phase_6_phase_6_goal"
     },
     {
       "relation": "contains",
@@ -13542,9 +13744,9 @@
       "source_file": "initialBuildPlan/phase-6/phase-6.md",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_6_phase_6_phase_6_search",
-      "target": "phase_6_phase_6_sub_phases",
-      "confidence_score": 1.0
+      "target": "phase_6_phase_6_sub_phases"
     },
     {
       "relation": "contains",
@@ -13552,9 +13754,9 @@
       "source_file": "initialBuildPlan/phase-6/phase-6.md",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_6_phase_6_phase_6_search",
-      "target": "phase_6_phase_6_the_measured_basis",
-      "confidence_score": 1.0
+      "target": "phase_6_phase_6_the_measured_basis"
     },
     {
       "relation": "contains",
@@ -13562,9 +13764,9 @@
       "source_file": "initialBuildPlan/phase-6/phase-6.md",
       "source_location": "L33",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_6_phase_6_phase_6_search",
-      "target": "phase_6_phase_6_the_shape",
-      "confidence_score": 1.0
+      "target": "phase_6_phase_6_the_shape"
     },
     {
       "relation": "contains",
@@ -13572,9 +13774,9 @@
       "source_file": "initialBuildPlan/phase-6/phase-6a.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_6_phase_6a",
-      "target": "phase_6_phase_6a_phase_6a_server_haystack_and_the_bitset_route",
-      "confidence_score": 1.0
+      "target": "phase_6_phase_6a_phase_6a_server_haystack_and_the_bitset_route"
     },
     {
       "relation": "contains",
@@ -13582,9 +13784,9 @@
       "source_file": "initialBuildPlan/phase-6/phase-6a.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_6_phase_6a_phase_6a_server_haystack_and_the_bitset_route",
-      "target": "phase_6_phase_6a_build",
-      "confidence_score": 1.0
+      "target": "phase_6_phase_6a_build"
     },
     {
       "relation": "contains",
@@ -13592,9 +13794,9 @@
       "source_file": "initialBuildPlan/phase-6/phase-6a.md",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_6_phase_6a_phase_6a_server_haystack_and_the_bitset_route",
-      "target": "phase_6_phase_6a_done_means",
-      "confidence_score": 1.0
+      "target": "phase_6_phase_6a_done_means"
     },
     {
       "relation": "contains",
@@ -13602,9 +13804,9 @@
       "source_file": "initialBuildPlan/phase-6/phase-6a.md",
       "source_location": "L39",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_6_phase_6a_phase_6a_server_haystack_and_the_bitset_route",
-      "target": "phase_6_phase_6a_verify",
-      "confidence_score": 1.0
+      "target": "phase_6_phase_6a_verify"
     },
     {
       "relation": "contains",
@@ -13612,9 +13814,9 @@
       "source_file": "initialBuildPlan/phase-6/phase-6b.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_6_phase_6b",
-      "target": "phase_6_phase_6b_phase_6b_client_wiring",
-      "confidence_score": 1.0
+      "target": "phase_6_phase_6b_phase_6b_client_wiring"
     },
     {
       "relation": "contains",
@@ -13622,9 +13824,9 @@
       "source_file": "initialBuildPlan/phase-6/phase-6b.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_6_phase_6b_phase_6b_client_wiring",
-      "target": "phase_6_phase_6b_build",
-      "confidence_score": 1.0
+      "target": "phase_6_phase_6b_build"
     },
     {
       "relation": "contains",
@@ -13632,9 +13834,9 @@
       "source_file": "initialBuildPlan/phase-6/phase-6b.md",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_6_phase_6b_phase_6b_client_wiring",
-      "target": "phase_6_phase_6b_done_means",
-      "confidence_score": 1.0
+      "target": "phase_6_phase_6b_done_means"
     },
     {
       "relation": "contains",
@@ -13642,9 +13844,9 @@
       "source_file": "initialBuildPlan/phase-6/phase-6b.md",
       "source_location": "L39",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_6_phase_6b_phase_6b_client_wiring",
-      "target": "phase_6_phase_6b_verify",
-      "confidence_score": 1.0
+      "target": "phase_6_phase_6b_verify"
     },
     {
       "relation": "contains",
@@ -13652,9 +13854,9 @@
       "source_file": "initialBuildPlan/phase-7/phase-7.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_7_phase_7",
-      "target": "phase_7_phase_7_phase_7_virtualisation",
-      "confidence_score": 1.0
+      "target": "phase_7_phase_7_phase_7_virtualisation"
     },
     {
       "relation": "references",
@@ -13662,9 +13864,9 @@
       "source_file": "initialBuildPlan/phase-7/phase-7.md",
       "source_location": "L34",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_7_phase_7",
-      "target": "phase_7_phase_7a",
-      "confidence_score": 1.0
+      "target": "phase_7_phase_7a"
     },
     {
       "relation": "references",
@@ -13672,9 +13874,9 @@
       "source_file": "initialBuildPlan/phase-7/phase-7.md",
       "source_location": "L35",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_7_phase_7",
-      "target": "phase_7_phase_7b",
-      "confidence_score": 1.0
+      "target": "phase_7_phase_7b"
     },
     {
       "relation": "contains",
@@ -13682,9 +13884,9 @@
       "source_file": "initialBuildPlan/phase-7/phase-7.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_7_phase_7_phase_7_virtualisation",
-      "target": "phase_7_phase_7_goal",
-      "confidence_score": 1.0
+      "target": "phase_7_phase_7_goal"
     },
     {
       "relation": "contains",
@@ -13692,9 +13894,9 @@
       "source_file": "initialBuildPlan/phase-7/phase-7.md",
       "source_location": "L30",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_7_phase_7_phase_7_virtualisation",
-      "target": "phase_7_phase_7_sub_phases",
-      "confidence_score": 1.0
+      "target": "phase_7_phase_7_sub_phases"
     },
     {
       "relation": "contains",
@@ -13702,9 +13904,9 @@
       "source_file": "initialBuildPlan/phase-7/phase-7.md",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_7_phase_7_phase_7_virtualisation",
-      "target": "phase_7_phase_7_the_arithmetic",
-      "confidence_score": 1.0
+      "target": "phase_7_phase_7_the_arithmetic"
     },
     {
       "relation": "contains",
@@ -13712,9 +13914,9 @@
       "source_file": "initialBuildPlan/phase-7/phase-7a.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_7_phase_7a",
-      "target": "phase_7_phase_7a_phase_7a_the_virtualiser",
-      "confidence_score": 1.0
+      "target": "phase_7_phase_7a_phase_7a_the_virtualiser"
     },
     {
       "relation": "contains",
@@ -13722,9 +13924,9 @@
       "source_file": "initialBuildPlan/phase-7/phase-7a.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_7_phase_7a_phase_7a_the_virtualiser",
-      "target": "phase_7_phase_7a_build",
-      "confidence_score": 1.0
+      "target": "phase_7_phase_7a_build"
     },
     {
       "relation": "contains",
@@ -13732,9 +13934,9 @@
       "source_file": "initialBuildPlan/phase-7/phase-7a.md",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_7_phase_7a_phase_7a_the_virtualiser",
-      "target": "phase_7_phase_7a_costs_to_accept_stated",
-      "confidence_score": 1.0
+      "target": "phase_7_phase_7a_costs_to_accept_stated"
     },
     {
       "relation": "contains",
@@ -13742,9 +13944,9 @@
       "source_file": "initialBuildPlan/phase-7/phase-7a.md",
       "source_location": "L30",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_7_phase_7a_phase_7a_the_virtualiser",
-      "target": "phase_7_phase_7a_do_not_use_scrollarea",
-      "confidence_score": 1.0
+      "target": "phase_7_phase_7a_do_not_use_scrollarea"
     },
     {
       "relation": "contains",
@@ -13752,9 +13954,9 @@
       "source_file": "initialBuildPlan/phase-7/phase-7a.md",
       "source_location": "L36",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_7_phase_7a_phase_7a_the_virtualiser",
-      "target": "phase_7_phase_7a_done_means",
-      "confidence_score": 1.0
+      "target": "phase_7_phase_7a_done_means"
     },
     {
       "relation": "contains",
@@ -13762,9 +13964,9 @@
       "source_file": "initialBuildPlan/phase-7/phase-7a.md",
       "source_location": "L41",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_7_phase_7a_phase_7a_the_virtualiser",
-      "target": "phase_7_phase_7a_verify",
-      "confidence_score": 1.0
+      "target": "phase_7_phase_7a_verify"
     },
     {
       "relation": "contains",
@@ -13772,9 +13974,9 @@
       "source_file": "initialBuildPlan/phase-7/phase-7b.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_7_phase_7b",
-      "target": "phase_7_phase_7b_phase_7b_sticky_header_and_cap_removal",
-      "confidence_score": 1.0
+      "target": "phase_7_phase_7b_phase_7b_sticky_header_and_cap_removal"
     },
     {
       "relation": "contains",
@@ -13782,9 +13984,9 @@
       "source_file": "initialBuildPlan/phase-7/phase-7b.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_7_phase_7b_phase_7b_sticky_header_and_cap_removal",
-      "target": "phase_7_phase_7b_build",
-      "confidence_score": 1.0
+      "target": "phase_7_phase_7b_build"
     },
     {
       "relation": "contains",
@@ -13792,9 +13994,9 @@
       "source_file": "initialBuildPlan/phase-7/phase-7b.md",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_7_phase_7b_phase_7b_sticky_header_and_cap_removal",
-      "target": "phase_7_phase_7b_done_means",
-      "confidence_score": 1.0
+      "target": "phase_7_phase_7b_done_means"
     },
     {
       "relation": "contains",
@@ -13802,9 +14004,9 @@
       "source_file": "initialBuildPlan/phase-7/phase-7b.md",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_7_phase_7b_phase_7b_sticky_header_and_cap_removal",
-      "target": "phase_7_phase_7b_verify",
-      "confidence_score": 1.0
+      "target": "phase_7_phase_7b_verify"
     },
     {
       "relation": "contains",
@@ -13812,9 +14014,9 @@
       "source_file": "initialBuildPlan/phase-8/phase-8.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_8_phase_8",
-      "target": "phase_8_phase_8_phase_8_the_detail_panel",
-      "confidence_score": 1.0
+      "target": "phase_8_phase_8_phase_8_the_detail_panel"
     },
     {
       "relation": "references",
@@ -13822,9 +14024,9 @@
       "source_file": "initialBuildPlan/phase-8/phase-8.md",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_8_phase_8",
-      "target": "phase_8_phase_8a",
-      "confidence_score": 1.0
+      "target": "phase_8_phase_8a"
     },
     {
       "relation": "references",
@@ -13832,9 +14034,9 @@
       "source_file": "initialBuildPlan/phase-8/phase-8.md",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_8_phase_8",
-      "target": "phase_8_phase_8b",
-      "confidence_score": 1.0
+      "target": "phase_8_phase_8b"
     },
     {
       "relation": "references",
@@ -13842,9 +14044,9 @@
       "source_file": "initialBuildPlan/phase-8/phase-8.md",
       "source_location": "L24",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_8_phase_8",
-      "target": "phase_8_phase_8c",
-      "confidence_score": 1.0
+      "target": "phase_8_phase_8c"
     },
     {
       "relation": "contains",
@@ -13852,9 +14054,9 @@
       "source_file": "initialBuildPlan/phase-8/phase-8.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_8_phase_8_phase_8_the_detail_panel",
-      "target": "phase_8_phase_8_goal",
-      "confidence_score": 1.0
+      "target": "phase_8_phase_8_goal"
     },
     {
       "relation": "contains",
@@ -13862,9 +14064,9 @@
       "source_file": "initialBuildPlan/phase-8/phase-8.md",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_8_phase_8_phase_8_the_detail_panel",
-      "target": "phase_8_phase_8_sub_phases",
-      "confidence_score": 1.0
+      "target": "phase_8_phase_8_sub_phases"
     },
     {
       "relation": "contains",
@@ -13872,9 +14074,9 @@
       "source_file": "initialBuildPlan/phase-8/phase-8.md",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_8_phase_8_phase_8_the_detail_panel",
-      "target": "phase_8_phase_8_why_on_demand",
-      "confidence_score": 1.0
+      "target": "phase_8_phase_8_why_on_demand"
     },
     {
       "relation": "contains",
@@ -13882,9 +14084,9 @@
       "source_file": "initialBuildPlan/phase-8/phase-8a.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_8_phase_8a",
-      "target": "phase_8_phase_8a_phase_8a_route_and_sheet_shell",
-      "confidence_score": 1.0
+      "target": "phase_8_phase_8a_phase_8a_route_and_sheet_shell"
     },
     {
       "relation": "contains",
@@ -13892,9 +14094,9 @@
       "source_file": "initialBuildPlan/phase-8/phase-8a.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_8_phase_8a_phase_8a_route_and_sheet_shell",
-      "target": "phase_8_phase_8a_build",
-      "confidence_score": 1.0
+      "target": "phase_8_phase_8a_build"
     },
     {
       "relation": "contains",
@@ -13902,9 +14104,9 @@
       "source_file": "initialBuildPlan/phase-8/phase-8a.md",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_8_phase_8a_phase_8a_route_and_sheet_shell",
-      "target": "phase_8_phase_8a_done_means",
-      "confidence_score": 1.0
+      "target": "phase_8_phase_8a_done_means"
     },
     {
       "relation": "contains",
@@ -13912,9 +14114,9 @@
       "source_file": "initialBuildPlan/phase-8/phase-8a.md",
       "source_location": "L27",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_8_phase_8a_phase_8a_route_and_sheet_shell",
-      "target": "phase_8_phase_8a_verify",
-      "confidence_score": 1.0
+      "target": "phase_8_phase_8a_verify"
     },
     {
       "relation": "contains",
@@ -13922,9 +14124,9 @@
       "source_file": "initialBuildPlan/phase-8/phase-8b.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_8_phase_8b",
-      "target": "phase_8_phase_8b_phase_8b_the_role_tab",
-      "confidence_score": 1.0
+      "target": "phase_8_phase_8b_phase_8b_the_role_tab"
     },
     {
       "relation": "contains",
@@ -13932,9 +14134,9 @@
       "source_file": "initialBuildPlan/phase-8/phase-8b.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_8_phase_8b_phase_8b_the_role_tab",
-      "target": "phase_8_phase_8b_build",
-      "confidence_score": 1.0
+      "target": "phase_8_phase_8b_build"
     },
     {
       "relation": "contains",
@@ -13942,9 +14144,9 @@
       "source_file": "initialBuildPlan/phase-8/phase-8b.md",
       "source_location": "L27",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_8_phase_8b_phase_8b_the_role_tab",
-      "target": "phase_8_phase_8b_done_means",
-      "confidence_score": 1.0
+      "target": "phase_8_phase_8b_done_means"
     },
     {
       "relation": "contains",
@@ -13952,9 +14154,9 @@
       "source_file": "initialBuildPlan/phase-8/phase-8b.md",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_8_phase_8b_phase_8b_the_role_tab",
-      "target": "phase_8_phase_8b_the_bug_to_fix_here",
-      "confidence_score": 1.0
+      "target": "phase_8_phase_8b_the_bug_to_fix_here"
     },
     {
       "relation": "contains",
@@ -13962,9 +14164,9 @@
       "source_file": "initialBuildPlan/phase-8/phase-8b.md",
       "source_location": "L33",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_8_phase_8b_phase_8b_the_role_tab",
-      "target": "phase_8_phase_8b_verify",
-      "confidence_score": 1.0
+      "target": "phase_8_phase_8b_verify"
     },
     {
       "relation": "contains",
@@ -13972,9 +14174,9 @@
       "source_file": "initialBuildPlan/phase-8/phase-8c.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_8_phase_8c",
-      "target": "phase_8_phase_8c_phase_8c_the_company_tab",
-      "confidence_score": 1.0
+      "target": "phase_8_phase_8c_phase_8c_the_company_tab"
     },
     {
       "relation": "contains",
@@ -13982,9 +14184,9 @@
       "source_file": "initialBuildPlan/phase-8/phase-8c.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_8_phase_8c_phase_8c_the_company_tab",
-      "target": "phase_8_phase_8c_build",
-      "confidence_score": 1.0
+      "target": "phase_8_phase_8c_build"
     },
     {
       "relation": "contains",
@@ -13992,9 +14194,9 @@
       "source_file": "initialBuildPlan/phase-8/phase-8c.md",
       "source_location": "L29",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_8_phase_8c_phase_8c_the_company_tab",
-      "target": "phase_8_phase_8c_done_means",
-      "confidence_score": 1.0
+      "target": "phase_8_phase_8c_done_means"
     },
     {
       "relation": "contains",
@@ -14002,9 +14204,9 @@
       "source_file": "initialBuildPlan/phase-8/phase-8c.md",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_8_phase_8c_phase_8c_the_company_tab",
-      "target": "phase_8_phase_8c_sparse_data_is_the_point",
-      "confidence_score": 1.0
+      "target": "phase_8_phase_8c_sparse_data_is_the_point"
     },
     {
       "relation": "contains",
@@ -14012,9 +14214,9 @@
       "source_file": "initialBuildPlan/phase-8/phase-8c.md",
       "source_location": "L35",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_8_phase_8c_phase_8c_the_company_tab",
-      "target": "phase_8_phase_8c_verify",
-      "confidence_score": 1.0
+      "target": "phase_8_phase_8c_verify"
     },
     {
       "relation": "contains",
@@ -14022,9 +14224,9 @@
       "source_file": "initialBuildPlan/phase-9/phase-9.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_9_phase_9",
-      "target": "phase_9_phase_9_phase_9_status_server_side",
-      "confidence_score": 1.0
+      "target": "phase_9_phase_9_phase_9_status_server_side"
     },
     {
       "relation": "references",
@@ -14032,9 +14234,9 @@
       "source_file": "initialBuildPlan/phase-9/phase-9.md",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_9_phase_9",
-      "target": "phase_9_phase_9a",
-      "confidence_score": 1.0
+      "target": "phase_9_phase_9a"
     },
     {
       "relation": "references",
@@ -14042,9 +14244,9 @@
       "source_file": "initialBuildPlan/phase-9/phase-9.md",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_9_phase_9",
-      "target": "phase_9_phase_9b",
-      "confidence_score": 1.0
+      "target": "phase_9_phase_9b"
     },
     {
       "relation": "references",
@@ -14052,9 +14254,9 @@
       "source_file": "initialBuildPlan/phase-9/phase-9.md",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_9_phase_9",
-      "target": "phase_9_phase_9c",
-      "confidence_score": 1.0
+      "target": "phase_9_phase_9c"
     },
     {
       "relation": "contains",
@@ -14062,9 +14264,9 @@
       "source_file": "initialBuildPlan/phase-9/phase-9.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_9_phase_9_phase_9_status_server_side",
-      "target": "phase_9_phase_9_goal",
-      "confidence_score": 1.0
+      "target": "phase_9_phase_9_goal"
     },
     {
       "relation": "contains",
@@ -14072,9 +14274,9 @@
       "source_file": "initialBuildPlan/phase-9/phase-9.md",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_9_phase_9_phase_9_status_server_side",
-      "target": "phase_9_phase_9_sub_phases",
-      "confidence_score": 1.0
+      "target": "phase_9_phase_9_sub_phases"
     },
     {
       "relation": "contains",
@@ -14082,9 +14284,9 @@
       "source_file": "initialBuildPlan/phase-9/phase-9.md",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_9_phase_9_phase_9_status_server_side",
-      "target": "phase_9_phase_9_the_performance_rule_that_shapes_all_three",
-      "confidence_score": 1.0
+      "target": "phase_9_phase_9_the_performance_rule_that_shapes_all_three"
     },
     {
       "relation": "contains",
@@ -14092,9 +14294,9 @@
       "source_file": "initialBuildPlan/phase-9/phase-9.md",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_9_phase_9_phase_9_status_server_side",
-      "target": "phase_9_phase_9_what_this_finally_fixes",
-      "confidence_score": 1.0
+      "target": "phase_9_phase_9_what_this_finally_fixes"
     },
     {
       "relation": "contains",
@@ -14102,9 +14304,9 @@
       "source_file": "initialBuildPlan/phase-9/phase-9a.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_9_phase_9a",
-      "target": "phase_9_phase_9a_phase_9a_action_and_provider",
-      "confidence_score": 1.0
+      "target": "phase_9_phase_9a_phase_9a_action_and_provider"
     },
     {
       "relation": "contains",
@@ -14112,9 +14314,9 @@
       "source_file": "initialBuildPlan/phase-9/phase-9a.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_9_phase_9a_phase_9a_action_and_provider",
-      "target": "phase_9_phase_9a_build",
-      "confidence_score": 1.0
+      "target": "phase_9_phase_9a_build"
     },
     {
       "relation": "contains",
@@ -14122,9 +14324,9 @@
       "source_file": "initialBuildPlan/phase-9/phase-9a.md",
       "source_location": "L32",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_9_phase_9a_phase_9a_action_and_provider",
-      "target": "phase_9_phase_9a_done_means",
-      "confidence_score": 1.0
+      "target": "phase_9_phase_9a_done_means"
     },
     {
       "relation": "contains",
@@ -14132,9 +14334,9 @@
       "source_file": "initialBuildPlan/phase-9/phase-9a.md",
       "source_location": "L37",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_9_phase_9a_phase_9a_action_and_provider",
-      "target": "phase_9_phase_9a_verify",
-      "confidence_score": 1.0
+      "target": "phase_9_phase_9a_verify"
     },
     {
       "relation": "contains",
@@ -14142,9 +14344,9 @@
       "source_file": "initialBuildPlan/phase-9/phase-9b.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_9_phase_9b",
-      "target": "phase_9_phase_9b_phase_9b_the_status_control",
-      "confidence_score": 1.0
+      "target": "phase_9_phase_9b_phase_9b_the_status_control"
     },
     {
       "relation": "contains",
@@ -14152,9 +14354,9 @@
       "source_file": "initialBuildPlan/phase-9/phase-9b.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_9_phase_9b_phase_9b_the_status_control",
-      "target": "phase_9_phase_9b_build",
-      "confidence_score": 1.0
+      "target": "phase_9_phase_9b_build"
     },
     {
       "relation": "contains",
@@ -14162,9 +14364,9 @@
       "source_file": "initialBuildPlan/phase-9/phase-9b.md",
       "source_location": "L25",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_9_phase_9b_phase_9b_the_status_control",
-      "target": "phase_9_phase_9b_done_means_the_acceptance_test_for_the_whole_rebuild",
-      "confidence_score": 1.0
+      "target": "phase_9_phase_9b_done_means_the_acceptance_test_for_the_whole_rebuild"
     },
     {
       "relation": "contains",
@@ -14172,9 +14374,9 @@
       "source_file": "initialBuildPlan/phase-9/phase-9b.md",
       "source_location": "L38",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_9_phase_9b_phase_9b_the_status_control",
-      "target": "phase_9_phase_9b_verify",
-      "confidence_score": 1.0
+      "target": "phase_9_phase_9b_verify"
     },
     {
       "relation": "contains",
@@ -14182,9 +14384,9 @@
       "source_file": "initialBuildPlan/phase-9/phase-9c.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_9_phase_9c",
-      "target": "phase_9_phase_9c_phase_9c_the_pipeline_view",
-      "confidence_score": 1.0
+      "target": "phase_9_phase_9c_phase_9c_the_pipeline_view"
     },
     {
       "relation": "contains",
@@ -14192,9 +14394,9 @@
       "source_file": "initialBuildPlan/phase-9/phase-9c.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_9_phase_9c_phase_9c_the_pipeline_view",
-      "target": "phase_9_phase_9c_build",
-      "confidence_score": 1.0
+      "target": "phase_9_phase_9c_build"
     },
     {
       "relation": "contains",
@@ -14202,9 +14404,9 @@
       "source_file": "initialBuildPlan/phase-9/phase-9c.md",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_9_phase_9c_phase_9c_the_pipeline_view",
-      "target": "phase_9_phase_9c_done_means",
-      "confidence_score": 1.0
+      "target": "phase_9_phase_9c_done_means"
     },
     {
       "relation": "contains",
@@ -14212,9 +14414,9 @@
       "source_file": "initialBuildPlan/phase-9/phase-9c.md",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "phase_9_phase_9c_phase_9c_the_pipeline_view",
-      "target": "phase_9_phase_9c_verify",
-      "confidence_score": 1.0
+      "target": "phase_9_phase_9c_verify"
     },
     {
       "relation": "rationale_for",
@@ -14442,5 +14644,5 @@
       "source_file": "public/file.svg"
     }
   ],
-  "built_at_commit": "ba13a2072579f65d8c6cf7ded2ce9033f550d5cb"
+  "built_at_commit": "b231789dbbcdd151289b466c50fb626e3da71803"
 }

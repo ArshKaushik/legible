@@ -45,8 +45,8 @@
     "semantic_hash": "9c9215acdeae34e7b4bd16c103f5f6b2"
   },
   "src/app/system/page.tsx": {
-    "mtime": 1789512573.7847471,
-    "ast_hash": "4e41aabbe81a538e56e8cdc839366619",
+    "mtime": 1789516689.1684248,
+    "ast_hash": "569852e1876290fdad9d7af08537add4",
     "semantic_hash": ""
   },
   "src/components/rail/rail.tsx": {
@@ -320,8 +320,8 @@
     "semantic_hash": ""
   },
   "initialBuildPlan/README.md": {
-    "mtime": 1789516089.069878,
-    "ast_hash": "1b5cacf89e9b582b06eb7016d3c162a6",
+    "mtime": 1789516774.0526917,
+    "ast_hash": "d17b07939cfb65ea59aca656f8ead57f",
     "semantic_hash": ""
   },
   "initialBuildPlan/phase-0.md": {
@@ -552,6 +552,11 @@
   "initialBuildPlan/phase-9/phase-9c.md": {
     "mtime": 1789514951.3855665,
     "ast_hash": "528109fa01b156162de80b8ef2119cd6",
+    "semantic_hash": ""
+  },
+  "initialBuildPlan/BUDGET.md": {
+    "mtime": 1789516774.0194166,
+    "ast_hash": "232896f333762eb68539e8e2b42b2d1c",
     "semantic_hash": ""
   }
 }
