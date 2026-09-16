@@ -152,6 +152,14 @@ passed every automated gate** and were found only by deliberately probing for th
 | 58 | **`reset sort` calling `setSorting(DEFAULT_SORTING)` looks equivalent to `setSorting([])` and is not.** `resolveSorting` only treats an empty array as "restore the soft default"; handing it a non-empty array identical to the default is treated as an explicit re-choice (`soft: false`), so the button would immediately re-render itself instead of disappearing | medium | Worked through `resolveSorting`'s contract before writing `resetSort`, rather than after shipping a version that looked right | fixed — `resetSort` calls `setSorting([])`, reusing the exact mechanism "removing the last level" already relies on. Mutation-tested |
 | 59 | Case 11's first draft re-tested `resolveSorting` (already covered in 4a) rather than the actual new thing in 4b — the `!soft` render guard on the reset button | minor | Re-reading my own test after it passed and asking whether it tested what the case name claimed | fixed — renders `<SortBar>` with both `soft` values and asserts the button's presence directly |
 
+## Phase 5a — parsers and the predicate
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 60 | **The spec's regression number is stale.** "620 of 860" was measured before this build's own `pnpm refresh` moved the harvest to 841 rows (19 closed). Asserting 620 against the current data would either fail immediately or, worse, tempt weakening the test to match the number instead of the other way round | medium | Computed the real default-filter pass count against `database/harvest/jobs.json` before writing the assertion, rather than trusting the spec's literal | fixed — asserts **600 of 841**, with the recalculation shown in the test itself, not just in this log |
+| 61 | `ai` and `wp` (workplace) have no precomputed facet in `database/harvest/jobs.json` — `ai` is a two-value `JobRow` field the importer never aggregates, and `wp` is exactly the filter bug #9 flagged as missing from the prototype entirely | minor | Checked `Facets`' actual keys (`fam, arch, sen, plat, fric, live, kind, spons` — 8, not 10) before writing `buildFilterParsers`, rather than assuming `FACETS.ai` existed | fixed — both use a literal array, same pattern the spec already used for `wp` |
+| 62 | A mutation on the `comp` filter's `row.lo &&` truthiness guard produced **no observable test failure** — not a false negative, a genuine redundancy: `null >= X` and `undefined >= X` both coerce to `false` in JS for any positive `X`, so the guard is provably unreachable-changing | minor (verified, not a bug) | Mutation-testing found a mutation that didn't fail anything, and I checked why rather than assuming the test was weak | documented in a comment rather than silently left; kept for fidelity to the prototype's exact `!(j.lo && j.lo >= F.comp)` form, which a future reader would otherwise reasonably try to "simplify" into something that actually differs |
+
 ---
 
 ## Open
@@ -170,7 +178,7 @@ being free of known bugs are the same event, enforced rather than promised.
 
 ## What this table says about the process
 
-Fourteen of fifty-nine were caught by an automated gate. The rest came from four habits, each of
+Fourteen of sixty-two were caught by an automated gate. The rest came from four habits, each of
 which earned its place here:
 
 1. **Probe after the gates go green.** #19 and #21 were invisible to every check.
@@ -199,3 +207,6 @@ which earned its place here:
    both this: `toggleSorting()` without `multi` and `setSorting(DEFAULT_SORTING)` both read as
    correct at a glance and both take a different branch than intended. Work through the
    library's actual branch logic before trusting an API call reads as obviously right.
+10. **A mutation that survives is not automatically a gap.** #62 — check whether the mutated
+    code path is actually reachable before concluding the test is weak. Sometimes the language
+    itself already makes two forms equivalent, and the right fix is a comment, not a new test.

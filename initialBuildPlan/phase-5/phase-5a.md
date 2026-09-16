@@ -39,6 +39,12 @@ restructuring.
 With defaults applied, **620 of 860 rows pass.** That number is the regression test — it is also
 why the prototype's `slice(0,400)` cap bites on first paint today.
 
+**Correction, found while building: the harvest has since moved to 841 rows** (a `pnpm refresh`
+during this build closed 19 roles), so the real regression number is **600 of 841**, computed
+directly against `database/harvest/jobs.json` rather than trusted from this spec. Asserting the
+stale 620 would either fail immediately against current data or invite weakening the test to
+match a number that no longer describes anything real.
+
 ## Verify
 
 ```bash
