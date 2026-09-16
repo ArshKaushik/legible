@@ -1,0 +1,101 @@
+// @vitest-environment jsdom
+import "@testing-library/jest-dom/vitest";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { JobRow } from "@/lib/job";
+import { RoleSheet } from "./role-sheet";
+
+afterEach(() => cleanup());
+
+let fetchMock: ReturnType<typeof vi.fn>;
+beforeEach(() => {
+  fetchMock = vi.fn().mockResolvedValue({
+    ok: true,
+    json: () =>
+      Promise.resolve({
+        desc: "The full job description.",
+        fitc: {},
+        pric: {},
+        start: null,
+        startx: null,
+      }),
+  });
+  vi.stubGlobal("fetch", fetchMock);
+});
+afterEach(() => vi.unstubAllGlobals());
+
+const JOB: JobRow = {
+  id: "greenhouse_1", i: 0, co: "Acme", t: "Senior Product Designer", fam: "product",
+  arch: "A", sen: "senior", tsen: "senior", yoe: null, loc: "Remote", workplace: "remote",
+  lo: null, hi: null, plat: "greenhouse", ats: "greenhouse", fric: "low", ai: "no",
+  aitool: "no", code: "", spons: "unstated", fit: 90, fitc: {}, pri: 1, pric: {},
+  live: "live", kind: "full-time", origin: "", postedISO: null, days: 3, stale: "fresh",
+  dl: null, dlk: null, start: null, startx: null, url: null, src: "", alsocorpus: false,
+  legacyKey: "",
+} as JobRow;
+
+describe("RoleSheet", () => {
+  it("renders nothing to the DOM when job is null", () => {
+    render(<RoleSheet job={null} onOpenChange={() => {}} />);
+    expect(screen.queryByText("Senior Product Designer")).not.toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("the Sheet itself unmounts on close, not just the content inside it", () => {
+    // Checking for TEXT ("Senior Product Designer") cannot distinguish the
+    // real `open={job !== null}` binding from the component's own inner
+    // `job ? content : null` ternary — both hide the same text, so a version
+    // with `open` hardcoded to `true` passed a text-based version of this
+    // test. Base UI fully UNMOUNTS `[data-slot="sheet-content"]` when `open`
+    // is false (confirmed by probing) rather than merely hiding it, so
+    // checking for the ELEMENT is what actually exercises the `open` prop.
+    const { rerender } = render(<RoleSheet job={JOB} onOpenChange={() => {}} />);
+    expect(document.querySelector('[data-slot="sheet-content"]')).toBeInTheDocument();
+
+    rerender(<RoleSheet job={null} onOpenChange={() => {}} />);
+    expect(document.querySelector('[data-slot="sheet-content"]')).not.toBeInTheDocument();
+  });
+
+  it("shows the right title and company immediately, before the fetch resolves", () => {
+    render(<RoleSheet job={JOB} onOpenChange={() => {}} />);
+    expect(screen.getByText("Senior Product Designer")).toBeInTheDocument();
+    expect(screen.getByText("Acme")).toBeInTheDocument();
+  });
+
+  it("shows a skeleton, not a spinner, while the description loads", () => {
+    // `document`, not RTL's own `container`: Sheet content is a Base UI
+    // Dialog popup, portaled to `document.body` rather than rendered inside
+    // the container `render()` creates — the first version of this
+    // assertion searched the wrong root and found nothing at all.
+    fetchMock.mockImplementation(() => new Promise(() => {})); // never resolves
+    render(<RoleSheet job={JOB} onOpenChange={() => {}} />);
+    expect(document.querySelector('[data-slot="skeleton"]')).toBeInTheDocument();
+  });
+
+  it("renders the description once the fetch resolves", async () => {
+    render(<RoleSheet job={JOB} onOpenChange={() => {}} />);
+    await waitFor(() => {
+      expect(screen.getByText("The full job description.")).toBeInTheDocument();
+    });
+  });
+
+  it("both Role and Company tabs are present", () => {
+    render(<RoleSheet job={JOB} onOpenChange={() => {}} />);
+    expect(screen.getByRole("tab", { name: "Role" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Company" })).toBeInTheDocument();
+  });
+
+  it("fetches the description for the right id, and caches across a rerender", async () => {
+    const { rerender } = render(<RoleSheet job={JOB} onOpenChange={() => {}} />);
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/jobs/greenhouse_1",
+      expect.anything()
+    );
+
+    act(() => rerender(<RoleSheet job={null} onOpenChange={() => {}} />)); // close
+    act(() => rerender(<RoleSheet job={JOB} onOpenChange={() => {}} />)); // reopen
+    await new Promise((r) => setTimeout(r, 0));
+    expect(fetchMock).toHaveBeenCalledTimes(1); // still one — cached
+  });
+});
