@@ -1,6 +1,8 @@
 # Budget — every phase and sub-phase at a glance
 
-Time, tokens, model and effort for all 13 phases and their 32 sub-phases.
+Time, tokens, model and effort for all 15 phases and their 42 sub-phases — 32 for the job board
+(phases 1–13), 10 more for `social.html` and Skill Analysis (phase 15, porting `dashboard.html`)
+(phases 14–15, "Beyond the job board" below).
 
 **✱ marks a measured time, not an estimate.** Those are taken from the gap between git commits,
 so they include the minute or two between a hand-off and the next instruction — the real working
@@ -89,10 +91,24 @@ Mark the **Done** column as each sub-phase lands, so this file doubles as the tr
 
 ## Beyond the job board
 
-| Phase | What | Time | Tokens | Model | Effort | Done | What it does |
+Divided into sub-phases the same way phases 1–13 are, numbered onward from 13b. `pnpm run next`
+reads these rows exactly like the job-board ones above — no separate lookup needed.
+
+| # | What it is | Time | Tokens | Model | Effort | Done | What it does |
 |---|---|---|---|---|---|:--:|---|
-| `social.html` | 5 views, 22 ideas, 5 books, **zero charts**, data already clean | 35–60m | 120–200K | Sonnet | medium |   | The easy port. Its data is already clean structured JSON and it has no charts at all, so it is a layout exercise on an established system. |
-| `dashboard.html` | 13 views, 10 charts, 22KB elicitation blob, prose that cannot be regenerated | 1.5–3h | 300–500K | **Opus** | high |   | The hard one: the prose has no generator left, the elicitation section is raw HTML needing re-parsing, and three charts have their data hardcoded in the function body. |
+| **14** | **`social.html` — the posting tracker** | **35–60m** | **120–200K** |  |  | 🔶 | The easy port: five views, no charts, and every patch kind the state needs (`post.set`, `idea.add/remove`, `week.set`, `chapter.set`) already exists in `patch.ts`, unused. |
+| 14a | Harvest, route, Start and Playbook | 15–25m | 25–45K | Sonnet | medium | ✅ | `social-data.json` into `database/harvest/`, the five-tab `/social` shell, and the two views with no interactivity at all. |
+| 14b | Idea bank — filters, panel, add-your-own | 20–35m | 40–65K | Sonnet | high |  | The filterable list, the `li`/`x`/`why` detail panel (structurally `RoleSheet` again), and a real `Dialog` replacing the prototype's bare `window.prompt()`. |
+| 14c | Book track — chapter grid | 10–20m | 20–40K | Sonnet | medium |  | Five books' worth of per-chapter toggle buttons, wired to `chapter.set`. Independent of 14b — can run in parallel. |
+| 14d | Twelve weeks — the log | 15–25m | 25–45K | Sonnet | medium |  | The week-by-week shipped/result log, cross-linked into 14b's own detail panel rather than a second, independent one. |
+| **15** | **Skill Analysis (`dashboard.html` → `/skill-analysis`)** | **1.5–3h** | **300–500K** |  |  |  | The hard one: two hand-embedded JS blobs with no generator, a 22KB elicitation blob needing re-parsing into rows, and at least twelve graphics (not ten — see 15's own overview) of which three are hardcoded. Named "Skill Analysis," never "dashboard," in the app itself — see 15's own naming section. |
+| 15a | Extraction — `DATA`, `CONTENT`, elicitation rows, route shell | 30–50m | 60–100K | **Opus** | high |  | Pulls both blobs out of the HTML via a brace-depth extractor (not regex, not `json.loads`), splits regenerable rows from hand-authored prose, and parses the elicitation HTML into structured Q&A records instead of one opaque string. |
+| 15b | Work views — Now, Queue, Moves | 20–35m | 40–65K | Sonnet | high |  | The current-month status, the cumulative-hours queue chart, and the six-move checklist — the one view here that touches interactive state, and it already has one. |
+| 15c | Read-once views — Findings, Gaps, Channels, Plan | 35–55m | 70–110K | **Opus** | high |  | The scatter, the Pareto chart, the channel timeline, and the quadrant diagram — including rewiring `figTwoByTwo`'s hardcoded label to the `quadCounts()` function already sitting unused in the same file. |
+| 15d | Reference I — Score, Elicit | 25–40m | 50–80K | **Opus** | high |  | The dumbbell chart, `figMoved` rewired to a genuinely new content field (the one hardcoded chart with no existing data path to fix), and the elicitation view — the payoff of 15a's hardest extraction step. |
+| 15e | Reference II — Corpus, Market, Cuts, Method | 25–40m | 50–80K | Sonnet | high |  | Four views, including two `ChartContainer` charts in `viewMarket` the original ten-graphics count missed entirely — a 34-row grouped bar and a six-cluster bar, both already reading real data. |
+| 15f | Design-system and accessibility audit | 15–30m | 30–65K | Sonnet | high |  | Spends phase 13's mechanical checks against all 13 new routes, then does what no script can: axe, keyboard, dark mode, forced-colors, and 52 screenshots actually looked at. |
+|  | **Beyond-job-board total** | **~2–4h** | **~420–700K** |  |  |  | `social.html` first (low risk, proves the architecture generalises), then Skill Analysis (`dashboard.html`). |
 
 ---
 
@@ -197,6 +213,7 @@ not by a passing test.
 cheaper than a wrong answer.
 
 **`dashboard.html` is the one with real unknowns.** The prose cannot be regenerated, the
-elicitation section is a 22KB HTML blob needing re-parsing, and three of its ten graphics have
-their data hardcoded in the function body. If any of those is worse than it looks, that phase
-alone could double.
+elicitation section is a 22KB HTML blob needing re-parsing, and three of its **twelve** graphics
+(not ten — phase 15's own overview corrects the count, having actually read every `draw*`/`fig*`
+function) have their data hardcoded in the function body. If any of those is worse than it looks,
+that phase alone could double.

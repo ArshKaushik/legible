@@ -21,6 +21,7 @@ export const NAV: NavGroup[] = [
     items: [
       { href: "/jobs", label: "Open roles", count: "jobs" },
       { href: "/pipeline", label: "Pipeline", count: "pipeline" },
+      { href: "/social", label: "Social" },
     ],
   },
   {
