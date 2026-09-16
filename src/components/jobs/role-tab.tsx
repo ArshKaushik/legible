@@ -10,7 +10,6 @@ import type { JobDetailState } from "@/lib/use-job-detail";
 import { fitClass } from "./cells";
 import { Row } from "./dl-row";
 import { NotesField } from "./notes-field";
-import { StatusSelect } from "./status-select";
 
 /**
  * The 19-row audit view: everything the scoring pipeline knows about one
@@ -138,22 +137,22 @@ function FitBreakdown({ job }: { job: JobWithStatus }) {
 export function RoleTab({ job, detail }: { job: JobWithStatus; detail: JobDetailState }) {
   return (
     <div className="flex flex-col gap-4 pt-3 pb-6">
-      <div className="flex items-center justify-between gap-3">
-        {job.url ? (
-          <a
-            href={job.url}
-            target="_blank"
-            rel="noopener"
-            className="inline-flex items-center gap-1 text-sm underline-offset-2 hover:underline"
-          >
-            Open posting
-            <ExternalLink className="size-3.5" aria-hidden />
-          </a>
-        ) : (
-          <span className="text-muted-foreground text-sm">No posting link on file</span>
-        )}
-        <StatusSelect id={job.id} />
-      </div>
+      {/* StatusSelect used to live in this row (9b) — moved to the sheet's
+          own header (`role-sheet.tsx`), which does not scroll away with the
+          description. See that file's doc comment for why. */}
+      {job.url ? (
+        <a
+          href={job.url}
+          target="_blank"
+          rel="noopener"
+          className="inline-flex w-fit items-center gap-1 text-sm underline-offset-2 hover:underline"
+        >
+          Open posting
+          <ExternalLink className="size-3.5" aria-hidden />
+        </a>
+      ) : (
+        <span className="text-muted-foreground text-sm">No posting link on file</span>
+      )}
 
       <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-1.5 text-sm">
         <Row label="Priority" value={<PriorityCell pri={job.pri} />} />
@@ -174,9 +173,10 @@ export function RoleTab({ job, detail }: { job: JobWithStatus; detail: JobDetail
         <Row label="Friction" value={job.fric} />
         <Row label="Posted" value={postedRowValue(job)} />
         <Row label="Deadline" value={deadlineRowValue(job)} />
-        {/* No Status row: 9b put a real, interactive StatusSelect at the top
-            of this panel, so restating the same word in the list below it is
-            the redundancy the Seniority cell was already trimmed for (#98).
+        {/* No Status row: a real, interactive StatusSelect already sits in
+            the sheet's own header (moved there from this tab's own top row —
+            see role-sheet.tsx), so restating the same word in the list below
+            it is the redundancy the Seniority cell was already trimmed for (#98).
             The corpus provenance was the only OTHER thing that row carried,
             and it is a fact about where the row came from rather than about
             status — so it gets its own row, and skips entirely on the 818

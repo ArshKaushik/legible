@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
 import { act, cleanup, render as rtlRender, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { JobRow } from "@/lib/job";
 import { DEFAULT_STATE } from "@/lib/db/schema";
@@ -103,6 +104,37 @@ describe("RoleSheet", () => {
     render(<RoleSheet job={JOB} jobs={[JOB]} companies={[]} onOpenChange={() => {}} />);
     expect(screen.getByRole("tab", { name: "Role" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Company" })).toBeInTheDocument();
+  });
+
+  /**
+   * The deferred observation from the phase-9 sweep: the status control
+   * used to live inside RoleTab's own scrollable body, so reading down a
+   * long description scrolled it out of view — the one control this whole
+   * panel exists to make easy to reach. Moved into the sheet's header,
+   * which sits above both tabs' `overflow-y-auto` regions, so it survives
+   * both scrolling and switching tabs.
+   */
+  describe("the status control lives in the header, not a scrollable tab body", () => {
+    it("renders in the header, immediately, alongside the title", () => {
+      render(<RoleSheet job={JOB} jobs={[JOB]} companies={[]} onOpenChange={() => {}} />);
+      const header = document.querySelector('[data-slot="sheet-header"]')!;
+      expect(header).toBeInTheDocument();
+      expect(header.querySelector('[role="combobox"]')).toBeInTheDocument();
+    });
+
+    it("stays mounted after switching to the Company tab — proof it is outside that tab's own content", async () => {
+      render(<RoleSheet job={JOB} jobs={[JOB]} companies={[]} onOpenChange={() => {}} />);
+      await userEvent.click(screen.getByRole("tab", { name: "Company" }));
+      const header = document.querySelector('[data-slot="sheet-header"]')!;
+      expect(header.querySelector('[role="combobox"]')).toBeInTheDocument();
+    });
+
+    it("RoleTab itself no longer renders it — it would be a second, stale copy if it did", () => {
+      render(<RoleSheet job={JOB} jobs={[JOB]} companies={[]} onOpenChange={() => {}} />);
+      // Exactly one combobox on the page: the header's. If RoleTab still had
+      // its own, this would find two.
+      expect(screen.getAllByRole("combobox")).toHaveLength(1);
+    });
   });
 
   it("fetches the description for the right id, and caches across a rerender", async () => {

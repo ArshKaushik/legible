@@ -310,6 +310,17 @@ height at the new offset — much milder than the reset #105 fixed, and inherent
 `measureElement`), and the detail panel's status control scrolls out of view once you read down
 the description, which would argue for hoisting it into the sheet header.
 
+> **Update, during the post-plan review (2026-09-16):** the second of these was revisited with no
+> further phase left to own it, and fixed — see #142 below. The first (sort scroll drift) remains
+> an accepted, documented limitation: it is inherent to `measureElement` re-measuring
+> variable-height rows at a new offset, materially milder than #105, and a proper fix would mean
+> tracking a specific anchor row's position through a re-sort rather than a raw pixel offset — a
+> real feature, not a bugfix, and out of scope for a review pass.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 142 | The detail panel's status control lived inside `RoleTab`'s own scrollable body, so reading down a long description scrolled it out of view — the one control this whole panel exists to make easy to reach stopped being reachable exactly when you were deep enough into the posting to want it | minor (a real papercut on a core interaction, previously deferred as a judgement call rather than a defect) | Revisited during the post-plan code review, since no further phase remained to own it | fixed — moved into `RoleSheet`'s own `SheetHeader`, which sits above both tabs' `overflow-y-auto` regions and is shared by both, so the control now also survives switching to the Company tab and back. 3 new tests in `role-sheet.test.tsx` lock this (header presence, survives a tab switch, exactly one combobox on the page — proof `RoleTab` does not still have its own); verified live: scrolling the description 400px down and switching tabs both leave the control visible and unchanged |
+
 ## Phase 10a — export snippet and import dry run
 
 The spec cites prototype line numbers so none of it has to be re-derived. Every claim was checked

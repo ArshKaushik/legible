@@ -13,6 +13,7 @@ import type { JobWithStatus } from "@/lib/columns";
 import type { Company } from "@/lib/job";
 import { CompanyTab } from "./company-tab";
 import { RoleTab } from "./role-tab";
+import { StatusSelect } from "./status-select";
 
 /**
  * Stock `Sheet`, right side, split into role/company via `Tabs`. Escape,
@@ -30,6 +31,14 @@ import { RoleTab } from "./role-tab";
  *
  * The shell lives here; the Role tab's 19-row audit view is `role-tab.tsx`,
  * the Company tab's is `company-tab.tsx`.
+ *
+ * `StatusSelect` lives HERE, in the header, not inside `RoleTab`'s own
+ * scrollable body where 9b originally put it. A long description pushes it
+ * off-screen the moment you scroll down to read it — the one control this
+ * whole panel exists to make easy to reach stops being reachable exactly
+ * when you are deep enough into the posting to want it. The header sits
+ * above both tabs' `overflow-y-auto` regions and is shared by both, so the
+ * control now also survives switching to the Company tab and back.
  */
 export function RoleSheet({
   job,
@@ -56,9 +65,12 @@ export function RoleSheet({
       <SheetContent side="right" className="w-3/4 sm:max-w-lg">
         {job ? (
           <>
-            <SheetHeader>
-              <SheetTitle className="truncate">{job.t}</SheetTitle>
-              <SheetDescription>{job.co}</SheetDescription>
+            <SheetHeader className="flex-row items-start justify-between gap-3">
+              <div className="min-w-0">
+                <SheetTitle className="truncate">{job.t}</SheetTitle>
+                <SheetDescription>{job.co}</SheetDescription>
+              </div>
+              <StatusSelect id={job.id} />
             </SheetHeader>
             <Tabs defaultValue="role" className="flex min-h-0 flex-1 flex-col px-4 pb-4">
               <TabsList>

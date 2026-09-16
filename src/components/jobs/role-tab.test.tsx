@@ -65,9 +65,9 @@ describe("RoleTab", () => {
     // Priority and Fit are never null on a JobRow, so they always render.
     expect(screen.getByText("3")).toBeInTheDocument();
     expect(screen.getByText("33")).toBeInTheDocument();
-    // Status is shown ONCE now, by the interactive select at the top — the
-    // `<dl>` no longer repeats it (9b).
-    expect(screen.getByRole("combobox")).toHaveTextContent("untouched");
+    // No Status row in the `<dl>` (9b) — the interactive select that makes
+    // this non-repetition correct now lives in the sheet's own header
+    // (role-sheet.test.tsx), not in RoleTab itself; see that file's tests.
     expect(screen.queryByText("Status")).not.toBeInTheDocument();
   });
 
@@ -168,12 +168,6 @@ describe("RoleTab", () => {
     const textarea = screen.getByRole("textbox");
     expect(textarea).toBeEnabled();
     expect(textarea).toHaveAccessibleName("Notes");
-  });
-
-  it("renders a live status control, not 9b's placeholder text", () => {
-    render(<RoleTab job={NULL_JOB} detail={READY_EMPTY} />);
-    expect(screen.getByRole("combobox", { name: "Status" })).toBeInTheDocument();
-    expect(screen.queryByText(/phase 9b/)).not.toBeInTheDocument();
   });
 
   it("links to the posting when a url exists, and says so plainly when it doesn't", () => {
