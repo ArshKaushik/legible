@@ -2,6 +2,10 @@ import type { Patch } from "./db/patch";
 import type { State } from "./db/schema";
 import { MAX_NOTE_CHARS } from "./db/schema";
 import { STATUS_VALUES, type JobStatus } from "./statuses";
+import { canFanOut, type PendingItem } from "./import-resolve";
+
+/** What `database/import-pending.json` holds, one entry per unplaceable key. */
+export type PendingRecord = PendingItem;
 
 /**
  * The migration's decisions, as one pure function.
@@ -17,7 +21,7 @@ import { STATUS_VALUES, type JobStatus } from "./statuses";
  *
  * The governing rule is that this function never guesses. A value it cannot
  * place with certainty goes into a report bucket, and buckets are the output
- * alongside the patches — 10b's `/import` UI exists because 44 key
+ * alongside the patches — 10b's `/import` UI exists because ~41 key
  * collisions genuinely cannot be resolved from the data.
  */
 
@@ -109,6 +113,8 @@ export type ImportPlan = {
     unmatched: JobBucket[];
     /** 2+ candidates. 10b's UI exists for these; nothing is applied. */
     ambiguous: JobBucket[];
+    /** 2+ candidates, resolved to ALL of them by the opt-in `--fanout-statuses`. */
+    fannedOut: JobBucket[];
   };
   counts: {
     keysSeen: number;
@@ -268,9 +274,19 @@ export function monthKey(label: string): string | null {
 export function planImport({
   exports,
   oldkeys,
+  fanout,
 }: {
   exports: RawExport[];
   oldkeys: Record<string, string[]>;
+  /**
+   * Statuses allowed to go to ALL candidates of an ambiguous key, opt-in and
+   * empty by default (`--fanout-statuses=save-later,interested,reach-out`).
+   *
+   * `canFanOut` in `import-resolve.ts` is the single rule both this and
+   * `/import`'s "all of them" button apply, so the CLI shortcut and the UI
+   * button cannot disagree about what is safe to duplicate.
+   */
+  fanout?: readonly JobStatus[];
 }): ImportPlan {
   const { entries, conflicts } = mergeExports(exports);
   const patches: Patch[] = [];
@@ -279,6 +295,7 @@ export function planImport({
   const matched: (JobBucket & { id: string })[] = [];
   const unmatched: JobBucket[] = [];
   const ambiguous: JobBucket[] = [];
+  const fannedOut: JobBucket[] = [];
   const counts: ImportPlan["counts"] = {
     keysSeen: entries.size,
     exports: exports.length,
@@ -317,7 +334,7 @@ export function planImport({
 
   return {
     patches,
-    jobs: { matched, unmatched, ambiguous },
+    jobs: { matched, unmatched, ambiguous, fannedOut },
     counts,
     conflicts,
     issues,
@@ -386,9 +403,24 @@ export function planImport({
       return;
     }
     if (ids.length > 1) {
-      // 44 groups covering 101 rows. `company + title + location` is also
+      // 41 groups covering 93 rows in the harvest on disk (the plan's 44/101
+      // was measured against an older 860-row one, so `/import` counts them
+      // at render time rather than quoting a number).
+      // `company + title + location` is also
       // not unique (Meta has three same-city, same-title rows), so there is
       // no heuristic to reach for — 10b asks.
+      //
+      // The one exception is opt-in and narrow: a non-committal status with
+      // no note and no applied date says the same true thing about every
+      // candidate ("interested in this role, wherever it is"). Anything
+      // else stays a question.
+      if (fanout?.length && canFanOut(record, fanout)) {
+        for (const id of ids) {
+          patches.push({ kind: "job.status", id, status: record.status! });
+        }
+        fannedOut.push({ ...bucket, ids });
+        return;
+      }
       ambiguous.push(bucket);
       return;
     }
@@ -602,4 +634,75 @@ export function planImport({
       }
     }
   }
+}
+
+/**
+ * The pending file after an import run, given the file as it stood before.
+ *
+ * Pure because it is a decision, not I/O: what happens to an answer you
+ * already gave when the import is run again. Getting it wrong is silent —
+ * the state patches are idempotent, so nothing looks broken; you just find
+ * /import asking every ambiguous key a second time, with no record of which
+ * requisition you picked the first time.
+ *
+ * Three rules:
+ *   1. An existing answer always wins, including over a fresh fan-out stamp,
+ *      so a second run rewrites no timestamps and the git diff stays empty.
+ *   2. A fan-out is recorded AS an answer, not omitted — `changes.jsonl` has
+ *      the job.status lines, and this is what says they came from one
+ *      ambiguous key resolved to all of its candidates.
+ *   3. Nothing is ever dropped. A key that has left the harvest keeps its
+ *      answer, because the file is the permanent record of what the
+ *      migration could not place.
+ */
+export function mergePending({
+  previous,
+  plan,
+  stamp,
+}: {
+  previous: readonly PendingRecord[];
+  plan: ImportPlan;
+  /** ISO timestamp for fan-outs resolved on THIS run. */
+  stamp: string;
+}): PendingRecord[] {
+  const answers = new Map(
+    previous
+      .filter((i) => i.resolvedAt !== null)
+      .map((i) => [i.oldKey, { resolvedAt: i.resolvedAt, resolvedTo: i.resolvedTo }])
+  );
+
+  const fresh: PendingRecord[] = [
+    ...plan.jobs.ambiguous.map((b) => ({
+      kind: "ambiguous" as const,
+      oldKey: b.legacyKey,
+      record: b.record,
+      candidates: b.ids,
+      resolvedAt: null,
+      resolvedTo: null,
+    })),
+    ...plan.jobs.unmatched.map((b) => ({
+      kind: "unmatched" as const,
+      oldKey: b.legacyKey,
+      record: b.record,
+      candidates: [],
+      resolvedAt: null,
+      resolvedTo: null,
+    })),
+    ...plan.jobs.fannedOut.map((b) => ({
+      kind: "ambiguous" as const,
+      oldKey: b.legacyKey,
+      record: b.record,
+      candidates: b.ids,
+      resolvedAt: stamp,
+      resolvedTo: b.ids,
+    })),
+  ];
+
+  const merged = fresh.map((item) => {
+    const kept = answers.get(item.oldKey);
+    return kept ? { ...item, ...kept } : item;
+  });
+
+  const seen = new Set(merged.map((i) => i.oldKey));
+  return [...merged, ...previous.filter((i) => !seen.has(i.oldKey))];
 }

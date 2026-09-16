@@ -74,7 +74,7 @@ Mark the **Done** column as each sub-phase lands, so this file doubles as the tr
 | 9c | `/pipeline` view | 6–10m | 25–45K | Sonnet | medium | ✅ | The same rows grouped by the status you set, which is the view that answers "what do I owe anyone today". |
 | **10** | **Migration** | **24–36m** | **90–150K** |  |  |  | Bringing your existing localStorage progress across without inventing any of it. |
 | 10a | Export snippet + import script | 8–12m | 30–50K | **Opus** | high | ✅ | A console snippet that dumps the old storage, and a dry-run importer mapping seven key families into the new shape. |
-| 10b | `/import` conflict UI | 10–14m | 35–55K | **Opus** | high |  | The screen for the 44 ambiguous legacy keys, showing each old record beside its candidates so you decide rather than a heuristic guessing. |
+| 10b | `/import` conflict UI | 10–14m | 35–55K | **Opus** | high | ✅ | The screen for the ambiguous legacy keys (41 in this harvest, not the plan's 44 — counted at render time), showing each old record beside its candidates so you decide rather than a heuristic guessing. |
 | 10c | Apply and verify | 6–10m | 25–45K | Sonnet | medium |  | Run the import for real, then prove nothing was dropped and nothing was invented. |
 | **11** | **Keyboard** (11b descoped — desktop-only) | **8–12m** | **30–55K** |  |  |  | Making it usable without a mouse. |
 | 11a | Row keyboard navigation | 8–12m | 30–55K | Sonnet | high |  | Arrow-key row navigation with roving tabindex — specified in the prototype's comments but never actually built. |

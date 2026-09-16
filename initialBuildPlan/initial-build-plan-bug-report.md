@@ -340,6 +340,21 @@ that would have silently misfiled real progress.
 
 ---
 
+## Phase 10b — the resolution UI
+
+The phase's own risk is narrow and named in the spec: `"all of them"` is the one button that can
+write a claim you never made. All three defects here are mine, and the first is the kind that
+looks like nothing is wrong — the state stays correct, you just lose the record of what you
+decided.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 121 | **Re-running the import erased every answer given at `/import`.** 10a wrote `import-pending.json` unconditionally with `resolvedAt: null` on every entry, so a second `--merge` run resurrected all 41 questions and destroyed the record of which requisition each record had been assigned to | high (no state damage — the patches are idempotent and the statuses survive — but `import-pending.json` is git-tracked precisely because it is the only place the decision is recorded, and re-running is an expected path, since the export snippet tells you to run it once per browser profile) | Ran the importer twice with a real export and diffed the pending file after answering one item in the browser | fixed — `mergePending` in `import-legacy.ts` (pure, 6 tests, 2 mutations caught) carries an existing answer across a re-run, records a `--fanout-statuses` resolution AS an answer, and never drops a key that has left the harvest. Re-verified live: after a real click, a second `--write --merge` left `state.json` at the same seq, appended no log lines, and produced a byte-identical pending file |
+| 122 | **`/import`'s lede claimed "44 groups" of collided requisitions.** The harvest on disk has **41 groups covering 93 rows, 52 of which lose their own record** — the plan's 44/101 was measured against an older 860-row harvest, and this one has 841 | medium (a hardcoded figure on a user-facing page, contradicting the file it describes, that would drift again on every re-harvest) | Counted the groups in `oldkeys.json` while building a fixture for the CLI check, and noticed the number did not match the copy I had written | fixed — the page counts them from `getOldKeys()` at render time and states both numbers, with a fallback sentence for a harvest that has no collisions at all. The comment in `import-legacy.ts` now cites the measured figure and says where the plan's came from |
+| 123 | Candidate rows spanned the full 1440px viewport, leaving ~900px of nothing between "New York, New York" and its `This one` button | low (a decision page where the label and the control it belongs to are hard to associate) | Playwright measured the label→button gap; only visible in the screenshot, as with #101 | fixed — the item list is capped at `max-w-5xl` (gap 529px → readable), with a comment on why this page is capped while `/jobs` and `/pipeline` stay full-width: sized columns are what make a table scannable, and these rows are label-plus-button pairs instead |
+
+---
+
 ## Open
 
 **A bug parked here is not forgiven, it is scheduled.** The `Owner` cell names the phase that

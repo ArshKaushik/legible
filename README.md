@@ -44,6 +44,7 @@ Node 24, pnpm 11.2.2, Python 3.10 for the harvest scripts.
 | `/funded` | 54 recently funded companies, 40 with no designer posted | live |
 | `/companies` | 304 companies behind the board | live |
 | `/method` | What the data covers, and what it misses by name | live |
+| `/import` | The records the migration could not place — each old note beside its candidate requisitions, so you decide which one it belonged to | live |
 | `/system` | Every token, variant and chart in the design system | live |
 
 ## Design system
@@ -82,6 +83,21 @@ pnpm refresh       # re-scrape every board, then reshape into database/harvest/
 pnpm replay        # rebuild state.json from changes.jsonl alone (--write to apply)
 pnpm import:legacy # carry localStorage progress across; DRY RUN unless --write
 ```
+
+The old job key was `company|title` lowercased, which is not unique: **41 groups of requisitions
+in this harvest collapse into one record each, and 52 rows lose their own status** — Brex's San
+Francisco and New York brand-designer reqs shared a single entry. The importer refuses to guess
+between them. It buckets those keys into `database/import-pending.json` and **`/import`** asks,
+showing the old record verbatim beside each candidate's location, posted date and id. The note
+you wrote at the time is usually what answers it.
+
+`--fanout-statuses=save-later,interested,reach-out` is the one shortcut, off by default: those
+three say the same true thing about every candidate, so they can be copied to all of them.
+`applied` / `screening` / `onsite` / `offer` / `rejected` never are, and neither is a
+non-committal status carrying a note or a date — those are facts about one requisition, and
+duplicating them would put a claim in your pipeline that you never made. The CLI and the button
+apply the same predicate, so they cannot disagree. Answers survive a re-import, which matters
+because the export snippet tells you to run it once per browser profile.
 
 The log is the database and the snapshot is a cache, not a figure of speech:
 `replay(DEFAULT_STATE, changes.jsonl)` deep-equals `state.json`, asserted after 500 randomised

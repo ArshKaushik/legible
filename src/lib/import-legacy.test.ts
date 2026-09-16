@@ -4,9 +4,12 @@ import { join } from "node:path";
 import {
   isRedundant,
   mergeExports,
+  mergePending,
   monthKey,
   partitionRedundant,
   planImport,
+  type ImportPlan,
+  type PendingRecord,
   type RawExport,
 } from "./import-legacy";
 import { DEFAULT_STATE, MAX_NOTE_CHARS } from "./db/schema";
@@ -507,5 +510,174 @@ describe("partitionRedundant", () => {
     const again = partitionRedundant(after, p.patches);
     expect(again.apply).toHaveLength(0);
     expect(again.alreadyCurrent).toHaveLength(1);
+  });
+});
+
+
+describe("--fanout-statuses", () => {
+  const fanout = ["save-later", "interested", "reach-out"] as const;
+  const withFanout = (entries: Record<string, string>) =>
+    planImport({ exports: [ex(entries)], oldkeys: OLDKEYS, fanout });
+
+  it("is off unless asked for — the default still asks", () => {
+    const p = plan({ [jobKey("brex|staff product designer")]: '{"status":"interested"}' });
+    expect(p.jobs.fannedOut).toEqual([]);
+    expect(p.jobs.ambiguous).toHaveLength(1);
+    expect(p.patches).toEqual([]);
+  });
+
+  it("copies a non-committal status to all three candidates", () => {
+    const p = withFanout({ [jobKey("brex|staff product designer")]: '{"status":"interested"}' });
+    expect(p.jobs.ambiguous).toEqual([]);
+    expect(p.jobs.fannedOut).toHaveLength(1);
+    expect(p.patches).toEqual([
+      { kind: "job.status", id: "greenhouse_2", status: "interested" },
+      { kind: "job.status", id: "greenhouse_3", status: "interested" },
+      { kind: "job.status", id: "greenhouse_4", status: "interested" },
+    ]);
+  });
+
+  it("still refuses a committal status even with the flag on", () => {
+    const p = withFanout({ [jobKey("brex|staff product designer")]: '{"status":"applied"}' });
+    // The flag opts into the safe list, not into overriding it — asserting
+    // three applications you made once is the failure the flag must not have.
+    expect(p.jobs.fannedOut).toEqual([]);
+    expect(p.jobs.ambiguous).toHaveLength(1);
+    expect(p.patches).toEqual([]);
+  });
+
+  it("refuses a safe status that carries a note or a date", () => {
+    for (const extra of ['"note":"the NY one"', '"applied":"2026-08-03"']) {
+      const p = withFanout({
+        [jobKey("brex|staff product designer")]: `{"status":"interested",${extra}}`,
+      });
+      expect(p.jobs.fannedOut).toEqual([]);
+      expect(p.jobs.ambiguous).toHaveLength(1);
+      expect(p.patches).toEqual([]);
+    }
+  });
+
+  it("honours a narrower flag than the safe list", () => {
+    const entries = { [jobKey("brex|staff product designer")]: '{"status":"interested"}' };
+    const p = planImport({ exports: [ex(entries)], oldkeys: OLDKEYS, fanout: ["save-later"] });
+    expect(p.jobs.fannedOut).toEqual([]);
+    expect(p.jobs.ambiguous).toHaveLength(1);
+  });
+
+  it("leaves unambiguous keys alone — one candidate is not a fan-out", () => {
+    const p = withFanout({ [jobKey("acme|senior product designer")]: '{"status":"interested"}' });
+    expect(p.jobs.fannedOut).toEqual([]);
+    expect(p.jobs.matched).toHaveLength(1);
+  });
+});
+
+describe("mergePending", () => {
+  const bucket = (legacyKey: string, ids: string[], record: PendingRecord["record"]) => ({
+    legacyKey,
+    ids,
+    record,
+  });
+  const emptyPlan = (over: Partial<ImportPlan["jobs"]> = {}): ImportPlan =>
+    ({
+      jobs: { matched: [], unmatched: [], ambiguous: [], fannedOut: [], ...over },
+    }) as ImportPlan;
+
+  const answered: PendingRecord = {
+    kind: "ambiguous",
+    oldKey: "brex|staff product designer",
+    record: { status: "applied", applied: "2026-08-03" },
+    candidates: ["greenhouse_2", "greenhouse_3", "greenhouse_4"],
+    resolvedAt: "2026-09-16T09:00:00.000Z",
+    resolvedTo: ["greenhouse_3"],
+  };
+
+  it("keeps an answer given at /import across a second import run", () => {
+    const merged = mergePending({
+      previous: [answered],
+      plan: emptyPlan({
+        ambiguous: [
+          bucket("brex|staff product designer", ["greenhouse_2", "greenhouse_3", "greenhouse_4"], {
+            status: "applied",
+            applied: "2026-08-03",
+          }),
+        ],
+      }),
+      stamp: "2026-09-16T12:00:00.000Z",
+    });
+    // Without this, /import asks the same 44 questions again and the record
+    // of which requisition you picked is gone.
+    expect(merged).toHaveLength(1);
+    expect(merged[0].resolvedAt).toBe("2026-09-16T09:00:00.000Z");
+    expect(merged[0].resolvedTo).toEqual(["greenhouse_3"]);
+  });
+
+  it("leaves an unanswered item open", () => {
+    const merged = mergePending({
+      previous: [{ ...answered, resolvedAt: null, resolvedTo: null }],
+      plan: emptyPlan({
+        ambiguous: [bucket("brex|staff product designer", ["greenhouse_2"], { status: "applied" })],
+      }),
+      stamp: "2026-09-16T12:00:00.000Z",
+    });
+    expect(merged[0].resolvedAt).toBeNull();
+    // The candidate list is refreshed from THIS harvest, not the old file.
+    expect(merged[0].candidates).toEqual(["greenhouse_2"]);
+  });
+
+  it("records a fan-out as a resolution, stamped with this run", () => {
+    const merged = mergePending({
+      previous: [],
+      plan: emptyPlan({
+        fannedOut: [
+          bucket("brex|staff product designer", ["greenhouse_2", "greenhouse_3"], {
+            status: "interested",
+          }),
+        ],
+      }),
+      stamp: "2026-09-16T12:00:00.000Z",
+    });
+    expect(merged).toEqual([
+      {
+        kind: "ambiguous",
+        oldKey: "brex|staff product designer",
+        record: { status: "interested" },
+        candidates: ["greenhouse_2", "greenhouse_3"],
+        resolvedAt: "2026-09-16T12:00:00.000Z",
+        resolvedTo: ["greenhouse_2", "greenhouse_3"],
+      },
+    ]);
+  });
+
+  it("does not refresh a fan-out stamp on a re-run", () => {
+    const first = mergePending({
+      previous: [],
+      plan: emptyPlan({
+        fannedOut: [bucket("brex|staff product designer", ["greenhouse_2"], { status: "interested" })],
+      }),
+      stamp: "2026-09-16T12:00:00.000Z",
+    });
+    const second = mergePending({
+      previous: first,
+      plan: emptyPlan({
+        fannedOut: [bucket("brex|staff product designer", ["greenhouse_2"], { status: "interested" })],
+      }),
+      stamp: "2026-09-17T12:00:00.000Z",
+    });
+    // A timestamp that moves on every run makes a git-tracked file churn and
+    // makes `resolvedAt` lie about when the decision was made.
+    expect(second).toEqual(first);
+  });
+
+  it("never drops a key that has left the harvest", () => {
+    const merged = mergePending({
+      previous: [answered],
+      plan: emptyPlan(),
+      stamp: "2026-09-16T12:00:00.000Z",
+    });
+    expect(merged).toEqual([answered]);
+  });
+
+  it("writes an empty array when there is nothing pending and nothing before", () => {
+    expect(mergePending({ previous: [], plan: emptyPlan(), stamp: "x" })).toEqual([]);
   });
 });

@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { applyPatches, LockTimeoutError, StateCorruptError, type State } from "@/lib/db";
+import type { Actor } from "@/lib/db/changes";
 import type { Patch } from "@/lib/db/patch";
 import { STATUS_VALUES, type JobStatus } from "@/lib/statuses";
 
@@ -83,6 +84,18 @@ const PatchSchema = z.discriminatedUnion("kind", [
 const InputSchema = z.array(PatchSchema).min(1).max(500);
 
 /**
+ * Who the write came from, as it will appear in `changes.jsonl`.
+ *
+ * `"replay"` is deliberately NOT accepted here: that label means "this line
+ * was reconstructed by `replay.ts`", and a UI claiming it would make the log
+ * lie about its own provenance. `"import"` IS accepted, because `/import`
+ * genuinely is the migration finishing its job — and the alternative was a
+ * second server action, which would be a second read-modify-write path and
+ * so a second place to forget the lock.
+ */
+const ActorSchema = z.enum(["ui", "import"]).default("ui");
+
+/**
  * Apply patches and return the new state.
  *
  * Returns typed results rather than throwing. Next serialises a thrown server
@@ -93,7 +106,16 @@ const InputSchema = z.array(PatchSchema).min(1).max(500);
  * No `revalidatePath`. Revalidating re-renders the tree and re-ships the row
  * payload on every status toggle; returning the new state costs a few KB.
  */
-export async function applyStatePatches(input: unknown): Promise<ActionResult> {
+export async function applyStatePatches(
+  input: unknown,
+  actorInput?: unknown
+): Promise<ActionResult> {
+  const actorParsed = ActorSchema.safeParse(actorInput ?? "ui");
+  if (!actorParsed.success) {
+    return { ok: false, code: "invalid", message: `unknown actor ${String(actorInput)}` };
+  }
+  const actor: Actor = actorParsed.data;
+
   const parsed = InputSchema.safeParse(input);
   if (!parsed.success) {
     return {
@@ -105,7 +127,7 @@ export async function applyStatePatches(input: unknown): Promise<ActionResult> {
   }
 
   try {
-    const state = await applyPatches(parsed.data as Patch[]);
+    const state = await applyPatches(parsed.data as Patch[], { actor });
     return { ok: true, state };
   } catch (e) {
     if (e instanceof StateCorruptError) {
