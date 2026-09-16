@@ -6,7 +6,10 @@
 
 ## Build
 
-**`src/lib/use-status-store.ts`** — `StatusProvider` + `useStatus()` / `useSetStatus()`.
+**`src/lib/use-status-store.`~~`ts`~~`tsx`** — `StatusProvider` + `useStatus()` / `useSetStatus()`
+(plus `useStatusMap()`, which is the slice `JobsView` actually merges into rows).
+
+> `.tsx`, not `.ts` — the module exports a provider, so it contains JSX (bug-report #103).
 
 Seeded from the **layout** (an RSC) reading `readState()` once. The layout does not re-render on
 navigation, so this is a one-time seed shared by `/jobs` and `/pipeline`. It is a few KB — tens of
@@ -29,6 +32,22 @@ UI cannot drift from what actually lands.
   successful action, adopt if `seq > local.seq`
 - different browsers → `GET /api/state/seq` returns `{seq}` (~20 bytes), polled every 4s, paused
   on `document.hidden`. On change, fetch the few-KB state.
+
+> **"Fetch the few-KB state" needed an endpoint the spec never named** — added `GET /api/state`
+> (bug-report #104). GET-only on purpose: every write stays on the one server action that takes
+> the lock.
+>
+> **Also closed here: bug-report #29** (all routes prerendering as static). The Open table
+> deferred it to this phase assuming "status mutations make these routes dynamic anyway" — not
+> true in Next 16, where reading a file in an RSC doesn't opt out of prerendering. Fixed with
+> `export const dynamic = "force-dynamic"` in the root layout.
+>
+> **Measured, both sync paths, with real browsers rather than reasoning:** two storage-isolated
+> Playwright contexts (the Chrome-vs-Safari case) adopted each other's writes in ~3.2–3.5s via
+> the poll, in both directions, with no reload; two tabs in one context adopted in **8ms** via
+> `BroadcastChannel`. The replay invariant then held against those clicks — `pnpm run verify`
+> reported "5 record(s) rebuild the snapshot exactly" on writes that came from a browser, not a
+> fixture.
 
 ## Done means
 

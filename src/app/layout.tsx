@@ -5,8 +5,24 @@ import { Rail } from "@/components/rail/rail";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme/theme-provider";
+import { readState } from "@/lib/db";
+import { StatusProvider } from "@/lib/use-status-store";
 import { cn } from "@/lib/utils";
 import "./globals.css";
+
+/**
+ * Every route reads mutable local files — `database/harvest/` (rewritten by
+ * `pnpm refresh`) and `database/state.json` (rewritten by every status
+ * change) — so nothing here may be baked at build time.
+ *
+ * This closes bug-report #29, which was deferred to this phase precisely
+ * because status is what makes it matter: until now a stale prerender only
+ * meant a stale harvest under `pnpm start`; from here it would also mean a
+ * status you set not appearing at all. Declared in the LAYOUT so it applies
+ * to every segment below it, rather than as a line each new page has to
+ * remember to repeat.
+ */
+export const dynamic = "force-dynamic";
 
 /**
  * The font variables are deliberately NOT named `--font-sans`/`--font-mono`.
@@ -32,7 +48,12 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // Seeded once, here, rather than per-page: a layout does not re-render on
+  // navigation, so `/jobs` and `/pipeline` share this read instead of each
+  // fetching their own copy.
+  const initialState = await readState();
+
   return (
     <html
       lang="en"
@@ -44,21 +65,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             useQueryState/useQueryStates call in the tree needs this above it. */}
         <NuqsAdapter>
           <ThemeProvider>
-            <TooltipProvider delay={200}>
-              <a
-                href="#main"
-                className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:text-primary-foreground"
-              >
-                Skip to content
-              </a>
-              <div className="flex min-h-dvh flex-col md:flex-row">
-                <Rail />
-                <main id="main" className="min-w-0 flex-1">
-                  {children}
-                </main>
-              </div>
-              <Toaster position="bottom-right" />
-            </TooltipProvider>
+            <StatusProvider initialState={initialState}>
+              <TooltipProvider delay={200}>
+                <a
+                  href="#main"
+                  className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:text-primary-foreground"
+                >
+                  Skip to content
+                </a>
+                <div className="flex min-h-dvh flex-col md:flex-row">
+                  <Rail />
+                  <main id="main" className="min-w-0 flex-1">
+                    {children}
+                  </main>
+                </div>
+                <Toaster position="bottom-right" />
+              </TooltipProvider>
+            </StatusProvider>
           </ThemeProvider>
         </NuqsAdapter>
       </body>

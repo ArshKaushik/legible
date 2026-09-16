@@ -256,6 +256,14 @@ virtualisation and 5b's filter bar); logged here for the same reason every other
 | 99 | The Fit cell paired its number with a 3px meter bar. The user's requested replacement — a green(high)-to-red(low) gradient on the number — would have reused red and green outside their one reserved meaning each elsewhere in this system (`--destructive`→`rejected`, `--success`→`offer`), and a multi-hue ramp on a sequential (non-polar) value is the specific anti-pattern this project's own colour methodology, and general CVD accessibility guidance, warns against for ordered magnitude data | n/a — a design trade-off surfaced before building the literal request, not a bug | Flagged to the user directly rather than silently implementing or silently overriding; user chose the compliant alternative | fixed — bar removed; `fitClass()` steps text weight/opacity (`--foreground`/`--muted-foreground` only, the same tokens `FRICTION_CLASS` already uses) at the 60-point default-filter threshold, mirroring `priority.tsx`'s own "presence, not hue" ramp; applied to both the table cell and the detail panel's Fit row for consistency |
 | 100 | The fit filter's `Slider` was `w-32` (128px) for a 0-95 range in steps of 5 — cramped relative to its 20-step range | low | Direct user report: "that slider is too short horizontally" | fixed — widened to `w-48`, matching the search input's width |
 
+## Phase 9a — action, provider, optimistic
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 29 | **(Closed here — was the last item in the Open table.)** All routes prerendered as **static**, reading harvest data at build time. Fine under `pnpm dev`; under `pnpm build && pnpm start` a later `pnpm refresh` would never appear — and from this phase on, neither would a status you set | medium | Deferred to `phase-9` by the Open table's own Owner column, on the reasoning that "status mutations make these routes dynamic anyway". That turned out to be wrong in the detail: reading a file in an RSC does NOT opt a route out of prerendering in Next 16, so it needed a real fix, not a side effect | fixed — `export const dynamic = "force-dynamic"` in the ROOT layout, so it applies to every segment below rather than being a line each new page must remember. Verified by the build's own output: every route flipped from `○ (Static)` to `ƒ (Dynamic)` |
+| 103 | The spec names `src/lib/use-status-store.ts`, but the module has to export a React provider, so it contains JSX and must be `.tsx` — the `.ts` extension fails to compile | trivial (spec typo, caught immediately) | `pnpm exec tsc --noEmit` on the first write | fixed — created as `use-status-store.tsx` |
+| 104 | The spec specifies `GET /api/state/seq` for cross-browser sync and describes the behaviour "on change, fetch the few-KB state" — but never names the endpoint that serves that state, and none existed | minor (an incomplete spec, not a wrong one) | Tracing the poll path end to end before building it, rather than implementing only the endpoint that was named | fixed — added `GET /api/state` alongside it, read-only and `no-store`. Deliberately GET-only: every write stays on the single server action that holds the lock, since a second write path is a second place to forget it |
+
 ---
 
 ## Open
@@ -268,7 +276,8 @@ being free of known bugs are the same event, enforced rather than promised.
 
 | # | Item | Severity | Owner | Why it waits |
 |---|---|---|---|---|
-| 29 | All ten routes prerender as **static**, reading harvest data at build time. Fine under `pnpm dev`; under `pnpm build && pnpm start` a later `pnpm refresh` would not appear | medium | `phase-9` | Status mutations make these routes dynamic anyway, so fixing it earlier would be work done twice |
+
+*(Empty. #29 was the last one, closed in 9a — see that section above.)*
 
 ---
 

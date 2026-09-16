@@ -1,0 +1,260 @@
+"use client";
+
+import {
+  createContext,
+  use,
+  useCallback,
+  useEffect,
+  useMemo,
+  useOptimistic,
+  useRef,
+  useState,
+  useTransition,
+} from "react";
+import { toast } from "sonner";
+import { applyStatePatches } from "@/app/_actions/state";
+// `@/lib/db/patch` DIRECTLY, never the `@/lib/db` barrel: the barrel is
+// `import "server-only"` and would fail the build here. `patch.ts` has no
+// runtime imports at all — that is exactly why 1b built it that way, so this
+// module and the server run the identical reducer and an optimistic update
+// cannot drift from what actually lands.
+import { applyPatch, type Patch } from "@/lib/db/patch";
+import type { State } from "@/lib/db/schema";
+import type { JobStatus } from "@/lib/statuses";
+
+/**
+ * The one client-side owner of user state.
+ *
+ * Seeded once from the root layout (an RSC reading `readState()`), which does
+ * not re-render on navigation — so `/jobs` and `/pipeline` share one seed
+ * rather than each fetching. Realistically tens of job records, a few KB.
+ *
+ * Deliberately NOT joined into the RSC rows payload, and no
+ * `revalidatePath` anywhere: revalidating would re-render the tree and
+ * re-ship the 54KB row payload on every status toggle. The action returns
+ * the new state, this provider swaps it in, and `JobsView` merges it into
+ * rows with a `useMemo` — which, combined with `getRowId`/`getItemKey` from
+ * 3c and 7a, is what keeps a status change from resetting scroll position.
+ */
+
+/** Status by job id. `null` is an explicit "untouched", same as absent. */
+export type StatusMap = Record<string, JobStatus | null>;
+
+/**
+ * The projection `JobsView` merges into rows. Separate from the full state
+ * because the table only needs this slice, and a memo over it should not
+ * invalidate when an unrelated note changes.
+ */
+export function statusMapOf(state: State): StatusMap {
+  const out: StatusMap = {};
+  for (const [id, record] of Object.entries(state.jobs)) {
+    out[id] = record.status ?? null;
+  }
+  return out;
+}
+
+/**
+ * Adopt another writer's state only when it is strictly newer.
+ *
+ * Equal `seq` means the same write arriving twice (a tab that both got the
+ * broadcast and then polled), and lower means a stale poll answered after a
+ * newer one — adopting either would undo a write that already landed here.
+ */
+export function shouldAdopt(incomingSeq: number, localSeq: number): boolean {
+  return incomingSeq > localSeq;
+}
+
+const CHANNEL = "legible.state";
+/** ~20 bytes per poll, paused while the tab is hidden. */
+const POLL_MS = 4_000;
+
+type StatusStore = {
+  /** Optimistic during a write, authoritative the rest of the time. */
+  state: State;
+  statusMap: StatusMap;
+  setStatus: (id: string, status: JobStatus | null) => void;
+  setNote: (id: string, note: string) => void;
+  setApplied: (id: string, date: string | null) => void;
+  /** True while a write is in flight — 9b's select reads this. */
+  pending: boolean;
+};
+
+const StatusContext = createContext<StatusStore | null>(null);
+
+export function StatusProvider({
+  initialState,
+  children,
+}: {
+  initialState: State;
+  children: React.ReactNode;
+}) {
+  const [state, setState] = useState(initialState);
+  const [pending, startTransition] = useTransition();
+
+  // The SAME reducer the server runs. `now` is injected (never read inside
+  // `patch.ts`) precisely so both sides can run it: the client's clock only
+  // decides the `updatedAt`/auto-stamped `applied` it shows for one
+  // round-trip, and the server's answer overwrites it when the write lands.
+  // `ref` builds the human-readable `changes.jsonl` label, which is a
+  // write-side concern — the client never logs, so a stub is correct here
+  // rather than a duplicated resolver that could disagree with the log.
+  const [optimistic, addOptimistic] = useOptimistic(state, (base: State, patch: Patch) =>
+    applyPatch(base, patch, { now: new Date().toISOString(), ref: () => "" }).next
+  );
+
+  // `state` is read inside async callbacks below, where the closed-over value
+  // would be the one from the render that created the callback. A ref is the
+  // version that is always current — this is the seq the adopt rule compares
+  // against, so a stale read here would let an old poll clobber a new write.
+  const seqRef = useRef(state.seq);
+  useEffect(() => {
+    seqRef.current = state.seq;
+  }, [state.seq]);
+
+  const channelRef = useRef<BroadcastChannel | null>(null);
+
+  const apply = useCallback(
+    (patches: Patch[]) => {
+      startTransition(async () => {
+        for (const patch of patches) addOptimistic(patch);
+        const result = await applyStatePatches(patches);
+        if (!result.ok) {
+          // A swallowed write failure is the exact thing this rebuild exists
+          // to prevent, so it is loud. `locked` names the other process,
+          // `corrupt` points at `.backups/` — see the action's own comment
+          // for why it returns typed codes instead of throwing.
+          toast.error(result.message, {
+            description: result.issues?.join("\n"),
+            duration: 8_000,
+          });
+          return;
+        }
+        setState(result.state);
+        // Same browser, other tabs. Does not echo back to this one.
+        channelRef.current?.postMessage({ seq: result.state.seq, state: result.state });
+      });
+    },
+    [addOptimistic, startTransition]
+  );
+
+  const setStatus = useCallback(
+    (id: string, status: JobStatus | null) => apply([{ kind: "job.status", id, status }]),
+    [apply]
+  );
+  const setNote = useCallback(
+    (id: string, note: string) => apply([{ kind: "job.note", id, note }]),
+    [apply]
+  );
+  const setApplied = useCallback(
+    (id: string, date: string | null) => apply([{ kind: "job.applied", id, date }]),
+    [apply]
+  );
+
+  /* ─ same browser, multiple tabs ───────────────────────────────────────── */
+
+  useEffect(() => {
+    if (typeof BroadcastChannel === "undefined") return;
+    const channel = new BroadcastChannel(CHANNEL);
+    channelRef.current = channel;
+    channel.onmessage = (event: MessageEvent<{ seq: number; state: State }>) => {
+      if (shouldAdopt(event.data.seq, seqRef.current)) setState(event.data.state);
+    };
+    return () => {
+      channelRef.current = null;
+      channel.close();
+    };
+  }, []);
+
+  /* ─ different browsers ────────────────────────────────────────────────── */
+
+  // Chrome and Safari share no storage of any kind, so the only thing that
+  // crosses is the file on disk. `seq` is the cheap question — 20 bytes —
+  // and the few-KB state is only fetched once the answer actually changes.
+  useEffect(() => {
+    let timer: ReturnType<typeof setInterval> | null = null;
+
+    const poll = async () => {
+      try {
+        const res = await fetch("/api/state/seq", { cache: "no-store" });
+        if (!res.ok) return;
+        const { seq } = (await res.json()) as { seq: number };
+        if (!shouldAdopt(seq, seqRef.current)) return;
+        const full = await fetch("/api/state", { cache: "no-store" });
+        if (!full.ok) return;
+        const next = (await full.json()) as State;
+        // Re-checked after the await: a write of our own may have landed
+        // while the second request was in flight.
+        if (shouldAdopt(next.seq, seqRef.current)) setState(next);
+      } catch {
+        // A dropped poll is not worth a toast — the next one is 4s away, and
+        // the dev server restarting mid-poll is the common cause.
+      }
+    };
+
+    const start = () => {
+      if (timer === null) timer = setInterval(poll, POLL_MS);
+    };
+    const stop = () => {
+      if (timer !== null) {
+        clearInterval(timer);
+        timer = null;
+      }
+    };
+    const onVisibility = () => {
+      if (document.hidden) stop();
+      else {
+        void poll(); // catch up immediately on return, don't wait 4s
+        start();
+      }
+    };
+
+    if (!document.hidden) start();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      stop();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
+
+  const value = useMemo<StatusStore>(
+    () => ({
+      state: optimistic,
+      statusMap: statusMapOf(optimistic),
+      setStatus,
+      setNote,
+      setApplied,
+      pending,
+    }),
+    [optimistic, setStatus, setNote, setApplied, pending]
+  );
+
+  return <StatusContext.Provider value={value}>{children}</StatusContext.Provider>;
+}
+
+function useStore(): StatusStore {
+  const store = use(StatusContext);
+  if (!store) {
+    throw new Error("useStatus* must be used inside <StatusProvider> (mounted in the root layout)");
+  }
+  return store;
+}
+
+/** The status map, for merging into table rows. */
+export function useStatusMap(): StatusMap {
+  return useStore().statusMap;
+}
+
+/** One job's record — status, applied date and note. `null` when untouched. */
+export function useStatus(id: string | null) {
+  const { state } = useStore();
+  return id === null ? null : (state.jobs[id] ?? null);
+}
+
+/** The three writers, plus whether one is in flight. */
+export function useSetStatus() {
+  const { setStatus, setNote, setApplied, pending } = useStore();
+  return useMemo(
+    () => ({ setStatus, setNote, setApplied, pending }),
+    [setStatus, setNote, setApplied, pending]
+  );
+}
