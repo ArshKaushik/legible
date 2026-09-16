@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   FANOUT_SAFE,
   canFanOut,
+  pendingStatusOf,
   resolutionPatches,
   type PendingItem,
+  type PendingReadResult,
 } from "./import-resolve";
 import { STATUS_VALUES } from "./statuses";
 import { applyPatch } from "./db/patch";
@@ -214,5 +216,60 @@ describe("the marker never reaches state", () => {
     expect(change.target).toBe("pending/brex|staff product designer");
     expect(change.from).toBeNull();
     expect(change.to).toEqual({ assignTo: ["greenhouse_2"] });
+  });
+});
+
+describe("pendingStatusOf — the rail's banner, reduced from a read result", () => {
+  const entry = (over: Partial<PendingItem> = {}): PendingItem => ({
+    kind: "ambiguous",
+    oldKey: "brex|staff product designer",
+    record: { status: "interested" },
+    candidates: ["greenhouse_2", "greenhouse_3"],
+    resolvedAt: null,
+    resolvedTo: null,
+    ...over,
+  });
+
+  it("is clear when the migration has never been run", () => {
+    const result: PendingReadResult = { ok: false, reason: "no-file", message: "no-file" };
+    expect(pendingStatusOf(result)).toEqual({ kind: "clear" });
+  });
+
+  it("is clear when the file exists but every entry is resolved", () => {
+    const result: PendingReadResult = {
+      ok: true,
+      items: [entry({ resolvedAt: "2026-09-16T09:00:00.000Z", resolvedTo: ["greenhouse_2"] })],
+    };
+    expect(pendingStatusOf(result)).toEqual({ kind: "clear" });
+  });
+
+  it("is clear for an empty file — a migration that had nothing to ask", () => {
+    expect(pendingStatusOf({ ok: true, items: [] })).toEqual({ kind: "clear" });
+  });
+
+  it("counts only the OPEN entries, not the file length", () => {
+    const result: PendingReadResult = {
+      ok: true,
+      items: [
+        entry({ oldKey: "a" }),
+        entry({ oldKey: "b", resolvedAt: "2026-09-16T09:00:00.000Z", resolvedTo: ["greenhouse_2"] }),
+        entry({ oldKey: "c" }),
+      ],
+    };
+    expect(pendingStatusOf(result)).toEqual({ kind: "open", count: 2 });
+  });
+
+  it("is an error — never a silent zero — when the file is corrupt", () => {
+    // Collapsing this into `clear` would tell the rail nothing is pending
+    // when the truth is unknown; that is worse than a visible read error.
+    const result: PendingReadResult = {
+      ok: false,
+      reason: "unreadable",
+      message: "database/import-pending.json is not valid JSON: Unexpected token",
+    };
+    expect(pendingStatusOf(result)).toEqual({
+      kind: "error",
+      message: "database/import-pending.json is not valid JSON: Unexpected token",
+    });
   });
 });

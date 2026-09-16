@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile, readdir, unlink } from "node:fs/promises";
+import { copyFile, mkdir, readFile, readdir, stat, unlink } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { writeFileAtomic } from "./atomic";
 import {
@@ -29,14 +29,17 @@ import { DEFAULT_STATE, StateSchema, formatIssues, type State } from "./schema";
 const MEMO_KEY = Symbol.for("legible.db.state");
 const BACKUPS_KEPT = 10;
 
-type Memo = { state: State | null; integrityChecked: boolean };
+/** `stat().mtimeMs` is always >= 0, so this can never collide with a real file. */
+const NO_FILE_MTIME = -1;
+
+type Memo = { state: State | null; mtimeMs: number; integrityChecked: boolean };
 
 /** Pinned to globalThis for the same reason the lock queue is — see lock.ts. */
 function memo(): Memo {
   const g = globalThis as unknown as Record<symbol, Memo | undefined>;
   let m = g[MEMO_KEY];
   if (!m) {
-    m = { state: null, integrityChecked: false };
+    m = { state: null, mtimeMs: NO_FILE_MTIME, integrityChecked: false };
     g[MEMO_KEY] = m;
   }
   return m;
@@ -46,7 +49,22 @@ function memo(): Memo {
 export function resetMemo(): void {
   const m = memo();
   m.state = null;
+  m.mtimeMs = NO_FILE_MTIME;
   m.integrityChecked = false;
+}
+
+/**
+ * `mtimeMs`, or `NO_FILE_MTIME` for "the file does not exist" — the same
+ * ENOENT-means-default rule `readStateFresh` applies, so a missing file is
+ * one stable value rather than an error the memo would have to swallow.
+ */
+async function currentMtime(path: string): Promise<number> {
+  try {
+    return (await stat(path)).mtimeMs;
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return NO_FILE_MTIME;
+    throw e;
+  }
 }
 
 /* ─ the read path ───────────────────────────────────────────────────────── */
@@ -88,12 +106,29 @@ export async function readStateFresh(path: string = STATE_PATH): Promise<State> 
   return result.data;
 }
 
-/** Read through the process memo. Returns the same object until a write lands. */
+/**
+ * Read through the process memo. Returns the cached snapshot as long as
+ * `state.json`'s mtime hasn't moved since the last read.
+ *
+ * A same-process write updates the memo directly (see `applyPatches`, step
+ * 8: "read-your-writes"), so the mtime check below is normally a hit on the
+ * very next call. It earns its keep on the write that happens WITHOUT this
+ * process — `scripts/import-localstorage.ts`, `scripts/replay.ts --write`,
+ * or a second `next dev` — which is invisible to `memo().state` because
+ * nothing in this process ever touched it (bug #124: a dev server started
+ * before running the importer kept reporting `seq 0` from `/api/state/seq`
+ * forever, which is precisely the staleness that endpoint's own comment
+ * says `force-dynamic` prevents — it doesn't; `force-dynamic` only defeats
+ * Next's route cache, not this module-level memo). One `stat()` per call is
+ * the same cost `harvest.ts` already pays checking `meta.json`.
+ */
 export async function readState(path: string = STATE_PATH): Promise<State> {
   const m = memo();
-  if (m.state) return m.state;
+  const mtimeMs = await currentMtime(path);
+  if (m.state && mtimeMs === m.mtimeMs) return m.state;
   const state = await readStateFresh(path);
   m.state = state;
+  m.mtimeMs = mtimeMs;
   return state;
 }
 
@@ -210,6 +245,7 @@ export async function checkIntegrity(options: {
 
   const m = memo();
   m.state = result.data;
+  m.mtimeMs = await currentMtime(statePath);
   m.integrityChecked = true;
   return { status: "healed", from: state.seq, to: logSeq, replayed: tail.length };
 }
@@ -334,8 +370,13 @@ export async function applyPatches(
       await appendChanges(records, changesPath);
       await writeFileAtomic(statePath, JSON.stringify(result.data, null, 2));
 
-      // 8. Read-your-writes.
-      memo().state = result.data;
+      // 8. Read-your-writes. `mtimeMs` is recorded too, not just `state` —
+      // otherwise the very next `readState()` in THIS process would see its
+      // own memo's mtime disagree with the file it just wrote and redo the
+      // read for no reason.
+      const m = memo();
+      m.state = result.data;
+      m.mtimeMs = await currentMtime(statePath);
       return result.data;
     },
     { lockPath: options.lockPath }

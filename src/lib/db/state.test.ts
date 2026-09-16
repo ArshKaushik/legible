@@ -107,6 +107,37 @@ describe("readState — ENOENT is the only legal empty", () => {
     expect(await readState(statePath)).toBe(next);
     expect(next.moves).toEqual({ M1: true });
   });
+
+  it("notices a write from OUTSIDE this process (bug #124)", async () => {
+    // `scripts/import-localstorage.ts`, `scripts/replay.ts --write`, and a
+    // second `next dev` all write `state.json` without ever calling THIS
+    // process's `applyPatches` — so `memo().state` never gets the
+    // read-your-writes update above, and the only way to notice the file
+    // moved is to check the file, not the memo. Simulated here with a
+    // direct `writeFile`, which is exactly what an external process is:
+    // bytes on disk this process did not produce.
+    const first = await readState(statePath);
+    expect(first.moves).toEqual({});
+
+    const external: State = { ...DEFAULT_STATE, seq: 4, moves: { M1: true } };
+    // A real filesystem can land two writes in the same millisecond; force
+    // the mtime forward so the test is about the fix, not clock resolution.
+    await writeFile(statePath, JSON.stringify(external));
+    await new Promise((r) => setTimeout(r, 5));
+    await writeFile(statePath, JSON.stringify(external));
+
+    const seen = await readState(statePath);
+    expect(seen.moves).toEqual({ M1: true });
+    expect(seen.seq).toBe(4);
+  });
+
+  it("does not re-read when nothing external has changed the mtime", async () => {
+    // The other half of the fix: the mtime check should be a cheap hit in
+    // the ordinary case, not a full re-read on every call.
+    const first = await readState(statePath);
+    const second = await readState(statePath);
+    expect(second).toBe(first);
+  });
 });
 
 /* ─ the write path ──────────────────────────────────────────────────────── */

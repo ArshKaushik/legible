@@ -28,6 +28,47 @@ export type Choice =
   | { type: "discard" };
 
 /**
+ * What the rail's banner needs, reduced from the pending file to three
+ * states. Lives here rather than in `server/pending.ts` (which reads the
+ * file) so the Rail — a client component — can import the type without
+ * pulling in `server-only`: a type-only import is erased before bundling in
+ * this toolchain, but this project doesn't lean on that where a plain shared
+ * type does the same job with no ambiguity (`@/lib/job.ts` is the same split
+ * for harvest data).
+ *
+ * "no-file" and "clear" both render nothing — a rare-but-real corrupt file
+ * does NOT collapse into either. Reporting it as "clear" would hide open
+ * questions behind a read error; reporting it as "no-file" would claim a
+ * migration was never run when one might well have been. So it gets a
+ * banner of its own rather than silently becoming zero.
+ */
+export type PendingStatus =
+  | { kind: "clear" }
+  | { kind: "open"; count: number }
+  | { kind: "error"; message: string };
+
+/** What `readPendingItems()` in `@/server/pending` returns, reduced here so it stays testable. */
+export type PendingReadResult =
+  | { ok: true; items: PendingItem[] }
+  | { ok: false; reason: "no-file"; message: string }
+  | { ok: false; reason: "unreadable"; message: string };
+
+/**
+ * The read result reduced to what the rail's banner shows. Pure — no `fs`,
+ * so it runs under plain vitest, unlike `pending.ts` itself (`import
+ * "server-only"` throws unconditionally on import, even in a Node test
+ * environment, so the branching has to live on this side of that line to be
+ * testable at all — the same split `status-merge.ts` made in 9b).
+ */
+export function pendingStatusOf(result: PendingReadResult): PendingStatus {
+  if (!result.ok) {
+    return result.reason === "no-file" ? { kind: "clear" } : { kind: "error", message: result.message };
+  }
+  const count = result.items.filter((i) => i.resolvedAt === null).length;
+  return count === 0 ? { kind: "clear" } : { kind: "open", count };
+}
+
+/**
  * The statuses it is safe to copy to several requisitions at once.
  *
  * "interested in AssemblyAI Senior Design Engineer" is genuinely true of all

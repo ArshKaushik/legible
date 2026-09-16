@@ -21,6 +21,7 @@ import type { Candidate } from "@/app/import/page";
 
 const applyStatePatches = vi.fn<(input: unknown, actor?: unknown) => Promise<ActionResult>>();
 const markPendingResolved = vi.fn<(input: unknown) => Promise<{ ok: true; remaining: number }>>();
+const routerRefresh = vi.fn();
 
 vi.mock("@/app/_actions/state", () => ({
   applyStatePatches: (input: unknown, actor?: unknown) => applyStatePatches(input, actor),
@@ -30,6 +31,14 @@ vi.mock("@/app/_actions/import", () => ({
 }));
 const toastError = vi.fn();
 vi.mock("sonner", () => ({ toast: { error: (...a: unknown[]) => toastError(...a) } }));
+// The rail's pending-count banner is read once in the root layout, which
+// this test never mounts — `router.refresh()` is how the real page tells it
+// to re-read. Asserted below rather than left implicit, since #121 was
+// exactly this class of bug: a write that should have updated something it
+// visibly didn't.
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh: routerRefresh }),
+}));
 
 const { ImportView } = await import("./import-view");
 
@@ -167,6 +176,10 @@ describe("what it writes", () => {
         assignTo: ["greenhouse_2"],
       })
     );
+    // The rail's banner count is read once in the layout, which never
+    // re-renders on a normal navigation — without this the banner would
+    // still say "N still need a home" after N reached zero.
+    await waitFor(() => expect(routerRefresh).toHaveBeenCalledTimes(1));
   });
 
   it("fans out to every candidate when asked", async () => {
@@ -205,6 +218,8 @@ describe("what it writes", () => {
     // what happened, and the question would be lost rather than re-asked.
     expect(markPendingResolved).not.toHaveBeenCalled();
     expect(screen.getAllByRole("button", { name: "This one" })).toHaveLength(2);
+    // Nothing changed on disk, so there is nothing for the banner to learn.
+    expect(routerRefresh).not.toHaveBeenCalled();
   });
 
   it("keeps the item resolved when only the stamp fails, and says so", async () => {

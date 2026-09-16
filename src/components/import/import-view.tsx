@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { CheckCircle2, ExternalLink, Inbox } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
@@ -44,6 +45,7 @@ export function ImportView({
 }) {
   const [resolved, setResolved] = useState<Record<string, string[]>>({});
   const [pending, startTransition] = useTransition();
+  const router = useRouter();
 
   if (unreadable === "no-file") {
     return (
@@ -107,6 +109,15 @@ export function ImportView({
         ...r,
         [item.oldKey]: choice.type === "one" ? [choice.id] : choice.type === "all" ? item.candidates : [],
       }));
+      // The rail's "N still need a home" banner is read once, in the root
+      // layout, because that layout never re-renders on a normal <Link>
+      // navigation. Everywhere else in this app avoids exactly this call —
+      // status toggles happen constantly and re-fetching would re-ship the
+      // whole jobs table — but a resolution here happens at most a few dozen
+      // times ever, so the cost is a rerun of a layout that reads two small
+      // JSON files, and the banner disappearing without a manual reload is
+      // worth it.
+      router.refresh();
     });
   }
 

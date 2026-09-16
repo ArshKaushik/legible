@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Inbox, TriangleAlert } from "lucide-react";
 import { NAV, type NavCounts } from "@/lib/nav";
+import type { PendingStatus } from "@/lib/import-resolve";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 
@@ -15,7 +17,13 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
  * the marginal cost is ~1KB. The page CONTENT views (method, newgrad, funded,
  * companies) remain pure server components with zero client JS.
  */
-export function Rail({ counts = {} }: { counts?: NavCounts }) {
+export function Rail({
+  counts = {},
+  pendingStatus = { kind: "clear" },
+}: {
+  counts?: NavCounts;
+  pendingStatus?: PendingStatus;
+}) {
   const pathname = usePathname();
 
   return (
@@ -34,6 +42,35 @@ export function Rail({ counts = {} }: { counts?: NavCounts }) {
           70% of the gap was visibility
         </p>
       </div>
+
+      {/* Persistent, not dismissible — this is the whole point. A migration
+          that leaves 41 undecided records is progress you cannot see unless
+          something keeps saying so. Gone entirely once nothing is pending,
+          so it never becomes wallpaper. */}
+      {pendingStatus.kind !== "clear" ? (
+        <Link
+          href="/import"
+          aria-current={pathname === "/import" ? "page" : undefined}
+          className={cn(
+            "mb-6 flex items-start gap-2 rounded-md border border-dashed px-2.5 py-2 text-xs leading-snug transition-colors hover:bg-accent",
+            pendingStatus.kind === "error"
+              ? "border-destructive/40 text-destructive"
+              : "text-muted-foreground hover:text-foreground"
+          )}
+        >
+          {pendingStatus.kind === "error" ? (
+            <TriangleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+          ) : (
+            <Inbox className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+          )}
+          <span>
+            {pendingStatus.kind === "error"
+              ? "database/import-pending.json could not be read — open Import"
+              : `${pendingStatus.count} imported record${pendingStatus.count === 1 ? "" : "s"} ` +
+                `still need${pendingStatus.count === 1 ? "s" : ""} a home`}
+          </span>
+        </Link>
+      ) : null}
 
       <div className="flex flex-wrap gap-x-4 gap-y-5 md:flex-col md:gap-y-5">
         {NAV.map((group) => (

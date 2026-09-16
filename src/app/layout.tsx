@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { readState } from "@/lib/db";
+import { getPendingStatus } from "@/server/pending";
 import { StatusProvider } from "@/lib/use-status-store";
 import { cn } from "@/lib/utils";
 import "./globals.css";
@@ -53,6 +54,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   // navigation, so `/jobs` and `/pipeline` share this read instead of each
   // fetching their own copy.
   const initialState = await readState();
+  const pendingStatus = await getPendingStatus();
 
   return (
     <html
@@ -74,7 +76,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
                   Skip to content
                 </a>
                 <div className="flex min-h-dvh flex-col md:flex-row">
-                  <Rail />
+                  <Rail pendingStatus={pendingStatus} />
                   <main id="main" className="min-w-0 flex-1">
                     {children}
                   </main>

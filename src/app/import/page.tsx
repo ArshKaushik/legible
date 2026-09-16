@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { PageHeader } from "@/components/page-header";
 import { ImportView } from "@/components/import/import-view";
 import { getJobIndex, getOldKeys } from "@/server/harvest";
+import { readPendingItems } from "@/server/pending";
 import type { PendingItem } from "@/lib/import-resolve";
 import type { JobRow } from "@/lib/job";
 
@@ -18,15 +17,11 @@ export type Candidate = Pick<
 export default async function ImportPage() {
   let items: PendingItem[] = [];
   let unreadable: string | null = null;
-  try {
-    items = JSON.parse(
-      await readFile(join(process.cwd(), "database/import-pending.json"), "utf8")
-    ) as PendingItem[];
-  } catch (e) {
-    unreadable =
-      (e as NodeJS.ErrnoException).code === "ENOENT"
-        ? "no-file"
-        : `could not read database/import-pending.json: ${(e as Error).message}`;
+  const read = await readPendingItems();
+  if (read.ok) {
+    items = read.items;
+  } else {
+    unreadable = read.reason === "no-file" ? "no-file" : read.message;
   }
 
   // Candidates are resolved HERE, on the server, because the whole point of

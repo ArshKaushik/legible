@@ -78,6 +78,12 @@ the process, because `next dev` evaluates a module more than once, and an `O_EXC
 across processes, for the second `pnpm dev` or the import script in another terminal. A lock
 timeout throws rather than writing unlocked.
 
+Reads are consistent with that guarantee, not just writes: `readState()` checks `state.json`'s
+mtime before trusting its own in-memory copy, so a write from any OTHER process — the CLI
+importer, `pnpm replay -- --write`, a second `next dev` — shows up on the next request against an
+already-running server, with no restart. That gap existed until phase 10c: an already-running dev
+server used to report stale progress forever after an out-of-process write, silently.
+
 ```bash
 pnpm refresh       # re-scrape every board, then reshape into database/harvest/
 pnpm replay        # rebuild state.json from changes.jsonl alone (--write to apply)
@@ -97,7 +103,11 @@ three say the same true thing about every candidate, so they can be copied to al
 non-committal status carrying a note or a date — those are facts about one requisition, and
 duplicating them would put a claim in your pipeline that you never made. The CLI and the button
 apply the same predicate, so they cannot disagree. Answers survive a re-import, which matters
-because the export snippet tells you to run it once per browser profile.
+because the export snippet tells you to run it once per browser profile. A record is never
+resolved for you — the rail carries a persistent "N imported records still need a home" banner,
+on every page, until `/import` says otherwise. The `unmatched` bucket (a requisition the harvest
+no longer has) stays in the file forever, resolved or not: it is the only place that fact is
+recorded once the posting itself is gone.
 
 The log is the database and the snapshot is a cache, not a figure of speech:
 `replay(DEFAULT_STATE, changes.jsonl)` deep-equals `state.json`, asserted after 500 randomised

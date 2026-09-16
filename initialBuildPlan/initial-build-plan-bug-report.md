@@ -355,6 +355,18 @@ decided.
 
 ---
 
+## Phase 10c — apply and verify
+
+This phase's own job is to run the real import against a live database and confirm the "Done
+means" list actually holds. Doing exactly that — importing while the site is already open, which
+is the workflow the spec itself describes — surfaced the most severe bug in the project so far.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 124 | **An already-running `next dev` server never saw a write made by another process — forever, with no error.** The CLI importer wrote `state.json` to seq 4 on disk; `/api/state/seq` on the server that had been running since before the import kept returning `{"seq":0}` indefinitely, and `/jobs`/`/pipeline` kept rendering an empty board. `readState()`'s `globalThis` memo (`state.ts:92-98`) had no invalidation at all — `if (m.state) return m.state` — so the ONLY thing that ever refreshed it was a same-process `applyPatches()` call. `/api/state/seq`'s own doc comment says `force-dynamic` exists so "a cached answer here would report a stale seq forever, which is precisely the bug this endpoint exists to avoid" — but `force-dynamic` only defeats Next's route cache; it has no effect on a module-level memo, so the endpoint was making exactly the claim its own comment says it prevents | severe (this is the project's central promise — "open `/jobs` in a browser you have never opened the prototype in; your imported progress is there" — silently false for the one workflow 10c exists to verify: run the CLI import while the app is already open. No restart, no error, no log line; the board just quietly never updates, indistinguishable from the import having failed) | Reproduced deliberately per the process rule "probe after the gates go green": started `next dev`, confirmed `seq 0`, ran the importer as a separate process against the same `database/`, and polled the still-running server rather than assuming a fresh browser tab would show fresh data | fixed — `readState()` now stats `state.json`'s mtime on every call (`currentMtime()`, mirroring the same pattern `harvest.ts` already uses for `meta.json`) and only trusts the memo when the mtime is unchanged; both write paths (`applyPatches`, `checkIntegrity`) record the post-write mtime so a same-process call still hits the cache. Two tests pin it down, one of them writing directly to the state file to simulate "a process other than this one," and 2 mutations of the fix were confirmed to fail it. Re-verified live end to end: killed the dev server, cleared the database, restarted it, ran the importer as a separate process, and confirmed the running server's `/api/state/seq`, `/api/state`, `/jobs` and `/pipeline` all picked up the write with no restart |
+
+---
+
 ## Open
 
 **A bug parked here is not forgiven, it is scheduled.** The `Owner` cell names the phase that
@@ -439,3 +451,14 @@ which earned its place here:
     only a precise measurement (top/bottom gap around the actual content, not the cell) caught
     that it was still 0px/20px, unchanged. When a fix doesn't fully land, check whether the thing
     you centered has room to move at all before concluding the mechanism was wrong.
+18. **A caching pattern proven correct in one module does not mean it was applied everywhere it
+    is needed.** #124 — `harvest.ts` already stats `meta.json` before trusting its memo, exactly
+    to catch a file that changed since the last read; `state.ts`'s memo had no such check at
+    all, because state usually only changes through THIS process's own `applyPatches`, which
+    does update the memo directly. That reasoning is correct for the UI, and wrong for the CLI
+    importer, `replay.ts --write`, and a second `next dev` — every write this project has a
+    SEPARATE script for. All four gates (`typecheck`, `lint`, 500+ tests, `audit`, `build`) had
+    stayed green through every earlier phase while this sat there, because none of them start a
+    server, write from a second process, and check what the first process serves. Found only by
+    doing the literal workflow the phase describes — start the server, then run the importer —
+    rather than trusting that "the CLI writes the right bytes to disk" was the whole claim.
