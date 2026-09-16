@@ -1,6 +1,7 @@
 "use client";
 
-import { Bar, BarChart, Cell, XAxis, YAxis } from "recharts";
+import { useEffect, useState } from "react";
+import { Bar, BarChart, Cell, XAxis, YAxis, type BarRectangleItem } from "recharts";
 import {
   ChartContainer,
   ChartTooltip,
@@ -9,6 +10,8 @@ import {
 } from "@/components/ui/chart";
 import { Figure } from "@/components/viz/figure";
 import { BUCKET_SIZE, countExcluded, fitBuckets } from "@/lib/fit-buckets";
+import type { Facets } from "@/lib/job";
+import { useJobFilters } from "./use-job-filters";
 
 /**
  * "What you are cutting" — the one genuinely new chart on the board, and the
@@ -26,6 +29,18 @@ import { BUCKET_SIZE, countExcluded, fitBuckets } from "@/lib/fit-buckets";
  * hue, which is all the neutral palette offers and is the correct tool here
  * regardless: assigning two chart hues would imply the split is categorical
  * when it is really one scale cut at a point.
+ *
+ * Brushable (12b): click or drag across the bars to set `fit` — through
+ * `useJobFilters` called HERE, independently of `FilterBar`'s own call,
+ * exactly like `FilterBar` and `JobsView` already each call it separately
+ * (`use-job-filters.ts`'s own doc comment). nuqs keeps every subscriber to
+ * the same key in sync through the URL, so the slider and this chart share
+ * one source of truth without either taking a prop from the other, and the
+ * slider's own `throttle(200)` on `fit` (declared once, in the parser)
+ * applies here for free — there is nothing left for THIS file to throttle.
+ * The slider itself is untouched and stays the keyboard-reachable path to
+ * every value; this is a second way to reach the same state, not a
+ * replacement.
  */
 /**
  * `theme`, not a flat `color` — `--chart-1` (0.87 lightness) and `--chart-4`
@@ -57,14 +72,45 @@ const config = {
 
 export function FitHistogram({
   fits,
-  threshold,
+  facets,
 }: {
   /** Every row's `fit`, with every filter but the fit threshold applied. */
   fits: readonly number[];
-  threshold: number;
+  facets: Facets;
 }) {
+  // A SECOND, independent subscriber to the same nuqs keys `FilterBar`
+  // reads — see this file's own doc comment and `use-job-filters.ts`'s.
+  // `filters.fit`'s throttle(200) is declared once, on the parser, so
+  // every write through this hook already gets it; there is nothing left
+  // for this component to throttle itself.
+  const [filters, setFilters] = useJobFilters(facets);
+  const threshold = filters.fit;
+
   const buckets = fitBuckets(fits, threshold);
   const excluded = countExcluded(fits, threshold);
+
+  // Tracks a real DRAG (mouse button held), not merely hovering — a plain
+  // hover-to-read-the-tooltip must never move the filter. `onMouseDown`
+  // both starts the drag AND applies the click's own value, which is what
+  // makes a plain click (down, then up with no movement) work with no
+  // separate `onClick` handler needed.
+  const [dragging, setDragging] = useState(false);
+  useEffect(() => {
+    if (!dragging) return;
+    // A `mouseup` on `window`, not just on the chart: releasing the button
+    // after dragging PAST the chart's own edge must still end the drag —
+    // without this, `dragging` would stay stuck `true`, and the next
+    // plain hover back over the bars (mouse button already up) would
+    // silently start moving the filter again.
+    const stop = () => setDragging(false);
+    window.addEventListener("mouseup", stop);
+    return () => window.removeEventListener("mouseup", stop);
+  }, [dragging]);
+
+  const applyBucket = (item: BarRectangleItem) => {
+    const bucket = item.payload?.bucket;
+    if (typeof bucket === "number") setFilters({ fit: bucket });
+  };
 
   return (
     <Figure
@@ -114,7 +160,34 @@ export function FitHistogram({
               />
             }
           />
-          <Bar dataKey="count" radius={[2, 2, 0, 0]} isAnimationActive={false}>
+          <Bar
+            dataKey="count"
+            radius={[2, 2, 0, 0]}
+            isAnimationActive={false}
+            className="cursor-pointer"
+            // Measured, not assumed: Recharts renders NO shape at all for a
+            // `count: 0` bucket — not a zero-height one, an absent one. In
+            // the real harvest the minimum fit is 25, so buckets 0/5/10/15/
+            // 20 are empty and, without this, have no element to receive a
+            // click or a mousemove — five unresponsive slots at the START
+            // of a chart whose x-axis visually implies the whole 0–100
+            // range is live. `minPointSize` floors every bar's rendered
+            // height, giving even an empty bucket a thin, real, clickable
+            // sliver.
+            minPointSize={2}
+            // Click sets `fit` to the bucket clicked; dragging across bars
+            // keeps applying the bucket under the pointer. Both go through
+            // `applyBucket`, which is the one place that reads the bucket
+            // off the bar and writes it — there is no second code path to
+            // drift from this one.
+            onMouseDown={(item) => {
+              setDragging(true);
+              applyBucket(item);
+            }}
+            onMouseMove={(item) => {
+              if (dragging) applyBucket(item);
+            }}
+          >
             {buckets.map((b) => (
               <Cell
                 key={b.bucket}

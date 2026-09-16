@@ -186,7 +186,7 @@ export function JobsView({
           replace in 12b — a shrink-to-fit chart, not a scroll-competing
           one, since the table below is where the actual screen real
           estate belongs. */}
-      <FitHistogram fits={fitAgnosticFits} threshold={filters.fit} />
+      <FitHistogram fits={fitAgnosticFits} facets={facets} />
       <ActiveFilters
         filters={filters}
         defaults={defaults}

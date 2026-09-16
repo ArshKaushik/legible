@@ -396,6 +396,15 @@ as an unstructured pile of `div`s regardless of the semantic `<table>`/`<tr>`/`<
 
 ---
 
+## Phase 12b — brushable
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 129 | **Recharts renders no shape at all for a `count: 0` bucket — not a zero-height one, an absent one.** The real harvest's minimum fit is 25, so buckets 0/5/10/15/20 are always empty; without a fix, those five slots at the START of the chart have no DOM element to receive a click or a mousemove, even though the x-axis visually implies the full 0–100 range is live | medium (five of twenty buckets — a quarter of the chart's low end — silently unresponsive to the exact interaction this sub-phase adds; the slider remains a working fallback, which is why this isn't severe, but a user dragging into that region would see nothing happen with no indication why) | Counted DOM elements after wiring the drag handlers: 15 `.recharts-bar-rectangle` elements where 20 were expected, live in a real browser — not caught by any unit test, since jsdom's `ResponsiveContainer` fallback dimension happened to be tested with synthetic `fits` data that has no empty buckets | fixed — `minPointSize={2}` on the `Bar`, which floors every bar's rendered height so an empty bucket still gets a thin, real, clickable sliver. Re-verified live: 20 of 20 buckets now render, and a click/drag anywhere across the full width updates `fit` |
+| 130 | Two `fireEvent`s (mousedown then mousemove) issued inside ONE `act()` block only applied the FIRST value — a naive drag test would have shipped believing three rapid mousemoves all landed, when only the batch's first synchronous state read did | medium (a test-only defect, but the kind that reports false confidence: `expected '?fit=25' to be '?fit=95'` failed loudly here, but a version of this test asserting only "some update happened" would have passed while proving nothing about the drag actually working) | Ran the drag test, watched it fail with the wrong value, then confirmed with a throwaway probe that separating each `fireEvent` into its own `act()` call fixed it — not assumed from a changelog | fixed — each step of a multi-event gesture gets its own `act()` call in `fit-histogram.test.tsx`, documented at the test with why, so a future test in this file doesn't reintroduce the same false pass |
+
+---
+
 ## Open
 
 **A bug parked here is not forgiven, it is scheduled.** The `Owner` cell names the phase that
