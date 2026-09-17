@@ -58,9 +58,44 @@ export default async function SkillAnalysisGapsPage() {
           <ParetoChart pareto={data.pareto} boundaryIndex={data.meta.pareto_boundary_index} />
         </section>
 
-        {prose.map((html, i) => (
-          <Prose key={PROSE[i]} html={html} />
-        ))}
+        <Prose html={prose[0]} />
+        <Prose html={prose[1]} />
+
+        {/* Headings for the three per-gap detail tables — closing bug #168.
+            The source's own `CONTENT.typeA/typeB/typeC` render with NO
+            heading at all: `typeA` and `typeB` open directly on a `<table>`,
+            and `typeC` opens mid-sentence with ", and unmovable by either
+            axis" — the tail end of a sentence whose opening clause the
+            converter (now gone) never captured. None of this is a 15c
+            extraction defect: `analysis/dashboard.html`'s own `CONTENT`
+            blob is byte-identical.
+
+            The classification is real and sourced, not invented: the
+            document's own top-of-file CSS comment names it explicitly —
+            "`--leg` LEGIBILITY axis (Type B). 12 gaps, 70% of mass." and
+            "`--cap` CAPABILITY axis (Type A). 6 gaps, 30% of mass."
+            (`dashboard.html:36-37`) — and the row counts below match
+            exactly (7 `<tr>` in `type-a.html` = 1 header + 6 data rows; 13
+            in `type-b.html` = 1 + 12). "Type C" is not itself named in that
+            comment, but the fragment's own surviving words — "unmovable by
+            either axis" — name the residual category by elimination once A
+            and B are accounted for. Titling it "outside either axis" reuses
+            the document's own vocabulary rather than authoring new
+            analysis, which is the line 15a's own extraction discipline
+            draws (bug #168's note: writing a heading from nothing would be
+            authoring, not porting). */}
+        <section>
+          <h3 className="text-base font-semibold">Type A — capability-bound</h3>
+          <Prose html={prose[2]} className="mt-2" />
+        </section>
+        <section>
+          <h3 className="text-base font-semibold">Type B — legibility-bound</h3>
+          <Prose html={prose[3]} className="mt-2" />
+        </section>
+        <section>
+          <h3 className="text-base font-semibold">Type C — outside either axis</h3>
+          <Prose html={prose[4]} className="mt-2" />
+        </section>
       </div>
     </div>
   );

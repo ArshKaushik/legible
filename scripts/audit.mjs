@@ -57,6 +57,25 @@ function scan(pattern, list = appFiles, { skipComments = true } = {}) {
   return hits;
 }
 
+/**
+ * Same comment-line filter `scan()` applies, but returns joined TEXT rather
+ * than per-line matches — for checks that need a multi-line regex (like
+ * check 25's tag-with-attributes pattern) rather than a single-line one.
+ * Without this, a doc comment merely naming a component tag — `` `<Bar>`
+ * grouping places multiple series... `` — reads as a real, unanimated mark
+ * and fails the check. Found the first time a chart's own doc comment
+ * explained why it does NOT use Recharts' `<Bar>`.
+ */
+function stripComments(text) {
+  return text
+    .split("\n")
+    .filter((line) => {
+      const t = line.trim();
+      return !(t.startsWith("//") || t.startsWith("*") || t.startsWith("/*"));
+    })
+    .join("\n");
+}
+
 console.log("\n  Legible — design-system audit\n");
 
 // 18 ─ no bespoke tokens survive from the pre-preset theme.
@@ -165,7 +184,9 @@ console.log("\n  Legible — design-system audit\n");
   const t = "every chart mark has isAnimationActive={false}";
   const bad = [];
   for (const { path, text } of appFiles) {
-    for (const m of text.matchAll(/<(Bar|Line|Area|Scatter|Pie|Radar)\b([\s\S]*?)\/?>/g)) {
+    for (const m of stripComments(text).matchAll(
+      /<(Bar|Line|Area|Scatter|Pie|Radar)\b([\s\S]*?)\/?>/g
+    )) {
       if (!/isAnimationActive=\{false\}/.test(m[2])) bad.push(`${path}  <${m[1]}> animates`);
     }
   }

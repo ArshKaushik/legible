@@ -61,3 +61,58 @@ pnpm exec tsc --noEmit
 # look at /skill-analysis/market directly — the 34-row grouped bar is the densest chart
 # in the app and is exactly the kind of thing a screenshot catches that an assert won't
 ```
+
+## Built — annotations against the spec
+
+Logged as #176–#181 in `initial-build-plan-bug-report.md`. This sub-phase also owned #168
+(the deferred Diagnosis heading defect from 15c) — closed here, see below.
+
+**Closing #168, this phase's carried-forward bug.** `type-a.html`/`type-b.html`/`type-c.html`
+render with no heading at all in the source (`typeA`/`typeB` open straight on a `<table>`;
+`typeC` opens mid-sentence with an orphaned ", and unmovable by either axis"). The classification
+is real and sourced, not invented: the document's own top-of-file CSS comment names it —
+"`--leg` LEGIBILITY axis (Type B). 12 gaps, 70% of mass." / "`--cap` CAPABILITY axis (Type A). 6
+gaps, 30% of mass." (`dashboard.html:36–37`) — and the row counts match exactly (`type-a.html`
+6 data rows, `type-b.html` 12). Fixed in `gaps/page.tsx` (a 15c file, touched here because the
+Open table assigns the bug to this phase regardless of which sub-phase built the page), with a
+test pinning the row counts against the live axis split so the titles can't silently drift from
+the data again.
+
+**Two charts the top-level plan's original inventory missed entirely**, per the spec's own
+framing: the 34-row grouped frequency bar and the 6-cluster bar in `viewMarket`. Both were
+"div-based percentage bars" in the old accounting; both now sit in the shared `Figure` frame with
+a claim/note/table-view, same as every other graphic. Neither uses `ChartContainer`'s `<Bar>` —
+overlaying two bars from a shared x=0 origin (solid "hard" inside outline "any") is a bullet-chart
+shape Recharts' grouping/stacking model does not produce; hand-rolled `<svg>` in the `Figure`
+frame instead, the same choice `MoveTrack` and `ChannelTimeline` made for their own no-native-type
+cases.
+
+**`DATA.clusters` genuinely is not pre-sorted** — it ships in archetype-letter order (A–F);
+the spec's "sorted by n descending" was real work (`sortClustersByCount`), not a description of
+data already in that shape. Verified before assuming either way.
+
+**A second embedded-content miss, one phase later than #169's.** `viewMethod`'s "What the
+pipeline had to solve" disclosure is hand-typed HTML literally inside the JS function body
+(`dashboard.html:4409–4427`) — not part of `CONTENT` or `DATA`, so 15a's extraction never touched
+it (it only pulled fields those two blobs actually contain). Lifted here into
+`database/content/skill-analysis/pipeline-notes.html`, verified byte-for-byte, for the same reason
+`figMoved`'s literal array became `moved-scores.json` in 15d.
+
+**A self-caught audit false-positive.** Check 25 (`isAnimationActive={false}` on every chart mark)
+matched a doc comment's own prose — `` `<Bar>` grouping places multiple series... `` inside
+`freq-chart.tsx`'s reasoning for NOT using `<Bar>` — and failed the build over text that was never
+JSX. Fixed at the root: the check now strips comment lines before matching (the same filter
+`scan()` already applies to every OTHER check), rather than reworking the prose to dodge it.
+Negative-tested: still fails a real un-animated `<Bar>`, still passes the real chart files.
+
+**The corpus table overflowed by 121px at 1024px** (scrollable, not silently clipped — the
+container is `overflow-x-auto`) because `hidden lg:table-cell` on Seniority/Code shows those
+columns AT exactly 1024px (the breakpoint means "visible at or above"). Moved to `xl:table-cell`,
+the first breakpoint actually hidden at that width.
+
+**`CONTENT.categories` (the six archetype write-ups 15a extracted into `categories.json`) is
+never rendered by any view in the source** — `grep`ing the whole file for `.categories`/
+`getCategor` returns nothing. Not a bug: it is genuinely unused content in the prototype, and none
+of phases 15a–15e's Build sections ask for a consumer. `getCategories` therefore has no call site
+anywhere in this app, which is expected rather than a miss — noted here so phase 15f's audit does
+not have to rediscover it as unused code.

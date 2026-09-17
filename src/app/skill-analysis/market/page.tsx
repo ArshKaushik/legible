@@ -1,12 +1,74 @@
 import type { Metadata } from "next";
-import { ViewStub } from "@/components/skill-analysis/view-stub";
+import { ClusterChart } from "@/components/skill-analysis/cluster-chart";
+import { FreqChart } from "@/components/skill-analysis/freq-chart";
+import { Prose } from "@/components/skill-analysis/prose";
+import { assertSkillAnalysisIntegrity, getProse, getSkillAnalysis } from "@/server/skill-analysis";
 
 export const metadata: Metadata = { title: "Market" };
 
-export default function SkillAnalysisMarketPage() {
+/** `withProse(viewMarket, [...])`'s own order (`dashboard.html:4456`). */
+const PROSE = ["corpus-patterns", "corpus-evolution", "corpus-2027"] as const;
+
+/**
+ * `viewMarket` (`dashboard.html:3949–4018`) — what the corpus screens on.
+ *
+ * Hosts the two charts phase 15's overview found that the top-level plan's
+ * original "ten graphics" inventory missed entirely: the 34-row grouped
+ * frequency bar and the six-cluster bar. Both were previously counted as
+ * `<div style="width:N%">` percentage bars rather than `ChartContainer`
+ * charts — see `FreqChart`'s and `ClusterChart`'s own notes. Neither
+ * actually goes through `ChartContainer` (a hand-rolled `<svg>` in the
+ * shared `Figure` frame instead, for the reason `FreqChart` documents), but
+ * both now get the claim/note/tableView treatment every other graphic here
+ * gets, which is the substance of "treat them as real charts" — a stock
+ * frame, not a leftover unstyled div.
+ */
+export default async function SkillAnalysisMarketPage() {
+  const [data, ...prose] = await Promise.all([
+    getSkillAnalysis(),
+    ...PROSE.map((name) => getProse(name)),
+  ]);
+  await assertSkillAnalysisIntegrity();
+
   return (
-    <ViewStub title="Market" owner="15e">
-      What the 49 ads actually screen on, by capability and by cluster.
-    </ViewStub>
+    <div className="px-5 py-6 md:px-8 md:py-8">
+      <div className="flex max-w-3xl flex-col gap-6">
+        <header className="max-w-prose">
+          <h1 className="text-2xl font-semibold">What the corpus screens on</h1>
+          <p className="text-muted-foreground mt-2 text-base">
+            What the job ads actually ask for, across {data.meta.jd_distinct} job descriptions.
+          </p>
+        </header>
+
+        <FreqChart freq={data.freq} />
+        <ClusterChart clusters={data.clusters} />
+
+        {/* The source hardcodes "Automated testing and CI/CD are both at
+            zero" — true today, verified against `data.freq`, but every
+            other frozen claim in this phase group turned out to be a
+            liability the moment the data moved, so this names whichever
+            capabilities are actually at zero rather than assuming it stays
+            these exact two. */}
+        {(() => {
+          const zero = data.freq.filter((f) => f.hard_pct === 0).map((f) => f.capability);
+          if (zero.length === 0) return null;
+          const list = new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(
+            zero
+          );
+          const closer =
+            zero.length === 1 ? "It is" : zero.length === 2 ? "Both are" : "All of it is";
+          return (
+            <p className="max-w-prose text-sm">
+              {list} {zero.length === 1 ? "is" : "are"} at zero of {data.meta.jd_distinct}. Not
+              rare. Zero. {closer} on the cut list.
+            </p>
+          );
+        })()}
+
+        {prose.map((html, i) => (
+          <Prose key={PROSE[i]} html={html} />
+        ))}
+      </div>
+    </div>
   );
 }

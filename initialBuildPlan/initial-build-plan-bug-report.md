@@ -660,6 +660,29 @@ figure lives (again) and what the parsed metadata is *for*.
 
 ---
 
+## Phase 15e — Reference II: Corpus, Market, Cuts, Method
+
+The sub-phase framed as low-risk ("every chart already reads real data") turned out to own the
+session's one carried-forward bug, plus a defect in the AUDIT ITSELF rather than in the port.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 176 | **Closes #168** (carried forward from 15c, owned by this phase per the Open table). `type-a.html`/`type-b.html` render as bare tables with no heading, `type-c.html` opens mid-sentence with an orphaned ", and unmovable by either axis" — a defect in the SOURCE document, confirmed by diffing against `analysis/dashboard.html`'s own `CONTENT` blob byte-for-byte | low, but it was the one item standing between the plan and a clean Open table | Originally found in 15c by looking at the rendered Diagnosis page; resolved here by reading the document's own CSS comment (`dashboard.html:36–37`), which names the exact classification and gap counts (12/6) the missing headings needed | fixed — `gaps/page.tsx` (a 15c file) now titles the three tables "Type A — capability-bound" / "Type B — legibility-bound" / "Type C — outside either axis", sourced from the document's own vocabulary rather than invented, with a test pinning the row counts against the live axis split |
+| 177 | `viewMethod`'s "What the pipeline had to solve" disclosure (57-screenshot OCR notes: the Ashby sidebar repetition, the two-column interleaving, "AI" misread as "Al" in 48 of 57 files) is hand-typed HTML embedded directly in the view function's own body (`dashboard.html:4409–4427`) — not part of `CONTENT` or `DATA`, so 15a's extraction pass never touched it, since that pass only pulled fields those two blobs actually contain | medium (the same "content trapped in a component" shape as #169's `figMoved`, just a phase later and in prose rather than a chart) | Building the Method view and finding this disclosure's body had no source file to read from — every other prose block in the app does | fixed — extracted into `database/content/skill-analysis/pipeline-notes.html`, verified byte-for-byte against the source before use |
+| 178 | **Audit check 25 failed on prose, not code.** Its regex scans raw file text for `<Bar>`/`<Line>`/etc. without stripping comments (unlike every check built through the shared `scan()` helper, which does). `freq-chart.tsx`'s own doc comment — explaining WHY it does not use Recharts' `<Bar>` for an overlaid pair — contains the literal string `` `<Bar>` `` twice in prose, and both were counted as unanimated live marks | medium — the "reports FAIL when it should not" case is the inverse of the report's usual habit #2, and no less worth catching: a check that cries wolf on accurate documentation trains a builder to write vaguer comments or route around it, not to trust it | The build failed with two hits inside a file that has no JSX chart mark of any kind; reading the flagged lines showed they were both inside `/** ... */` | fixed — check 25 now runs its regex over `stripComments()`-filtered text, matching `scan()`'s existing convention. Negative-tested: still fails a real `<Bar>` missing the prop (injected, confirmed, reverted), still passes on `freq-chart.tsx`'s prose |
+| 179 | `DATA.clusters` in the harvest ships in archetype-letter order (A, B, C, D, E, F: counts 15, 9, 4, 6, 14, 1) — not sorted by count. The phase spec's "sorted by n descending" reads like it could be describing the data; it is describing a requirement | low — the spec was right, this is logged only because it was verified rather than assumed, per the standing rule | Printing `DATA.clusters.map(c => c.n)` before writing the chart | fixed — `sortClustersByCount`, pure and unit-tested, with a test that pins the harvest's own letter-ordered baseline first so a future "oh, it's already sorted" assumption fails loudly |
+| 180 | The Corpus table overflowed its container by 121px at 1024px — scrollable, not silently clipped (the container is `overflow-x-auto`), so a lesser case than #157/#164's class, but the same root shape: `hidden lg:table-cell` on the Seniority and Code columns SHOWS them at exactly 1024px, since the breakpoint means "visible at or above," not "hidden at or below" | low (an affordance existed; nothing was invisible) | Sweeping every scroll container on all four of this phase's routes at both desktop widths, the same probe habit 15b–15d used | fixed — moved to `xl:table-cell` (1280px), the first breakpoint actually hidden at 1024px |
+| 181 | `figDemand`'s "zero of 49" and its aria-label's "49 job ads" are two separate hardcoded literals, both currently equal to `meta.jd_distinct` but neither reading it | low (correct today, the same frozen-count shape this whole phase group kept finding) | Checking the literal against `meta.jd_distinct` before porting it forward, per the now-standing habit | fixed — both derived; `DemandChart` takes `jdDistinct` as a prop rather than a literal |
+
+One fact recorded rather than fixed: `CONTENT.categories` — the six archetype write-ups 15a
+extracted into `categories.json` — has zero call sites anywhere in `analysis/dashboard.html`
+(confirmed by `grep`), and none of phases 15a–15e's specs ask for a consumer. `getCategories`
+(built in 15a) therefore remains unused in this app too, which is expected fidelity to the
+source rather than a miss — recorded so phase 15f's audit doesn't rediscover it as dead code and
+mistake it for a defect.
+
+---
+
 ## Open
 
 **A bug parked here is not forgiven, it is scheduled.** The `Owner` cell names the phase that
@@ -670,7 +693,8 @@ being free of known bugs are the same event, enforced rather than promised.
 
 | # | Item | Severity | Owner | Why it waits |
 |---|---|---|---|---|
-| 168 | Three Diagnosis prose fragments have lost their section headings — `type-c` opens mid-sentence with ", and unmovable by either axis", `type-a`/`type-b` open with a bare `<table>` — so the view renders three unlabelled tables in a row | low | `phase-15e` | Not a port defect: the prototype's own `CONTENT` is identical, and the converter that produced these fragments no longer exists, so no heading can be recovered. Writing one would mean authoring analysis prose rather than porting it — a decision for the phase that reviews content completeness, with the alternative being to accept it as the source's own shape |
+
+*(Empty. #168 was the last one, closed in 15e — see that section above.)*
 
 ---
 
