@@ -74,3 +74,59 @@ pnpm exec tsc --noEmit
 # spot-check: pick 3 elicitation records at random, compare rendered asked/answered/verdict
 # text against the corresponding <h4> block in analysis/dashboard.html byte for byte
 ```
+
+## Built — annotations against the spec
+
+Logged as #169–#175 in `initial-build-plan-bug-report.md`.
+
+**`figMoved` is not on the Scorecard view.** `figMoved()` is called from `viewElicit`
+(`dashboard.html:4389`) and nowhere else; `viewScorecard` hosts exactly one graphic,
+`figDumbbell`. **Fourth instance** of a spec placing a figure in the wrong view (cf. #154, #160).
+Everything else in the spec's description of both views checked out.
+
+**The spec's corrected elicitation shape is exactly right** — 3 sections, 13 blocks, 10 with a
+`questionId`, 2 with capability/demand/self-score, 8 with a `score`, 4 with a verbatim answer, 2
+with a `<strong>` in `headingHtml` that the plain `heading` drops. Every count verified against
+the committed file, and the whole record verified byte-for-byte against
+`analysis/dashboard.html` (the spec's own Verify step, done for all 13 blocks rather than 3).
+That check needed care: a naive `<h4>` split shows two "mismatches" which are exactly the
+following section's heading and lead, correctly hoisted to the section level by the parser.
+
+**What the ragged metadata is actually for.** The spec says to "treat the metadata as
+enrichment", which reads as "render it where present" — and doing that prints the document
+twice. Measured: all 8 `score` strings still sit verbatim inside `html` (the 15a extraction is
+non-destructive, which is what makes its lossless-reassembly guard possible), all 10
+`questionId`s are the first thing in their own heading, `capability`/`demandPct`/`selfScore` are
+parsed OUT of the heading that still states them, and `hasVerbatimAnswer` is derived from a
+`<blockquote>` the body renders anyway. So the parsed fields are **structure, not content**:
+they earn the anchors, the index and the record summary, and nothing else. Each block renders as
+a heading plus its body.
+
+**Frozen literals retired** (the spec named one; there were five):
+
+| Literal | Source | Now derived from |
+|---|---|---|
+| `figMoved`'s four-row array | `:2995–3000` | `moved-scores.json` (the spec's one) |
+| `'Three went up… One went down'` | `:3027` | the rows' own directions |
+| `'Four scores changed'` (aria) | `:3004` | `rows.length` |
+| `'The 16 skills employers ask for most'` | `:2964` | the filtered row count |
+| `'35 skills, each scored twice'` | `:4368` | `scatter.length` |
+
+**Two source defects the port had to take a position on:**
+
+- **`viewElicit`'s claim contradicts its own chart.** The claim says "Two scores went up… Two
+  stayed put" (`:4387`) directly above a figure captioned "Three went up… One went down"
+  (`:3027`) — and the data says 3 up, 1 down, 0 held. Deriving both makes the contradiction
+  unrepresentable. Fixing it then exposed the source's redundancy (two near-identical count
+  sentences stacked), so the count is stated once, in the page's claim, and the figure's caption
+  says how to read the chart.
+- **`figDumbbell` hides half its own markers.** It draws the hollow dot first and then covers it
+  with a filled dot of the same 4.6 radius; 8 of the 16 rows score equal on both axes, so in the
+  source "both at 3" is indistinguishable from "only capability known at 3". Ported with the
+  filled dot first and the ring one unit wider.
+
+**Also fixed here, found by probing rather than by a gate:** the Elicitation nav read-time left
+the 13 block headings out of its word count (113 of 3104 words). Both totals round to 14
+minutes, so the badge was never wrong — but it now reproduces the prototype's own count exactly.
+And `assertSkillAnalysisIntegrity` had no checks at all for the two content files these views
+read; it now validates both, each negative-tested.

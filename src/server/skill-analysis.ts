@@ -90,7 +90,12 @@ export const getProse = cache(
  * read-time check that the file it produced is still the one on disk.
  */
 export const assertSkillAnalysisIntegrity = cache(async (): Promise<string[]> => {
-  const [data, moves] = await Promise.all([getSkillAnalysis(), getMoves()]);
+  const [data, moves, moved, elicitation] = await Promise.all([
+    getSkillAnalysis(),
+    getMoves(),
+    getMovedScores(),
+    getElicitation(),
+  ]);
   const bad: string[] = [];
 
   if (data.pareto.length !== data.scatter.filter((p) => p.axis !== "none").length) {
@@ -220,6 +225,38 @@ export const assertSkillAnalysisIntegrity = cache(async (): Promise<string[]> =>
     bad.push(
       `axis split covers ${split.legibility + split.capability} gaps, not ${data.pareto.length}`
     );
+  }
+
+  /* ─ the two content files 15d's views read ──────────────────────────────
+     Neither was checked before. `moved-scores.json` is the whole of the
+     Elicitation view's chart, and an empty or malformed array renders as an
+     empty figure with no error at all — the same silent-blank failure the
+     missing scatter coordinates produced. */
+  if (moved.length === 0) {
+    bad.push("moved-scores.json is empty — figMoved would render nothing");
+  }
+  for (const m of moved) {
+    if (!Number.isFinite(m.was) || !Number.isFinite(m.now)) {
+      bad.push(`moved score "${m.capability}" has a non-numeric was/now`);
+    } else if (m.was < 0 || m.was > 4 || m.now < 0 || m.now > 4) {
+      // The scoring rubric is 0–4; anything outside it would plot off the axis.
+      bad.push(`moved score "${m.capability}" is outside the 0–4 rubric (${m.was} → ${m.now})`);
+    }
+  }
+  if (elicitation.sections.length === 0) {
+    bad.push("elicitation.json carries no sections");
+  }
+  for (const section of elicitation.sections) {
+    for (const block of section.blocks) {
+      // `headingHtml` is what the view renders; a block missing it would
+      // render an empty heading above real prose.
+      if (!block.headingHtml?.trim()) {
+        bad.push(`elicitation block "${block.heading}" has no headingHtml`);
+      }
+      if (!block.html?.trim()) {
+        bad.push(`elicitation block "${block.heading}" has no body html`);
+      }
+    }
   }
 
   if (bad.length && process.env.NODE_ENV !== "production") {

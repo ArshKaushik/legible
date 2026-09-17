@@ -27,9 +27,20 @@ export const metadata: Metadata = {
 async function badgeFor(view: (typeof SKILL_ANALYSIS_VIEWS)[number]): Promise<ViewBadge | undefined> {
   if (view.fromElicitation) {
     const record = await getElicitation();
+    // Every piece of the record, INCLUDING each block's own heading. The
+    // prototype counts words over the whole undivided blob, so anything the
+    // parse hoisted into a field still has to be counted back in; leaving
+    // the 13 block headings out lost 113 of 3104 words. Both still round to
+    // 14 minutes, so the badge was never wrong — but a different content mix
+    // would have made it a minute off with nothing to notice it, and this
+    // way the total reproduces the source's own count exactly (measured).
     const html = [
       record.preamble,
-      ...record.sections.flatMap((s) => [s.heading, s.lead, ...s.blocks.map((b) => b.html)]),
+      ...record.sections.flatMap((s) => [
+        s.heading,
+        s.lead,
+        ...s.blocks.flatMap((b) => [b.headingHtml, b.html]),
+      ]),
     ];
     return { kind: "mins", value: readMinutes(...html) };
   }
