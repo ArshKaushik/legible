@@ -33,11 +33,31 @@ capability scorecard (a dumbbell chart plus five prose sections) and the full el
 
 **`src/app/skill-analysis/elicit/page.tsx`** — `viewElicit` (`dashboard.html:4380–4393`, read in full —
 not yet read during planning). This is where 15a's parsed `elicitation.json` gets consumed: render
-it as structured cards (one per Q&A record — batch header, capability + demand% + self-score,
-asked/answered/verdict, score badge), **not** a single `dangerouslySetInnerHTML` of the raw blob.
-Group by `batch`, in batch order. If the parsed record count from 15a doesn't match a manual count
-of the source `<h4>` tags, stop and fix the parser before building the view against bad data —
-this view is the entire reason the parsing step exists.
+it as structured blocks rather than a single `dangerouslySetInnerHTML` of the whole blob.
+
+**Build against the shape 15a actually found, not the one this bullet first described.** It said
+"one per Q&A record — batch header, capability + demand% + self-score, asked/answered/verdict,
+score badge… group by `batch`, in batch order". Measured, that is not available:
+
+- There is no `batch` field. The record is `{ preamble, sections[] }` with **3** sections, only
+  one of which is a numbered batch; group by `section.heading`, in document order.
+- Each section holds `blocks[]` — 13 in total, each with `heading`, `headingHtml` and verbatim
+  `html`. Render `headingHtml` where the heading is shown, not `heading`: 2 of the 13 carry
+  `<strong>` the plain form drops.
+- `questionId` (10 of 13), `capability`/`demandPct`/`selfScore` (**2** of 13), `score` (8 of 13)
+  and `hasVerbatimAnswer` (4 of 13) are all `null`/`false` where the source says nothing. A card
+  design that assumes every block has a capability and a score badge will render eleven mostly
+  empty cards — design for the block that has only a heading and prose, and treat the metadata as
+  enrichment.
+- The 3 blocks with no `questionId` are narrative, not malformed: "The answer that actually
+  matters landed under the wrong question", "Scores set by this pass" (a table), "One observation
+  logged with a caveat".
+
+The record count is already asserted twice — by the extraction script at write time and by
+`skill-analysis.test.ts` against the committed file — so there is no manual `<h4>` count to
+repeat here. (The count in 15a's own Verify block used `grep -c`, which counts LINES not matches
+and would also have swept up `<h4>`s from `categories`; the committed assertions are the reliable
+form.)
 
 ## Done means
 

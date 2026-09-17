@@ -43,7 +43,7 @@ graphics have their data hardcoded in the function body rather than reading it f
 there is **almost no new mapping work here** for the interactive state; every one of this
 view's six checkable moves and its monthly check-ins already has a home. The one exception,
 found by reading `viewPlan` rather than trusting the namespace match: the prototype keys
-`state.checks` by the human-readable month label (`"September 2026"`), not the `YYYY-MM` format
+`state.checks` by the human-readable month label (`"Sep 2026"` — measured; abbreviated, not the full month name), not the `YYYY-MM` format
 `ChecksSchema` requires — a real, if small, normalisation step, covered in 15a/15c. What phase 15
 actually costs is everything else: extracting two hand-embedded JS blobs, reparsing one of them,
 and rebuilding twelve SVG drawings as shadcn charts.
@@ -108,6 +108,15 @@ that `content/` exists specifically so hand-authored material with no generator 
 filed under a folder documented as disposable.
 
 ## The elicitation blob specifically
+
+> **Corrected in 15a, after reading the whole blob rather than its first 1,500 characters.** The
+> structure below is what the opening sample *looked* like; it is not what the document contains.
+> Measured: 3 `<h3>` sections of which only one is a numbered batch; 13 `<h4>` blocks of which 3
+> are not questions; `capability`+`demandPct`+`selfScore` present on 2 of 13; a `<blockquote>` on
+> 4 of 13; a score line on 8 of 13, in four phrasings. The real record is **sections → blocks**,
+> with every optional field `null` wherever the source does not state it. See `phase-15a.md`'s own
+> table for the full comparison, and `skill-analysis.ts`'s `ElicitationBlock` for the shape that
+> shipped.
 
 `CONTENT.elicitation` is not free text — it has real internal structure, confirmed by reading its
 first 1,500 characters: `<h3>Batch N</h3>` sections, each containing `<h4>Q# — capability name

@@ -22,6 +22,11 @@ export const NAV: NavGroup[] = [
       { href: "/jobs", label: "Open roles", count: "jobs" },
       { href: "/pipeline", label: "Pipeline", count: "pipeline" },
       { href: "/social", label: "Social" },
+      // "Skill Analysis", never "Dashboard" — the source prototype is
+      // `analysis/dashboard.html`, but "dashboard" is the generic word for
+      // the wrong thing here: the app that hosts all of these is arguably
+      // the dashboard. See `initialBuildPlan/phase-15/phase-15.md`.
+      { href: "/skill-analysis", label: "Skill Analysis" },
     ],
   },
   {

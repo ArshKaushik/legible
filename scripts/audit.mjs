@@ -348,8 +348,26 @@ console.log("\n  Legible — design-system audit\n");
 }
 
 // 26 ─ live. Every nav link must resolve; five of them 404'd before 0d.
-const ROUTES = ["/jobs", "/pipeline", "/newgrad", "/funded", "/companies", "/method", "/system"];
-const t26 = "every nav route returns 200";
+//
+//      DERIVED from the three nav tables, not a hardcoded list. It used to be
+//      a literal seven-route array, which silently stopped covering the nav
+//      the moment 14a added `/social`: the check still reported "every nav
+//      route returns 200" while checking 7 of 9. A list that has to be
+//      updated by hand is a check that quietly narrows every time the app
+//      grows, which is the same failure as no check at all.
+const navSource = (p) => readFileSync(join(SRC, p), "utf8");
+const hrefsIn = (text) => [...text.matchAll(/href:\s*"(\/[^"]*)"/g)].map((m) => m[1]);
+const ROUTES = [
+  // top-level rail
+  ...hrefsIn(navSource("lib/nav.ts")),
+  // /social's five tabs
+  ...hrefsIn(navSource("components/social/social-nav.tsx")),
+  // /skill-analysis's thirteen views, which are slugs rather than hrefs
+  ...[...navSource("lib/skill-analysis-nav.ts").matchAll(/slug:\s*"([^"]+)"/g)].map(
+    (m) => `/skill-analysis/${m[1]}`
+  ),
+];
+const t26 = `every nav route returns 200 (${ROUTES.length} routes)`;
 try {
   const codes = await Promise.all(
     ROUTES.map(async (r) => {

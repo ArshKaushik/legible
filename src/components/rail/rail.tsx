@@ -97,7 +97,12 @@ export function Rail({
                           : "text-muted-foreground hover:text-foreground"
                       )}
                     >
-                      <span>{item.label}</span>
+                      <span>{item.label}</span>{" "}
+                      {/* Same fix as `skill-analysis-nav.tsx`: without an
+                          explicit space React glues the count to the label
+                          in the accessible name ("Open roles841"). Found
+                          while building the second nav; identical defect
+                          here, one character to fix. */}
                       {count !== undefined ? (
                         <span className="text-xs tabular-nums text-muted-foreground">
                           {count}

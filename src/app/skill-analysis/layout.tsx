@@ -1,0 +1,70 @@
+import type { Metadata } from "next";
+import { SkillAnalysisNav } from "@/components/skill-analysis/skill-analysis-nav";
+import { readMinutes } from "@/lib/skill-analysis";
+import { SKILL_ANALYSIS_VIEWS, type ViewBadge } from "@/lib/skill-analysis-nav";
+import {
+  assertSkillAnalysisIntegrity,
+  getElicitation,
+  getMoves,
+  getProse,
+  getSkillAnalysis,
+} from "@/server/skill-analysis";
+
+export const metadata: Metadata = {
+  title: { default: "Skill Analysis", template: "%s · Skill Analysis · Legible" },
+};
+
+/**
+ * Computed here, in a server component, because a read-time needs every
+ * prose fragment the view renders and a count needs the harvest — the nav
+ * itself is a client component only so it can read `pathname` for the
+ * active state.
+ *
+ * `mins` takes precedence over a count, which is why 8 of 13 views show a
+ * read-time and only 5 show a number. That is the prototype's own rule
+ * (`dashboard.html:4475–4476`), not a preference.
+ */
+async function badgeFor(view: (typeof SKILL_ANALYSIS_VIEWS)[number]): Promise<ViewBadge | undefined> {
+  if (view.fromElicitation) {
+    const record = await getElicitation();
+    const html = [
+      record.preamble,
+      ...record.sections.flatMap((s) => [s.heading, s.lead, ...s.blocks.map((b) => b.html)]),
+    ];
+    return { kind: "mins", value: readMinutes(...html) };
+  }
+  // `readTime`, NOT `prose`: `cuts` renders `killlist` and `moves` renders
+  // `artifacts`, but neither declares a read-time in the source, so both
+  // show a count instead. Reading `prose` here put "1 min" beside Cuts
+  // where the prototype shows "9".
+  if (view.readTime?.length) {
+    const fragments = await Promise.all(view.readTime.map((name) => getProse(name)));
+    return { kind: "mins", value: readMinutes(...fragments) };
+  }
+  if (view.count) {
+    const value =
+      view.count === "moves"
+        ? (await getMoves()).length
+        : (await getSkillAnalysis())[view.count as "queue"].length;
+    return { kind: "count", value };
+  }
+  return undefined;
+}
+
+export default async function SkillAnalysisLayout({ children }: LayoutProps<"/skill-analysis">) {
+  await assertSkillAnalysisIntegrity();
+
+  const entries = await Promise.all(
+    SKILL_ANALYSIS_VIEWS.map(async (view) => [view.slug, await badgeFor(view)] as const)
+  );
+  const badges = Object.fromEntries(entries);
+
+  return (
+    <div className="flex min-h-dvh flex-col md:flex-row">
+      <div className="shrink-0 border-b px-5 py-6 md:w-52 md:border-r md:border-b-0 md:px-5 md:py-8">
+        <SkillAnalysisNav badges={badges} />
+      </div>
+      <div className="min-w-0 flex-1">{children}</div>
+    </div>
+  );
+}

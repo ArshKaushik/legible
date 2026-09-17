@@ -20,21 +20,30 @@ because they're the argument, not a reference you return to.
 **`src/app/skill-analysis/gaps/page.tsx`** — `viewGaps` (`dashboard.html:3645–3724`, read in full).
 Hosts three graphics:
 - `drawScatter` (`dashboard.html:3328–3514`) → a `ChartContainer` scatter chart. `DATA.scatter`
-  (35 points), axes 0–4 both, a shaded quadrant rect for the bottom-right region (`THRESH`
-  constant — locate and reuse its actual value, don't guess 2.5 from the label text), jitter
-  **must already be baked into the source data** per the top-level plan's own data-integrity rule
-  — confirm `DATA.scatter` carries pre-jittered coordinates rather than computing jitter in the
-  component.
+  (35 points), axes 0–4 both, a shaded quadrant rect for the bottom-right region.
+  **Resolved in 15a, so this bullet's two open questions are closed:** `THRESH` is `2.5`
+  (`dashboard.html:2769`) and now ships as `meta.thresh`, so nothing guesses it; and the jitter
+  is precomputed as `scatter[].x`/`y` by running the prototype's own `scatterLayout()`. The
+  source data did NOT carry coordinates — this bullet asked the builder to "confirm" something
+  that was not true until 15a made it true. Read `x`/`y`; never recompute them, and never plot
+  `cap`/`leg` directly or 7 collision groups will draw as single points.
 - `drawPareto` (`dashboard.html:3515–3644`, only its first 50 lines were read during planning —
   read the rest before building) → a `ChartContainer` combo chart, bars (`mass`) + line
   (cumulative `%`) on one axis per the top-level plan's "no dual-axis" rule. `bi = DATA.meta.
   pareto_boundary_index` (`dashboard.html:3533`) stays embedded, never recomputed — the source
   file's own comment already says why (float accumulation gives 79.999% where the data says 80.0).
 - `figTwoByTwo` (`dashboard.html:2877–2905`) → hand-built diagram, **rewire the hardcoded `'12
-  skills here'` label** (line 2898) to `quadCounts().br` (or whichever quadrant the bottom-right
-  cell represents — confirm the mapping, don't assume `br` means bottom-right without checking
-  `quadCounts()`'s own return shape). This is one of the two `quadCounts()`-fixable hardcoded
-  charts named in phase 15's overview.
+  skills here'` label** (line 2898). 15a verified the rewiring target against the real data:
+  filtering `scatter` at `meta.thresh` gives `tr 14 / br 12 / tl 3 / bl 6` (total 35), so the
+  bottom-right count IS 12 and the literal is currently correct-but-frozen. A 3-line pure
+  `quadCounts(scatter, thresh)` in TypeScript is the right home for it — no hash, no seeded
+  randomness, trivially unit-testable — rather than precomputing counts into the harvest, where
+  they would become a stale denormalisation of `scatter`.
+- **`figSplit`'s literals are derivable too**, which 15a checked while it was in there:
+  `var can = 12, cannot = 6` (`dashboard.html:2855`) is exactly `pareto` grouped by `axis` —
+  measured `{legibility: 12, capability: 6}`, 18 squares. So both of the quadrant/waffle
+  hardcodings resolve to live aggregates; only `figMoved` needed new content (`moved-scores.json`,
+  written by 15a).
 
 Also hosts `scatterTable()`/`paretoTable()` (`dashboard.html:3726` onward) — the disclosed full
 data tables behind the charts, matching the `tableView` pattern `Figure` already gained in phase
@@ -53,7 +62,7 @@ other sets it (`dashboard.html:4241–4250`) — preserve this click-to-clear be
 simple radio group.
 
 **Real key-format mismatch to fix, not carry forward.** `viewPlan` keys `state.checks` by
-`m.m` — the human-readable label (e.g. `"September 2026"`, `dashboard.html:4227,4245–4246`), not
+`m.m` — the human-readable label (`"Sep 2026"` — measured, abbreviated; `dashboard.html:4227,4245–4246`), not
 `YYYY-MM`. This is exactly the failure mode `ChecksSchema`'s own regex
 (`schema.ts:103`, `/^\d{4}-(0[1-9]|1[0-2])$/`) exists to reject — and exactly the reasoning the
 top-level plan gives for that choice ("a display label as a primary key sorts wrong and breaks if
