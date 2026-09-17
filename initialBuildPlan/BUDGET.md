@@ -84,10 +84,10 @@ Mark the **Done** column as each sub-phase lands, so this file doubles as the tr
 | **12** | **Fit histogram** | **8–16m** | **30–60K** |  |  |  | The obvious missing chart on a board whose whole premise is a fit score. |
 | 12a | The histogram | 4–8m | 15–30K | Sonnet | medium | ✅ | The distribution of fit across every role, so the score has a context instead of being a bare number per row — with a dark-mode colour fix the spec's literal token assignment would have shipped inverted. |
 | 12b | Brushable filter wiring | 4–8m | 15–30K | Sonnet | medium | ✅ | Click or drag a bucket to set `fit`, through the same nuqs key the slider uses — the slider stays as the precise, keyboard-accessible path; the chart is a second way to reach the same value, not a replacement. |
-| **13** | **Design audit** | **8–16m** | **40–80K** |  |  | 🔶 | Catching drift mechanically, before the phase-2 port doubles the surface area. |
+| **13** | **Design audit** | **8–16m** | **40–80K** |  |  | ✅ | Catching drift mechanically, before the phase-2 port doubles the surface area. |
 | 13a | Mechanical checks + lint rules | 8m ✱ | 20–40K | **Haiku** | medium | ✅ | The design-system rules as a script that exits non-zero, so drift fails at the command line rather than in review. Now 13 checks. |
-| 13b | A11y, dark mode, screenshot pass | 4–8m | 20–40K | Sonnet | high | ✅ | Keyboard-only pass, axe (added `@axe-core/playwright`), dark mode and forced-colors emulation, and screenshot diffs at two desktop sizes — the most defects any single phase found, all invisible to every other gate. Two findings left open on purpose, with reasons recorded (#133, #140). |
-|  | **Job board total** | **~4–6h** | **~845–1,445K** |  |  |  | Of which roughly one hour is already done. 30–55K lower than earlier revisions of this table — 11b cut. |
+| 13b | A11y, dark mode, screenshot pass | 4–8m | 20–40K | Sonnet | high | ✅ | Keyboard-only pass, axe (added `@axe-core/playwright`), dark mode and forced-colors emulation, and screenshot diffs at two desktop sizes — the most defects any single phase found, all invisible to every other gate. Two findings left open on purpose, with reasons recorded (#133, #140) — neither is a deferred bug (the Open table has no row for either), so nothing here blocks the phase. |
+|  | **Job board total** | **~4–6h** | **~845–1,445K** |  |  | ✅ | Done — all 32 sub-phases of the job board (phases 1–13) shipped, 11b cut (desktop-only, mobile out of scope). |
 
 ## Beyond the job board
 
@@ -101,27 +101,33 @@ reads these rows exactly like the job-board ones above — no separate lookup ne
 | 14b | Idea bank — filters, panel, add-your-own | 20–35m | 40–65K | Sonnet | high | ✅ | The filterable list, the `li`/`x`/`why` detail panel (structurally `RoleSheet` again), and a real `Dialog` replacing the prototype's bare `window.prompt()`. |
 | 14c | Book track — chapter grid | 10–20m | 20–40K | Sonnet | medium | ✅ | Five books' worth of per-chapter toggle buttons, wired to `chapter.set`. Independent of 14b — can run in parallel. |
 | 14d | Twelve weeks — the log | 15–25m | 25–45K | Sonnet | medium | ✅ | The week-by-week shipped/result log, cross-linked into 14b's own detail panel rather than a second, independent one. |
-| **15** | **Skill Analysis (`dashboard.html` → `/skill-analysis`)** | **1.5–3h** | **300–500K** |  |  | 🔶 | The hard one: two hand-embedded JS blobs with no generator, a 22KB elicitation blob needing re-parsing into rows, and at least twelve graphics (not ten — see 15's own overview) of which three are hardcoded. Named "Skill Analysis," never "dashboard," in the app itself — see 15's own naming section. |
+| **15** | **Skill Analysis (`dashboard.html` → `/skill-analysis`)** | **1.5–3h** | **300–500K** |  |  | ✅ | The hard one: two hand-embedded JS blobs with no generator, a 22KB elicitation blob needing re-parsing into rows, and twelve graphics (not ten — see 15's own overview) of which eleven frozen literals ended up needing rewiring, not the three originally spotted. Named "Skill Analysis," never "dashboard," in the app itself — see 15's own naming section. Landed at exactly its 300–500K estimate. |
 | 15a | Extraction — `DATA`, `CONTENT`, elicitation rows, route shell | 30–50m | 60–100K | **Opus** | high | ✅ | Pulls both blobs out of the HTML via a brace-depth extractor (not regex, not `json.loads`), splits regenerable rows from hand-authored prose, and parses the elicitation HTML into structured Q&A records instead of one opaque string. |
 | 15b | Work views — Now, Queue, Moves | 20–35m | 40–65K | Sonnet | high | ✅ | The current-month status, a fully sortable 8-column queue table with a live progress summary, and the six-move checklist — Now and Queue own the interactive state (not Moves, as the spec first said), and the queue's own segmented-hours chart lives in Moves instead. |
 | 15c | Read-once views — Findings, Gaps, Channels, Plan | 35–55m | 70–110K | **Opus** | high | ✅ | The scatter, the Pareto, the channel Gantt, the waffle, the 2×2 and the month strip — and **six** frozen literals rewired to live aggregates, not the two the spec named. The Findings view was missing from the spec's Build section entirely. |
 | 15d | Reference I — Score, Elicit | 25–40m | 50–80K | **Opus** | high | ✅ | The dumbbell, `figMoved` rewired to `moved-scores.json`, and the elicitation record as 13 navigable blocks. `figMoved` turned out to live on Elicit, not Score — the fourth misplaced figure in phase 15. |
 | 15e | Reference II — Corpus, Market, Cuts, Method | 25–40m | 50–80K | Sonnet | high | ✅ | All four remaining views, the two `ChartContainer`-frame charts the ten-graphics count missed (a 34-row grouped bar, a 6-cluster bar), and #168 closed — the source's own CSS legend names the Type A/B/C classification the missing headings needed. Also fixed a real audit-25 false positive: the check matched a doc comment's own prose. |
 | 15f | Design-system and accessibility audit | 15–30m | 30–65K | Sonnet | high | ✅ | axe found 2 real component-level heading-order bugs and 2 missing page-level `h2`s, all fixed; also fixed the sweep script's own hardcoded-route-list bug (the same shape as #151, in a second tool). Everything else axe flagged is a confirmed recurrence of an already-documented boundary (#133) or the source's own content (#153/#168's class). |
-|  | **Beyond-job-board total** | **~2–4h** | **~420–700K** |  |  |  | `social.html` first (low risk, proves the architecture generalises), then Skill Analysis (`dashboard.html`). |
+|  | **Beyond-job-board total** | **~2–4h** | **~420–700K** |  |  | ✅ | Done — `social.html` (phase 14, 4 sub-phases) and the `dashboard.html`→Skill Analysis port (phase 15, 6 sub-phases) both shipped, in that order, as planned. |
 
 ---
 
 ## Split by model
 
+Across all 41 built sub-phases (11b descoped, so not counted here) — the original 32 for the job
+board plus the 9 for `social.html` and Skill Analysis. This table went stale for a while: it was
+never updated when phases 14–15 were added, and still read as if only the job board existed.
+
 | Model | Sub-phases | Tokens | What it covers |
 |---|---|---|---|
-| **Opus** | 8 | ~255–410K | the whole data layer, the sort adapter, the status action, the migration |
-| **Sonnet** | 23 | ~600–1,050K | all UI, all rendering, most tests |
+| **Opus** | 11 | ~435–700K | the whole data layer, the sort adapter, the status action, the migration, and Skill Analysis's extraction + two hard "read once"/"reference" sub-phases (15a, 15c, 15d) |
+| **Sonnet** | 29 | ~800–1,400K | all UI, all rendering, most tests, both design/accessibility audits, and all of `social.html` |
 | **Haiku** | 1 | ~20–40K | grep-based audit checks |
 
-**Roughly 28% of the token budget needs Opus.** Effort splits: `max` on two sub-phases (1c, 1d),
-`high` on eleven, `medium` on the rest. Nothing here benefits from `low`.
+**Roughly a third of the token budget needed Opus** (33–35%, depending on which end of each
+range you take — up from the job-board-only 28% this table originally quoted). Effort splits
+across all 41: `max` on two sub-phases (1c, 1d), `high` on 19, `medium` on 20. Nothing here
+benefited from `low`.
 
 Worth saying plainly: **Opus tokens cost more against your limit than Sonnet tokens.** The model
 column matters more for the limit than the raw token column does.
@@ -212,8 +218,13 @@ not by a passing test.
 (lock semantics) and 10b (the conflict UI) — both Opus-tier problems where a second opinion is
 cheaper than a wrong answer.
 
-**`dashboard.html` is the one with real unknowns.** The prose cannot be regenerated, the
-elicitation section is a 22KB HTML blob needing re-parsing, and three of its **twelve** graphics
-(not ten — phase 15's own overview corrects the count, having actually read every `draw*`/`fig*`
-function) have their data hardcoded in the function body. If any of those is worse than it looks,
-that phase alone could double.
+**`dashboard.html` turned out to hold, not double.** This section originally flagged it as the
+phase with real unknowns — the prose cannot be regenerated, the elicitation section is a 22KB HTML
+blob needing re-parsing, and three of its twelve graphics have their data hardcoded in the function
+body — and warned that a worse-than-expected finding could double the phase. It didn't: phase 15's
+six sub-phases summed to exactly the 300–500K estimated (60–100 + 40–65 + 70–110 + 50–80 + 50–80 +
+30–65K). What DID come in higher than expected was the defect count, not the token cost: not three
+hardcoded literals but eleven across the phase, four separate instances of a figure assigned to the
+wrong view (#154, #160, #169, and the phase spec never assigning one at all in 15c's case), and one
+real bug in the design-system audit script itself (#165, #182). None of it needed a second attempt
+at a sub-phase — every fix landed inside the sub-phase that found it.
