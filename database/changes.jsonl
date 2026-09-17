@@ -1,0 +1,23 @@
+{"seq":1,"ts":"2026-09-16T22:39:13.279Z","kind":"post.set","target":"posted/a1","ref":"posted idea a1","from":null,"to":{"at":"2026-09-16"},"actor":"ui","pid":4839}
+{"seq":2,"ts":"2026-09-16T22:39:15.645Z","kind":"idea.add","target":"myIdeas/mine-mu4onkqbp1e2","ref":"your idea — Probe idea from playwright","from":null,"to":{"title":"Probe idea from playwright","createdAt":"2026-09-16T22:39:15.645Z","order":1},"actor":"ui","pid":4839}
+{"seq":3,"ts":"2026-09-16T22:41:00.655Z","kind":"post.set","target":"posted/a1","ref":"posted idea a1","from":{"at":"2026-09-16"},"to":null,"actor":"ui","pid":4839}
+{"seq":4,"ts":"2026-09-16T22:41:12.120Z","kind":"idea.remove","target":"myIdeas/mine-mu4onkqbp1e2","ref":"your idea — Probe idea from playwright","from":{"title":"Probe idea from playwright","createdAt":"2026-09-16T22:39:15.645Z","order":1},"to":null,"actor":"import","pid":64942}
+{"seq":5,"ts":"2026-09-16T22:42:09.222Z","kind":"idea.add","target":"myIdeas/mine-mu4orantiq4k","ref":"your idea — Idea with no drafts at all","from":null,"to":{"title":"Idea with no drafts at all","createdAt":"2026-09-16T22:42:09.222Z","order":1},"actor":"ui","pid":4839}
+{"seq":6,"ts":"2026-09-16T22:42:22.574Z","kind":"idea.remove","target":"myIdeas/mine-mu4orantiq4k","ref":"your idea — Idea with no drafts at all","from":{"title":"Idea with no drafts at all","createdAt":"2026-09-16T22:42:09.222Z","order":1},"to":null,"actor":"import","pid":65408}
+{"seq":7,"ts":"2026-09-16T22:49:54.466Z","kind":"idea.add","target":"myIdeas/mine-mu4p19n9nani","ref":"your idea — Reload-survival probe idea","from":null,"to":{"title":"Reload-survival probe idea","createdAt":"2026-09-16T22:49:54.466Z","order":1},"actor":"ui","pid":4839}
+{"seq":8,"ts":"2026-09-16T22:50:05.685Z","kind":"idea.remove","target":"myIdeas/mine-mu4p19n9nani","ref":"your idea — Reload-survival probe idea","from":{"title":"Reload-survival probe idea","createdAt":"2026-09-16T22:49:54.466Z","order":1},"to":null,"actor":"import","pid":68280}
+{"seq":9,"ts":"2026-09-17T00:12:13.167Z","kind":"chapter.set","target":"chapters/noessel/3","ref":"noessel, chapter 3","from":null,"to":true,"actor":"ui","pid":4839}
+{"seq":10,"ts":"2026-09-17T00:12:14.756Z","kind":"chapter.set","target":"chapters/noessel/3","ref":"noessel, chapter 3","from":true,"to":null,"actor":"ui","pid":4839}
+{"seq":11,"ts":"2026-09-17T00:21:21.255Z","kind":"post.set","target":"posted/a1","ref":"posted idea a1","from":null,"to":{"at":"2026-09-17"},"actor":"ui","pid":4839}
+{"seq":12,"ts":"2026-09-17T00:21:23.289Z","kind":"week.set","target":"weeks/1","ref":"week 1","from":null,"to":{"shipped":true},"actor":"ui","pid":4839}
+{"seq":13,"ts":"2026-09-17T00:21:23.913Z","kind":"week.set","target":"weeks/2","ref":"week 2","from":null,"to":{"result":"Shipped the migration essay draft."},"actor":"ui","pid":4839}
+{"seq":14,"ts":"2026-09-17T00:21:37.479Z","kind":"post.set","target":"posted/a1","ref":"posted idea a1","from":{"at":"2026-09-17"},"to":null,"actor":"import","pid":74510}
+{"seq":15,"ts":"2026-09-17T00:21:37.479Z","kind":"week.set","target":"weeks/1","ref":"week 1","from":{"shipped":true},"to":null,"actor":"import","pid":74510}
+{"seq":16,"ts":"2026-09-17T00:21:37.479Z","kind":"week.set","target":"weeks/2","ref":"week 2","from":{"result":"Shipped the migration essay draft."},"to":null,"actor":"import","pid":74510}
+{"seq":17,"ts":"2026-09-17T00:23:32.727Z","kind":"week.set","target":"weeks/1","ref":"week 1","from":null,"to":{"shipped":true},"actor":"ui","pid":4839}
+{"seq":18,"ts":"2026-09-17T00:23:33.267Z","kind":"week.set","target":"weeks/1","ref":"week 1","from":{"shipped":true},"to":null,"actor":"ui","pid":4839}
+{"seq":19,"ts":"2026-09-17T01:29:41.183Z","kind":"move.set","target":"moves/M1","ref":"plan move M1","from":null,"to":true,"actor":"ui","pid":4839}
+{"seq":20,"ts":"2026-09-17T01:29:44.232Z","kind":"move.set","target":"moves/M1","ref":"plan move M1","from":true,"to":null,"actor":"ui","pid":4839}
+{"seq":21,"ts":"2026-09-17T02:05:58.551Z","kind":"check.set","target":"checks/2026-09","ref":"monthly check 2026-09","from":null,"to":"pass","actor":"ui","pid":99685}
+{"seq":22,"ts":"2026-09-17T02:05:59.299Z","kind":"check.set","target":"checks/2026-09","ref":"monthly check 2026-09","from":"pass","to":"fail","actor":"ui","pid":99685}
+{"seq":23,"ts":"2026-09-17T02:06:18.909Z","kind":"check.set","target":"checks/2026-09","ref":"monthly check 2026-09","from":"fail","to":null,"actor":"ui","pid":99685}
