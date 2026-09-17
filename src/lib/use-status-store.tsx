@@ -58,6 +58,7 @@ type StatusStore = {
   setPosted: (id: string, done: boolean) => void;
   addIdea: (title: string, why?: string, li?: string) => void;
   removeIdea: (id: string) => void;
+  setChapter: (book: string, chapter: number, posted: boolean) => void;
   /** True while a write is in flight — 9b's select reads this. */
   pending: boolean;
 };
@@ -157,6 +158,11 @@ export function StatusProvider({
     (id: string) => apply([{ kind: "idea.remove", id }]),
     [apply]
   );
+  const setChapter = useCallback(
+    (book: string, chapter: number, posted: boolean) =>
+      apply([{ kind: "chapter.set", book, chapter, posted }]),
+    [apply]
+  );
 
   /* ─ same browser, multiple tabs ───────────────────────────────────────── */
 
@@ -234,9 +240,20 @@ export function StatusProvider({
       setPosted,
       addIdea,
       removeIdea,
+      setChapter,
       pending,
     }),
-    [optimistic, setStatus, setNote, setApplied, setPosted, addIdea, removeIdea, pending]
+    [
+      optimistic,
+      setStatus,
+      setNote,
+      setApplied,
+      setPosted,
+      addIdea,
+      removeIdea,
+      setChapter,
+      pending,
+    ]
   );
 
   return <StatusContext.Provider value={value}>{children}</StatusContext.Provider>;
@@ -304,4 +321,19 @@ export function useIdeas(harvestIdeas: Idea[]): Idea[] {
 export function useIdeaActions() {
   const { addIdea, removeIdea, pending } = useStore();
   return useMemo(() => ({ addIdea, removeIdea, pending }), [addIdea, removeIdea, pending]);
+}
+
+/** One book's posted-chapter map — `{ "3": true, "7": true }` — or `{}` if
+ *  the book has never had a chapter marked. Never `undefined`: every reader
+ *  needs a record to check membership against, not an optional to guard. */
+export function useChapters(bookId: string): Record<string, true> {
+  const { state } = useStore();
+  return state.chapters[bookId] ?? EMPTY_CHAPTERS;
+}
+const EMPTY_CHAPTERS: Record<string, true> = {};
+
+/** The single writer for `chapter.set`, plus whether one is in flight. */
+export function useSetChapter() {
+  const { setChapter, pending } = useStore();
+  return useMemo(() => ({ setChapter, pending }), [setChapter, pending]);
 }

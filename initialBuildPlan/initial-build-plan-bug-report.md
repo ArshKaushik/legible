@@ -460,6 +460,33 @@ Two audit findings from an early draft, fixed before commit rather than left for
 - Badge tags (`yours`/`de-id`/`repeat`/`LI only`) first shipped with `text-[0.6rem]` — an undocumented arbitrary value one hundredth of a rem off the audit's own documented exception (`text-[0.625rem]`, "mirrors base-mira's own badge size"). `pnpm run audit`'s check 27 caught it immediately; the override was redundant anyway, since `Badge`'s own base class already sets `text-[0.625rem]`. Removed entirely rather than corrected to match, since there was nothing to override.
 - A test written against a mock that unconditionally resolves to `DEFAULT_STATE` (the same simple mock `role-sheet.test.tsx` uses) failed on its second assertion: clicking "mark as posted" twice in one test needs the SECOND click to read the state the FIRST click actually produced, and a static mock silently discards it on every resolve. `mark-posted-button.test.tsx`'s mock now runs patches through the real (pure) `applyPatch` reducer against a module-level `serverState`, reset per test — a mock that behaves like the real server action for exactly the one case (write, then read the result, then write again) the simpler static mock cannot support.
 
+## Phase 14c — book track
+
+No product bugs — `chapter.set` and `ChaptersSchema` were already correct and needed no changes.
+Two of my own test-authoring mistakes, caught by running the suite before committing, not after:
+
+- `book-card.test.tsx`'s "posted count increases" test used the same static-`DEFAULT_STATE` mock
+  `role-sheet.test.tsx` uses, and failed for the identical reason phase 14b's #144-adjacent finding
+  did: the optimistic "1 of 3 posted" is real for one paint, then the mock's resolved value
+  (always `DEFAULT_STATE`) overwrites it back to "0 of 3" the instant the fake write settles, so a
+  `waitFor` polling after that point never observes the increment. Fixed with the same
+  real-reducer mock pattern `mark-posted-button.test.tsx` and `chapter-grid.test.tsx` already use.
+  Three of four social component test files now share this pattern; a fourth naive one
+  (`idea-sheet.test.tsx`) only survives because none of its assertions read state after a write
+  resolves — worth remembering before adding one that does.
+- `chapter-grid.test.tsx`'s "toggling one chapter leaves every other book untouched" test rendered
+  two `ChapterGrid`s side by side (five chapters and three chapters) and used a bare
+  `getByRole("button", { name: "Chapter 2, not posted" })` — both grids have a chapter numbered 2,
+  so the query was ambiguous by construction from the moment a second grid existed in the same
+  test. Fixed by scoping each assertion to its own grid via `within()`, keyed off a `data-testid`
+  wrapper, rather than relying on the number alone to disambiguate.
+
+`2026` (the master plan's own literal, in `book_facts`'s "years old" stat) was verified against
+`meta.as_of` rather than reproduced as a hardcoded number or `new Date().getFullYear()` — the
+spec's own "verify before hardcoding" flag was correct to raise this. Anchoring to `meta.as_of`'s
+year keeps the number consistent with a fixed, dated harvest rather than drifting against a live
+clock the surrounding prose was never written against.
+
 ---
 
 ## Open
