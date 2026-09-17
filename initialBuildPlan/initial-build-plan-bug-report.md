@@ -593,6 +593,55 @@ latent risk. Out of scope for 15b; worth a look next time that page's columns ch
 
 ---
 
+## Phase 15c — Read-once views: Findings, Diagnosis, Channels, Calendar
+
+The sub-phase the spec warned was trap-heavy, and the warning was right about the *kind* of
+trap while being wrong about where it was. **Six frozen literals, not the two the spec names**,
+and a whole view missing from its Build section.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 159 | The spec's Build section **omits the Findings view entirely**, despite naming it in the phase title, the phase goal, and the nav group. `viewFindings` (`dashboard.html:4348–4361`) is a real view with a claim, two figures and a prose block, and `/skill-analysis/findings` was still a `ViewStub` — so following the spec literally would have closed the phase with one of its four views unbuilt | medium (an unbuilt route that audit check 26 cannot catch, because the stub returns 200) | Cross-checking the phase title against its own Build headings before starting | fixed — built, and the spec's Build section corrected |
+| 160 | The spec assigns `figTwoByTwo` to the Diagnosis view and discusses `figSplit` there too. **Both are called from `viewFindings`** (`:4357–4358`); `viewGaps` calls neither. `viewGaps` hosts exactly two graphics — the scatter and the Pareto | medium (two figures on the wrong page; nothing would have errored, and Diagnosis already has two charts so the page would have looked plausible) | `grep -n 'figSplit()\|figTwoByTwo()'` before building, which returns one call site each. **Third instance of this exact error class** — cf. #154 (figTrack assigned to Queue, actually in Moves) | fixed — both built into Findings. Spec corrected |
+| 161 | The spec describes the scatter's axes as "0–4 both". The real domain is **−0.72 to 4.72** (`:3335`); 0–4 is only the visible ticks. The margin is what the four corner quadrant labels are drawn into, and the precomputed jitter already pushes one point to x = 4.191 | medium (a [0,4] domain clips a real data point and leaves the four quadrant counts — the top-level plan's own "render the counts as numerals" requirement — with nowhere to go) | Reading `drawScatter` in full, which the spec itself flagged as only partly read during planning | fixed — domain ported exactly, ticks pinned to 0–4. Spec corrected |
+| 162 | `viewGaps`' own chart caption hardcodes **"80% of gap mass takes 10 of 18 gaps. There is no knee."** (`:3708`) — while the paragraph *directly below it* computes both numbers from `meta.pareto_boundary_index + 1` and `pareto.length` at render time (`:3713–3715`). Two adjacent sentences, one frozen and one live, saying the same thing | low (currently correct: bi+1 is 10 and pareto.length is 18 — measured. It is the next re-score that makes it a lie, and the claim line is the one a reader believes) | Noticed while porting the caption that the note under it recomputed the same figures | fixed — both derived; a test pins that the claim moves when the boundary index does |
+| 163 | `figTimeline` carries **three** frozen literals for one date: the decision line's x at `segW * 3.5` (`:2984`), its label `'15 Dec — decide whether to change tack'` (`:2988`), and an aria-label reading `'September 2026 to February 2027'` (`:2973`). All three are derivable from `months[3].items`' own `"15 Dec reweight decision"` — which `drawChannels` already parses with a regex for its own marker, so the SAME date is derived in one figure and hardcoded three ways in another. Derived, the position is 3.45 columns against the hardcoded 3.5: half a day's width, which is why it never looked wrong | medium (three copies of one fact, in the view whose entire subject is a schedule) | Porting `drawChannels`' `markDate` first, then recognising its regex covered `figTimeline`'s hardcoded date too | fixed — `reweightMarker()` is the single source; `monthAbbrev`/`monthLongLabel` retire the hardcoded year strings alongside it |
+| 164 | **The 15a jitter guard was blind to a MISSING coordinate.** `Math.abs(p.x - p.cap) >= 0.5` is `NaN >= 0.5` when `x` is absent, which is `false` — so a scatter point with no precomputed `x`/`y` passed the integrity check silently and simply vanished from the chart. Verified by deleting one point's coordinates: the check stayed quiet and the page still returned 200 | medium, and squarely the "a check that reports ok when it should fail" case the report's own habit #2 names — the guard existed precisely to protect the coordinates this phase's scatter reads | Asking what this phase depends on that no check would notice, then deleting a coordinate to find out | fixed — a `Number.isFinite` pass runs first and names the offending capability. Negative-tested against both an absent and a `null` coordinate, and against the real file |
+| 165 | **Tailwind v4's scanner does not skip comments.** A code comment written to explain why an arbitrary-value background utility was being avoided *contained the utility*, wildcard included, so Tailwind generated `background-color: var(--color-*)` — invalid CSS that failed the entire stylesheet and 500'd the page. Then the fix appeared not to work: the compiled CSS kept the broken rule after every source reference was gone, because the running dev server's in-memory CSS cache was stale. Confirmed by grepping the whole tree for the candidate (absent) while the error persisted; a dev server restart cleared it | medium (a comment is not supposed to be able to break a build, and the stale cache turned a one-line fix into a wrong-hypothesis hunt) | The page 500'd with a CSS parse error naming a class nothing had written | fixed — comment rephrased to describe the utility instead of spelling it, with a note in place so it is not reintroduced. Worth remembering generally: never write a bracketed Tailwind class in prose inside a scanned file |
+| 166 | The prototype's Pareto bars use **two different opacities for the same state**: `.5` when first drawn and `.42` on `mouseleave` (`:3584`, `:3599`), so any bar past the 80% boundary permanently changes shade once hovered | minor, and not our bug — it is in the read-only prototype | Porting the hover states and noticing the two numbers disagree | pinned — the port uses one value (`.5`) consistently; `analysis/` is read-only and stays as it is |
+| 167 | The top-level plan states `share` is "**exactly** `mass / total_gap_mass × 100`, so this costs no information", which is what licenses plotting `share` instead of `mass` to avoid a dual axis. It is not exact — every `share` is rounded to one decimal, so the 18 of them sum to **100.3**, not 100 (the `cum` column does end at exactly 100). The substitution is still sound: the max per-row error is 0.048 points, inside the source's own 0.12-point tolerance | low (the conclusion holds; the wording invites a test asserting `sum === 100`, which would fail on correct data — the same trap #149's "0.36" jitter figure set) | Measuring the substitution before relying on it | documented — two tests pin both the 0.12-point agreement and the 100.3 sum, so the discrepancy is recorded rather than rediscovered. The plan's wording is annotated in the phase file |
+| 168 | The hand-authored prose fragments have **lost their section headings**: `CONTENT.typeC` begins mid-sentence with `<p>, and unmovable by either axis</p>`, and `typeA`/`typeB` open directly with `<table>` and no title at all. So the Diagnosis view renders three unlabelled tables in a row, one preceded by an orphan comma. Verified against the prototype's own extracted `CONTENT`, so 15a's extraction is faithful and the defect predates this port | low (visible but cosmetic, and the prototype renders identically) | Reading the rendered page rather than only the components | open, **not fixed on purpose** — the converter that produced these fragments no longer exists, so a heading cannot be recovered; inventing one would be authoring analysis prose rather than porting it. Owner `phase-15e`, which is the phase that revisits content completeness |
+
+Five self-inflicted mistakes in this phase's own new code, all fixed before commit:
+
+- The scatter's quadrant labels were first written as a function returning an anonymous
+  component, which `react/display-name` rejects. Restructured into a named `QuadLabel` passed as
+  an ELEMENT to `ReferenceArea`'s `label` — Recharts clones it with the area's own pixel viewBox,
+  so the placement still comes from the library rather than from guessed offsets.
+- A test used the regex `s` (dotAll) flag, which this tsconfig's target predates. `pnpm test`
+  passed it happily — vitest strips types rather than checking them — and only `tsc` caught it,
+  which is the exact reason the gate list has both.
+- Two legend swatches used an arbitrary-value background utility, which audit check 27 correctly
+  flags; switched to inline `style` for a variable that is injected at runtime anyway.
+- The waffle and 2×2 were left unconstrained and rendered at 1.6x their intended scale, making
+  their 12.5px legends larger than the page's body text. Both now cap near the source's own
+  `max-width` (1.15x the viewBox).
+- The first light/dark pairing for the two binding axes (`--chart-4`/`--chart-2`) left only ΔL 21
+  between the series, and they were not tellable apart. Found by looking at the screenshot, fixed
+  by measuring all five tokens in both modes and picking the maximally separated pair.
+
+One bug closed that a passed phase owned, found by sweeping every scroll container on all seven
+Skill Analysis routes at both desktop widths:
+
+- The Now view's compact queue table overflowed its container by 113px at 1024px (15b). Same
+  shape as #157 but with an affordance — the container is `overflow-x-auto`, so it scrolled
+  rather than clipped. Fixed with the `whitespace-normal` override `queue-view.tsx` already
+  needed, and the channels route table got the same treatment on its wordiest headers. Every
+  remaining overflow in that sweep is a deliberate `sr-only` caption, the skip link, or the
+  Agentation dev toolbar.
+
+---
+
 ## Open
 
 **A bug parked here is not forgiven, it is scheduled.** The `Owner` cell names the phase that
@@ -603,8 +652,7 @@ being free of known bugs are the same event, enforced rather than promised.
 
 | # | Item | Severity | Owner | Why it waits |
 |---|---|---|---|---|
-
-*(Empty. #29 was the last one, closed in 9a — see that section above.)*
+| 168 | Three Diagnosis prose fragments have lost their section headings — `type-c` opens mid-sentence with ", and unmovable by either axis", `type-a`/`type-b` open with a bare `<table>` — so the view renders three unlabelled tables in a row | low | `phase-15e` | Not a port defect: the prototype's own `CONTENT` is identical, and the converter that produced these fragments no longer exists, so no heading can be recovered. Writing one would mean authoring analysis prose rather than porting it — a decision for the phase that reviews content completeness, with the alternative being to accept it as the source's own shape |
 
 ---
 

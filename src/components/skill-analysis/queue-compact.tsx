@@ -35,7 +35,16 @@ export function QueueCompact({ rows, now }: { rows: QueueRow[]; now: number }) {
                 <TableCell>
                   <MoveCheckbox id={r.id} />
                 </TableCell>
-                <TableCell>
+                {/* `whitespace-normal` overrides the stock `TableCell`'s
+                    baked-in `whitespace-nowrap` — the same override
+                    `queue-view.tsx` needed in 15b. Without it these two long
+                    lines held on one row each and pushed the table 113px past
+                    the viewport at 1024px. It scrolled rather than clipped
+                    (the container is `overflow-x-auto`, not bug #157's
+                    `overflow-hidden`), but a table that fits beats one with a
+                    scrollbar. Found by sweeping every scroll container on
+                    every Skill Analysis route at both desktop widths. */}
+                <TableCell className="whitespace-normal">
                   <p className="font-medium">
                     {r.id} {r.move}
                   </p>

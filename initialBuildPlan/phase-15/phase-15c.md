@@ -87,3 +87,62 @@ pnpm exec tsc --noEmit
 # look at /skill-analysis/gaps and /skill-analysis/channels directly, in both color modes —
 # three of the four graphics here are hand-rolled SVG with no type system catching a bad axis
 ```
+
+## Built — annotations against the spec
+
+Logged in full as #159–#168 in `initial-build-plan-bug-report.md`.
+
+**Three factual errors in the spec above**, all caught by reading the source before building:
+
+- **Findings has no Build entry at all**, despite being named in the phase title. It is a real
+  view (`viewFindings`, `dashboard.html:4348–4361`) and it was still a `ViewStub`. Built.
+- **`figSplit` and `figTwoByTwo` are not in the Diagnosis view.** Both are called from
+  `viewFindings` (`:4357–4358`); `viewGaps` calls neither. `grep -n 'figTwoByTwo()'` shows one
+  call site. This is the third time a spec has put a figure in the wrong view (cf. #154).
+  Diagnosis hosts exactly two graphics, the scatter and the Pareto.
+- **The scatter's domain is −0.72 to 4.72, not "axes 0–4 both"** (`:3335`). 0–4 is only the
+  visible TICKS; the margin is what the four corner quadrant labels occupy, and a jittered point
+  already reaches x = 4.191, which a [0, 4] domain would clip.
+
+**Frozen literals retired** (the spec named two; there were six):
+
+| Literal | Source | Now derived from |
+|---|---|---|
+| `var can = 12, cannot = 6` | `:2855` | `axisSplit(pareto)` |
+| `'12 skills here'` | `:2898` | `quadCounts(scatter, thresh).br` |
+| `"80% of gap mass takes 10 of 18 gaps"` | `:3708` | `pareto_boundary_index + 1`, `pareto.length` |
+| `segW * 3.5` decision line | `:2984` | `reweightMarker(months)` + `monthPosition` |
+| `'15 Dec — decide whether to change tack'` | `:2988` | the same month item |
+| `'September 2026 to February 2027'` | `:2973` | `monthLongLabel(months[0]/[n-1])` |
+
+Plus `.replace(' 2026','').replace(' 2027','')` (`:2980`), which stops stripping the year the
+moment the plan reaches 2028, replaced by `monthAbbrev`.
+
+**The trap the spec flags is real, and is now checked rather than trusted.**
+`assertSkillAnalysisIntegrity` adopts the source's whole `selfCheck` (`:2699–2765`) with its own
+tolerances: mass sum, per-row `share`/`cum`, the boundary index being the FIRST row at or past
+80%, per-capability pareto↔scatter agreement, the recomputed legibility share, and
+`quadCounts().total === scatter.length`. Each was negative-tested by injecting the violation.
+Deriving a number is only an improvement if the derivation is verified.
+
+**Deliberate deviations, each for a stated reason:**
+
+- **The Pareto plots `share`, not `mass`.** The source is a dual-axis chart (mass left,
+  cumulative % right); the top-level plan forbids that and audit check 24 enforces it. `share` is
+  the same quantity as a percentage, which puts both series on one 0–100 axis. Worth knowing the
+  plan's word "exactly" is loose: each `share` is rounded to one decimal, so they sum to **100.3**,
+  not 100 (within the source's own 0.12-point tolerance — see #167).
+- **The cumulative line sits at the bar centre, not its right edge** (`:3618`). Recharts aligns a
+  line to the category band centre; forcing right-edge alignment needs a numeric axis with
+  hand-computed pixel bar widths. All three exact statements are kept instead: the 80% rule, a
+  vertical rule on the boundary bar, and the label naming the gap number.
+- **The scatter is square.** Both axes carry the same 0–4 scale, so equal pixels per unit makes
+  each quadrant a true quarter of the space. The source's 0.74 ratio squashes the vertical axis.
+- **The two binding axes are two lightness steps, not two hues** — the neutral preset has no
+  second hue. Measured: all five chart tokens are one greyscale ramp, identical in both modes, so
+  legibility swaps `--chart-5`↔`--chart-1` (prominent in either mode) and capability holds a
+  non-swapping mid-grey `--chart-2`. A first attempt at `--chart-4`/`--chart-2` left only ΔL 21
+  and the two series were not tellable apart on screen.
+- **The scatter's four leader-line labels become plain right-positioned labels.** The source has a
+  collision-avoiding placement routine for exactly four named points; the labels and its two
+  shortenings are ported, the leader lines are not.

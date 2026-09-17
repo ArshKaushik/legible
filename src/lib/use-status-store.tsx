@@ -61,6 +61,8 @@ type StatusStore = {
   setChapter: (book: string, chapter: number, posted: boolean) => void;
   setWeek: (week: string, patch: { shipped?: boolean; result?: string }) => void;
   setMoveDone: (id: string, done: boolean) => void;
+  /** `null` clears the month — the Calendar view's click-to-clear toggle. */
+  setCheck: (month: string, value: "pass" | "fail" | null) => void;
   /** True while a write is in flight — 9b's select reads this. */
   pending: boolean;
 };
@@ -178,6 +180,17 @@ export function StatusProvider({
     (id: string, done: boolean) => apply([{ kind: "move.set", id, done }]),
     [apply]
   );
+  const setCheck = useCallback(
+    // `null` CLEARS the month, which is what makes the Calendar view's
+    // click-the-active-button-to-clear behaviour (`dashboard.html:4245`) a
+    // plain patch rather than a special case: `patch.ts`'s `check.set` runs
+    // `setPath(state, target, patch.value)`, and `setPath` deletes on null.
+    // `month` must be the `YYYY-MM` key, never the `"Sep 2026"` display
+    // label — `ChecksSchema` rejects the label, by design.
+    (month: string, value: "pass" | "fail" | null) =>
+      apply([{ kind: "check.set", month, value }]),
+    [apply]
+  );
 
   /* ─ same browser, multiple tabs ───────────────────────────────────────── */
 
@@ -258,6 +271,7 @@ export function StatusProvider({
       setChapter,
       setWeek,
       setMoveDone,
+      setCheck,
       pending,
     }),
     [
@@ -271,6 +285,7 @@ export function StatusProvider({
       setChapter,
       setWeek,
       setMoveDone,
+      setCheck,
       pending,
     ]
   );
@@ -403,9 +418,15 @@ export function useSetMoveDone() {
 }
 
 /** One month's checkpoint result, keyed by the schema-safe `YYYY-MM` form —
- *  never the display label. Read-only here: the write side (the Passed/
- *  Missed toggle) belongs to the Calendar view, not this phase. */
+ *  never the display label. Written by the Calendar view's Passed/Missed
+ *  toggle (15c) and read by the Now view's checkpoint block (15b). */
 export function useCheck(monthKey: string): "pass" | "fail" | undefined {
   const { state } = useStore();
   return state.checks[monthKey];
+}
+
+/** The single writer for `check.set`, plus whether one is in flight. */
+export function useSetCheck() {
+  const { setCheck, pending } = useStore();
+  return useMemo(() => ({ setCheck, pending }), [setCheck, pending]);
 }
