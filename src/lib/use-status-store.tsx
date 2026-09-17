@@ -60,6 +60,7 @@ type StatusStore = {
   removeIdea: (id: string) => void;
   setChapter: (book: string, chapter: number, posted: boolean) => void;
   setWeek: (week: string, patch: { shipped?: boolean; result?: string }) => void;
+  setMoveDone: (id: string, done: boolean) => void;
   /** True while a write is in flight — 9b's select reads this. */
   pending: boolean;
 };
@@ -173,6 +174,10 @@ export function StatusProvider({
       apply([{ kind: "week.set", week, ...patch }]),
     [apply]
   );
+  const setMoveDone = useCallback(
+    (id: string, done: boolean) => apply([{ kind: "move.set", id, done }]),
+    [apply]
+  );
 
   /* ─ same browser, multiple tabs ───────────────────────────────────────── */
 
@@ -252,6 +257,7 @@ export function StatusProvider({
       removeIdea,
       setChapter,
       setWeek,
+      setMoveDone,
       pending,
     }),
     [
@@ -264,6 +270,7 @@ export function StatusProvider({
       removeIdea,
       setChapter,
       setWeek,
+      setMoveDone,
       pending,
     ]
   );
@@ -370,4 +377,35 @@ export function useSetWeek() {
 export function useShippedCount(): number {
   const { state } = useStore();
   return Object.values(state.weeks).filter((w) => w.shipped).length;
+}
+
+/** Whether one Skill Analysis move (`M1`…`M6`) is done. Absent means `false`
+ *  — `MovesSchema` never stores it, same rule `state.moves` uses everywhere. */
+export function useMoveDone(id: string): boolean {
+  const { state } = useStore();
+  return state.moves[id] === true;
+}
+
+/** The whole `moves` map — for a summary that needs every move's done state
+ *  at once (the Queue view's live totals) without calling a hook once per
+ *  row, which the Rules of Hooks forbid inside a loop or `.map()`. */
+export function useMovesMap(): State["moves"] {
+  return useStore().state.moves;
+}
+
+/** The single writer for `move.set`, plus whether one is in flight. Read by
+ *  BOTH `/skill-analysis/now` (the top-3 compact rows) and `/skill-analysis/queue`
+ *  (all six) — the prototype's own `isDone`/`setDone` are used in exactly
+ *  those two views and nowhere else; `viewMoves` renders no checkbox at all. */
+export function useSetMoveDone() {
+  const { setMoveDone, pending } = useStore();
+  return useMemo(() => ({ setMoveDone, pending }), [setMoveDone, pending]);
+}
+
+/** One month's checkpoint result, keyed by the schema-safe `YYYY-MM` form —
+ *  never the display label. Read-only here: the write side (the Passed/
+ *  Missed toggle) belongs to the Calendar view, not this phase. */
+export function useCheck(monthKey: string): "pass" | "fail" | undefined {
+  const { state } = useStore();
+  return state.checks[monthKey];
 }

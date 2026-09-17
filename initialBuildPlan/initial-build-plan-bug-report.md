@@ -549,6 +549,50 @@ Two facts worth carrying into 15b–15e, both verified here rather than assumed:
 
 ---
 
+## Phase 15b — Work views: Now, Queue, Moves
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 154 | The spec said Queue "Hosts `figTrack`" (`dashboard.html:2908–2933`). `figTrack()` is called exactly once in the source, inside `viewMoves` (`dashboard.html:4329`) — never inside `viewQueue`. Building it into the Queue page as instructed would have shipped the chart on the wrong view entirely | medium (not a crash, but a whole component in the wrong place — the kind of drift a screenshot-only check would also miss, since a chart rendering *somewhere* looks fine) | `grep -n 'figTrack(' analysis/dashboard.html` before starting, per the standing rule to verify a spec's shape against the source | fixed — `MoveTrack` built into `src/app/skill-analysis/moves/page.tsx`, not `queue/page.tsx`. Spec corrected |
+| 155 | The spec said Moves "is the ONE view in this sub-phase that touches interactive state" via a `move.set` checkbox. `grep`ing `isDone(`/`setDone(` shows both used only in `viewNow`'s `queueRowCompact` (`dashboard.html:3162–3166`) and `viewQueue` (`3241–3245`, `3283`) — `viewMoves` has zero occurrences of either | medium (would have shipped a checkbox on the one view that has none, and — worse — left Now and Queue, which actually own the state, without the control the spec assigned elsewhere) | Same grep pass, run before implementing rather than after a test failed | fixed — `MoveCheckbox` used in `QueueCompact` (Now) and `QueueView` (Queue); `moves/page.tsx` renders six `<details>` with no checkbox anywhere |
+| 156 | `viewQueue` is a fully interactive sortable 8-column table (click-to-sort on four columns, a stable plan-order tiebreak, a live `Hours remaining/done/Moves cleared` summary with a progress bar) — far more than the spec's description of a page that "hosts" a chart. The spec's own hardcoded `18`-hour marker for `figTrack` also turned out to be exactly `queue[1].cum_hi` in the current data, i.e. derivable, not a fact to repeat as a second literal | low (scope was undersized in the spec, not wrong; caught before building rather than after, so it cost no rework) | Reading `viewQueue` in full end-to-end before writing `QueueView`, per the spec's own "read in full" instruction | fixed — built the full table as specified once read correctly; `MoveTrack`'s marker computed as `queue[1].cum_hi` rather than a second hardcoded `18` |
+| 157 | The Queue table's rightmost columns (`Unlocks`, `Deadline`) were silently clipped with no visible scrollbar — found only by looking at a rendered screenshot, not by `tsc`, lint, or any test. Two compounding causes: (1) a redundant `overflow-hidden` wrapper stacked around `Table`'s own already-`overflow-x-auto` internal container (`ui/table.tsx`'s `data-slot="table-container"`), plus a page-level `max-w-3xl` (768px) constraint on content whose natural table width measured ~1065px; (2) after removing both, the table STILL overflowed (1066px scrollWidth vs 960px client width at 1440px) because the stock `TableCell` bakes in `whitespace-nowrap` (`ui/table.tsx`), so percentage width hints on the `Move`/`Unlocks` headers were inert — nowrap text establishes its own min-content width regardless of any column-width hint | severe if shipped unnoticed (real content — a move's deadline — invisible with no affordance that anything was cut off, on the page whose entire job is "tick what you finish; the hours below update") | Screenshot, not assertion — this project's own repeated lesson. First round only found cause (1) via Playwright `scrollWidth`/`clientWidth` measurement; the width hints from that fix still didn't close the gap, which is what surfaced cause (2) | fixed — `overflow-hidden` removed from both wrapper divs (`queue-view.tsx`, `queue-compact.tsx`); the `max-w-3xl` div removed entirely from `queue/page.tsx`; `Move`/`Unlocks` columns given `w-[32%]`/`w-[20%]` matching the prototype's own `.qtbl` rule (`dashboard.html:253–254`) plus an explicit `whitespace-normal` override; `#`/`Cumulative` given `hidden lg:table-cell` matching the prototype's own `hide-sm` on the same two columns (`dashboard.html:3247,3257`). Verified via Playwright `scrollWidth === clientWidth` at both 1440px and 1024px, then confirmed visually in all four screenshots (both widths × both modes) |
+| 158 | `MoveTrack`'s chart rendered as **entirely blank whitespace** on `/skill-analysis/moves` — every SVG element present in the DOM, correctly computed, correct fill colours, but the whole `<svg>` measured 0×0. Root cause: recharts 3.x's `ResponsiveContainer` no longer clones `width`/`height` onto its child (verified by reading `node_modules/recharts/es6/component/ResponsiveContainer.js` directly) — it exposes them only through a React context that real Recharts primitives (`<BarChart>`, etc.) read internally, and deliberately renders its child inside a `{width:0, height:0, overflow:'visible'}` div (recharts' own documented "shrink" trick, intended to work only because a real chart's internal `<Surface>` receives literal pixel dimensions from that context and overflows visibly). A hand-rolled `<svg>` never reads that context. Giving the svg `width="100%" height="100%"` did not fix it either, on the same first attempt — 100% of a 0×0 ancestor is still 0 | severe if shipped unnoticed (an entire chart silently invisible, with zero error, zero warning, and a passing `tsc`/lint/test suite — exactly the failure mode phase 0's own "look at it" lesson and check 25's `isAnimationActive` history exist to catch, but neither applied here since nothing was animating and no mark was `<Bar>`/`<Line>`/etc.) | Screenshot — the region between "Bar width is hours…" and "View as a table" was blank space. Diagnosed by walking the DOM parent chain with Playwright (`boundingBox()` at each ancestor) until the exact 0×0 node was found, then reading recharts' own source to understand why | fixed — stopped using `ChartContainer` (which always wraps children in `ResponsiveContainer`) for this component and switched to using the exported `ChartStyle` sub-component directly, with a manually-set `data-chart={chartId}` attribute (the actual thing `ChartStyle`'s injected CSS selects on) and the `<svg>` sized with plain Tailwind classes (`h-full w-full` inside a `h-28 w-full` wrapper) — normal CSS box sizing, no recharts sizing machinery involved. Verified the `<svg>` now measures its full container box (672×112 at 1440px) and the CSS-variable colour still resolves, then confirmed visually in both light and dark screenshots |
+
+Three React Compiler lint errors and one self-caught Rules-of-Hooks violation, all fixed before
+commit rather than suppressed:
+
+- `Date.now()` called directly inside a Server Component's render body trips
+  `react-hooks/purity` (a real ESLint error in this config, not a warning). Fixed with a plain
+  `now()` wrapper in `skill-analysis-dates.ts` — a non-component-shaped function is not subject
+  to the same check.
+- `move-track.tsx` originally accumulated segment x-positions with a mutable `let acc` inside
+  `.map()`, tripping `react-hooks/immutability`. Fixed by deriving each segment's start directly
+  from `m.cum_hi - m.hi`, data the harvest already carries per row, so no accumulator is needed.
+- `queue-view.tsx`'s `SortHead` was originally defined as a nested `function SortHead(...)` inside
+  `QueueView`'s render body, tripping `react-hooks/static-components` (a nested component
+  definition is recreated every render). Fixed by hoisting it to module scope with `sort`/
+  `onToggle` passed as explicit props.
+- An early draft of the Queue live-totals loop called `useMoveDone(r.id)` inside a `for` loop with
+  an `eslint-disable-next-line react-hooks/rules-of-hooks` comment — a genuine Rules-of-Hooks
+  violation dressed up with a disable comment rather than fixed. Recognised as such before commit
+  and replaced with a new `useMovesMap()` hook (mirroring the existing `usePostedMap()` pattern)
+  that returns the whole map once, so the loop does plain object lookups instead of calling a hook
+  per iteration.
+
+One design-system boundary deliberately upheld rather than reached past: `CheckpointBlock`
+renders `border-destructive/40 bg-destructive/5` on a failing month check but applies **no**
+color on a passing one, because `--success` is reserved by explicit prior decision (phase 0's
+design-system section) to "one consumer forever: `offer`" — extending it to a checkpoint pass
+indicator would have been a second, undocumented consumer.
+
+**Flagged, not fixed here:** `src/app/companies/page.tsx:29` wraps its `Table` in the identical
+`overflow-hidden rounded-md border` pattern that caused bug #157 — a smaller table (304 rows,
+fewer/narrower columns) that has not yet been observed clipping anything, but carries the same
+latent risk. Out of scope for 15b; worth a look next time that page's columns change.
+
+---
+
 ## Open
 
 **A bug parked here is not forgiven, it is scheduled.** The `Owner` cell names the phase that

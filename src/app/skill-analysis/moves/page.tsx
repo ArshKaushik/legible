@@ -1,12 +1,88 @@
 import type { Metadata } from "next";
-import { ViewStub } from "@/components/skill-analysis/view-stub";
+import { MoveTrack } from "@/components/skill-analysis/move-track";
+import { getMoves, getProse, getSkillAnalysis } from "@/server/skill-analysis";
 
 export const metadata: Metadata = { title: "Moves" };
 
-export default function SkillAnalysisMovesPage() {
+/**
+ * `viewMoves` (`dashboard.html:4316–4345`). No checkbox anywhere in this
+ * view — the prototype's own `isDone`/`setDone` never appear here; they
+ * belong to Now and Queue (see the bug report's Phase 15b entry). Each
+ * move is a native `<details>` disclosure needing no client JS at all: the
+ * browser owns open/closed state, and the prototype does not persist it
+ * either.
+ */
+export default async function SkillAnalysisMovesPage() {
+  const [data, moves, artifacts] = await Promise.all([
+    getSkillAnalysis(),
+    getMoves(),
+    getProse("artifacts"),
+  ]);
+  const queueById = new Map(data.queue.map((q) => [q.id, q]));
+
   return (
-    <ViewStub title="Moves" owner="15b">
-      All six move cards, each with a checkbox that persists — the one view here that writes state.
-    </ViewStub>
+    <div className="px-5 py-6 md:px-8 md:py-8">
+      <div className="flex max-w-2xl flex-col gap-6">
+        <header>
+          <h1 className="text-2xl font-semibold">Six moves</h1>
+          <p className="text-muted-foreground mt-2 text-base">
+            For each one: what to build, why that instead of the obvious alternative, how many
+            hours, what finished looks like, what to post, and the two sentences you say in an
+            interview.
+          </p>
+        </header>
+
+        <div className="border-t pt-5">
+          <p className="text-base font-medium">
+            Half your problem disappears in the first two, which take about a weekend and involve
+            no learning at all.
+          </p>
+          <p className="text-muted-foreground mt-1 text-sm">
+            Ordered by payoff per hour. Number three jumps the queue because it fixes something
+            that could sink an interview at any moment.
+          </p>
+        </div>
+
+        <MoveTrack queue={data.queue} />
+
+        <div className="flex flex-col gap-2">
+          {moves.map((m) => {
+            const q = queueById.get(m.id);
+            return (
+              <details key={m.id} className="group rounded-md border px-4 py-3">
+                <summary className="flex cursor-pointer list-none items-baseline justify-between gap-3">
+                  <span>
+                    <span className="text-muted-foreground mr-2 tabular-nums">
+                      {q?.n ?? "–"}
+                    </span>
+                    <span className="font-medium">
+                      {m.id}. {m.title}
+                    </span>
+                  </span>
+                  {q ? (
+                    <span className="text-muted-foreground shrink-0 text-xs tabular-nums">
+                      {q.lo}–{q.hi} hrs
+                    </span>
+                  ) : null}
+                </summary>
+                {/* `m.html` is a finished fragment from a converter that no
+                    longer exists (self-generated at analysis time, never
+                    user input — the same trust boundary the source
+                    document itself states, dashboard.html:2283-2284). */}
+                <div
+                  className="longform mt-3 max-w-none text-sm [&_hr]:my-3 [&_table]:w-full [&_td]:py-1 [&_td:first-child]:w-40 [&_td:first-child]:align-top [&_td:first-child]:font-medium"
+                  dangerouslySetInnerHTML={{ __html: m.html }}
+                />
+              </details>
+            );
+          })}
+        </div>
+
+        <div
+          className="mt-2 max-w-prose text-sm [&_p:not(:last-child)]:mb-3"
+          dangerouslySetInnerHTML={{ __html: artifacts }}
+        />
+      </div>
+    </div>
   );
 }

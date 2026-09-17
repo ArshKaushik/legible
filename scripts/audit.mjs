@@ -192,6 +192,11 @@ console.log("\n  Legible — design-system audit\n");
                             // minus everything above this specific region"
     /min-h-\[24rem\]/,     // the same region's floor, so it does not
                             // collapse on a very short viewport
+    /w-\[32%\]|w-\[20%\]/, // Skill Analysis queue table (15b) — mirrors the
+                            // prototype's own `.qtbl` column-width rule
+                            // verbatim (`dashboard.html:253-254`). No
+                            // Tailwind scale step expresses "32% of a table
+                            // row"; these are proportions, not sizes
     /^(?:has-|group-|data-|aria-|supports-|peer-)/, // variant syntax, not a value
   ];
   const hits = [];
