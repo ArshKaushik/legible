@@ -7,9 +7,16 @@ import { useIdeas, usePostedMap } from "@/lib/use-status-store";
 import { AddIdeaDialog } from "./add-idea-dialog";
 import { IdeaFilterBar } from "./idea-filter-bar";
 import { IdeaList } from "./idea-list";
-import { IdeaSheet } from "./idea-sheet";
 import { useIdeaFilters } from "./use-idea-filters";
+import { useOpenIdea } from "./use-open-idea";
 
+/**
+ * The detail panel itself is `IdeaSheetHost`, mounted once in
+ * `/social/layout.tsx` — not rendered here. `/social/weeks` needs to open the
+ * identical instance, so "which idea is open" lives in the URL
+ * (`useOpenIdea`), shared by both routes, rather than local state only this
+ * view could see. See `use-open-idea.ts`.
+ */
 export function IdeasView({
   ideas: harvestIdeas,
   pillars,
@@ -21,17 +28,14 @@ export function IdeasView({
   const pillarKeys = useMemo(() => Object.keys(pillars), [pillars]);
   const [filters] = useIdeaFilters(pillarKeys);
   const posted = usePostedMap();
+  const [, setOpenId] = useOpenIdea();
 
   const visible = useMemo(
     () => ideas.filter((idea) => ideaPasses(idea, filters, (id) => Boolean(posted[id]))),
     [ideas, filters, posted]
   );
 
-  const [openId, setOpenId] = useState<string | null>(null);
-  const [initialTab, setInitialTab] = useState<"li" | "why">("li");
   const [addOpen, setAddOpen] = useState(false);
-
-  const openIdea = ideas.find((i) => i.id === openId) ?? null;
 
   return (
     <div className="flex flex-col gap-4">
@@ -39,20 +43,7 @@ export function IdeasView({
       <p className="text-muted-foreground text-xs">
         {visible.length} of {ideas.length} ideas
       </p>
-      <IdeaList
-        ideas={visible}
-        pillars={pillars}
-        onOpen={(idea) => {
-          setInitialTab(idea.x || idea.li ? "li" : "why");
-          setOpenId(idea.id);
-        }}
-      />
-      <IdeaSheet
-        idea={openIdea}
-        pillars={pillars}
-        initialTab={initialTab}
-        onOpenChange={(open) => !open && setOpenId(null)}
-      />
+      <IdeaList ideas={visible} pillars={pillars} onOpen={(idea) => setOpenId(idea.id)} />
       <AddIdeaDialog open={addOpen} onOpenChange={setAddOpen} />
     </div>
   );

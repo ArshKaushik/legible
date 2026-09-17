@@ -82,6 +82,16 @@ def main() -> None:
     if len(set(idea_ids)) != len(idea_ids) or not all(idea_ids):
         die(f"idea ids are not unique and non-empty: {idea_ids}")
 
+    # Phase 14d's weeks view looks an idea up by `big`/`light` and renders
+    # nothing if the lookup misses — silently, since a missing post button is
+    # not a crash. Catching a broken reference here, at import time, is the
+    # only place it is loud.
+    idea_id_set = set(idea_ids)
+    referenced = {w.get("big") for w in data["weeks"]} | {w.get("light") for w in data["weeks"]}
+    dangling = sorted(referenced - idea_id_set)
+    if dangling:
+        die(f"weeks reference idea ids that don't exist: {dangling}")
+
     size = atomic_write("social.json", data)
 
     print(f"\n  social.json   {size:>10,} bytes")

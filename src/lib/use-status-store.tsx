@@ -59,6 +59,7 @@ type StatusStore = {
   addIdea: (title: string, why?: string, li?: string) => void;
   removeIdea: (id: string) => void;
   setChapter: (book: string, chapter: number, posted: boolean) => void;
+  setWeek: (week: string, patch: { shipped?: boolean; result?: string }) => void;
   /** True while a write is in flight — 9b's select reads this. */
   pending: boolean;
 };
@@ -163,6 +164,15 @@ export function StatusProvider({
       apply([{ kind: "chapter.set", book, chapter, posted }]),
     [apply]
   );
+  const setWeek = useCallback(
+    // Whichever field is OMITTED here is preserved by the reducer, not
+    // cleared — `patch.ts`'s own `week.set` case reads `current.shipped`/
+    // `current.result` when the corresponding patch field is `undefined`.
+    // Callers must never pass a field they don't mean to touch.
+    (week: string, patch: { shipped?: boolean; result?: string }) =>
+      apply([{ kind: "week.set", week, ...patch }]),
+    [apply]
+  );
 
   /* ─ same browser, multiple tabs ───────────────────────────────────────── */
 
@@ -241,6 +251,7 @@ export function StatusProvider({
       addIdea,
       removeIdea,
       setChapter,
+      setWeek,
       pending,
     }),
     [
@@ -252,6 +263,7 @@ export function StatusProvider({
       addIdea,
       removeIdea,
       setChapter,
+      setWeek,
       pending,
     ]
   );
@@ -336,4 +348,26 @@ const EMPTY_CHAPTERS: Record<string, true> = {};
 export function useSetChapter() {
   const { setChapter, pending } = useStore();
   return useMemo(() => ({ setChapter, pending }), [setChapter, pending]);
+}
+
+/** One week's log entry, or `undefined` if neither `shipped` nor `result`
+ *  has ever been set — `WeeksSchema` never stores an empty `{}`. */
+export function useWeek(n: string) {
+  const { state } = useStore();
+  return state.weeks[n];
+}
+
+/** The single writer for `week.set`, plus whether one is in flight. */
+export function useSetWeek() {
+  const { setWeek, pending } = useStore();
+  return useMemo(() => ({ setWeek, pending }), [setWeek, pending]);
+}
+
+/** How many weeks have `shipped: true` — "recorded", in the prototype's own
+ *  wording (`social.html:1192–1194`). Counts `state.weeks` directly rather
+ *  than taking the harvest's week list as an argument, since a week that was
+ *  never in the harvest can't appear here regardless. */
+export function useShippedCount(): number {
+  const { state } = useStore();
+  return Object.values(state.weeks).filter((w) => w.shipped).length;
 }

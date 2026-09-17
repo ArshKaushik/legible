@@ -481,6 +481,25 @@ Two of my own test-authoring mistakes, caught by running the suite before commit
   test. Fixed by scoping each assertion to its own grid via `within()`, keyed off a `data-testid`
   wrapper, rather than relying on the number alone to disambiguate.
 
+## Phase 14d — twelve weeks
+
+No product bugs in existing code — `week.set`'s merge semantics (preserve whichever field a patch
+omits, delete the whole entry when both end up unset) were already exactly what the spec's own
+risk section described, and needed no changes to support this phase.
+
+One self-caught mistake in code THIS phase wrote, before it ever reached a commit:
+
+- `import_social.py`'s own new dangling-idea-reference check (added this phase, so `w.big`/`w.light`
+  get verified against real idea ids at import time) failed on the real, valid harvest the first
+  time it ran: `{a} | {b} - c` in Python parses as `{a} | ({b} - c)`, not `({a} | {b}) - c` — set
+  union binds LOOSER than set difference, the opposite of what the expression's own shape suggests
+  to someone reading it left to right. Caught immediately by running the script rather than trusting
+  it, since a check that reports a false failure on good data is exactly as untrustworthy as one
+  that reports a false pass on bad data (see the report's own "negative-test anything new" habit,
+  #2 in the list below). Fixed with an explicit intermediate variable
+  (`referenced = big | light; dangling = referenced - ids`) rather than a denser one-liner relying on
+  operator precedence to read correctly.
+
 `2026` (the master plan's own literal, in `book_facts`'s "years old" stat) was verified against
 `meta.as_of` rather than reproduced as a hardcoded number or `new Date().getFullYear()` — the
 spec's own "verify before hardcoding" flag was correct to raise this. Anchoring to `meta.as_of`'s

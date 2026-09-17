@@ -96,11 +96,11 @@ reads these rows exactly like the job-board ones above — no separate lookup ne
 
 | # | What it is | Time | Tokens | Model | Effort | Done | What it does |
 |---|---|---|---|---|---|:--:|---|
-| **14** | **`social.html` — the posting tracker** | **35–60m** | **120–200K** |  |  | 🔶 | The easy port: five views, no charts, and every patch kind the state needs (`post.set`, `idea.add/remove`, `week.set`, `chapter.set`) already exists in `patch.ts`, unused. |
+| **14** | **`social.html` — the posting tracker** | **35–60m** | **120–200K** |  |  | ✅ | The easy port: five views, no charts, and every patch kind the state needs (`post.set`, `idea.add/remove`, `week.set`, `chapter.set`) already exists in `patch.ts`, unused. |
 | 14a | Harvest, route, Start and Playbook | 15–25m | 25–45K | Sonnet | medium | ✅ | `social-data.json` into `database/harvest/`, the five-tab `/social` shell, and the two views with no interactivity at all. |
 | 14b | Idea bank — filters, panel, add-your-own | 20–35m | 40–65K | Sonnet | high | ✅ | The filterable list, the `li`/`x`/`why` detail panel (structurally `RoleSheet` again), and a real `Dialog` replacing the prototype's bare `window.prompt()`. |
 | 14c | Book track — chapter grid | 10–20m | 20–40K | Sonnet | medium | ✅ | Five books' worth of per-chapter toggle buttons, wired to `chapter.set`. Independent of 14b — can run in parallel. |
-| 14d | Twelve weeks — the log | 15–25m | 25–45K | Sonnet | medium |  | The week-by-week shipped/result log, cross-linked into 14b's own detail panel rather than a second, independent one. |
+| 14d | Twelve weeks — the log | 15–25m | 25–45K | Sonnet | medium | ✅ | The week-by-week shipped/result log, cross-linked into 14b's own detail panel rather than a second, independent one. |
 | **15** | **Skill Analysis (`dashboard.html` → `/skill-analysis`)** | **1.5–3h** | **300–500K** |  |  |  | The hard one: two hand-embedded JS blobs with no generator, a 22KB elicitation blob needing re-parsing into rows, and at least twelve graphics (not ten — see 15's own overview) of which three are hardcoded. Named "Skill Analysis," never "dashboard," in the app itself — see 15's own naming section. |
 | 15a | Extraction — `DATA`, `CONTENT`, elicitation rows, route shell | 30–50m | 60–100K | **Opus** | high |  | Pulls both blobs out of the HTML via a brace-depth extractor (not regex, not `json.loads`), splits regenerable rows from hand-authored prose, and parses the elicitation HTML into structured Q&A records instead of one opaque string. |
 | 15b | Work views — Now, Queue, Moves | 20–35m | 40–65K | Sonnet | high |  | The current-month status, the cumulative-hours queue chart, and the six-move checklist — the one view here that touches interactive state, and it already has one. |
