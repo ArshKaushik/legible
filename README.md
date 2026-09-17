@@ -1,7 +1,7 @@
 # Legible
 
-A local job board and skill-gap workbench, built from a September 2026 analysis of 49 job
-descriptions and 841 live design roles.
+A local job board, posting tracker and skill-gap workbench, built from a September 2026 analysis
+of 49 job descriptions and 841 live design roles.
 
 The name is the finding: **70% of the gap was legibility, not capability** — twelve of eighteen
 gaps were things already done at the level the market asks for, that no hiring manager could
@@ -66,7 +66,9 @@ is where the claim is tested.
 ```
 database/
 ├── harvest/        machine-generated. disposable, rebuildable, gitignored.
-├── state.json      your truth — statuses, notes, applied dates
+├── content/        hand-authored prose (social + skill-analysis), extracted once,
+│                   git-tracked — no generator exists for any of it
+├── state.json      your truth — statuses, notes, applied dates, ideas, weeks, moves, checks
 └── changes.jsonl   append-only log, one JSON per line
 ```
 
@@ -135,8 +137,9 @@ pnpm run verify    # the database: schema, log/snapshot agreement, replay invari
 pnpm run audit     # 13 mechanical checks, exits non-zero on any failure
 pnpm run sweep     # every route x 2 desktop widths x light/dark: console errors,
                    #   hydration mismatches, overflow, focus rings, screenshots
-pnpm test          # vitest — 594 tests: state layer, table data, cells, sorting, filters, search,
-                   #   detail panel, status, pipeline, migration, keyboard nav, the fit histogram
+pnpm test          # vitest — 913 tests: state layer, table data, cells, sorting, filters, search,
+                   #   detail panel, status, pipeline, migration, keyboard nav, the fit histogram,
+                   #   the posting tracker, and the whole Skill Analysis port
 pnpm typecheck     # tsc --noEmit; vitest strips types, so it cannot catch these
 pnpm lint          # clean: 0 errors, 0 warnings
 ```
@@ -147,33 +150,48 @@ dual-axis charts, every mark non-animated, every nav route 200, and the figures 
 README still matching `database/harvest/meta.json`. That last one is why a `pnpm refresh` cannot
 quietly leave this file asserting last week's numbers.
 
-None of the above drives a keyboard or asks what a screen reader would say, which is why the
-accessibility pass runs `@axe-core/playwright` against all seven nav routes separately, plus a
-manual keyboard-only tab-through of each one and a `forced-colors: active` render. It found more
-real defects than any other single phase — every filter control's label was visual-only with
-nothing wired to the control underneath, `/funded` used `<dl>` with no `<dt>`, tabbing into a
-chart showed no focus indicator at all. Two findings are left open on purpose, with the reason
-written down rather than silently accepted: a preset-level contrast ratio this project does not
-override (`--muted-foreground` and the `destructive` tint recipe both measure ~4.0–4.3:1, just
-under the 4.5:1 AA-body line), and a Base UI dev warning whose suggested fix would have changed a
-real navigational link's accessible role from `link` to `button`.
+None of the above drives a keyboard or asks what a screen reader would say, which is why two
+separate accessibility passes run `@axe-core/playwright`: the original 7 job-board routes, and —
+once `/social` and `/skill-analysis` existed — a second pass across all 27 nav routes in the app.
+Both ran a manual keyboard-only tab-through and a `forced-colors: active` render alongside axe.
+The first pass found more real defects than any other single phase up to that point — every
+filter control's label was visual-only with nothing wired to the control underneath, `/funded`
+used `<dl>` with no `<dt>`, tabbing into a chart showed no focus indicator at all. The second pass
+found two real WCAG heading-order bugs in the Skill Analysis components (fixed) and confirmed the
+rest of what axe flagged was either the same preset-level contrast shortfall already accepted in
+the first pass, or the source document's own markup (an empty table header cell, verbatim from
+`analysis/dashboard.html`). Three findings are left open on purpose, with the reason written down
+rather than silently accepted: a preset-level contrast ratio this project does not override
+(`--muted-foreground` and the `destructive` tint recipe both measure ~4.0–4.3:1, just under the
+4.5:1 AA-body line, recurring wherever a badge or nav count sits on a tinted background), a Base
+UI dev warning whose suggested fix would have changed a real navigational link's accessible role
+from `link` to `button`, and the source's own empty table headers in a handful of hand-authored
+content tables.
 
 ## Layout
 
 ```
 src/app/          routes; globals.css holds the preset output
+                  social/ (5 views) and skill-analysis/ (13 views) alongside the job board
 src/components/   ui/ is shadcn (24 components); the rest is app-level
-src/server/       harvest.ts — read-only, memoised on buildId
+                  social/ and skill-analysis/ hold each port's own view-specific components
+src/server/       harvest.ts, social.ts, skill-analysis.ts — read-only, memoised on buildId
 src/lib/          statuses, nav, job shaping, contrast
+                  social.ts, social-filters.ts — the posting tracker's domain types + filters
+                  skill-analysis.ts, skill-analysis-{nav,dates,figures,corpus}.ts, elicitation.ts
+                    — the assessment's types, nav config, and every pure date/chart/table helper
 src/lib/db.ts     the state layer's public surface (server-only)
-src/lib/db/       schema, reducer, atomic writes, lock, log, replay
+src/lib/db/       schema, reducer, atomic writes, lock, log, replay — ONE shared reducer and
+                  ONE `StatusProvider` context extended by every one of the three ports, never
+                  a separate store per feature
 src/app/_actions/ the one mutation entry point
 src/lib/normalize.ts, archetypes.ts, columns.ts  the job-board table's data layer
 src/server/search-index.ts  the server-side search haystack + bitset (GET /api/search)
 src/lib/bitset.ts, use-search-bits.ts  the client half: decode + debounce + cancel + cache
 @tanstack/react-virtual  the job table renders ~40 DOM rows regardless of filtered count
 src/components/jobs/  the 12 cell renderers, one component per column
-scripts/          import_harvest.py, audit.mjs, replay.ts, verify-db.ts, next-phase.mjs,
+scripts/          import_harvest.py, import_social.py, extract_skill_analysis_data.py,
+                  audit.mjs, replay.ts, verify-db.ts, next-phase.mjs,
                   screenshot.mjs, visual-sweep.mjs,
                   export-localstorage.js + import-localstorage.ts (the migration)
 database/         see above
@@ -181,26 +199,36 @@ initialBuildPlan/ the build plan, split into runnable pieces
 .claude/skills/   phase-check — the verification protocol run at every phase boundary
 ```
 
-14,939 hand-written lines, plus 24 generated shadcn components.
+~31,700 hand-written lines across `src/` and `scripts/` (including tests), plus 24 generated
+shadcn components (~2,500 lines) and 26 hand-authored content fragments extracted verbatim into
+`database/content/` (HTML/JSON, not meaningfully countable in lines — they are single-blob prose,
+not code).
 
-## What is next
+## Status
 
-`initialBuildPlan/` breaks the remaining work into **13 phases and 32 sub-phases**, each small
-enough to run in one sitting. [`BUDGET.md`](initialBuildPlan/BUDGET.md) gives time, tokens, model
-and effort for every one, and
+**Done.** `initialBuildPlan/` split the build into **15 phases and 42 sub-phases**; 41 are built
+and one (11b, a narrow-screen card layout) was deliberately descoped — this is a desktop-only
+tool. [`BUDGET.md`](initialBuildPlan/BUDGET.md) gives time, tokens, model and effort for every
+sub-phase and tracks completion as it happened, and
 [`initial-build-plan-bug-report.md`](initialBuildPlan/initial-build-plan-bug-report.md) records
-every defect found while building, how it was found, and whether it is fixed.
+every one of the **187 defects** found while building — how each was found, and whether (and why)
+it was fixed.
 
-That second file exists because of what it measures: of 28 defects so far, **only nine were
-caught by an automated gate**. Five passed `tsc`, `lint`, the full test suite and the audit, and
-were found only by deliberately probing. So closing a phase runs a protocol, not just the
-tests — it is written down as the `phase-check` skill.
+That second file exists because of what it measures: a meaningful fraction of those 187 passed
+`tsc`, `lint`, the full test suite and the audit, and were found only by deliberately probing —
+looking at a rendered screenshot, tracing a mutation, reading the source instead of trusting the
+plan. So closing a phase ran a protocol, not just the tests, every single time: it is written down
+as the `phase-check` skill.
 
-A bug deferred to a later phase names that phase as its owner, and **audit check 30 fails the
-build if the owning phase is marked done while the bug is still open**. The last phase therefore
-cannot be marked done with anything left outstanding, which makes *"the plan is finished"* and
-*"there are no known bugs"* the same event.
+A bug deferred to a later phase named that phase as its owner, and **audit check 30 failed the
+build if the owning phase was marked done while the bug was still open**. Because of that, the
+plan could not reach its own last phase with anything left outstanding — *"the plan is finished"*
+and *"there are no known bugs"* ended up being the same event, by construction rather than by
+discipline alone.
 
-The spine is **phase 1** (the file-backed state layer) and **phase 9** (server-side status).
+The spine was **phase 1** (the file-backed state layer) and **phase 9** (server-side status).
 Together they are the point where you mark a role applied in Chrome, open Safari, and it is still
-there — which is the entire reason this exists.
+there — which is the entire reason this exists. Everything after that — search, virtualisation,
+the detail panel, migration, keyboard nav, the design audit, `social.html`'s posting tracker, and
+the full `dashboard.html` → Skill Analysis port — extended the same state layer and the same
+`StatusProvider` rather than building a second one.
