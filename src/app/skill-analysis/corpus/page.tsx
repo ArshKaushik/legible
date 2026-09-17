@@ -48,6 +48,10 @@ export default async function SkillAnalysisCorpusPage() {
 
         <CorpusTable jds={data.jds} />
 
+        {/* An explicit `h2` — 15f's axe sweep found `h1` jumping straight to
+            `corpus-map.html`'s own `h3` ("How they relate") with nothing
+            between. */}
+        <h2 className="text-base font-semibold">How the corpus was categorized</h2>
         <Prose html={corpusMap} />
       </div>
     </div>

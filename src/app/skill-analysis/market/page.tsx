@@ -40,6 +40,10 @@ export default async function SkillAnalysisMarketPage() {
           </p>
         </header>
 
+        {/* An explicit `h2` — found missing by 15f's axe sweep, which
+            flagged `h1` jumping straight to `FreqChart`'s internal group
+            `h3`s with nothing between. */}
+        <h2 className="text-base font-semibold">Demand by capability</h2>
         <FreqChart freq={data.freq} />
         <ClusterChart clusters={data.clusters} />
 

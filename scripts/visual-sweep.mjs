@@ -23,17 +23,56 @@
  * (bug-report #112-#115), including one hydration error that fired on every
  * page load for anyone who had ever clicked the theme toggle.
  *
- * One known false positive, left deliberately rather than special-cased:
+ * Two known false positives, left deliberately rather than special-cased:
  * the stock Checkbox reports `scrollWidth 26 > clientWidth 14` on its 16px
  * box. It renders correctly at every width and in both modes — the
  * heuristic is worth keeping loose enough to catch real clipping.
+ *
+ * The second was found the first time this script's `ROUTES` covered
+ * `/skill-analysis/*` (15f): every one of its 13 routes flags its own
+ * secondary nav (`SkillAnalysisNav`) at a constant `scrollWidth - clientWidth
+ * === 8`, identically in light and dark, regardless of label length —
+ * "Method" (no badge) overflows by exactly the same 8px as "Elicitation 14
+ * min". That constant, content-independent gap is the tell: it is
+ * `-mx-2`/`px-2`, the standard "let the active/hover pill bleed into the
+ * gutter" trick, already used identically by the app's own primary `Rail`
+ * (`rail.tsx:94`) — confirmed by screenshot to render with no visible
+ * clipping, the pill sitting cleanly inside the sidebar's own 20px padding.
+ * `Rail` never tripped this because it sits OUTSIDE `<main>`, which is all
+ * this script's `overflowing` probe scans; `SkillAnalysisNav` is the first
+ * nav nested INSIDE it. Not a bug — a properties of `scrollWidth` on an
+ * element whose child bleeds past it on purpose.
  */
 import { chromium } from "playwright";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
 const OUT = "/private/tmp/claude-501/-Users-arshkaushik-Desktop-skill-assessment/cb0f837e-31ee-4f4a-9c2b-ef373be39866/scratchpad/sweep";
 mkdirSync(OUT, { recursive: true });
-const ROUTES = ["/jobs", "/pipeline", "/companies", "/funded", "/newgrad", "/method", "/system"];
+
+/**
+ * DERIVED from the three nav tables, same as `audit.mjs`'s check 26 and for
+ * the identical reason: this used to be a hardcoded 7-route array scoped to
+ * the job board only, written before `/social` or `/skill-analysis` existed.
+ * A list that has to be updated by hand every time the app grows a section
+ * is a sweep that quietly stops covering the app — check 26 was fixed for
+ * exactly this in phase 15a (bug #151); this script had the same latent bug
+ * and is fixed here in 15f, the first time it was run since.
+ */
+const SRC = join(import.meta.dirname, "..", "src");
+const navSource = (p) => readFileSync(join(SRC, p), "utf8");
+const hrefsIn = (text) => [...text.matchAll(/href:\s*"(\/[^"]*)"/g)].map((m) => m[1]);
+const ALL_ROUTES = [
+  ...hrefsIn(navSource("lib/nav.ts")),
+  ...hrefsIn(navSource("components/social/social-nav.tsx")),
+  ...[...navSource("lib/skill-analysis-nav.ts").matchAll(/slug:\s*"([^"]+)"/g)].map(
+    (m) => `/skill-analysis/${m[1]}`
+  ),
+];
+// `--routes=/a,/b` filters to a subset; otherwise every route in the app.
+const filterArg = process.argv.find((a) => a.startsWith("--routes="));
+const ROUTES = filterArg ? filterArg.slice("--routes=".length).split(",") : ALL_ROUTES;
+
 const browser = await chromium.launch();
 const findings = [];
 

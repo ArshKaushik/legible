@@ -683,6 +683,42 @@ mistake it for a defect.
 
 ---
 
+## Phase 15f — Design-system and accessibility audit for Skill Analysis
+
+The closing phase of the whole `dashboard.html` port. `pnpm run audit` was already clean going
+in; everything below is from the part no script can do — a visual sweep of all 13 new routes,
+axe against all 13, and a keyboard pass — run for the first time since `visual-sweep.mjs` was
+written scoped to the job board only.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 182 | `scripts/visual-sweep.mjs`'s `ROUTES` was a hardcoded 7-item array scoped to the job board, written before `/social` or `/skill-analysis` existed — the exact shape audit check 26 was fixed for in 15a (bug #151), just in a second tool that check's fix never reached. Running it against this phase's 13 routes required a manual `--routes=` override before this fix | medium (a sweep tool that only ever covers the app's oldest section is a check that quietly stops growing with the app — the same "reports ok when it should fail" risk #151 already named once) | Went to run the existing sweep against the new routes and found it had no way to include them | fixed — `ROUTES` now derives from the same three nav tables audit check 26 already reads (`nav.ts`, `social-nav.tsx`, `skill-analysis-nav.ts`), covering all 27 routes by default, with a `--routes=` override for a scoped run. This phase used the override to run only the 13 Skill Analysis routes |
+| 183 | Every one of the 13 Skill Analysis routes flagged its own secondary sidebar nav (`SkillAnalysisNav`) as overflowing by a constant, content-independent 8px (`scrollWidth − clientWidth === 8`) in the sweep's `main *` overflow probe — "Method" (no badge) by the same 8px as "Elicitation 14 min" — in both light and dark, at both widths, 26/26 combinations | low, and confirmed harmless rather than assumed so | The sweep's own overflow probe flagged it 26 times running; a constant gap regardless of label length was the tell that it was not a text-overflow problem | not a bug, documented — `-mx-2`/`px-2` is the standard "let the active/hover pill bleed into the gutter" trick, already used identically by the app's own primary `Rail` (`rail.tsx:94`). `Rail` never tripped this because it sits OUTSIDE `<main>`, which is all the sweep's overflow probe scans; `SkillAnalysisNav` is the first nav nested INSIDE it. Confirmed by screenshot: the active pill renders cleanly inside the sidebar's own 20px padding, no visible clipping. Recorded as the sweep script's second known false positive, alongside the pre-existing stock-Checkbox one |
+| 184 | Two real WCAG heading-order violations from axe, both in Skill Analysis's own new components: `scatter-table.tsx`'s "Capability"/"Legibility" score-key labels were `h4` sitting directly under the Diagnosis page's `h2`, skipping `h3`; `freq-chart.tsx`'s per-group headings were `h4` sitting directly under the Market page's bare `h1`, skipping both `h2` and `h3` | medium (axe: `moderate`, on the two densest reference tables/charts in the section) | `@axe-core/playwright` against all 13 routes, Agentation's dev-toolbar DOM excluded via `.exclude()` after confirming (by DOM inspection) that six OTHER violation categories it surfaced were entirely the toolbar's own markup, not this app's | fixed — both changed to `h3`; Market additionally gained an explicit `h2` ("Demand by capability") before `FreqChart`, which the heading level now correctly sits one below |
+| 185 | Two more axe `heading-order` gaps, structurally different from #184: the Plan and Corpus pages each go straight from their own `h1` to a `h3` embedded INSIDE their Prose-rendered source content (`calendar.html`'s month recaps, `corpus-map.html`'s "How they relate"), with no `h2` of their own in between — unlike Findings/Diagnosis/Channels, which already wrap their Prose calls in a page-level `h2` | medium (same axe category as #184, different root: a missing page-level heading rather than a wrong component-level one) | Same axe sweep; confirmed the exact heading sequence per route by querying all `h1`–`h6` in DOM order before writing the fix, rather than guessing which page was missing what | fixed — both pages gained a real `h2` immediately before their `Prose` call ("What each month actually requires", "How the corpus was categorized"), matching the pattern the other three Reference/Read-once pages already use. Neither source content file was touched — the extraction stays byte-faithful; the fix is purely in how this app FRAMES that content |
+| 186 | A recurrence of #133 (phase 13b): the Skill Analysis nav badge (`text-muted-foreground text-xs` on an active `bg-accent` link) measures 4.34:1 — the identical ratio #133 already found and left open, to the decimal. `--muted-foreground` against this preset's near-white surfaces is a shadcn PRESET characteristic this project does not override (audit check 21's boundary), not something introduced by this phase's new component | low (already an accepted, documented shortfall; this is the same finding surfacing in a new location, not a new defect) | Same axe sweep, `color-contrast`, `#737373` on `#f5f5f5` = 4.34 — checked against #133's own numbers before treating it as new | not fixed, by the same deliberate choice #133 already made — logged here so the recurrence is on record rather than silently absent from this phase's own findings |
+| 187 | axe's `empty-table-header` fires on `moves.json`'s per-move Field/Value tables (`<th>Field</th><th></th>`, 6 instances) and on three Prose-rendered content tables (`corpus-map.html`, `corpus-patterns.html`'s or similar row-labelled tables in Market/Channels) whose first column is an unlabelled row identifier | low, and not this port's bug | Same axe sweep; verified against the raw extracted JSON/HTML before assuming it was introduced here — the empty `<th>` is present verbatim in `moves.json`, which 15a extracted losslessly from `CONTENT.moves` | not fixed — same reasoning #153/#168 already established for this class of finding: the source's own authored markup, and rewriting it (even just adding header text) would mean inventing content rather than porting it. `analysis/dashboard.html`'s own tables have the identical gap |
+
+Axe was run WITHOUT excluding Agentation on the first pass and returned 82 "violations" across the
+13 routes; every one of the six violation types (`button-name`, `label`, `link-name`,
+`nested-interactive`, `region`, plus the `canvas` landmark warning) traced to the dev-only
+Agentation toolbar's own markup (`div:has([class*="toolbarContainer"])`), confirmed by DOM
+inspection before excluding it — not logged as a bug, since that widget ships in development only
+and was never part of this port.
+
+`prefers-reduced-motion` needed no fix: none of the hand-rolled SVG charts in this phase group
+(`MoveTrack`, `ChannelTimeline`, `DumbbellChart`, `MovedScores`, `PlanTimeline`) use a CSS
+`@keyframes` animation anywhere — confirmed by querying `getComputedStyle(el).animationName` on
+every SVG descendant across five representative routes under a simulated `reduced-motion: reduce`
+context, not assumed from the absence of an obvious animation.
+
+Every chart has its `Figure` `tableView` disclosure: 8 confirmed live across the 6 routes that
+carry one (Moves 1, Diagnosis 2, Channels 1, Scorecard 1, Cuts 1, Market 2) — the phase spec's own
+count, verified by counting rendered "View as a table" text rather than assumed from the component
+list.
+
+---
+
 ## Open
 
 **A bug parked here is not forgiven, it is scheduled.** The `Owner` cell names the phase that

@@ -55,3 +55,45 @@ pnpm run lint
 pnpm test
 pnpm run build
 ```
+
+## Built — annotations against the spec
+
+Logged as #182–#187 in `initial-build-plan-bug-report.md`.
+
+**`scripts/visual-sweep.mjs` had the same hardcoded-route-list bug audit check 26 was fixed for
+in 15a (#151), in a second tool that fix never reached.** Its `ROUTES` was a 7-item array scoped
+to the job board, written before `/social` or `/skill-analysis` existed. Fixed at the root: it now
+derives `ROUTES` from the same three nav tables check 26 already reads, covering all 27 app routes
+by default, with a `--routes=` override for a scoped run (used here for the 13 Skill Analysis
+routes).
+
+**One systematic, confirmed-harmless finding across all 26 light+dark combinations:** every
+Skill Analysis route flags `SkillAnalysisNav` as overflowing its container by a constant 8px. This
+is the `-mx-2`/`px-2` "let the active pill bleed into the gutter" trick — the app's own primary
+`Rail` already uses the identical classes (`rail.tsx:94`) and was never flagged only because it
+sits outside `<main>`, the only region this sweep's overflow probe scans. Confirmed by screenshot:
+no visible clipping. Documented as the sweep script's second known false positive.
+
+**axe against all 13 routes, Agentation excluded.** The first pass (dev toolbar included) returned
+82 "violations"; every one of six categories traced to the toolbar's own markup, confirmed by DOM
+inspection before excluding `div:has([class*="toolbarContainer"])` and re-running. The real count
+is 17 across 13 routes, of which:
+- **2 are new, real, fixed:** `scatter-table.tsx` and `freq-chart.tsx` both had a component-level
+  heading one level too shallow for whichever page mounts them (both now `h3`, with Market gaining
+  the `h2` it was missing before `FreqChart`).
+- **2 more are new, real, fixed:** Plan and Corpus both jumped straight from their own `h1` to a
+  `h3` embedded in their source-authored Prose content, with no page-level `h2` between — unlike
+  Findings/Diagnosis/Channels, which already wrap their Prose in one. Fixed by adding that `h2`;
+  the source content itself was not touched.
+- **The remaining 13 are two RECURRENCES of already-documented, deliberate boundaries**, not new
+  defects: the nav badge's color-contrast (4.34:1 — the exact ratio #133 already found and left
+  open, in a new location) and `empty-table-header` on tables whose empty `<th>` is verbatim in
+  the extracted source content (`moves.json`, `corpus-map.html`), the same "not a port defect"
+  reasoning #153/#168 already established.
+
+**Keyboard traversal** (25 tabs each, 5 representative routes): every stop had a visible focus
+ring. **`prefers-reduced-motion`**: confirmed, not assumed — no hand-rolled SVG chart in this
+group uses a CSS `@keyframes` animation anywhere (`getComputedStyle(el).animationName` queried on
+every SVG descendant under a simulated `reduced-motion: reduce` context). **`tableView`
+disclosures**: 8 confirmed live across the 6 routes that carry one, matching the spec's own count
+exactly once Moves (which the spec's "five routes" phrasing omitted) is included.

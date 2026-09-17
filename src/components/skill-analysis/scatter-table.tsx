@@ -37,7 +37,13 @@ export function ScatterTable({ scatter }: { scatter: ScatterPoint[] }) {
           ["Legibility", LEG_KEY],
         ].map(([title, key]) => (
           <div key={title as string}>
-            <h4 className="text-xs font-semibold">{title as string}</h4>
+            {/* `h3`, not `h4`: this disclosure sits directly under the
+                Diagnosis page's own `h2` ("What you can do, against what
+                anyone can verify"), so `h4` skipped a level — an axe
+                `heading-order` violation caught in 15f's accessibility
+                sweep. `h3` is the correct next level regardless of which
+                page mounts this table. */}
+            <h3 className="text-xs font-semibold">{title as string}</h3>
             <ol className="text-muted-foreground mt-1 flex flex-col gap-0.5 text-xs">
               {(key as string[]).map((t, i) => (
                 <li key={t}>

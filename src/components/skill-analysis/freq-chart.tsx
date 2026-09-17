@@ -74,7 +74,10 @@ export function FreqChart({ freq }: { freq: FreqRow[] }) {
           const h = rows.length * ROW_H + headerOffset + 4;
           return (
             <div key={group}>
-              <h4 className="mb-1.5 text-sm font-semibold">{group}</h4>
+              {/* `h3`: the Market page wraps this chart in its own `h2`
+                  ("Demand by capability"), so each group name is one level
+                  below that — an axe `heading-order` fix from 15f's sweep. */}
+              <h3 className="mb-1.5 text-sm font-semibold">{group}</h3>
               <svg
                 viewBox={`0 0 ${w} ${h}`}
                 className="h-auto w-full max-w-2xl"

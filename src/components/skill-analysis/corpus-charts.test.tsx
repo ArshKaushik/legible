@@ -30,7 +30,7 @@ describe("FreqChart", () => {
 
   it("orders groups by their own max hard_pct, not alphabetically", () => {
     const { container } = render(<FreqChart freq={harvest.freq} />);
-    const groupHeadings = Array.from(container.querySelectorAll("h4")).map((h) => h.textContent);
+    const groupHeadings = Array.from(container.querySelectorAll("h3")).map((h) => h.textContent);
     expect(groupHeadings[0]).toBe("design craft");
   });
 
