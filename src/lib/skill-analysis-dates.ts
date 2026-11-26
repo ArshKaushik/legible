@@ -4,7 +4,7 @@ import type { MonthRow } from "./skill-analysis";
  * Pure date/quadrant helpers ported from `dashboard.html`'s own utilities
  * (`parseMon`, `parseISO`, `dueText`, `fmtISO`, `currentMonth`, `quadCounts`
  * — lines 2617–2784, 3065–3076). Pure and separate from any component, same
- * reasoning `fit-buckets.ts` and `patch.ts` are: this is where every
+ * reasoning `patch.ts` is (and the removed `fit-buckets.ts` was): this is where every
  * off-by-one in a date or a threshold comparison will live, and it needs to
  * run identically on the server (for the nav badge / metadata) and the
  * client (for `dueText`'s "in N days", which depends on today).

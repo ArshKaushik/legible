@@ -20,7 +20,7 @@ import type { QueueRow } from "@/lib/skill-analysis";
  *
  * Uses `ChartStyle` directly rather than the full `ChartContainer` — the one
  * thing this needs is its `--color-*` injection (the same light/dark swap
- * `FitHistogram` uses for its own two-tone split, needed here because
+ * the removed `FitHistogram` used for its two-tone split, needed here because
  * `--chart-1`/`--chart-4` are IDENTICAL lightness values in `:root` and
  * `.dark`, measured in phase 12a). `ChartContainer` also wraps children in
  * Recharts' `ResponsiveContainer`, which in recharts 3.x no longer clones

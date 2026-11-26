@@ -39,7 +39,7 @@ export function Rail({
           Legible
         </Link>
         <p className="mt-1 text-xs text-muted-foreground">
-          70% of the gap was visibility
+          Analyse, plan, apply
         </p>
       </div>
 

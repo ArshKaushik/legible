@@ -56,6 +56,15 @@ No gradients, glows, emoji, hype copy or looping motion. What was there:
   behind "More filters" is the biggest remaining win; it was a layout change, out of scope for
   polish mode.
 
+## Later changes
+
+- **2026-11-25, after the run:** the whole fit histogram block was removed (the sentence, the
+  chart, "View as a table" and its note) at the user's request; the `Fit ≥` slider in the
+  filter bar still sets the threshold. That also removes this run's signature, the cut line, and
+  gives the table the space finding 6 above asked for: 10 rows in the first screen instead of 5.
+  The rail tagline "70% of the gap was visibility" became "Analyse, plan, apply", which says
+  what the product does rather than what the analysis found.
+
 ## Files
 
 - `original.html`, `original.live.png`: static snapshot of the screen before the run

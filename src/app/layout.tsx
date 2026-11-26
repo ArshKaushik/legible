@@ -42,7 +42,7 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 export const metadata: Metadata = {
   title: { default: "Legible", template: "%s · Legible" },
   description:
-    "A job board and skill-gap workbench. 70% of the gap was visibility, not skill.",
+    "Analyse, plan, apply: a design job board, skill-gap workbench and application tracker.",
 };
 
 export const viewport: Viewport = {

@@ -101,7 +101,7 @@ export function FilterBar({ facets }: { facets: Facets }) {
   const compSelectId = useId();
 
   return (
-    <div className="flex flex-wrap items-end gap-3">
+    <div className="flex flex-wrap items-end gap-3 border-b pb-4">
       <div className="flex flex-col gap-1">
         <Label htmlFor="job-search" className="text-muted-foreground text-xs">
           Search

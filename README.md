@@ -38,7 +38,7 @@ Node 24, pnpm 11.2.2, Python 3.10 for the harvest scripts.
 
 | Route | What | Status |
 |---|---|---|
-| `/jobs` | The 788-role board — sort, filter, search, virtualised (~40 DOM rows, not 788); click a row for the detail panel (19-row audit view, fit breakdown, company tab) and set a status or note there, saved to disk and visible in every browser. Fully keyboard-navigable: arrows/`j`/`k`/Home/End/Page Up/Down move a roving focus ring, Enter opens the panel, Escape closes it, `/` jumps to search. A fit-score histogram sits above the table showing what the current threshold excludes, in the same bold/muted split in both light and dark mode — click or drag a bucket to set the threshold, same as the slider it sits beside | live |
+| `/jobs` | The 788-role board — sort, filter, search, virtualised (~40 DOM rows, not 788); click a row for the detail panel (19-row audit view, fit breakdown, company tab) and set a status or note there, saved to disk and visible in every browser. Fully keyboard-navigable: arrows/`j`/`k`/Home/End/Page Up/Down move a roving focus ring, Enter opens the panel, Escape closes it, `/` jumps to search. | live |
 | `/pipeline` | Every role you have touched, grouped by pipeline stage, with the applied date and your note | live |
 | `/newgrad` | 33 findings on design new-grad and early-career programs, 5 open and eligible for a May 2027 start, each enumerated from the company's own careers site | live |
 | `/funded` | 56 recently funded companies (rounds from Jun–Nov 2026), 36 with no designer posted, each role check made against the live board | live |
@@ -142,8 +142,8 @@ pnpm run verify    # the database: schema, log/snapshot agreement, replay invari
 pnpm run audit     # 13 mechanical checks, exits non-zero on any failure
 pnpm run sweep     # every route x 2 desktop widths x light/dark: console errors,
                    #   hydration mismatches, overflow, focus rings, screenshots
-pnpm test          # vitest — 913 tests: state layer, table data, cells, sorting, filters, search,
-                   #   detail panel, status, pipeline, migration, keyboard nav, the fit histogram,
+pnpm test          # vitest — 894 tests: state layer, table data, cells, sorting, filters, search,
+                   #   detail panel, status, pipeline, migration, keyboard nav,
                    #   the posting tracker, and the whole Skill Analysis port
 pnpm typecheck     # tsc --noEmit; vitest strips types, so it cannot catch these
 pnpm lint          # clean: 0 errors, 0 warnings
