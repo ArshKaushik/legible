@@ -197,7 +197,8 @@ export const COLUMNS: ColumnDef<JobWithStatus, unknown>[] = [
     id: "status",
     header: "Status",
     accessorFn: statusAccessor,
-    size: 76,
+    // 88, up from 76: the header plus its sort glyph truncated to "Stat…".
+    size: 88,
   },
   {
     id: "live",

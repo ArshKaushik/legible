@@ -50,7 +50,7 @@ export function ActiveFilters({
       {active.map((f) => (
         <span
           key={f.key}
-          className="bg-muted/40 inline-flex items-center gap-1 rounded-full border px-2 py-0.5"
+          className="bg-muted/40 inline-flex items-center gap-1 rounded-md border px-2 py-0.5"
         >
           <span>
             {f.label}

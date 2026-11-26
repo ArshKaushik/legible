@@ -36,7 +36,7 @@ export default async function JobsPage() {
     // this project no longer targets.)
     <div className="flex h-dvh min-h-[24rem] flex-col px-5 py-6 md:px-8 md:py-8">
       <header className="mb-6 max-w-prose shrink-0">
-        <h1 className="text-2xl font-semibold">Open roles</h1>
+        <h1 className="text-3xl font-medium">Open roles</h1>
         <p className="text-muted-foreground mt-2 text-base">
           Every design role reachable through a public job-board API, scored against your
           profile.

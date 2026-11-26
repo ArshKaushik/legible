@@ -143,21 +143,21 @@ export function rowPasses(
  * derived rather than restated in `sort.ts`.
  */
 export const FILTER_LABELS: Record<keyof Filters, string> = {
-  q: "search",
-  fam: "family",
-  arch: "archetype",
-  sen: "seniority",
-  plat: "platform",
-  fric: "friction",
-  kind: "kind",
-  spons: "sponsor",
+  q: "Search",
+  fam: "Family",
+  arch: "Archetype",
+  sen: "Seniority",
+  plat: "Platform",
+  fric: "Friction",
+  kind: "Kind",
+  spons: "Sponsor",
   ai: "AI-facing",
-  wp: "workplace",
-  live: "status",
-  fit: "fit",
-  fresh: "posted",
-  comp: "comp",
-  hideDone: "hide actioned",
+  wp: "Workplace",
+  live: "Status",
+  fit: "Fit",
+  fresh: "Posted",
+  comp: "Comp",
+  hideDone: "Hide actioned",
 };
 
 /** One active filter, ready to render as a removable chip. */

@@ -66,8 +66,8 @@ describe("all sixteen controls are present", () => {
   it("renders every categorical select, including wp — the control the prototype never had", () => {
     renderBar();
     for (const label of [
-      "family", "archetype", "seniority", "platform", "friction",
-      "kind", "sponsor", "AI-facing", "workplace", "status", "posted",
+      "Family", "Archetype", "Seniority", "Platform", "Friction",
+      "Kind", "Sponsor", "AI-facing", "Workplace", "Status", "Posted",
     ]) {
       expect(screen.getByText(label)).toBeInTheDocument();
     }
@@ -77,7 +77,7 @@ describe("all sixteen controls are present", () => {
     // The spec's own done-condition names this specifically: a bare-letter
     // select is a fix nobody uses.
     renderBar();
-    const archTrigger = screen.getByText("archetype").parentElement!.querySelector(
+    const archTrigger = screen.getByText("Archetype").parentElement!.querySelector(
       '[data-slot="select-trigger"]'
     )!;
     expect(archTrigger).toBeInTheDocument();
@@ -85,15 +85,15 @@ describe("all sixteen controls are present", () => {
 
   it("renders the fit slider, comp select, hide-actioned checkbox, and reset", () => {
     renderBar();
-    expect(screen.getByText(/fit ≥ 60/)).toBeInTheDocument();
-    expect(screen.getByText("comp ≥")).toBeInTheDocument();
-    expect(screen.getByText("hide actioned")).toBeInTheDocument();
+    expect(screen.getByText(/Fit ≥ 60/)).toBeInTheDocument();
+    expect(screen.getByText("Comp ≥")).toBeInTheDocument();
+    expect(screen.getByText("Hide actioned")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /reset filters/i })).toBeInTheDocument();
   });
 
   it("renders 'posted' (fresh) — present in the data layer and the prototype, missing from the spec's own control table", () => {
     renderBar();
-    expect(screen.getByText("posted")).toBeInTheDocument();
+    expect(screen.getByText("Posted")).toBeInTheDocument();
   });
 });
 
@@ -109,8 +109,8 @@ describe("all sixteen controls are present", () => {
  */
 describe("every control has a REAL accessible name, not just visible text", () => {
   it.each([
-    "family", "archetype", "seniority", "platform", "friction",
-    "kind", "sponsor", "AI-facing", "workplace", "status", "posted", "comp ≥",
+    "Family", "Archetype", "Seniority", "Platform", "Friction",
+    "Kind", "Sponsor", "AI-facing", "Workplace", "Status", "Posted", "Comp ≥",
   ])("%s is reachable by its label, not just visible nearby", (label) => {
     renderBar();
     expect(screen.getByLabelText(label)).toBeInTheDocument();
@@ -146,7 +146,7 @@ describe("hide actioned — must show its own state", () => {
   it("spells out exactly what it hides and keeps, from the real STATUSES list", async () => {
     const user = userEvent.setup();
     renderBar();
-    await act(() => user.hover(screen.getByText("hide actioned")));
+    await act(() => user.hover(screen.getByText("Hide actioned")));
 
     await waitFor(() => {
       expect(screen.getByText(new RegExp(HIDDEN_BY_ACTIONED[0]))).toBeInTheDocument();
@@ -159,6 +159,6 @@ describe("a stale or hand-edited URL degrades to the default", () => {
   it("does not crash or zero the effective value on an unknown facet", () => {
     // `?fam=deleted-family` — a family that no longer exists in the harvest.
     renderBar("?fam=deleted-family&sen=mid");
-    expect(screen.getByText("seniority")).toBeInTheDocument();
+    expect(screen.getByText("Seniority")).toBeInTheDocument();
   });
 });

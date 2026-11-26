@@ -126,7 +126,7 @@ export function SortBar({
       {sorting.map((level, i) => (
         <span
           key={level.id}
-          className="bg-muted/40 inline-flex items-center gap-1 rounded-full border px-2 py-0.5"
+          className="bg-muted/40 inline-flex items-center gap-1 rounded-md border px-2 py-0.5"
         >
           {stacked ? (
             <span className="text-muted-foreground tabular-nums">{i + 1}</span>
@@ -163,7 +163,7 @@ export function SortBar({
             button-name check on /jobs caught this alongside the twelve
             filter selects with the same underlying gap. */}
         <SelectTrigger size="sm" className="h-6 border-dashed" aria-label="Add a sort column">
-          <SelectValue placeholder="+ then by…" />
+          <SelectValue placeholder="Then by" />
         </SelectTrigger>
         <SelectContent>
           {remainingColumns(table).map((c) => (
@@ -182,7 +182,7 @@ export function SortBar({
           className="h-6 px-2 text-xs"
           onClick={() => resetSort(table)}
         >
-          reset sort
+          Reset sort
         </Button>
       ) : null}
     </div>

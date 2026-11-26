@@ -101,15 +101,15 @@ export function FilterBar({ facets }: { facets: Facets }) {
   const compSelectId = useId();
 
   return (
-    <div className="flex flex-wrap items-end gap-3 border-b pb-3">
+    <div className="flex flex-wrap items-end gap-3">
       <div className="flex flex-col gap-1">
         <Label htmlFor="job-search" className="text-muted-foreground text-xs">
-          search
+          Search
         </Label>
         <Input
           id="job-search"
           type="search"
-          placeholder="title, company, description…"
+          placeholder="Title, company, description"
           className="h-7 w-48 text-xs"
           value={filters.q}
           onChange={(e) => setFilters({ q: e.target.value })}
@@ -187,8 +187,8 @@ export function FilterBar({ facets }: { facets: Facets }) {
         onChange={(v) => setFilters({ fresh: v === "" ? defaults.fresh : Number(v) })}
       />
 
-      <div className="flex flex-col gap-1">
-        <span className="text-muted-foreground text-xs">fit ≥ {filters.fit}</span>
+      <div className="flex w-40 flex-col gap-1">
+        <span className="text-muted-foreground text-xs tabular-nums">Fit ≥ {filters.fit}</span>
         <Slider
           // The visible span above is not enough on its own — same class of
           // finding axe caught on the selects (a label with nothing wired
@@ -200,7 +200,10 @@ export function FilterBar({ facets }: { facets: Facets }) {
           min={0}
           max={95}
           step={5}
-          className="w-48"
+          // Sized by its `w-40` wrapper: the stock root's `data-horizontal:w-full`
+          // wins over a width set here, which is what squeezed this to the
+          // width of its label. `py-2` centres the 12px thumb in the 28px row.
+          className="py-2"
           // The stock wrapper's `onValueChange` type is the union
           // `number | readonly number[]` regardless of what shape `value`
           // was given, since the component isn't declared generic over the
@@ -214,9 +217,10 @@ export function FilterBar({ facets }: { facets: Facets }) {
 
       <div className="flex flex-col gap-1">
         <Label htmlFor={compSelectId} className="text-muted-foreground text-xs">
-          comp ≥
+          Comp ≥
         </Label>
         <Select
+          items={Object.fromEntries(COMP_PRESETS)}
           value={String(filters.comp)}
           onValueChange={(v) => setFilters({ comp: Number(v) })}
         >
@@ -250,7 +254,7 @@ export function FilterBar({ facets }: { facets: Facets }) {
             checked={filters.hideDone}
             onCheckedChange={(checked) => setFilters({ hideDone: checked })}
           />
-          hide actioned
+          Hide actioned
         </TooltipTrigger>
         <TooltipContent className="max-w-64">
           Hides {HIDDEN_BY_ACTIONED.join(", ")}. Keeps {KEPT_BY_ACTIONED.join(", ")}.
@@ -264,7 +268,7 @@ export function FilterBar({ facets }: { facets: Facets }) {
         className="h-7 text-xs"
         onClick={() => setFilters(null)}
       >
-        reset filters
+        Reset filters
       </Button>
     </div>
   );

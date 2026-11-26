@@ -717,6 +717,18 @@ carry one (Moves 1, Diagnosis 2, Channels 1, Scorecard 1, Cuts 1, Market 2) — 
 count, verified by counting rendered "View as a table" text rather than assumed from the component
 list.
 
+## Unslop pass on `/jobs` (2026-11-25, outside the phase plan)
+
+A visual polish pass on the job board, run with the `unslop` skill in polish mode: sentence-case
+labels, spacing on the 4px grid, quieter histogram bars, and the fit cut drawn as the one
+full-foreground mark on the chart. Three real defects surfaced while doing it.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 188 | The fit slider in `FilterBar` rendered about 40px wide, the width of its own `fit ≥ 60` label, though it was declared `w-48`: the stock `Slider` root's `data-horizontal:w-full` wins over a width passed through `className`, so the slider filled a wrapper that was only as wide as the label | minor (usable, but a 40px slider over a 0–95 range moves 5 points per 2px) | Screenshot of `/jobs` during the unslop audit | fixed — width moved to a `w-40` wrapper, slider keeps `py-2` to centre in the 28px control row |
+| 189 | The `Comp ≥` select showed the raw value `0` where every other select shows `any`: Base UI's `SelectValue` renders the selected VALUE unless the root is given `items` to map it to a label, and `COMP_PRESETS` labels were only used inside the popup | minor | Same screenshot — one control read differently from its 13 neighbours | fixed — `items={Object.fromEntries(COMP_PRESETS)}` on the root |
+| 190 | `FitHistogram`'s bars were plotted at each bucket's lower bound on a numeric axis, so every bar sat half a bucket right of its range: the 60 tick fell under the middle of the 60–65 bar instead of on the 55/60 boundary | minor (the threshold the chart exists to show was visually off by 2.5 points) | Drawing the cut as a `ReferenceLine` at `x = threshold` landed it inside a bar, not between two | fixed — bars plot at `bucket + BUCKET_SIZE / 2`; click handling still reads `bucket` |
+
 ---
 
 ## Open

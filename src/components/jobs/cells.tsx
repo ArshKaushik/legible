@@ -155,7 +155,7 @@ export function CompValue({ job }: { job: JobWithStatus }) {
 const FRICTION_CLASS: Record<JobWithStatus["fric"], string> = {
   low: "text-muted-foreground",
   medium: "text-foreground",
-  high: "text-foreground font-semibold",
+  high: "text-foreground font-medium",
 };
 
 export function PlatformValue({ job }: { job: JobWithStatus }) {
@@ -184,7 +184,7 @@ export function PostedValue({ job }: { job: JobWithStatus }) {
  * default filter," not a made-up boundary.
  */
 export function fitClass(fit: number): string {
-  if (fit >= 80) return "text-foreground font-semibold";
+  if (fit >= 80) return "text-foreground font-medium";
   if (fit >= 60) return "text-foreground";
   if (fit >= 40) return "text-muted-foreground";
   return "text-muted-foreground/70";

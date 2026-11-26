@@ -1,7 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Bar, BarChart, Cell, XAxis, YAxis, type BarRectangleItem } from "recharts";
+import {
+  Bar,
+  BarChart,
+  Cell,
+  ReferenceLine,
+  XAxis,
+  YAxis,
+  type BarRectangleItem,
+} from "recharts";
 import {
   ChartContainer,
   ChartTooltip,
@@ -58,15 +66,24 @@ import { useJobFilters } from "./use-job-filters";
  * in the priority ramp, for the identical reason: an ordered pair of
  * absolute lightness steps does not stay correctly ordered against a
  * background that itself inverts.
+ *
+ * Unslop pass (2026-11-25): both bar tones stepped back one notch —
+ * "above" is the mid-grey `--chart-2` in both modes, "below" is `--chart-1`
+ * on light and `--chart-5` on dark — because full-strength bars were the
+ * heaviest ink on the screen, louder than the table they summarise. Full
+ * foreground is now reserved for the cut line alone (the `ReferenceLine`
+ * below), so the threshold leads and the bars support it. The ordering
+ * rule above still holds: "above" has more contrast than "below" in each
+ * mode.
  */
 const config = {
   above: {
     label: "at or above threshold",
-    theme: { light: "var(--chart-4)", dark: "var(--chart-1)" },
+    theme: { light: "var(--chart-2)", dark: "var(--chart-2)" },
   },
   below: {
     label: "below threshold",
-    theme: { light: "var(--chart-1)", dark: "var(--chart-4)" },
+    theme: { light: "var(--chart-1)", dark: "var(--chart-5)" },
   },
 } satisfies ChartConfig;
 
@@ -86,7 +103,14 @@ export function FitHistogram({
   const [filters, setFilters] = useJobFilters(facets);
   const threshold = filters.fit;
 
-  const buckets = fitBuckets(fits, threshold);
+  // `mid` places each bar over the middle of its range, so the 60 tick sits
+  // on the boundary between 55–60 and 60–65 rather than under the 60–65 bar,
+  // and the cut line drawn at `threshold` falls exactly between the bars it
+  // separates. Click handling still reads `bucket`, which is unchanged.
+  const buckets = fitBuckets(fits, threshold).map((b) => ({
+    ...b,
+    mid: b.bucket + BUCKET_SIZE / 2,
+  }));
   const excluded = countExcluded(fits, threshold);
 
   // Tracks a real DRAG (mouse button held), not merely hovering — a plain
@@ -120,7 +144,7 @@ export function FitHistogram({
           : `Nothing is excluded — every one of ${fits.length} roles that match your other filters clears fit ≥ ${threshold}.`
       }
       caption="Fit score distribution"
-      note="Muted bars are what a lower threshold would bring back; nothing here is hidden, only excluded by the current cut."
+      note="Lighter bars are what a lower threshold would bring back. Nothing here is hidden, only excluded by the current cut."
       tableView={
         <table className="w-full text-xs">
           <caption className="sr-only">
@@ -147,21 +171,21 @@ export function FitHistogram({
         </table>
       }
     >
-      <ChartContainer config={config} className="aspect-auto h-32 w-full">
+      <ChartContainer config={config} className="aspect-auto h-28 w-full">
         <BarChart
           accessibilityLayer
           data={buckets}
-          margin={{ left: 0, right: 4, top: 4, bottom: 0 }}
+          margin={{ left: 0, right: 4, top: 20, bottom: 0 }}
           barCategoryGap={1}
         >
           <XAxis
-            dataKey="bucket"
+            dataKey="mid"
             type="number"
             domain={[0, 100]}
             ticks={[0, 20, 40, 60, 80, 100]}
             tickLine={false}
             axisLine={false}
-            tick={{ fontSize: 11.5, fill: "var(--muted-foreground)" }}
+            tick={{ fontSize: 12, fill: "var(--muted-foreground)" }}
           />
           {/* Registered but visually silent, same as `PlatformBars` — `hide`
               would stop Recharts computing a domain and the bars would
@@ -220,6 +244,21 @@ export function FitHistogram({
               />
             ))}
           </Bar>
+          {/* The cut. The one mark on this screen drawn in full foreground
+              (black in light mode, white in dark), so the eye lands on the
+              threshold before it reads any bar. */}
+          <ReferenceLine
+            x={threshold}
+            stroke="var(--foreground)"
+            strokeWidth={1.5}
+            ifOverflow="extendDomain"
+            label={{
+              value: `fit ≥ ${threshold}`,
+              position: "top",
+              fill: "var(--foreground)",
+              fontSize: 12,
+            }}
+          />
         </BarChart>
       </ChartContainer>
     </Figure>

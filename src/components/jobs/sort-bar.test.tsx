@@ -193,10 +193,10 @@ describe("the eleven-case matrix", () => {
       return <SortBar table={table} soft={soft} />;
     }
     markup = renderToStaticMarkup(<Probe soft={false} />);
-    expect(markup).toContain("reset sort");
+    expect(markup).toContain("Reset sort");
 
     markup = renderToStaticMarkup(<Probe soft={true} />);
-    expect(markup).not.toContain("reset sort");
+    expect(markup).not.toContain("Reset sort");
 
     // And reset() itself produces the same state as "never touched" — the
     // mechanism, not just the button's visibility.

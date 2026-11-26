@@ -67,8 +67,8 @@ describe("ActiveFilters", () => {
         onReset={() => {}}
       />
     );
-    expect(screen.getByText(/family research/)).toBeInTheDocument();
-    expect(screen.getByText(/fit ≥ 95/)).toBeInTheDocument();
+    expect(screen.getByText(/Family research/)).toBeInTheDocument();
+    expect(screen.getByText(/Fit ≥ 95/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /reset filters/i })).toBeInTheDocument();
   });
 
@@ -119,8 +119,8 @@ describe("EmptyFilterState", () => {
     renderAdapted(
       <EmptyFilterState filters={filters} defaults={DEFAULTS} onReset={() => {}} />
     );
-    expect(screen.getByText(/family research/)).toBeInTheDocument();
-    expect(screen.getByText(/fit ≥ 95/)).toBeInTheDocument();
+    expect(screen.getByText(/Family research/)).toBeInTheDocument();
+    expect(screen.getByText(/Fit ≥ 95/)).toBeInTheDocument();
   });
 
   it("its reset button is the same mechanism as the chip row's", async () => {

@@ -156,8 +156,8 @@ describe("Platform", () => {
     const high = html(<PlatformValue job={{ ...NULL_ROW, fric: "high" }} />);
     expect(low).toContain("text-muted-foreground");
     expect(med).toContain("text-foreground");
-    expect(med).not.toContain("font-semibold");
-    expect(high).toContain("font-semibold");
+    expect(med).not.toContain("font-medium");
+    expect(high).toContain("font-medium");
   });
 });
 
@@ -199,7 +199,7 @@ describe("Fit", () => {
   });
 
   it("steps up presence with the score: bold when strong, fading toward weak", () => {
-    expect(fitClass(85)).toBe("text-foreground font-semibold");
+    expect(fitClass(85)).toBe("text-foreground font-medium");
     expect(fitClass(60)).toBe("text-foreground");
     expect(fitClass(45)).toBe("text-muted-foreground");
     expect(fitClass(10)).toBe("text-muted-foreground/70");

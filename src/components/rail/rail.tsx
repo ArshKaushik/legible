@@ -52,7 +52,7 @@ export function Rail({
           href="/import"
           aria-current={pathname === "/import" ? "page" : undefined}
           className={cn(
-            "mb-6 flex items-start gap-2 rounded-md border border-dashed px-2.5 py-2 text-xs leading-snug transition-colors hover:bg-accent",
+            "mb-6 flex items-start gap-2 rounded-md border border-dashed px-3 py-2 text-xs leading-snug transition-colors hover:bg-accent",
             pendingStatus.kind === "error"
               ? "border-destructive/40 text-destructive"
               : "text-muted-foreground hover:text-foreground"
@@ -72,11 +72,11 @@ export function Rail({
         </Link>
       ) : null}
 
-      <div className="flex flex-wrap gap-x-4 gap-y-5 md:flex-col md:gap-y-5">
+      <div className="flex flex-wrap gap-x-4 gap-y-6 md:flex-col md:gap-y-6">
         {NAV.map((group) => (
           <div key={group.label ?? "root"}>
             {group.label ? (
-              <p className="mb-1.5 hidden text-xs font-medium uppercase tracking-wider text-muted-foreground md:block">
+              <p className="mb-2 hidden text-xs font-medium text-muted-foreground md:block">
                 {group.label}
               </p>
             ) : null}
@@ -91,7 +91,7 @@ export function Rail({
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex items-baseline gap-2 rounded-md py-1 text-sm transition-colors md:-mx-2 md:px-2",
+                        "flex items-baseline gap-2 rounded-md py-1.5 text-sm transition-colors md:-mx-2 md:px-2",
                         active
                           ? "font-medium text-foreground md:bg-accent"
                           : "text-muted-foreground hover:text-foreground"
