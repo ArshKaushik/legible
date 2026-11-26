@@ -1,6 +1,5 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
 import type { Idea } from "@/lib/social";
 import { usePosted } from "@/lib/use-status-store";
 import { cn } from "@/lib/utils";
@@ -8,6 +7,12 @@ import { cn } from "@/lib/utils";
 export function IdeaRow({ idea, onOpen }: { idea: Idea; onOpen: () => void }) {
   const posted = usePosted(idea.id);
   const liOnly = !idea.x && !!idea.li;
+  // One quiet meta line instead of a pill per flag (2026-11-25).
+  const tags = [
+    idea.deident && "De-identified",
+    idea.repeat && "Repeatable",
+    liOnly && "LinkedIn only",
+  ].filter(Boolean);
 
   return (
     <button
@@ -25,28 +30,12 @@ export function IdeaRow({ idea, onOpen }: { idea: Idea; onOpen: () => void }) {
         <span className={cn("block truncate", posted && "line-through")}>{idea.title}</span>
         <span className="text-muted-foreground flex items-center gap-1.5 text-xs">
           {idea.source}
-          {idea.mine ? (
-            <Badge variant="secondary" className="h-4 px-1.5">
-              yours
-            </Badge>
-          ) : null}
+          {idea.mine ? <span className="text-foreground">· Your idea</span> : null}
         </span>
       </span>
       <span className="flex shrink-0 items-center gap-1.5">
-        {idea.deident ? (
-          <Badge variant="outline" className="h-4 px-1.5">
-            de-id
-          </Badge>
-        ) : null}
-        {idea.repeat ? (
-          <Badge variant="outline" className="h-4 px-1.5">
-            repeat
-          </Badge>
-        ) : null}
-        {liOnly ? (
-          <Badge variant="outline" className="h-4 px-1.5">
-            LI only
-          </Badge>
+        {tags.length ? (
+          <span className="text-muted-foreground text-xs">{tags.join(" · ")}</span>
         ) : null}
         <span
           className={cn(
@@ -54,7 +43,7 @@ export function IdeaRow({ idea, onOpen }: { idea: Idea; onOpen: () => void }) {
             idea.mins > 30 && "font-medium"
           )}
         >
-          {idea.mins}m
+          {idea.mins} min
         </span>
       </span>
     </button>

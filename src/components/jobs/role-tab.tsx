@@ -4,6 +4,18 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { archetypeLabel } from "@/lib/archetypes";
 import type { JobWithStatus } from "@/lib/columns";
 import type { Fit } from "@/lib/job";
+import {
+  codeLabel,
+  familyLabel,
+  levelLabel,
+  platformLabel,
+  seniorityLabel,
+  sponsorshipLabel,
+  stalenessLabel,
+  workplaceLabel,
+  yearsLabel,
+  yesNoLabel,
+} from "@/lib/labels";
 import { compRange } from "@/lib/normalize";
 import { cn } from "@/lib/utils";
 import type { JobDetailState } from "@/lib/use-job-detail";
@@ -21,19 +33,6 @@ import { NotesField } from "./notes-field";
  * `job` means the whole `<dl>` and the fit breakdown render instantly on
  * open; only the description text below them waits on `detail`.
  */
-
-const CODE_LABEL: Record<string, string> = {
-  none: "no code expectation",
-  "reads-code": "reads code",
-  prototypes: "prototypes in code",
-  "ships-production": "ships production code",
-};
-
-const SPONSORSHIP_LABEL: Record<string, string> = {
-  unstated: "not stated",
-  "explicit-yes": "yes",
-  "explicit-no": "no",
-};
 
 /**
  * `score.py`'s own comments name each key's point cap (role_family 30,
@@ -68,10 +67,6 @@ const FITC_LABEL: Record<string, string> = {
   stage: "Company stage fit",
 };
 
-function familyLabel(fam: string): string {
-  return fam ? fam.replace(/-/g, " ") : "—";
-}
-
 /**
  * `postedISO` is a real date string (`import_harvest.py` already fixed the
  * 11 epoch-ms rows the prototype printed as `1786723394`) — this is the one
@@ -95,7 +90,9 @@ function postedRowValue(job: JobWithStatus): string | null {
     year: "numeric",
   });
   if (job.days == null) return date;
-  return job.stale ? `${date} · ${job.days}d, ${job.stale}` : `${date} · ${job.days}d`;
+  return job.stale
+    ? `${date} · ${job.days}d, ${stalenessLabel(job.stale)}`
+    : `${date} · ${job.days}d`;
 }
 
 /** `dl` (a real stated deadline) is non-null on 0 of 841 rows today — this
@@ -158,19 +155,19 @@ export function RoleTab({ job, detail }: { job: JobWithStatus; detail: JobDetail
         <Row label="Priority" value={<PriorityCell pri={job.pri} />} />
         <Row label="Fit" value={<span className={cn("tabular-nums", fitClass(job.fit))}>{job.fit}</span>} />
         <Row label="Compensation" value={compRange(job)} />
-        <Row label="Seniority" value={job.sen || null} />
-        <Row label="Years" value={job.yoe != null ? `${job.yoe}y+` : null} />
+        <Row label="Seniority" value={seniorityLabel(job.sen)} />
+        <Row label="Years" value={yearsLabel(job.yoe)} />
         <Row label="Location" value={job.loc} />
-        <Row label="Workplace" value={job.workplace} />
+        <Row label="Workplace" value={workplaceLabel(job.workplace)} />
         <Row label="Stated start" value={job.startx ?? job.start} />
-        <Row label="Role family" value={familyLabel(job.fam)} />
+        <Row label="Role family" value={familyLabel(job.fam) ?? "—"} />
         <Row label="Archetype" value={archetypeLabel(job.arch)} />
-        <Row label="Code expectation" value={CODE_LABEL[job.code] ?? job.code} />
-        <Row label="Designs AI surfaces" value={job.ai} />
-        <Row label="AI tooling" value={job.aitool} />
-        <Row label="Sponsorship" value={SPONSORSHIP_LABEL[job.spons] ?? job.spons} />
-        <Row label="Platform" value={job.plat} />
-        <Row label="Friction" value={job.fric} />
+        <Row label="Code expectation" value={codeLabel(job.code)} />
+        <Row label="Designs AI surfaces" value={yesNoLabel(job.ai)} />
+        <Row label="AI tooling" value={yesNoLabel(job.aitool)} />
+        <Row label="Sponsorship" value={sponsorshipLabel(job.spons)} />
+        <Row label="Platform" value={platformLabel(job.plat)} />
+        <Row label="Friction" value={levelLabel(job.fric)} />
         <Row label="Posted" value={postedRowValue(job)} />
         <Row label="Deadline" value={deadlineRowValue(job)} />
         {/* No Status row: a real, interactive StatusSelect already sits in

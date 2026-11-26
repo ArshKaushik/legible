@@ -54,7 +54,7 @@ export function ActiveFilters({
         >
           <span>
             {f.label}
-            {f.display ? ` ${f.display}` : ""}
+            {f.display ? `: ${f.display}` : ""}
           </span>
           <button
             type="button"
@@ -74,7 +74,7 @@ export function ActiveFilters({
           className="h-6 px-2 text-xs"
           onClick={onReset}
         >
-          reset filters
+          Reset filters
         </Button>
       ) : null}
     </div>
@@ -108,13 +108,13 @@ export function EmptyFilterState({
         <EmptyTitle>No roles match these filters</EmptyTitle>
         <EmptyDescription>
           {active.length > 0
-            ? `Active: ${active.map((f) => `${f.label}${f.display ? ` ${f.display}` : ""}`).join(", ")}.`
+            ? `Active: ${active.map((f) => `${f.label}${f.display ? `: ${f.display}` : ""}`).join(", ")}.`
             : "Every role has been filtered out."}
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button type="button" variant="outline" size="sm" onClick={onReset}>
-          reset filters
+          Reset filters
         </Button>
       </EmptyContent>
     </Empty>

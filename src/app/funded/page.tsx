@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
-import { Badge } from "@/components/ui/badge";
+import { roundLabel } from "@/lib/labels";
 import { getFunded } from "@/server/harvest";
 import type { Funded } from "@/lib/job";
 
@@ -10,11 +10,18 @@ function Card({ c }: { c: Funded }) {
   return (
     <article className="rounded-md border p-4">
       <div className="flex flex-wrap items-baseline gap-2">
-        <h3 className="text-sm font-semibold">{c.name}</h3>
-        <Badge variant="secondary">{c.round}</Badge>
-        {c.amount ? (
-          <span className="text-sm tabular-nums">{c.amount}</span>
-        ) : null}
+        <h3 className="text-sm font-medium">{c.name}</h3>
+        {/* Quiet text, not a pill: every card has a round, so a badge on each
+            only adds noise (2026-11-25). */}
+        <span className="text-muted-foreground text-sm">
+          {roundLabel(c.round)}
+          {c.amount ? (
+            <>
+              {" · "}
+              <span className="text-foreground tabular-nums">{c.amount}</span>
+            </>
+          ) : null}
+        </span>
         <span className="text-muted-foreground ml-auto text-xs tabular-nums">
           {c.raised_date}
         </span>
@@ -92,7 +99,7 @@ export default async function FundedPage() {
 
       <div className="flex flex-col gap-8">
         <section>
-          <h2 className="text-base font-semibold">
+          <h2 className="text-base font-medium">
             No design role posted{" "}
             <span className="text-muted-foreground font-normal tabular-nums">
               {cold.length}
@@ -110,7 +117,7 @@ export default async function FundedPage() {
         </section>
 
         <section>
-          <h2 className="text-base font-semibold">
+          <h2 className="text-base font-medium">
             Already hiring designers{" "}
             <span className="text-muted-foreground font-normal tabular-nums">
               {hiring.length}

@@ -1,4 +1,5 @@
 import type { Funded, JobRow } from "./job";
+import { stalenessLabel } from "./labels";
 
 /**
  * Display formatting only. The real normalisation already happened in
@@ -43,7 +44,7 @@ export function compRange(job: Pick<JobRow, "lo" | "hi">): string | null {
 export function postedLabel(job: Pick<JobRow, "days" | "stale" | "dl">): string {
   if (job.days == null) return "—";
   if (job.dl) return `${job.days}d · due ${job.dl}`;
-  return job.stale ? `${job.days}d · ${job.stale}` : `${job.days}d`;
+  return job.stale ? `${job.days}d · ${stalenessLabel(job.stale)}` : `${job.days}d`;
 }
 
 /**

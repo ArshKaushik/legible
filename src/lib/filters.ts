@@ -9,6 +9,7 @@ import {
   parseAsStringLiteral,
 } from "nuqs/server";
 import { archetypeLabel } from "./archetypes";
+import { filterOptionLabel } from "./labels";
 import { hasBit } from "./bitset";
 import type { Facets, JobRow } from "./job";
 import { statusIsOpen, type JobStatus } from "./statuses";
@@ -211,7 +212,7 @@ export function describeActiveFilters(
         display = `≥ $${Math.round((filters.comp as number) / 1000)}K`;
         break;
       case "fresh":
-        display = `last ${filters.fresh}d`;
+        display = `last ${filters.fresh} days`;
         break;
       case "hideDone":
         display = null;
@@ -220,7 +221,7 @@ export function describeActiveFilters(
         display = `"${filters.q}"`;
         break;
       default:
-        display = String(filters[key]);
+        display = filterOptionLabel(key, String(filters[key]));
     }
     out.push({ key, label, display });
   }

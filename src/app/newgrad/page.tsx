@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CircleCheck, CircleX, CircleHelp } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
-import { Badge } from "@/components/ui/badge";
+import { programLabel, sentence } from "@/lib/labels";
 import { getNewGrad } from "@/server/harvest";
 
 export const metadata: Metadata = { title: "New Grad 2027" };
@@ -46,11 +46,14 @@ export default async function NewGradPage() {
                       : "text-muted-foreground size-4"
                   }
                 />
-                <h2 className="text-sm font-semibold">{r.company}</h2>
-                <Badge variant="outline">{r.confidence} confidence</Badge>
-                {r.role_type ? (
-                  <Badge variant="ghost">{r.role_type}</Badge>
-                ) : null}
+                <h2 className="text-sm font-medium">{r.company}</h2>
+                {/* The program type and the confidence as one quiet line, not
+                    two pills on every card (2026-11-25). */}
+                <span className="text-muted-foreground text-sm">
+                  {[programLabel(r.role_type), `${sentence(r.confidence)} confidence`]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </span>
               </div>
 
               <p className="mt-2 max-w-prose text-sm">{r.finding}</p>

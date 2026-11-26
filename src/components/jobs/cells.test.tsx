@@ -67,11 +67,11 @@ describe("Priority", () => {
 
 describe("Status", () => {
   it("shows 'untouched' for an unset status", () => {
-    expect(html(<StatusValue job={NULL_ROW} />)).toContain("untouched");
+    expect(html(<StatusValue job={NULL_ROW} />)).toContain("Untouched");
   });
 
   it("shows the real label for a set status", () => {
-    expect(html(<StatusValue job={{ ...NULL_ROW, status: "applied" }} />)).toContain("applied");
+    expect(html(<StatusValue job={{ ...NULL_ROW, status: "applied" }} />)).toContain("Applied");
   });
 });
 
@@ -113,16 +113,21 @@ describe("Seniority", () => {
   });
 
   it("shows years on their own line only when yoe is known — matching Location's convention", () => {
-    expect(html(<SeniorityValue job={{ ...NULL_ROW, yoe: 5 }} />)).toContain("5y+");
+    expect(html(<SeniorityValue job={{ ...NULL_ROW, yoe: 5 }} />)).toContain("5+ yrs");
     expect(html(<SeniorityValue job={{ ...NULL_ROW, yoe: null }} />)).not.toContain("y+");
   });
 });
 
 describe("Location", () => {
   it("shows the workplace under the location when known", () => {
+    const out = html(<LocationValue job={{ ...NULL_ROW, loc: "Austin, TX", workplace: "hybrid" }} />);
+    expect(out).toContain("Austin, TX");
+    expect(out).toContain("Hybrid");
+  });
+
+  it("drops the workplace line when it only repeats the location", () => {
     const out = html(<LocationValue job={{ ...NULL_ROW, loc: "Remote", workplace: "remote" }} />);
-    expect(out).toContain("Remote");
-    expect(out).toContain("remote");
+    expect(out.match(/Remote/g)).toHaveLength(1);
   });
 
   it("shows an em dash with no workplace line when loc is null", () => {
@@ -132,8 +137,8 @@ describe("Location", () => {
 });
 
 describe("Comp", () => {
-  it("shows 'unstated' rather than blank when neither bound is known", () => {
-    expect(html(<CompValue job={{ ...NULL_ROW, lo: null, hi: null }} />)).toContain("unstated");
+  it("shows 'Not stated' rather than blank when neither bound is known", () => {
+    expect(html(<CompValue job={{ ...NULL_ROW, lo: null, hi: null }} />)).toContain("Not stated");
   });
 
   it("shows the range when both bounds are known", () => {
@@ -146,7 +151,7 @@ describe("Comp", () => {
 describe("Platform", () => {
   it("is text, never a chip — no badge/rounded-full markup", () => {
     const out = html(<PlatformValue job={{ ...NULL_ROW, plat: "ashby", fric: "high" }} />);
-    expect(out).toContain("ashby");
+    expect(out).toContain("Ashby");
     expect(out).not.toContain("rounded-full");
   });
 
@@ -218,7 +223,7 @@ describe("Live", () => {
 
   it("shows a struck-through label for closed", () => {
     const out = html(<LiveValue job={{ ...NULL_ROW, live: "closed" }} />);
-    expect(out).toContain("closed");
+    expect(out).toContain("Closed");
     expect(out).toContain("line-through");
   });
 

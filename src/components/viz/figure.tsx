@@ -60,7 +60,7 @@ export function Figure({
         </details>
       ) : null}
       {note ? (
-        <p className="mt-3 max-w-prose text-xs text-muted-foreground">{note}</p>
+        <p className="mt-3 max-w-prose text-sm text-muted-foreground">{note}</p>
       ) : null}
     </figure>
   );

@@ -134,19 +134,19 @@ export function QueueView({ rows, now }: { rows: QueueRow[]; now: number }) {
       <div className="mb-4 grid max-w-2xl grid-cols-3 gap-4 border-b pb-4">
         <div>
           <p className="text-muted-foreground text-xs">Hours remaining</p>
-          <p className="text-lg font-semibold tabular-nums">
+          <p className="text-lg font-medium tabular-nums">
             {totalLo - doneLo}–{totalHi - doneHi}
           </p>
         </div>
         <div>
           <p className="text-muted-foreground text-xs">Hours done</p>
-          <p className="text-lg font-semibold tabular-nums">
+          <p className="text-lg font-medium tabular-nums">
             {doneLo}–{doneHi}
           </p>
         </div>
         <div>
           <p className="text-muted-foreground text-xs">Moves cleared</p>
-          <p className="text-lg font-semibold tabular-nums">
+          <p className="text-lg font-medium tabular-nums">
             {doneN} of {rows.length}
           </p>
         </div>
@@ -249,7 +249,7 @@ export function QueueView({ rows, now }: { rows: QueueRow[]; now: number }) {
       </div>
 
       {!isPlanOrder ? (
-        <p className="text-muted-foreground mt-2 text-xs">
+        <p className="text-muted-foreground mt-2 text-sm">
           Sorted away from plan order. The cumulative column still follows the plan, not this
           sort.
         </p>

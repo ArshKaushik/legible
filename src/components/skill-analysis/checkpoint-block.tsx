@@ -26,7 +26,7 @@ export function CheckpointBlock({ month }: { month: MonthRow }) {
   const check = useCheck(month.key);
   return (
     <section className="border-t pt-5">
-      <h2 className="text-base font-semibold">Checkpoint, end of {month.m}</h2>
+      <h2 className="text-base font-medium">Checkpoint, end of {month.m}</h2>
       <div
         className={cn(
           "mt-2 rounded-md border p-3",
@@ -40,7 +40,7 @@ export function CheckpointBlock({ month }: { month: MonthRow }) {
           ))}
         </ul>
       </div>
-      <p className="text-muted-foreground mt-2 text-xs">
+      <p className="text-muted-foreground mt-2 text-sm">
         Mark it passed or missed on the Calendar view.
       </p>
     </section>

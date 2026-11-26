@@ -206,7 +206,7 @@ describe("describeActiveFilters", () => {
     const byKey = Object.fromEntries(active.map((f) => [f.key, f.display]));
     expect(byKey.fit).toBe("≥ 90");
     expect(byKey.comp).toBe("≥ $150K");
-    expect(byKey.fresh).toBe("last 30d");
+    expect(byKey.fresh).toBe("last 30 days");
   });
 
   it("hideDone carries no value beyond being on", () => {

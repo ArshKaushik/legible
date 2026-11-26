@@ -4,7 +4,14 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { PriorityCell } from "@/components/priority";
 import { StatusBadge } from "@/components/status-badge";
 import { compRange, postedLabel } from "@/lib/normalize";
-import { statusLabel } from "@/lib/statuses";
+import {
+  liveLabel,
+  platformLabel,
+  seniorityLabel,
+  workplaceLabel,
+  yearsLabel,
+} from "@/lib/labels";
+import { statusLabel, UNTOUCHED_LABEL } from "@/lib/statuses";
 import { cn } from "@/lib/utils";
 import type { JobWithStatus } from "@/lib/columns";
 
@@ -36,7 +43,7 @@ export function PriorityValue({ job }: { job: JobWithStatus }) {
  * word-labels at 10px is 90-140px of ragged text per row.
  */
 export function StatusValue({ job }: { job: JobWithStatus }) {
-  const label = job.status ? statusLabel(job.status) : "untouched";
+  const label = job.status ? statusLabel(job.status) : UNTOUCHED_LABEL;
   return (
     <Tooltip>
       <TooltipTrigger render={<span className="inline-flex" />}>
@@ -104,9 +111,9 @@ export function RoleValue({ job }: { job: JobWithStatus }) {
 export function SeniorityValue({ job }: { job: JobWithStatus }) {
   return (
     <span className="flex min-w-0 flex-col leading-tight">
-      <span>{job.sen || "—"}</span>
+      <span>{seniorityLabel(job.sen) ?? "—"}</span>
       {job.yoe != null ? (
-        <span className="text-muted-foreground text-xs tabular-nums">{job.yoe}y+</span>
+        <span className="text-muted-foreground text-xs tabular-nums">{yearsLabel(job.yoe)}</span>
       ) : null}
     </span>
   );
@@ -114,19 +121,17 @@ export function SeniorityValue({ job }: { job: JobWithStatus }) {
 
 /* ─ Location ────────────────────────────────────────────────────────────── */
 
-const WORKPLACE_LABEL: Record<NonNullable<JobWithStatus["workplace"]>, string> = {
-  remote: "remote",
-  hybrid: "hybrid",
-  onsite: "onsite",
-};
-
 export function LocationValue({ job }: { job: JobWithStatus }) {
+  const workplace = workplaceLabel(job.workplace);
+  // A location of "Remote" already says it; a second "Remote" line under it
+  // is noise (it hid as "remote" until the labels were capitalised).
+  const repeats = !!workplace && job.loc?.trim().toLowerCase() === workplace.toLowerCase();
   return (
     <span className="flex min-w-0 flex-col leading-tight">
       <span className="truncate">{job.loc || "—"}</span>
-      {job.workplace ? (
+      {workplace && !repeats ? (
         <span className="text-muted-foreground text-xs">
-          {WORKPLACE_LABEL[job.workplace]}
+          {workplace}
         </span>
       ) : null}
     </span>
@@ -139,7 +144,7 @@ export function CompValue({ job }: { job: JobWithStatus }) {
   const label = compRange(job);
   return (
     <span className="tabular-nums">
-      {label ?? <span className="text-muted-foreground">unstated</span>}
+      {label ?? <span className="text-muted-foreground">Not stated</span>}
     </span>
   );
 }
@@ -159,7 +164,7 @@ const FRICTION_CLASS: Record<JobWithStatus["fric"], string> = {
 };
 
 export function PlatformValue({ job }: { job: JobWithStatus }) {
-  return <span className={FRICTION_CLASS[job.fric]}>{job.plat}</span>;
+  return <span className={FRICTION_CLASS[job.fric]}>{platformLabel(job.plat)}</span>;
 }
 
 /* ─ Posted ──────────────────────────────────────────────────────────────── */
@@ -211,12 +216,12 @@ export function FitValue({ job }: { job: JobWithStatus }) {
 export function LiveValue({ job }: { job: JobWithStatus }) {
   if (job.live === "live") return null;
   if (job.live === "closed") {
-    return <span className="text-muted-foreground line-through">closed</span>;
+    return <span className="text-muted-foreground line-through">{liveLabel("closed")}</span>;
   }
   return (
     <Tooltip>
       <TooltipTrigger render={<span className="inline-flex" />}>
-        <CircleHelp className="text-muted-foreground size-3.5" aria-label="unverified" />
+        <CircleHelp className="text-muted-foreground size-3.5" aria-label="Unverified" />
       </TooltipTrigger>
       <TooltipContent>Live status unverified</TooltipContent>
     </Tooltip>

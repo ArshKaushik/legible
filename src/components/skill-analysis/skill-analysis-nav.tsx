@@ -28,10 +28,10 @@ export function SkillAnalysisNav({ badges }: { badges: Record<string, ViewBadge 
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Skill analysis" className="flex flex-col gap-5">
+    <nav aria-label="Skill analysis" className="flex flex-col gap-6">
       {SKILL_ANALYSIS_GROUPS.map((group) => (
         <div key={group}>
-          <p className="text-muted-foreground mb-1.5 text-xs font-medium tracking-wider uppercase">
+          <p className="text-muted-foreground mb-2 text-xs font-medium">
             {group}
           </p>
           <ul className="flex flex-col">

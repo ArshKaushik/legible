@@ -152,12 +152,12 @@ describe("MonthPlanRow", () => {
 
   it("flags the current month", () => {
     render2(<MonthPlanRow month={month} isCurrent isFirst={false} />);
-    expect(screen.getByText("this month")).toBeInTheDocument();
+    expect(screen.getByText("This month")).toBeInTheDocument();
   });
 
   it("does not flag a month that is not current", () => {
     render2(<MonthPlanRow month={month} isCurrent={false} isFirst={false} />);
-    expect(screen.queryByText("this month")).not.toBeInTheDocument();
+    expect(screen.queryByText("This month")).not.toBeInTheDocument();
   });
 
   it("colours the checkpoint rule by live state — destructive only on a miss", () => {

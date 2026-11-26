@@ -18,6 +18,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { ARCHETYPE_CODES, archetypeLabel } from "@/lib/archetypes";
 import { defaultFilters, buildFilterParsers, FILTER_LABELS } from "@/lib/filters";
 import { HIDDEN_BY_ACTIONED, KEPT_BY_ACTIONED } from "@/lib/statuses";
+import { filterOptionLabel } from "@/lib/labels";
 import { cn } from "@/lib/utils";
 import type { Facets } from "@/lib/job";
 import { useJobFilters } from "./use-job-filters";
@@ -41,7 +42,7 @@ const AI_FACING = ["yes", "no"];
 /** Ported from the prototype's own preset list (`jobs.html` — `sel("posted", "fresh", …)`). */
 const FRESH_PRESETS = ["7", "30", "90"];
 const COMP_PRESETS: [string, string][] = [
-  ["0", "any"],
+  ["0", "Any"],
   ["120000", "$120K"],
   ["150000", "$150K"],
   ["180000", "$180K"],
@@ -54,12 +55,15 @@ function FilterSelect({
   options,
   onChange,
   labelFor,
+  field,
 }: {
   label: string;
   value: string;
   options: readonly string[];
   onChange: (v: string) => void;
   labelFor?: (v: string) => string;
+  /** The filter key, for its shared display labels (`@/lib/labels`). */
+  field?: string;
 }) {
   // Was a bare `<span>` — visually a label, but with no `for`/`id` (or
   // `aria-label`) connecting it to the control. Axe caught this as a
@@ -70,20 +74,25 @@ function FilterSelect({
   // `useId()` rather than a slug of `label`, so two selects can never
   // collide on id even if a future filter reuses a word.
   const id = useId();
+  const show = labelFor ?? ((v: string) => (field ? filterOptionLabel(field, v) : v));
+  // `items` is what Base UI's trigger reads to show a LABEL for the chosen
+  // value; without it the trigger prints the raw code (`product`, `ashby`).
+  const items: Record<string, string> = { "": "Any" };
+  for (const o of options) items[o] = show(o);
   return (
     <div className="flex flex-col gap-1">
       <Label htmlFor={id} className="text-muted-foreground text-xs">
         {label}
       </Label>
-      <Select value={value} onValueChange={(v) => onChange(v as string)}>
+      <Select items={items} value={value} onValueChange={(v) => onChange(v as string)}>
         <SelectTrigger id={id} size="sm" className="h-7 min-w-28 text-xs">
-          <SelectValue placeholder="any" />
+          <SelectValue placeholder="Any" />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="">any</SelectItem>
+          <SelectItem value="">Any</SelectItem>
           {options.map((o) => (
             <SelectItem key={o} value={o}>
-              {labelFor ? labelFor(o) : o}
+              {show(o)}
             </SelectItem>
           ))}
         </SelectContent>
@@ -118,6 +127,7 @@ export function FilterBar({ facets }: { facets: Facets }) {
 
       <FilterSelect
         label={FILTER_LABELS.fam}
+        field="fam"
         value={filters.fam}
         options={facets.fam ?? []}
         onChange={(v) => setFilters({ fam: v })}
@@ -131,36 +141,42 @@ export function FilterBar({ facets }: { facets: Facets }) {
       />
       <FilterSelect
         label={FILTER_LABELS.sen}
+        field="sen"
         value={filters.sen}
         options={facets.sen ?? []}
         onChange={(v) => setFilters({ sen: v })}
       />
       <FilterSelect
         label={FILTER_LABELS.plat}
+        field="plat"
         value={filters.plat}
         options={facets.plat ?? []}
         onChange={(v) => setFilters({ plat: v })}
       />
       <FilterSelect
         label={FILTER_LABELS.fric}
+        field="fric"
         value={filters.fric}
         options={facets.fric ?? []}
         onChange={(v) => setFilters({ fric: v })}
       />
       <FilterSelect
         label={FILTER_LABELS.kind}
+        field="kind"
         value={filters.kind}
         options={facets.kind ?? []}
         onChange={(v) => setFilters({ kind: v })}
       />
       <FilterSelect
         label={FILTER_LABELS.spons}
+        field="spons"
         value={filters.spons}
         options={facets.spons ?? []}
         onChange={(v) => setFilters({ spons: v })}
       />
       <FilterSelect
         label={FILTER_LABELS.ai}
+        field="ai"
         value={filters.ai}
         options={AI_FACING}
         onChange={(v) => setFilters({ ai: v })}
@@ -169,12 +185,14 @@ export function FilterBar({ facets }: { facets: Facets }) {
           never actually exposed a select for (bug #9). */}
       <FilterSelect
         label={FILTER_LABELS.wp}
+        field="wp"
         value={filters.wp}
         options={WORKPLACE}
         onChange={(v) => setFilters({ wp: v })}
       />
       <FilterSelect
         label={FILTER_LABELS.live}
+        field="live"
         value={filters.live}
         options={facets.live ?? []}
         onChange={(v) => setFilters({ live: v })}
@@ -183,7 +201,7 @@ export function FilterBar({ facets }: { facets: Facets }) {
         label={FILTER_LABELS.fresh}
         value={filters.fresh === 0 ? "" : String(filters.fresh)}
         options={FRESH_PRESETS}
-        labelFor={(o) => `last ${o}d`}
+        labelFor={(o) => `Last ${o} days`}
         onChange={(v) => setFilters({ fresh: v === "" ? defaults.fresh : Number(v) })}
       />
 

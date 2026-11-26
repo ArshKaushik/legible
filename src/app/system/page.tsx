@@ -82,7 +82,7 @@ function Section({
 }) {
   return (
     <section className="border-t pt-5">
-      <h2 className="text-base font-semibold">{title}</h2>
+      <h2 className="text-base font-medium">{title}</h2>
       {lede ? (
         <p className="text-muted-foreground mt-1.5 max-w-prose text-sm">{lede}</p>
       ) : null}
@@ -134,7 +134,7 @@ export default async function SystemPage() {
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
       <header className="mb-8 max-w-prose">
-        <h1 className="text-2xl font-semibold">Design system</h1>
+        <h1 className="text-3xl font-medium">Design system</h1>
         <p className="text-muted-foreground mt-2 text-base">
           The tokens and variants that actually ship, from the shadcn preset{" "}
           <code className="bg-muted text-foreground rounded px-1 py-0.5 font-mono text-xs">

@@ -19,9 +19,18 @@ export type JobStatus = (typeof STATUSES)[number]["v"];
 
 export const STATUS_VALUES = STATUSES.map((s) => s.v) as readonly JobStatus[];
 
+/**
+ * The status as a standalone label ("Save for later"), sentence case. The
+ * raw `label` stays lower case because it is also read mid-sentence: the
+ * "Hide actioned" tooltip lists `HIDDEN_BY_ACTIONED` inside a sentence.
+ */
 export function statusLabel(v: string | null | undefined): string {
-  return STATUSES.find((s) => s.v === v)?.label ?? (v ?? "—");
+  const label = STATUSES.find((s) => s.v === v)?.label ?? v;
+  return label ? label[0].toUpperCase() + label.slice(1) : "—";
 }
+
+/** The label for a job nobody has given a status yet. */
+export const UNTOUCHED_LABEL = "Untouched";
 
 /**
  * "Open" means this role still needs something from you. Untouched counts as

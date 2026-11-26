@@ -69,7 +69,7 @@ function DraftTab({ idea, tab }: { idea: Idea; tab: "li" | "x" }) {
       ) : null}
       <p className="bg-muted rounded-md p-3 text-sm whitespace-pre-wrap">{text}</p>
       <CharCount text={text} tab={tab} />
-      <p className="text-muted-foreground text-xs">
+      <p className="text-muted-foreground text-sm">
         Select the text above and copy it. Nothing here posts anything for you.
       </p>
     </div>

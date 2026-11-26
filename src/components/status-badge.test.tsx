@@ -60,7 +60,7 @@ describe("StatusBadge", () => {
 
   it("an icon-only badge keeps the label reachable via sr-only text, not just aria-label", () => {
     render(<StatusBadge status="rejected" showLabel={false} />);
-    expect(screen.getByText("rejected")).toBeInTheDocument();
+    expect(screen.getByText("Rejected")).toBeInTheDocument();
   });
 
   it("falls back to 'none' styling for an unrecognised status rather than throwing", () => {

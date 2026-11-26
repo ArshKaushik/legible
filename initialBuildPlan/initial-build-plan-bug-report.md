@@ -793,6 +793,20 @@ re-measured at 92–100%, and the visual sweep is clean apart from its two docum
 | 205 | Running `npx prettier` on two pages reflowed them to Prettier's default 80 columns; this project has no Prettier and uses 100 | minor (self-inflicted tooling) | The diff | fixed — both files restored from git and the edits reapplied by hand |
 | 206 | Home's "Needs attention" rows used the `-mx-2` hover bleed, so each row overflowed its section by 8px (the visual sweep's overflow check) | minor (self-inflicted) | The visual sweep | fixed — the bleed removed; rows pad inside their own box |
 
+## Design-skill polish: labels, type, badges (2026-11-25, outside the phase plan)
+
+Items 1–3 of the plan drawn from the installed `emil-design-eng` and `design-taste-frontend` skills:
+one formatter (`src/lib/labels.ts`) for every stored code that reaches the screen (`mid` → Mid,
+`series-a` → Series A, `none-open` → Closed this cycle, `any` → Any, `ashby` → Ashby); one type scale
+(every page title 30/500, section headings 500, no uppercase tracked labels, sentences at 14px with
+12px kept for meta); pill badges on Funded, New Grad, Companies and the Idea bank replaced by quiet
+text. Status labels are sentence case wherever they stand alone and stay lower case mid-sentence.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 207 | Bug #204's fix took 8px from the Live column, which truncated Live's own header to "L…" | minor (self-inflicted, one fix later) | Screenshot of `/jobs` after the label pass | fixed — Live back to 64px; Seniority 110 → 102 pays the 8px instead (its longest label is "Not stated"); no header truncates and the table fits at 1440 |
+| 208 | A role whose location is "Remote" showed "Remote" twice in the Location cell (location, then workplace). The lower-case "remote" had disguised the repetition | minor | A test failing with "Found multiple elements with the text: Remote" once the labels were capitalised | fixed — the workplace line is dropped when it only repeats the location; a test covers it |
+
 ---
 
 ## Open

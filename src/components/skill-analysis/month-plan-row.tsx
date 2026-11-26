@@ -40,7 +40,7 @@ export function MonthPlanRow({
     >
       <div>
         <p className="text-base font-medium">{month.m}</p>
-        {isCurrent ? <p className="text-primary text-xs font-semibold">this month</p> : null}
+        {isCurrent ? <p className="text-primary text-xs font-medium">This month</p> : null}
       </div>
       <div>
         <ul className="mb-2.5 flex flex-col gap-0.5 text-sm">

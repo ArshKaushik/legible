@@ -12,7 +12,7 @@ export default async function SkillAnalysisQueuePage() {
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
       <header className="mb-6 max-w-prose">
-        <h1 className="text-2xl font-semibold">The queue</h1>
+        <h1 className="text-3xl font-medium">The queue</h1>
         <p className="text-muted-foreground mt-2 text-base">
           Six things to do, in order. The first two take a weekend between them and close half the
           problem. Tick what you finish; the hours below update.

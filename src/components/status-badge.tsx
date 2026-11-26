@@ -14,7 +14,7 @@ import {
 import type { VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { Badge, badgeVariants } from "@/components/ui/badge";
-import { statusLabel, type JobStatus } from "@/lib/statuses";
+import { statusLabel, UNTOUCHED_LABEL, type JobStatus } from "@/lib/statuses";
 
 type BadgeVariant = NonNullable<VariantProps<typeof badgeVariants>["variant"]>;
 
@@ -106,7 +106,7 @@ export function StatusBadge({
   const key = (status ?? "none") as JobStatus | "none";
   const style = STATUS_STYLE[key] ?? STATUS_STYLE.none;
   const Icon = style.icon;
-  const text = key === "none" ? "untouched" : statusLabel(key);
+  const text = key === "none" ? UNTOUCHED_LABEL : statusLabel(key);
 
   return (
     <Badge

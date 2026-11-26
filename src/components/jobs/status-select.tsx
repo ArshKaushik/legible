@@ -10,7 +10,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { STATUS_STYLE, StatusBadge } from "@/components/status-badge";
-import { STATUSES, statusIsOpen, statusLabel, type JobStatus } from "@/lib/statuses";
+import {
+  STATUSES,
+  statusIsOpen,
+  statusLabel,
+  UNTOUCHED_LABEL,
+  type JobStatus,
+} from "@/lib/statuses";
 import { useSetStatus, useStatus } from "@/lib/use-status-store";
 import { cn } from "@/lib/utils";
 
@@ -47,7 +53,7 @@ const ACTIONED = STATUSES.map((s) => s.v).filter((v) => !statusIsOpen(v));
 function Item({ value }: { value: JobStatus | typeof UNTOUCHED }) {
   const key = value === UNTOUCHED ? "none" : value;
   const Icon = STATUS_STYLE[key].icon;
-  const label = value === UNTOUCHED ? "untouched" : statusLabel(value);
+  const label = value === UNTOUCHED ? UNTOUCHED_LABEL : statusLabel(value);
   return (
     <SelectItem value={value}>
       {/* A bare icon + label, NOT a nested StatusBadge: a SelectItem is

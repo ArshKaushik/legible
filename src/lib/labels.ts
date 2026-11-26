@@ -1,0 +1,150 @@
+/**
+ * Display labels for the harvest's stored codes.
+ *
+ * The data keeps machine values (`mid`, `series-a`, `none-open`, `ashby`)
+ * because filters, URLs and the scorer match on them. The interface showed
+ * those codes as-is, which read as unfinished: a "62d · very-stale" cell, a
+ * `series-a` pill, an "any" select. Every place a code reaches the screen
+ * goes through here instead, so a label is written once (2026-11-25).
+ *
+ * Unknown codes fall back to sentence case with hyphens as spaces, so a new
+ * value from a refresh still reads as words rather than as a slug.
+ */
+
+/** "very-stale" → "Very stale"; null/empty → null. */
+export function sentence(code: string | null | undefined): string | null {
+  if (!code) return null;
+  const words = code.replace(/[-_]+/g, " ").trim();
+  return words ? words[0].toUpperCase() + words.slice(1) : null;
+}
+
+function lookup(map: Record<string, string>, code: string | null | undefined): string | null {
+  if (!code) return null;
+  return map[code] ?? sentence(code);
+}
+
+const SENIORITY: Record<string, string> = {
+  junior: "Junior",
+  mid: "Mid",
+  senior: "Senior",
+  staff: "Staff",
+  founding: "Founding",
+  unspecified: "Not stated",
+};
+
+const WORKPLACE: Record<string, string> = {
+  remote: "Remote",
+  hybrid: "Hybrid",
+  onsite: "On-site",
+};
+
+const PLATFORM: Record<string, string> = {
+  ashby: "Ashby",
+  greenhouse: "Greenhouse",
+  lever: "Lever",
+  workday: "Workday",
+  smartrecruiters: "SmartRecruiters",
+  amazon: "Amazon",
+  meta: "Meta",
+  corpus: "Saved job ad",
+};
+
+const FAMILY: Record<string, string> = {
+  product: "Product design",
+  "brand-marketing": "Brand and marketing",
+  "design-engineer": "Design engineering",
+  "design-systems": "Design systems",
+  research: "Research",
+  content: "Content design",
+  engineering: "Engineering",
+  hardware: "Hardware",
+  other: "Other",
+};
+
+const KIND: Record<string, string> = {
+  "full-time": "Full-time",
+  internship: "Internship",
+  "new-grad": "New grad",
+};
+
+const SPONSORSHIP: Record<string, string> = {
+  unstated: "Not stated",
+  "explicit-yes": "Yes",
+  "explicit-no": "No",
+};
+
+const CODE: Record<string, string> = {
+  none: "No code expected",
+  "reads-code": "Reads code",
+  prototypes: "Prototypes in code",
+  "ships-production": "Ships production code",
+};
+
+const LEVEL: Record<string, string> = { low: "Low", medium: "Medium", high: "High" };
+
+const LIVE: Record<string, string> = {
+  live: "Live",
+  closed: "Closed",
+  unverified: "Unverified",
+};
+
+const YES_NO: Record<string, string> = { yes: "Yes", no: "No" };
+
+const ROUND: Record<string, string> = {
+  "pre-seed": "Pre-seed",
+  seed: "Seed",
+  "series-a": "Series A",
+  "series-b": "Series B",
+  "series-c": "Series C",
+  "series-d": "Series D",
+  "series-e": "Series E",
+  "series-f": "Series F",
+  undisclosed: "Round undisclosed",
+};
+
+const PROGRAM: Record<string, string> = {
+  newgrad: "New grad program",
+  apprenticeship: "Apprenticeship",
+  intern: "Internship",
+  none: "No design program",
+  "none-open": "Closed this cycle",
+};
+
+export const seniorityLabel = (v: string | null | undefined) => lookup(SENIORITY, v);
+export const workplaceLabel = (v: string | null | undefined) => lookup(WORKPLACE, v);
+export const platformLabel = (v: string | null | undefined) => lookup(PLATFORM, v);
+export const familyLabel = (v: string | null | undefined) => lookup(FAMILY, v);
+export const kindLabel = (v: string | null | undefined) => lookup(KIND, v);
+export const sponsorshipLabel = (v: string | null | undefined) => lookup(SPONSORSHIP, v);
+export const codeLabel = (v: string | null | undefined) => lookup(CODE, v);
+export const levelLabel = (v: string | null | undefined) => lookup(LEVEL, v);
+export const liveLabel = (v: string | null | undefined) => lookup(LIVE, v);
+export const yesNoLabel = (v: string | null | undefined) => lookup(YES_NO, v);
+export const roundLabel = (v: string | null | undefined) => lookup(ROUND, v);
+export const programLabel = (v: string | null | undefined) => lookup(PROGRAM, v);
+
+/** Staleness reads mid-phrase ("62d · very stale"), so it stays lower case. */
+export function stalenessLabel(v: string | null | undefined): string | null {
+  return v ? v.replace(/-/g, " ") : null;
+}
+
+/** "5+ yrs" — years of experience asked for. */
+export function yearsLabel(yoe: number | null | undefined): string | null {
+  return yoe == null ? null : `${yoe}+ yrs`;
+}
+
+/** The label for one filter's option, by filter key. */
+export function filterOptionLabel(key: string, value: string): string {
+  const byKey: Record<string, (v: string) => string | null> = {
+    fam: familyLabel,
+    sen: seniorityLabel,
+    plat: platformLabel,
+    fric: levelLabel,
+    kind: kindLabel,
+    spons: sponsorshipLabel,
+    ai: yesNoLabel,
+    wp: workplaceLabel,
+    live: liveLabel,
+  };
+  return (byKey[key] ?? sentence)(value) ?? value;
+}
