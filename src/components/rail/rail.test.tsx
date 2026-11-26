@@ -17,7 +17,13 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("next-themes", () => ({ useTheme: () => ({ theme: "system", setTheme: vi.fn() }) }));
 
 let pathname = "/jobs";
-vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
+vi.mock("next/navigation", () => ({
+  usePathname: () => pathname,
+  useRouter: () => ({ refresh: vi.fn() }),
+}));
+// The refresh panel's action reaches a `server-only` module; Next resolves
+// that boundary at runtime, a plain test import cannot.
+vi.mock("@/app/_actions/refresh", () => ({ startRefreshAction: vi.fn() }));
 
 const { Rail } = await import("./rail");
 

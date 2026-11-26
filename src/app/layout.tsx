@@ -8,6 +8,8 @@ import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { readState } from "@/lib/db";
 import { getPendingStatus } from "@/server/pending";
+import { getMeta } from "@/server/harvest";
+import { refreshAvailable } from "@/server/refresh";
 import { StatusProvider } from "@/lib/use-status-store";
 import { cn } from "@/lib/utils";
 import "./globals.css";
@@ -56,6 +58,19 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   // fetching their own copy.
   const initialState = await readState();
   const pendingStatus = await getPendingStatus();
+  // The harvest may be missing on a fresh checkout; the rail then says so
+  // instead of the whole layout failing.
+  const lastRefreshed = await getMeta()
+    .then((m) => m.importedAt ?? null)
+    .catch(() => null);
+  const refresh = {
+    lastRefreshed,
+    // LOCAL date, like the importer's `date.today()` that stamps importedAt.
+    // toISOString() is UTC, which called today's import "yesterday" every
+    // evening in New York (found on the real button, 2026-11-25 20:26 EST).
+    today: new Date().toLocaleDateString("en-CA"),
+    available: refreshAvailable(),
+  };
 
   return (
     <html
@@ -77,7 +92,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
                   Skip to content
                 </a>
                 <div className="flex min-h-dvh flex-col md:flex-row">
-                  <Rail pendingStatus={pendingStatus} />
+                  <Rail pendingStatus={pendingStatus} refresh={refresh} />
                   <main id="main" className="min-w-0 flex-1">
                     {children}
                   </main>

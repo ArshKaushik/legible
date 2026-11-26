@@ -162,14 +162,12 @@ describe("rowPasses — every scalar filter, ported from pass()", () => {
 /* ─ the regression number ───────────────────────────────────────────────── */
 
 describe("the default-filter pass count against the real harvest", () => {
-  it("passes 552 of 788 on the 2026-11-25 harvest (600 of 841 on 2026-09-15; the plan said 620 of 860)", () => {
-    // The spec's own regression number was measured against the 860-row
-    // harvest from before the `pnpm refresh` in this build's history. The
-    // harvest has since moved to 841 rows (19 roles closed), so the count
-    // that matters is whatever the CURRENT harvest actually produces, not
-    // the number written down before it changed — asserting the stale
-    // figure would either fail immediately or, worse, tempt fixing the test
-    // to match the number instead of fixing the number to match reality.
+  it("passes exactly the live roles with fit ≥ 60 — the defaults, recounted by hand", () => {
+    // History: the plan said 620 of 860; the 2026-09-15 harvest gave 600 of
+    // 841; 2026-11-25 gave 553 of 789. A literal broke on every refresh, and
+    // with a refresh button that is every click, so the expected count is
+    // now an independent recount of what the defaults mean (status live,
+    // fit >= 60, every other filter "any") rather than a remembered number.
     const raw = JSON.parse(
       readFileSync(join(process.cwd(), "database/harvest/jobs.json"), "utf8")
     ) as { jobs: JobRow[] };
@@ -179,8 +177,9 @@ describe("the default-filter pass count against the real harvest", () => {
     );
     const defaults = defaultFilters(parsers);
     const passed = raw.jobs.filter((j, i) => rowPasses(j, i, defaults, null));
-    expect(passed.length).toBe(552);
-    expect(raw.jobs.length).toBe(788);
+    const byHand = raw.jobs.filter((j) => j.live === "live" && j.fit >= 60);
+    expect(byHand.length).toBeGreaterThan(0);
+    expect(passed.map((j) => j.id)).toEqual(byHand.map((j) => j.id));
   });
 });
 

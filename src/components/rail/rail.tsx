@@ -7,6 +7,7 @@ import { NAV, type NavCounts } from "@/lib/nav";
 import type { PendingStatus } from "@/lib/import-resolve";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { RefreshPanel } from "./refresh-panel";
 
 /**
  * The rail.
@@ -20,9 +21,12 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 export function Rail({
   counts = {},
   pendingStatus = { kind: "clear" },
+  refresh,
 }: {
   counts?: NavCounts;
   pendingStatus?: PendingStatus;
+  /** Age of the job harvest and whether the refresh button can run here. */
+  refresh?: { lastRefreshed: string | null; today: string; available: boolean };
 }) {
   const pathname = usePathname();
 
@@ -118,6 +122,7 @@ export function Rail({
       </div>
 
       <div className="mt-6 hidden border-t pt-3 md:block">
+        {refresh ? <RefreshPanel {...refresh} /> : null}
         <ThemeToggle />
       </div>
     </nav>

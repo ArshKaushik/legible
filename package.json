@@ -18,7 +18,7 @@
 		"import:social": "python3 scripts/import_social.py",
 		"import:legacy": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/ts-resolve.mjs scripts/import-localstorage.ts",
 		"replay": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/ts-resolve.mjs scripts/replay.ts",
-		"refresh": "pnpm run harvest && pnpm run build:data && pnpm run import:db && pnpm run import:social",
+		"refresh": "python3 scripts/refresh.py && pnpm run import:social",
 		"audit": "node scripts/audit.mjs",
 		"next": "node scripts/next-phase.mjs",
 		"screenshot": "node scripts/screenshot.mjs",

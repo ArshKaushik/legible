@@ -34,7 +34,7 @@
   "32": "Fit Histogram Chart",
   "33": "Funded Page Header",
   "34": "Elicitation Route Page",
-  "35": "Skill Analysis Date Helpers",
+  "35": "Community 35",
   "36": "Idea Filter Helpers",
   "37": "Shared Status Store Hooks",
   "38": "package.json Dev Dependencies",
@@ -51,10 +51,10 @@
   "49": "next-phase.mjs CLI Output",
   "50": "Search Bits Hook",
   "51": "Harvest Import Script",
-  "52": "Server Search Index",
+  "52": "Community 52",
   "53": "shadcn Input Group",
   "54": "Calendar Checkpoint Block",
-  "55": "Pareto Chart",
+  "55": "Community 55",
   "56": "Idea Sheet Host",
   "57": "Job-Board Method Page",
   "58": "Phase 13 — Design Audit",
@@ -227,9 +227,5 @@
   "225": "Community 225",
   "226": "Community 226",
   "227": "Community 227",
-  "228": "Community 228",
-  "229": "Community 229",
-  "230": "Community 230",
-  "231": "Community 231",
-  "232": "Community 232"
+  "228": "Community 228"
 }

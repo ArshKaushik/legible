@@ -31,26 +31,51 @@ describe("popcount", () => {
   });
 });
 
+/**
+ * These used to pin literal counts (367 of 841, then 330 of 789). With a
+ * refresh button in the rail the harvest changes whenever it is clicked, so
+ * each expected value is now recounted from database/harvest/ directly, by
+ * a scan that shares nothing with the index but the haystack's definition.
+ * The check is unchanged in kind: the index must agree with the data.
+ */
+async function harvestOracle() {
+  const dir = join(process.cwd(), "database", "harvest");
+  const { jobs } = JSON.parse(await readFile(join(dir, "jobs.json"), "utf8")) as {
+    jobs: { id: string; co: string; t: string; loc: string | null }[];
+  };
+  const desc = JSON.parse(await readFile(join(dir, "descriptions.json"), "utf8")) as Record<
+    string,
+    string
+  >;
+  const matching = (q: string) =>
+    jobs.filter((j) => `${j.co} ${j.t} ${j.loc ?? ""} ${desc[j.id] ?? ""}`.toLowerCase().includes(q))
+      .length;
+  return { rows: jobs.length, matching };
+}
+
 describe("searchBits — against the real harvest", () => {
-  it("n matches the current harvest's row count (788 on 2026-11-25; 841 on 2026-09-15)", async () => {
-    expect(await corpusSize()).toBe(788);
+  it("n matches the current harvest's row count", async () => {
+    const { rows } = await harvestOracle();
+    expect(rows).toBeGreaterThan(0);
+    expect(await corpusSize()).toBe(rows);
   });
 
-  it('"design system" matches 329 of 788 on the 2026-11-25 harvest (367 of 841 before)', async () => {
-    // The regression check the spec asks for: this pins that the haystack is
-    // built over the right rows in the right order. Recomputed directly
-    // against database/harvest/jobs.json + descriptions.json rather than
-    // trusted from the spec, which predates this build's own pnpm refresh.
-    const bits = await searchBits("design system");
-    expect(popcount(bits)).toBe(329);
+  it('"design system" matches exactly the rows a direct scan finds', async () => {
+    // The regression check the spec asks for: the haystack is built over the
+    // right rows in the right order, so the bitset's population equals an
+    // independent scan of jobs.json + descriptions.json.
+    const { matching } = await harvestOracle();
+    const expected = matching("design system");
+    expect(expected).toBeGreaterThan(0);
+    expect(popcount(await searchBits("design system"))).toBe(expected);
   });
 
   it("an empty query matches every row", async () => {
     // "".includes("") is true for every string, so this needs no special
     // case in searchBits — worth pinning so a future "helpful" early-return
     // for q==='' cannot silently change this into a no-match instead.
-    const bits = await searchBits("");
-    expect(popcount(bits)).toBe(788);
+    const { rows } = await harvestOracle();
+    expect(popcount(await searchBits(""))).toBe(rows);
   });
 
   it("a query matching nothing returns an all-zero bitset, not an error", async () => {

@@ -1,7 +1,7 @@
 # Legible
 
 A local job board, posting tracker and skill-gap workbench, built from a September 2026 analysis
-of 49 job descriptions, and 788 live design roles from the 2026-11-25 refresh.
+of 49 job descriptions, and 789 live design roles from the 2026-11-25 refresh.
 
 The name is the finding: **70% of the gap was legibility, not capability** — twelve of eighteen
 gaps were things already done at the level the market asks for, that no hiring manager could
@@ -38,11 +38,11 @@ Node 24, pnpm 11.2.2, Python 3.10 for the harvest scripts.
 
 | Route | What | Status |
 |---|---|---|
-| `/jobs` | The 788-role board — sort, filter, search, virtualised (~40 DOM rows, not 788); click a row for the detail panel (19-row audit view, fit breakdown, company tab) and set a status or note there, saved to disk and visible in every browser. Fully keyboard-navigable: arrows/`j`/`k`/Home/End/Page Up/Down move a roving focus ring, Enter opens the panel, Escape closes it, `/` jumps to search. | live |
+| `/jobs` | The 789-role board — sort, filter, search, virtualised (~40 DOM rows, not 789); click a row for the detail panel (19-row audit view, fit breakdown, company tab) and set a status or note there, saved to disk and visible in every browser. Fully keyboard-navigable: arrows/`j`/`k`/Home/End/Page Up/Down move a roving focus ring, Enter opens the panel, Escape closes it, `/` jumps to search. | live |
 | `/pipeline` | Every role you have touched, grouped by pipeline stage, with the applied date and your note | live |
 | `/newgrad` | 33 findings on design new-grad and early-career programs, 5 open and eligible for a May 2027 start, each enumerated from the company's own careers site | live |
 | `/funded` | 56 recently funded companies (rounds from Jun–Nov 2026), 36 with no designer posted, each role check made against the live board | live |
-| `/companies` | 283 companies behind the board | live |
+| `/companies` | 284 companies behind the board | live |
 | `/method` | What the data covers, and what it misses by name | live |
 | `/import` | The records the migration could not place — each old note beside its candidate requisitions, so you decide which one it belonged to | live |
 | `/system` | Every token, variant and chart in the design system | live |
@@ -89,7 +89,7 @@ already-running server, with no restart. That gap existed until phase 10c: an al
 server used to report stale progress forever after an out-of-process write, silently.
 
 ```bash
-pnpm refresh       # re-scrape every board, then reshape into database/harvest/
+pnpm refresh       # discover, scrape, build and import (same as the rail's Refresh jobs button)
 pnpm replay        # rebuild state.json from changes.jsonl alone (--write to apply)
 pnpm import:legacy # carry localStorage progress across; DRY RUN unless --write
 ```
@@ -120,13 +120,39 @@ record carries the **whole** previous and next value rather than a diff, so a cr
 log append and the snapshot rename heals automatically on the next read — and because the log is
 always written first, the one unrepairable direction cannot occur.
 
-The pipeline lives in `../jobs/_work/` and is read-only to this app — `scripts/import_harvest.py`
-reads its output and reshapes it, and nothing in `legible/` writes outside `legible/`. One
-exception, agreed explicitly: `harvest_all.py` gained a one-line `isinstance(jobs, list)` guard
-(backup at `harvest_all.py.bak`) because a dead Lever board returns `{"ok": false}` rather than a
-list, which crashed the whole refresh. That tree is not under git, so the `.bak` is the only
-revert path. Current harvest: **2026-11-25**, 788 roles, 772 live, 351 with
-stated pay, from 4,690 companies probed and 36,127 open jobs scanned. Two companies could not be
+The pipeline lives in `../jobs/_work/`, and its **code** is read-only to this app. One exception,
+agreed explicitly: `harvest_all.py` gained a one-line `isinstance(jobs, list)` guard (backup at
+`harvest_all.py.bak`) because a dead Lever board returns `{"ok": false}` rather than a list,
+which crashed the whole refresh. That tree is not under git, so the `.bak` is the only revert
+path.
+
+**Refreshing.** The **Refresh jobs** button at the bottom of the rail and `pnpm refresh` run the
+same thing, `scripts/refresh.py`, and each sees the other's progress. It runs the pipeline's
+scripts in order rather than its `refresh.sh`, which lets it work around three of the pipeline's
+defects without editing it (bug report #192–#194):
+
+1. back up `database/harvest/` (the last three backups are kept in `database/.harvest-backups/`)
+2. look for new job boards: all three probes, merged into `resolved-all.json` as a union, so a
+   board is only ever added
+3. scrape every board with the pipeline's own `harvest_all.fetch`, with no 1,200-board cap
+4. re-fetch every board that came back empty, slowly, because a Greenhouse timeout reads as an
+   empty board and silently dropped 71 roles on 2026-11-25
+5. scrape Amazon, Meta, SmartRecruiters, Workday and the custom sites
+6. score and build (`consolidate → score → merge → gendata`)
+7. import into `database/harvest/`
+
+It takes about 5 minutes. Running the pipeline writes its own data files in `../jobs/_work/`, as
+it always has. Nothing touches `database/harvest/` until step 7, which writes atomically with
+`meta.json` last, and a failure during it restores the backup, so a failed run never leaves the
+app half-updated. Progress lives in `database/refresh/status.json` behind a pid lock, and a run
+that dies mid-way reads as interrupted rather than running forever. The button is hidden
+wherever `../jobs/_work/` is absent, including any deployment. Recently funded and New Grad are
+research, not scrapes, so they are not part of it.
+
+After a successful import it also rewrites the harvest figures this README quotes (the same ones
+audit check 28 verifies), so a refresh never leaves the README or the audit stale. The rail shows
+how old the harvest is and calls it stale after 14 days. Current harvest: **2026-11-25**, 789 roles, 773 live, 352 with
+stated pay, from 4,690 companies probed and 35,504 open jobs scanned. Two companies could not be
 harvested and are named with the reason on `/method`: **IBM** and **Tractian**.
 
 A refresh never drops a job you acted on. Each harvest is a full snapshot, so a posting the board
@@ -142,9 +168,9 @@ pnpm run verify    # the database: schema, log/snapshot agreement, replay invari
 pnpm run audit     # 13 mechanical checks, exits non-zero on any failure
 pnpm run sweep     # every route x 2 desktop widths x light/dark: console errors,
                    #   hydration mismatches, overflow, focus rings, screenshots
-pnpm test          # vitest — 894 tests: state layer, table data, cells, sorting, filters, search,
+pnpm test          # vitest — 909 tests: state layer, table data, cells, sorting, filters, search,
                    #   detail panel, status, pipeline, migration, keyboard nav,
-                   #   the posting tracker, and the whole Skill Analysis port
+                   #   the posting tracker, the refresh panel, and the whole Skill Analysis port
 pnpm typecheck     # tsc --noEmit; vitest strips types, so it cannot catch these
 pnpm lint          # clean: 0 errors, 0 warnings
 ```
