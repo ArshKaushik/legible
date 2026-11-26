@@ -775,6 +775,24 @@ page, not by the tests.
 | 198 | Home crashed on the server with `parseAsString.withDefault is not a function`: `src/lib/filters.ts` imported its parsers from `nuqs`, whose entry under the react-server condition carries no parsers, so the default-filter count could not be computed in a Server Component. Every existing caller was a client component or a test, which is why nothing had hit it | medium (the whole page 500'd) | First render of `/` in the running app; the unit tests ran in plain Node, where `nuqs` resolves to the full build | fixed — `filters.ts` imports from `nuqs/server`, which exports the same parser objects and is safe on both sides; `/jobs` re-checked |
 | 199 | The Social card read "Week 1: a1": a week's `big` field is an idea id, not text | minor | Screenshot of the first render | fixed — resolved to the idea's title, as the Weeks view already does; covered by a unit test |
 
+## Full-width layouts (2026-11-25, outside the phase plan)
+
+Measured at 1440px, 18 routes stopped at 57–92% of the content width because each section capped
+its pages (`max-w-2xl`/`3xl`/`4xl`/`5xl`). Tool pages now fill the width with grids; long-form pages
+use one primitive, `Spread` (`src/components/layout/spread.tsx`: text left, figures right and
+sticky, decided by a container query) and `Pair` (independent blocks two across). Every route
+re-measured at 92–100%, and the visual sweep is clean apart from its two documented false positives.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 200 | Most pages capped their whole layout at a reading width, so at 1440px Social stopped at 57%, Skill Analysis at 74–82% and Home at 88% of the space, with an empty band on the right | medium (the user's read: "not polished or unfinished, or AI slop") | The user; then measured per route with Playwright, counting only rendered text and visual boxes | fixed — page caps removed; `Spread`/`Pair` on the reading pages; grids for weeks and books; paragraphs keep `max-w-prose` |
+| 201 | The first `Spread` split at the `xl` viewport breakpoint with a fixed 68ch text column. On Skill Analysis, which sits beside a second nav, that left the figure column ~190px: the waffle and 2×2 shrank and the key figures wrapped word by word | medium (self-inflicted, same session) | Screenshots of Findings and Now after the first pass | fixed — a container query on the block's own width (`@3xl`, `@4xl` for `Pair`) and a 3:2 split |
+| 202 | Fixed-size SVG charts (Cuts' demand chart) scale with their box, so placing one in the narrow column shrank its labels to ~6px | minor (self-inflicted) | Screenshot of Cuts | fixed — Cuts puts the chart in the wide column and the kill list in the narrow one |
+| 203 | `/pipeline` logged a Base UI console error on every load: its empty-state "Open the board" was a `Button` rendering a `Link`. The obvious fix, `nativeButton={false}`, silences it but gives the link `role="button"`, so it would be announced as a button; the pipeline test caught that | minor (pre-existing; console noise, then a near-miss a11y regression) | The visual sweep's console check, which was already flagging it | fixed — a plain `Link` styled with `buttonVariants` |
+| 204 | The unslop pass widened the jobs table's Status column 76 → 88px, which pushed the virtualised table 3px past its container at 1440px and gave the board a horizontal scrollbar | minor (self-inflicted in the unslop pass) | The visual sweep's overflow check (`TABLE 1171 > 1168`) | fixed — Live column 64 → 56px; table scroll width equals client width at 1440 and 1920 |
+| 205 | Running `npx prettier` on two pages reflowed them to Prettier's default 80 columns; this project has no Prettier and uses 100 | minor (self-inflicted tooling) | The diff | fixed — both files restored from git and the edits reapplied by hand |
+| 206 | Home's "Needs attention" rows used the `-mx-2` hover bleed, so each row overflowed its section by 8px (the visual sweep's overflow check) | minor (self-inflicted) | The visual sweep | fixed — the bleed removed; rows pad inside their own box |
+
 ---
 
 ## Open

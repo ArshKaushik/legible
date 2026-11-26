@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Pair } from "@/components/layout/spread";
 import { ChannelTimeline } from "@/components/skill-analysis/channel-timeline";
 import { Prose } from "@/components/skill-analysis/prose";
 import {
@@ -37,9 +38,9 @@ export default async function SkillAnalysisChannelsPage() {
 
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
-      <div className="flex max-w-3xl flex-col gap-6">
+      <div className="flex flex-col gap-8">
         <header className="max-w-prose">
-          <h1 className="text-2xl font-semibold">Five routes, one calendar</h1>
+          <h1 className="text-3xl font-medium">Five routes, one calendar</h1>
           <p className="text-muted-foreground mt-2 text-base">
             Both times you got furthest, it ended on when you could start, not on how good you
             are. Only one of these routes has a native calendar that produces a signed offer
@@ -50,7 +51,7 @@ export default async function SkillAnalysisChannelsPage() {
         <ChannelTimeline channels={data.channels} months={data.months} now={now()} />
 
         <section>
-          <h2 className="mb-3 text-base font-semibold">What each route costs you</h2>
+          <h2 className="mb-3 text-base font-medium">What each route costs you</h2>
           <div className="rounded-md border">
             <Table>
               <TableHeader>
@@ -95,9 +96,13 @@ export default async function SkillAnalysisChannelsPage() {
           </p>
         </section>
 
-        {prose.map((html, i) => (
-          <Prose key={PROSE[i]} html={html} />
-        ))}
+        {/* The source's prose fragments are independent sections, so from xl
+            they sit two across instead of one capped column (2026-11-25). */}
+        <Pair>
+          {prose.map((html, i) => (
+            <Prose key={PROSE[i]} html={html} />
+          ))}
+        </Pair>
       </div>
     </div>
   );

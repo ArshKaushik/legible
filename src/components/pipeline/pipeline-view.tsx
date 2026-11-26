@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ListChecks } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import {
   Empty,
   EmptyContent,
@@ -72,9 +72,13 @@ export function PipelineView({ jobs }: { jobs: JobRow[] }) {
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <Button variant="outline" size="sm" render={<Link href="/jobs" />}>
+          {/* A link styled as a button, not a Button rendering a link: Base UI's
+              Button warns when it renders a non-<button>, and silencing that
+              with `nativeButton={false}` gives the link role="button", so it
+              would be announced as a button (bug #203). */}
+          <Link href="/jobs" className={buttonVariants({ variant: "outline", size: "sm" })}>
             Open the board
-          </Button>
+          </Link>
         </EmptyContent>
       </Empty>
     );

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Spread } from "@/components/layout/spread";
 import { ClusterChart } from "@/components/skill-analysis/cluster-chart";
 import { FreqChart } from "@/components/skill-analysis/freq-chart";
 import { Prose } from "@/components/skill-analysis/prose";
@@ -32,46 +33,56 @@ export default async function SkillAnalysisMarketPage() {
 
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
-      <div className="flex max-w-3xl flex-col gap-6">
+      <div className="flex flex-col gap-6">
         <header className="max-w-prose">
-          <h1 className="text-2xl font-semibold">What the corpus screens on</h1>
+          <h1 className="text-3xl font-medium">What the corpus screens on</h1>
           <p className="text-muted-foreground mt-2 text-base">
             What the job ads actually ask for, across {data.meta.jd_distinct} job descriptions.
           </p>
         </header>
 
-        {/* An explicit `h2` — found missing by 15f's axe sweep, which
-            flagged `h1` jumping straight to `FreqChart`'s internal group
-            `h3`s with nothing between. */}
-        <h2 className="text-base font-semibold">Demand by capability</h2>
-        <FreqChart freq={data.freq} />
-        <ClusterChart clusters={data.clusters} />
+        {/* Two long columns side by side (2026-11-25): the 34-row frequency chart
+            on the left at its drawn size, the clusters and commentary on the
+            right. Neither is sticky, since both are taller than a screen. */}
+        <Spread
+          sticky={false}
+          aside={
+            <>
+              <ClusterChart clusters={data.clusters} />
+              {/* The source hardcodes "Automated testing and CI/CD are both at
+                  zero" — true today, verified against `data.freq`, but every
+                  other frozen claim in this phase group turned out to be a
+                  liability the moment the data moved, so this names whichever
+                  capabilities are actually at zero rather than assuming it stays
+                  these exact two. */}
+              {(() => {
+                const zero = data.freq.filter((f) => f.hard_pct === 0).map((f) => f.capability);
+                if (zero.length === 0) return null;
+                const list = new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(
+                  zero
+                );
+                const closer =
+                  zero.length === 1 ? "It is" : zero.length === 2 ? "Both are" : "All of it is";
+                return (
+                  <p className="max-w-prose text-sm">
+                    {list} {zero.length === 1 ? "is" : "are"} at zero of {data.meta.jd_distinct}. Not
+                    rare. Zero. {closer} on the cut list.
+                  </p>
+                );
+              })()}
 
-        {/* The source hardcodes "Automated testing and CI/CD are both at
-            zero" — true today, verified against `data.freq`, but every
-            other frozen claim in this phase group turned out to be a
-            liability the moment the data moved, so this names whichever
-            capabilities are actually at zero rather than assuming it stays
-            these exact two. */}
-        {(() => {
-          const zero = data.freq.filter((f) => f.hard_pct === 0).map((f) => f.capability);
-          if (zero.length === 0) return null;
-          const list = new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(
-            zero
-          );
-          const closer =
-            zero.length === 1 ? "It is" : zero.length === 2 ? "Both are" : "All of it is";
-          return (
-            <p className="max-w-prose text-sm">
-              {list} {zero.length === 1 ? "is" : "are"} at zero of {data.meta.jd_distinct}. Not
-              rare. Zero. {closer} on the cut list.
-            </p>
-          );
-        })()}
-
-        {prose.map((html, i) => (
-          <Prose key={PROSE[i]} html={html} />
-        ))}
+              {prose.map((html, i) => (
+                <Prose key={PROSE[i]} html={html} />
+              ))}
+            </>
+          }
+        >
+          {/* An explicit `h2` — found missing by 15f's axe sweep, which
+              flagged `h1` jumping straight to `FreqChart`'s internal group
+              `h3`s with nothing between. */}
+          <h2 className="text-base font-medium">Demand by capability</h2>
+          <FreqChart freq={data.freq} />
+        </Spread>
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Spread } from "@/components/layout/spread";
 import { Claim, Prose } from "@/components/skill-analysis/prose";
 import { assertSkillAnalysisIntegrity, getProse, getSkillAnalysis } from "@/server/skill-analysis";
 
@@ -33,28 +34,36 @@ export default async function SkillAnalysisMethodPage() {
 
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
-      <div className="flex max-w-2xl flex-col gap-6">
-        <header>
-          <h1 className="text-2xl font-semibold">Method</h1>
+      <div className="flex flex-col gap-6">
+        <header className="max-w-prose">
+          <h1 className="text-3xl font-medium">Method</h1>
           <p className="text-muted-foreground mt-2 text-base">
             How this was built, and what was corrected along the way.
           </p>
         </header>
 
-        <Claim sub="What you can do came from talking to you. What people can see came from your files. Every claim about the market points at a specific job ad.">
-          {data.meta.jd_distinct} job ads read from {data.meta.jd_files} screenshots. Every
-          requirement quoted was checked back against the original, word for word.
-        </Claim>
-
-        <Prose html={corrections} />
-
-        <details className="group border-t pt-4">
-          <summary className="flex cursor-pointer list-none items-baseline justify-between gap-3">
-            <span className="text-base font-medium">What the pipeline had to solve</span>
-            <span className="text-muted-foreground text-xs">{data.meta.jd_files} screenshots</span>
-          </summary>
-          <Prose html={pipelineNotes} className="mt-3" />
-        </details>
+        {/* Corrections on the left, the pipeline notes beside them, open by
+            default now that they have their own column (2026-11-25). */}
+        <Spread
+          sticky={false}
+          aside={
+            <details className="group border-t pt-4" open>
+              <summary className="flex cursor-pointer list-none items-baseline justify-between gap-3">
+                <span className="text-base font-medium">What the pipeline had to solve</span>
+                <span className="text-muted-foreground text-xs">
+                  {data.meta.jd_files} screenshots
+                </span>
+              </summary>
+              <Prose html={pipelineNotes} className="mt-3" />
+            </details>
+          }
+        >
+          <Claim sub="What you can do came from talking to you. What people can see came from your files. Every claim about the market points at a specific job ad.">
+            {data.meta.jd_distinct} job ads read from {data.meta.jd_files} screenshots. Every
+            requirement quoted was checked back against the original, word for word.
+          </Claim>
+          <Prose html={corrections} />
+        </Spread>
       </div>
     </div>
   );

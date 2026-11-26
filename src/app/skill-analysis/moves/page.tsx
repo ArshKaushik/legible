@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Pair } from "@/components/layout/spread";
 import { MoveTrack } from "@/components/skill-analysis/move-track";
 import { getMoves, getProse, getSkillAnalysis } from "@/server/skill-analysis";
 
@@ -22,9 +23,9 @@ export default async function SkillAnalysisMovesPage() {
 
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
-      <div className="flex max-w-2xl flex-col gap-6">
-        <header>
-          <h1 className="text-2xl font-semibold">Six moves</h1>
+      <div className="flex flex-col gap-6">
+        <header className="max-w-prose">
+          <h1 className="text-3xl font-medium">Six moves</h1>
           <p className="text-muted-foreground mt-2 text-base">
             For each one: what to build, why that instead of the obvious alternative, how many
             hours, what finished looks like, what to post, and the two sentences you say in an
@@ -32,7 +33,7 @@ export default async function SkillAnalysisMovesPage() {
           </p>
         </header>
 
-        <div className="border-t pt-5">
+        <div className="max-w-prose border-t pt-5">
           <p className="text-base font-medium">
             Half your problem disappears in the first two, which take about a weekend and involve
             no learning at all.
@@ -45,7 +46,8 @@ export default async function SkillAnalysisMovesPage() {
 
         <MoveTrack queue={data.queue} />
 
-        <div className="flex flex-col gap-2">
+        {/* Two across from xl (2026-11-25); each card opens on its own. */}
+        <Pair className="gap-x-4 gap-y-2">
           {moves.map((m) => {
             const q = queueById.get(m.id);
             return (
@@ -76,10 +78,12 @@ export default async function SkillAnalysisMovesPage() {
               </details>
             );
           })}
-        </div>
+        </Pair>
 
         <div
-          className="mt-2 max-w-prose text-sm [&_p:not(:last-child)]:mb-3"
+          // Full width, not `max-w-prose`: this fragment is mostly a five-column
+          // table, which wrapped its headers inside a reading-width box.
+          className="mt-2 text-sm [&_p:not(:last-child)]:mb-3 [&_p]:max-w-prose [&_table]:mb-4"
           dangerouslySetInnerHTML={{ __html: artifacts }}
         />
       </div>

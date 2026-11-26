@@ -18,7 +18,7 @@ export default async function SocialWeeksPage() {
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
       <header className="mb-6 max-w-prose">
-        <h1 className="text-2xl font-semibold">Twelve weeks</h1>
+        <h1 className="text-3xl font-medium">Twelve weeks</h1>
         <p className="text-muted-foreground mt-2 text-base">
           Two posts a week, one substantial and one light, laid on the queue from the assessment
           so posts fall out of work you are already doing. Record what shipped. In twelve weeks
@@ -26,7 +26,7 @@ export default async function SocialWeeksPage() {
         </p>
       </header>
 
-      <div className="max-w-2xl">
+      <div>
         <WeeksView weeks={data.weeks} ideaById={ideaById} />
       </div>
     </div>

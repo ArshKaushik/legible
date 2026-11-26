@@ -143,7 +143,9 @@ export const COLUMNS: ColumnDef<JobWithStatus, unknown>[] = [
     id: "sen",
     header: "Seniority",
     accessorKey: "sen",
-    size: 110,
+    // 102, down from 110: "Not stated" is its longest label, and the 8px
+    // lets Live keep its full header after Status widened (bug #204).
+    size: 102,
     meta: { hideSm: true },
   },
   {
@@ -204,6 +206,8 @@ export const COLUMNS: ColumnDef<JobWithStatus, unknown>[] = [
     id: "live",
     header: "Live",
     accessorKey: "live",
+    // 64. Briefly 56 (bug #204), which truncated its own header to "L…";
+    // the 8px now comes from Seniority instead.
     size: 64,
   },
 ];

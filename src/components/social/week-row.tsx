@@ -52,7 +52,7 @@ export function WeekRow({
   const [result, setResult] = useState(log?.result ?? "");
 
   return (
-    <div className="flex gap-4 border-t py-4 first:border-t-0 first:pt-0">
+    <div className="flex gap-4 border-t py-4">
       <span className="text-muted-foreground w-6 shrink-0 text-sm font-medium tabular-nums">
         {week.n}
       </span>
