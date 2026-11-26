@@ -7,14 +7,20 @@ import { getNewGrad } from "@/server/harvest";
 export const metadata: Metadata = { title: "New Grad 2027" };
 
 export default async function NewGradPage() {
-  const rows = await getNewGrad();
+  // Eligible first, then unknown, then not eligible: the requisitions you can
+  // act on should not sit below a list of companies that have none. `sort` is
+  // stable, so the research order holds within each group.
+  const rank = (v: boolean | null) => (v === true ? 0 : v === null ? 1 : 2);
+  const rows = [...(await getNewGrad())].sort(
+    (a, b) => rank(a.may2027_eligible) - rank(b.may2027_eligible)
+  );
   const eligible = rows.filter((r) => r.may2027_eligible === true).length;
 
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
       <PageHeader
         title="New Grad 2027"
-        lede={`Nine companies enumerated through their own careers APIs, not search results. ${
+        lede={`${rows.length} companies checked against their own careers sites, each finding citing what was enumerated. ${
           eligible === 0
             ? "Not one has a design early-career requisition a May 2027 graduate can apply to."
             : `${eligible} of ${rows.length} have a requisition you can apply to.`

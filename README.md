@@ -1,7 +1,7 @@
 # Legible
 
 A local job board, posting tracker and skill-gap workbench, built from a September 2026 analysis
-of 49 job descriptions and 841 live design roles.
+of 49 job descriptions, and 788 live design roles from the 2026-11-25 refresh.
 
 The name is the finding: **70% of the gap was legibility, not capability** — twelve of eighteen
 gaps were things already done at the level the market asks for, that no hiring manager could
@@ -38,11 +38,11 @@ Node 24, pnpm 11.2.2, Python 3.10 for the harvest scripts.
 
 | Route | What | Status |
 |---|---|---|
-| `/jobs` | The 841-role board — sort, filter, search, virtualised (~40 DOM rows, not 841); click a row for the detail panel (19-row audit view, fit breakdown, company tab) and set a status or note there, saved to disk and visible in every browser. Fully keyboard-navigable: arrows/`j`/`k`/Home/End/Page Up/Down move a roving focus ring, Enter opens the panel, Escape closes it, `/` jumps to search. A fit-score histogram sits above the table showing what the current threshold excludes, in the same bold/muted split in both light and dark mode — click or drag a bucket to set the threshold, same as the slider it sits beside | live |
+| `/jobs` | The 788-role board — sort, filter, search, virtualised (~40 DOM rows, not 788); click a row for the detail panel (19-row audit view, fit breakdown, company tab) and set a status or note there, saved to disk and visible in every browser. Fully keyboard-navigable: arrows/`j`/`k`/Home/End/Page Up/Down move a roving focus ring, Enter opens the panel, Escape closes it, `/` jumps to search. A fit-score histogram sits above the table showing what the current threshold excludes, in the same bold/muted split in both light and dark mode — click or drag a bucket to set the threshold, same as the slider it sits beside | live |
 | `/pipeline` | Every role you have touched, grouped by pipeline stage, with the applied date and your note | live |
-| `/newgrad` | 9 companies enumerated via their own careers APIs | live |
-| `/funded` | 54 recently funded companies, 40 with no designer posted | live |
-| `/companies` | 304 companies behind the board | live |
+| `/newgrad` | 33 findings on design new-grad and early-career programs, 5 open and eligible for a May 2027 start, each enumerated from the company's own careers site | live |
+| `/funded` | 56 recently funded companies (rounds from Jun–Nov 2026), 36 with no designer posted, each role check made against the live board | live |
+| `/companies` | 283 companies behind the board | live |
 | `/method` | What the data covers, and what it misses by name | live |
 | `/import` | The records the migration could not place — each old note beside its candidate requisitions, so you decide which one it belonged to | live |
 | `/system` | Every token, variant and chart in the design system | live |
@@ -125,9 +125,14 @@ reads its output and reshapes it, and nothing in `legible/` writes outside `legi
 exception, agreed explicitly: `harvest_all.py` gained a one-line `isinstance(jobs, list)` guard
 (backup at `harvest_all.py.bak`) because a dead Lever board returns `{"ok": false}` rather than a
 list, which crashed the whole refresh. That tree is not under git, so the `.bak` is the only
-revert path. Current harvest: **2026-09-15**, 841 roles, 825 live, 401 with
-stated pay, from 4,690 companies probed and 33,082 open jobs scanned. Two companies could not be
+revert path. Current harvest: **2026-11-25**, 788 roles, 772 live, 351 with
+stated pay, from 4,690 companies probed and 36,127 open jobs scanned. Two companies could not be
 harvested and are named with the reason on `/method`: **IBM** and **Tractian**.
+
+A refresh never drops a job you acted on. Each harvest is a full snapshot, so a posting the board
+no longer lists is simply absent from it; `import_harvest.py` carries any job with a status, date
+or note forward from the previous harvest as `closed`, with the date it was `lastSeen`, so
+Pipeline keeps showing it. Jobs nobody touched just drop out.
 
 ## Checks
 

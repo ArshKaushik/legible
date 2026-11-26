@@ -729,6 +729,26 @@ full-foreground mark on the chart. Three real defects surfaced while doing it.
 | 189 | The `Comp ≥` select showed the raw value `0` where every other select shows `any`: Base UI's `SelectValue` renders the selected VALUE unless the root is given `items` to map it to a label, and `COMP_PRESETS` labels were only used inside the popup | minor | Same screenshot — one control read differently from its 13 neighbours | fixed — `items={Object.fromEntries(COMP_PRESETS)}` on the root |
 | 190 | `FitHistogram`'s bars were plotted at each bucket's lower bound on a numeric axis, so every bar sat half a bucket right of its range: the 60 tick fell under the middle of the 60–65 bar instead of on the 55/60 boundary | minor (the threshold the chart exists to show was visually off by 2.5 points) | Drawing the cut as a `ReferenceLine` at `x = threshold` landed it inside a bar, not between two | fixed — bars plot at `bucket + BUCKET_SIZE / 2`; click handling still reads `bucket` |
 
+## Full refresh (2026-11-25, outside the phase plan)
+
+First refresh since 2026-09-15: board discovery re-run, full harvest, rebuild, import, and the
+`/funded` and `/newgrad` lists re-researched. Backup of every overwritten file in
+`../jobs/_backup-2026-11-25/`.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 191 | A tracked job that a refresh no longer lists became invisible: Pipeline is built from the harvest and only then given statuses (`pipeline-view.tsx:39`), so the job dropped off it, while its `state.json` record survived holding only `{status, applied, note}` — no company or title to recognise it by | medium (silent loss of visibility of exactly the jobs you acted on; no data was lost, and no job was tracked yet so nothing was hit) | Asked by the user before the refresh ran; traced through `mergeStatus` and `JobRecordSchema` | fixed — `import_harvest.py` `carry_forward()`: a tracked job missing from the new harvest is copied from the previous `jobs.json` with `live: "closed"` and `lastSeen`, its description kept; untracked jobs still drop. 8 unit tests in `scripts/test_import_harvest.py` |
+| 192 | `harvest_all.py` fetched Greenhouse boards with `?content=true` (every job's full description) under a 25s timeout at 14 workers; slow or large boards timed out and `fetch()` reports a failure exactly like an empty board, so **71 design roles at 36 companies** (Okta, Samsara, Justworks, Earnin…) silently vanished from the harvest | severe (wrong output shipped: live roles reported as gone, with nothing in the output to say so) | A post-harvest check re-fetched, one at a time, every board that had design roles in September and none now: 23 still had them, all Greenhouse | fixed for this harvest — every Greenhouse board with no rows re-fetched at 3 workers through `harvest_all.fetch()` itself and the rows added to the chunk files; the remaining 228 verified (180 no design roles, 33 empty, 15 board gone). **The pipeline itself is unchanged** (it lives outside this repo), so the next plain `pnpm refresh` repeats this; the refresh-button work has to carry the fix |
+| 193 | `refresh.sh` hard-codes harvest ranges ending at 1200 and `consolidate.py` reads four fixed file names ending `all-900-1200.json`, so any board past index 1,200 in `resolved-all.json` is skipped twice, silently | medium (latent: 1,142 boards today) | Reading both scripts before merging discovery results | not hit this run; same owner as #192, the refresh-button work |
+| 194 | Board discovery under-reports: the three probe scripts cover `universe-seed`, `-wide` and `-vc` but nothing re-probes `universe-yc` (139 boards in `resolved-all.json` came from it), and at ~70 concurrent requests 18 of 20 sampled "not re-found" boards were in fact live | low (discovery only ADDS boards, merged as a union, so a miss costs a new board, never an existing one) | Sampled 20 of the 296 boards the probes did not re-find | mitigated — merge is a union that keeps every existing board; 23 new boards added |
+
+`/funded` and `/newgrad` were re-researched by two background agents, then checked here before
+install: every `has_design_role` claim with an ATS board re-fetched (41/41 agree once a regex
+blind spot — "Member of Design Staff" — is accounted for), two source articles fetched in full,
+and the four eligible product-design new-grad postings re-read from their own APIs. One
+correction made: Thatch's `round` was inferred as `series-c`; TechCrunch does not name it, so it
+is `undisclosed`.
+
 ---
 
 ## Open

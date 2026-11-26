@@ -28,6 +28,13 @@ export type JobRow = {
   pri: number;
   pric: Record<string, string | number>;
   live: "live" | "closed" | "unverified";
+  /**
+   * Set only on a job you tracked that a later harvest no longer listed:
+   * the importer keeps it as `closed` instead of dropping it, and this is
+   * the date of the last harvest that still had it (`import_harvest.py`'s
+   * `carry_forward`).
+   */
+  lastSeen?: string;
   kind: string;
   origin: string;
   postedISO: string | null;

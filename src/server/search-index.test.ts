@@ -32,17 +32,17 @@ describe("popcount", () => {
 });
 
 describe("searchBits — against the real harvest", () => {
-  it("n matches the current harvest's row count (841, not the plan's stale 860)", async () => {
-    expect(await corpusSize()).toBe(841);
+  it("n matches the current harvest's row count (788 on 2026-11-25; 841 on 2026-09-15)", async () => {
+    expect(await corpusSize()).toBe(788);
   });
 
-  it('"design system" matches 367 of 841 — corrected from the plan\'s stale 377 of 860', async () => {
+  it('"design system" matches 329 of 788 on the 2026-11-25 harvest (367 of 841 before)', async () => {
     // The regression check the spec asks for: this pins that the haystack is
     // built over the right rows in the right order. Recomputed directly
     // against database/harvest/jobs.json + descriptions.json rather than
     // trusted from the spec, which predates this build's own pnpm refresh.
     const bits = await searchBits("design system");
-    expect(popcount(bits)).toBe(367);
+    expect(popcount(bits)).toBe(329);
   });
 
   it("an empty query matches every row", async () => {
@@ -50,7 +50,7 @@ describe("searchBits — against the real harvest", () => {
     // case in searchBits — worth pinning so a future "helpful" early-return
     // for q==='' cannot silently change this into a no-match instead.
     const bits = await searchBits("");
-    expect(popcount(bits)).toBe(841);
+    expect(popcount(bits)).toBe(788);
   });
 
   it("a query matching nothing returns an all-zero bitset, not an error", async () => {

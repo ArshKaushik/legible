@@ -79,7 +79,7 @@ describe("countExcluded", () => {
     const fits = rows
       .filter((r: { live: string }) => r.live === "live")
       .map((r: { fit: number }) => r.fit);
-    expect(fits.length).toBe(825);
-    expect(countExcluded(fits, 60)).toBe(225);
+    expect(fits.length).toBe(772);
+    expect(countExcluded(fits, 60)).toBe(220);
   });
 });

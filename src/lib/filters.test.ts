@@ -162,7 +162,7 @@ describe("rowPasses — every scalar filter, ported from pass()", () => {
 /* ─ the regression number ───────────────────────────────────────────────── */
 
 describe("the default-filter pass count against the real harvest", () => {
-  it("passes 600 of 841 — corrected from the plan's stale 620 of 860", () => {
+  it("passes 552 of 788 on the 2026-11-25 harvest (600 of 841 on 2026-09-15; the plan said 620 of 860)", () => {
     // The spec's own regression number was measured against the 860-row
     // harvest from before the `pnpm refresh` in this build's history. The
     // harvest has since moved to 841 rows (19 roles closed), so the count
@@ -179,8 +179,8 @@ describe("the default-filter pass count against the real harvest", () => {
     );
     const defaults = defaultFilters(parsers);
     const passed = raw.jobs.filter((j, i) => rowPasses(j, i, defaults, null));
-    expect(passed.length).toBe(600);
-    expect(raw.jobs.length).toBe(841);
+    expect(passed.length).toBe(552);
+    expect(raw.jobs.length).toBe(788);
   });
 });
 

@@ -55,6 +55,27 @@ function Card({ c }: { c: Funded }) {
   );
 }
 
+/**
+ * "between Jun and Nov 2026", read from the data rather than written into the
+ * copy: the lede used to say "the last twelve months" and "seed through
+ * Series B", and both went stale the first time the list was re-researched.
+ */
+function raisedSpan(rows: Funded[]): string {
+  const months = rows.map((r) => r.raised_date).filter(Boolean).sort();
+  if (months.length === 0) return "recently";
+  const fmt = (ym: string, withYear: boolean) =>
+    new Date(`${ym}-01T00:00:00Z`).toLocaleString("en-US", {
+      month: "short",
+      ...(withYear ? { year: "numeric" } : {}),
+      timeZone: "UTC",
+    });
+  const first = months[0];
+  const last = months[months.length - 1];
+  if (first === last) return `in ${fmt(first, true)}`;
+  const sameYear = first.slice(0, 4) === last.slice(0, 4);
+  return `between ${fmt(first, !sameYear)} and ${fmt(last, true)}`;
+}
+
 export default async function FundedPage() {
   const rows = await getFunded();
   const cold = rows.filter((r) => !r.has_design_role);
@@ -66,7 +87,7 @@ export default async function FundedPage() {
     <div className="px-5 py-6 md:px-8 md:py-8">
       <PageHeader
         title="Recently funded"
-        lede={`${rows.length} US companies that raised seed through Series B in the last twelve months. The ${cold.length} with no design role posted are the interesting half — a company that just raised and has no designer is where a founding-designer conversation starts.`}
+        lede={`${rows.length} companies that raised a round ${raisedSpan(rows)}. The ${cold.length} with no design role posted are the interesting half — a company that just raised and has no designer is where a founding-designer conversation starts.`}
       />
 
       <div className="flex flex-col gap-8">
