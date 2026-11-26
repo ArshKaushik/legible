@@ -38,6 +38,7 @@ Node 24, pnpm 11.2.2, Python 3.10 for the harvest scripts.
 
 | Route | What | Status |
 |---|---|---|
+| `/` | **Home**: the whole project at a glance. A "Needs attention" list first, built from every section and ordered by urgency (a failed refresh, unsorted imports, overdue or due-soon plan moves, an unmarked checkpoint, a stale harvest, saved roles that closed, open new-grad programs), then three bands: Apply (roles matching your filters, pipeline by status), Plan (Skill Analysis moves and checkpoint, Social weeks, ideas and reading) and Research (New Grad, Recently funded, Companies). Every figure is one its linked page shows in full (`src/lib/overview.ts`, pure and unit-tested) | live |
 | `/jobs` | The 789-role board — sort, filter, search, virtualised (~40 DOM rows, not 789); click a row for the detail panel (19-row audit view, fit breakdown, company tab) and set a status or note there, saved to disk and visible in every browser. Fully keyboard-navigable: arrows/`j`/`k`/Home/End/Page Up/Down move a roving focus ring, Enter opens the panel, Escape closes it, `/` jumps to search. | live |
 | `/pipeline` | Every role you have touched, grouped by pipeline stage, with the applied date and your note | live |
 | `/newgrad` | 33 findings on design new-grad and early-career programs, 5 open and eligible for a May 2027 start, each enumerated from the company's own careers site | live |
@@ -168,9 +169,9 @@ pnpm run verify    # the database: schema, log/snapshot agreement, replay invari
 pnpm run audit     # 13 mechanical checks, exits non-zero on any failure
 pnpm run sweep     # every route x 2 desktop widths x light/dark: console errors,
                    #   hydration mismatches, overflow, focus rings, screenshots
-pnpm test          # vitest — 909 tests: state layer, table data, cells, sorting, filters, search,
+pnpm test          # vitest — 923 tests: state layer, table data, cells, sorting, filters, search,
                    #   detail panel, status, pipeline, migration, keyboard nav,
-                   #   the posting tracker, the refresh panel, and the whole Skill Analysis port
+                   #   the posting tracker, the refresh panel, Home, and the whole Skill Analysis port
 pnpm typecheck     # tsc --noEmit; vitest strips types, so it cannot catch these
 pnpm lint          # clean: 0 errors, 0 warnings
 ```

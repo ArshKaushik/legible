@@ -37,7 +37,7 @@ export function Rail({
     >
       <div className="mb-6">
         <Link
-          href="/jobs"
+          href="/"
           className="text-lg font-semibold tracking-tight text-foreground"
         >
           Legible

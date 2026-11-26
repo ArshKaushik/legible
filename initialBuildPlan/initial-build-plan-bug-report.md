@@ -763,6 +763,18 @@ clicking the real button in the running app and following a full run.
 
 After #197, the five tests that pinned literal harvest counts (841, then 788, then 789 rows; 553 passing the defaults; 330 "design system" matches) were rewritten to recount from `database/harvest/` independently, since a refresh button would break a literal on every click; and `refresh.py` now rewrites the README's harvest figures after each import (`update_readme_figures`, mirroring audit check 28's patterns, 4 unit tests).
 
+## Home overview (2026-11-25, outside the phase plan)
+
+`/` stopped redirecting to `/jobs` and became Home: a "Needs attention" list built from every
+section, then Apply, Plan and Research bands. The logic is one pure function,
+`buildOverview` (`src/lib/overview.ts`, 14 unit tests); both bugs below were found by loading the
+page, not by the tests.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 198 | Home crashed on the server with `parseAsString.withDefault is not a function`: `src/lib/filters.ts` imported its parsers from `nuqs`, whose entry under the react-server condition carries no parsers, so the default-filter count could not be computed in a Server Component. Every existing caller was a client component or a test, which is why nothing had hit it | medium (the whole page 500'd) | First render of `/` in the running app; the unit tests ran in plain Node, where `nuqs` resolves to the full build | fixed — `filters.ts` imports from `nuqs/server`, which exports the same parser objects and is safe on both sides; `/jobs` re-checked |
+| 199 | The Social card read "Week 1: a1": a week's `big` field is an idea id, not text | minor | Screenshot of the first render | fixed — resolved to the idea's title, as the Weeks view already does; covered by a unit test |
+
 ---
 
 ## Open

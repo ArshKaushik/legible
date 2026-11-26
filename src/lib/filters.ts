@@ -1,9 +1,13 @@
+// `nuqs/server`, not `nuqs`: the same parser objects, but importable from a
+// Server Component too. Under the react-server condition the bare `nuqs`
+// entry has no parsers, so Home's `buildOverview` crashed with
+// "parseAsString.withDefault is not a function" (bug #198).
 import {
   parseAsBoolean,
   parseAsInteger,
   parseAsString,
   parseAsStringLiteral,
-} from "nuqs";
+} from "nuqs/server";
 import { archetypeLabel } from "./archetypes";
 import { hasBit } from "./bitset";
 import type { Facets, JobRow } from "./job";

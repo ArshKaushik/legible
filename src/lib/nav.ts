@@ -16,6 +16,8 @@ export type NavGroup = {
 };
 
 export const NAV: NavGroup[] = [
+  // Home sits above every group, unlabelled: it is the overview of all of them.
+  { label: null, items: [{ href: "/", label: "Home" }] },
   {
     label: "Work",
     items: [

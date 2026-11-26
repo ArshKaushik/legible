@@ -8,7 +8,7 @@ record of why they were made.
 
 | Route | Date | Mode | Record |
 |---|---|---|---|
-| `/jobs` (also what `/` redirects to) | 2026-11-25 | polish, black as the accent | [jobs/](jobs/README.md) |
+| `/jobs` | 2026-11-25 | polish, black as the accent | [jobs/](jobs/README.md) |
 
 Each folder follows the same layout:
 
