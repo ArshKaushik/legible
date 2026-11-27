@@ -222,6 +222,8 @@ console.log("\n  Legible — design-system audit\n");
                             // /jobs' pinned columns (2026-11-26): the row's
                             // hover tint (bg-muted/50) made opaque, so the
                             // columns scrolling underneath do not show through
+    /w-\[30vw\]/,          // the role panel (2026-11-26): the user's rule is
+                            // 30% of the window; no scale step is a vw share
     /^(?:has-|group-|data-|aria-|supports-|peer-|in-)/, // variant syntax, not a value
   ];
   const hits = [];

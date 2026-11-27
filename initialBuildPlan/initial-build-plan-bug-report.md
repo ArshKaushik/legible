@@ -900,6 +900,7 @@ went too. Space above the table: 206px → about 120px at 1440px.
 | # | Bug | Severity | How found | Status |
 |---|---|---|---|---|
 | 234 | Choosing "Any" for Posting worked until a reload or a shared link, then silently became Live again: Live is the default, and `?live=` failed to parse | moderate (pre-existing) | Testing the new Posting button's × | fixed — an explicit `all` value (`?live=all`), with a test that it survives a reload |
+| 235 | The role panel is 384px wide on every screen from 640px up, not the 512px its code asks for: the stock sheet's `data-[side=right]:sm:max-w-sm` is more specific than `role-sheet.tsx`'s `sm:max-w-lg`, so tailwind-merge keeps both and the stock cap wins | moderate (pre-existing) | Measured when the user asked how wide the panel is (600 → 450px, 1024/1440/1920 → 384px) | fixed — 30% of the window (the user's rule) with a 320px floor, written with the stock variant so it replaces the cap instead of stacking: 432px at 1440, 576px at 1920 |
 
 ---
 
