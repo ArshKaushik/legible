@@ -30,6 +30,7 @@ record of why they were made.
 | `/skill-analysis/elicit` | 2026-11-26 | polish, close to no slop | [skill-analysis/elicit/](skill-analysis/elicit/README.md) |
 | `/skill-analysis/corpus` | 2026-11-26 | polish, light slop | [skill-analysis/corpus/](skill-analysis/corpus/README.md) |
 | `/skill-analysis/market` | 2026-11-26 | polish, light slop | [skill-analysis/market/](skill-analysis/market/README.md) |
+| `/skill-analysis/cuts` | 2026-11-26 | polish, close to no slop | [skill-analysis/cuts/](skill-analysis/cuts/README.md) |
 
 ## Direction
 

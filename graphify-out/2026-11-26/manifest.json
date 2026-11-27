@@ -555,19 +555,19 @@
     "semantic_hash": ""
   },
   "scripts/audit.mjs": {
-    "mtime": 1795744384.1069646,
-    "ast_hash": "81572e373953302ffafc77c65636420e",
+    "mtime": 1795749248.1260228,
+    "ast_hash": "4edec7673df728396a6cb477e3558fee",
     "semantic_hash": ""
   },
   "database/content/skill-analysis/categories.json": {
-    "mtime": 1789605430.917374,
-    "ast_hash": "22c0043c6a7c666e250f543f1e152c99",
-    "semantic_hash": "22c0043c6a7c666e250f543f1e152c99"
+    "mtime": 1795749215.6671205,
+    "ast_hash": "4307f5de43fa3602854d814fd7e246c5",
+    "semantic_hash": ""
   },
   "database/content/skill-analysis/elicitation.json": {
-    "mtime": 1789612484.326956,
-    "ast_hash": "c9eea1c5c38740cf7d0aa550477962c6",
-    "semantic_hash": "c9eea1c5c38740cf7d0aa550477962c6"
+    "mtime": 1795749215.666709,
+    "ast_hash": "f49a42cc557b9bff6f8f35b5c9f8ce75",
+    "semantic_hash": ""
   },
   "database/content/skill-analysis/moved-scores.json": {
     "mtime": 1789612480.1347644,
@@ -725,8 +725,8 @@
     "semantic_hash": ""
   },
   "src/app/skill-analysis/market/page.tsx": {
-    "mtime": 1795740424.5653393,
-    "ast_hash": "ac929322cad6e9e0fbb201708d2431f8",
+    "mtime": 1795749254.069906,
+    "ast_hash": "b1745144bba9380b653ea51656b3dd6e",
     "semantic_hash": ""
   },
   "src/app/skill-analysis/method/page.tsx": {
@@ -985,9 +985,9 @@
     "semantic_hash": "2300c96d39a71415a2f81097eaaf500c"
   },
   "src/components/skill-analysis/cluster-chart.tsx": {
-    "mtime": 1789613271.084645,
-    "ast_hash": "ad725a00dd8984b0a162d1f4f3a21a05",
-    "semantic_hash": "ad725a00dd8984b0a162d1f4f3a21a05"
+    "mtime": 1795749241.9339635,
+    "ast_hash": "12f614243b19234623964c2a9c93dd1b",
+    "semantic_hash": ""
   },
   "src/components/skill-analysis/corpus-charts.test.tsx": {
     "mtime": 1795748980.926587,
@@ -1020,8 +1020,8 @@
     "semantic_hash": "14e53e0a148a4496ad1db1f82120291b"
   },
   "src/components/skill-analysis/freq-chart.tsx": {
-    "mtime": 1795661045.8553314,
-    "ast_hash": "ceb92b98130d4c08dfa5258a0ff132cc",
+    "mtime": 1795749241.9335856,
+    "ast_hash": "d21989ccfb60ae5f76b7f347c5349c20",
     "semantic_hash": ""
   },
   "src/components/skill-analysis/gap-split.test.tsx": {
@@ -1485,9 +1485,9 @@
     "semantic_hash": ""
   },
   "src/lib/skill-analysis.test.ts": {
-    "mtime": 1789605868.310454,
-    "ast_hash": "bcf2c299af74a90c3cc593b2696c2ed0",
-    "semantic_hash": "bcf2c299af74a90c3cc593b2696c2ed0"
+    "mtime": 1795749276.5853739,
+    "ast_hash": "dce624c2dc21be10bef867f59e6d3b42",
+    "semantic_hash": ""
   },
   "src/lib/skill-analysis.ts": {
     "mtime": 1789605802.0465493,
@@ -1640,9 +1640,9 @@
     "semantic_hash": "76b67f546af6dd4347c3b26a8c4fb05b"
   },
   "database/content/skill-analysis/corpus-evolution.html": {
-    "mtime": 1789605430.9231184,
-    "ast_hash": "ac16548d157f891e3ec75f3c49ff63c9",
-    "semantic_hash": "ac16548d157f891e3ec75f3c49ff63c9"
+    "mtime": 1795749215.666201,
+    "ast_hash": "a939e117d720a405ac3b69cd83fc63ee",
+    "semantic_hash": ""
   },
   "database/content/skill-analysis/corpus-map.html": {
     "mtime": 1789605430.9224281,
@@ -1650,9 +1650,9 @@
     "semantic_hash": "bf00e57ef2529bd7c20292496cf63160"
   },
   "database/content/skill-analysis/corpus-patterns.html": {
-    "mtime": 1789605430.9228673,
-    "ast_hash": "85f70e3c5db886fa0a88c9a55005f5ae",
-    "semantic_hash": "85f70e3c5db886fa0a88c9a55005f5ae"
+    "mtime": 1795749215.666104,
+    "ast_hash": "8d61b01b08f828e197080cf649b9740c",
+    "semantic_hash": ""
   },
   "database/content/skill-analysis/corrections.html": {
     "mtime": 1789605430.922153,
@@ -1715,9 +1715,9 @@
     "semantic_hash": "a9992d9d8463f04def3cadbb49500ac8"
   },
   "database/content/skill-analysis/type-c.html": {
-    "mtime": 1789605430.9193318,
-    "ast_hash": "77dbdee11bb0890e91559cd67d781726",
-    "semantic_hash": "77dbdee11bb0890e91559cd67d781726"
+    "mtime": 1795749215.6663792,
+    "ast_hash": "e4bc52fabd015b39fe6edd6aa6b68351",
+    "semantic_hash": ""
   },
   "database/content/skill-analysis/unrealised.html": {
     "mtime": 1789605430.9212315,
@@ -1725,8 +1725,8 @@
     "semantic_hash": "b80ce09d92f5733b99bb64006ccde9a1"
   },
   "initialBuildPlan/initial-build-plan-bug-report.md": {
-    "mtime": 1795749128.9059541,
-    "ast_hash": "66892eaceb3f87acea2eb05c17377742",
+    "mtime": 1795749453.738082,
+    "ast_hash": "b0c6f52f54530e6a17a03c1b429ca757",
     "semantic_hash": ""
   },
   "initialBuildPlan/phase-14/phase-14.md": {
@@ -1795,8 +1795,8 @@
     "semantic_hash": ""
   },
   "unslop/README.md": {
-    "mtime": 1795749128.9063766,
-    "ast_hash": "e071b8edfe6ad7600cb46f7af236c55d",
+    "mtime": 1795749453.7383606,
+    "ast_hash": "bbe205e61b6dd098fb209f2f9a0f1e58",
     "semantic_hash": ""
   },
   "unslop/jobs/README.md": {
@@ -10927,6 +10927,61 @@
   "unslop/skill-analysis/corpus/story.mp4": {
     "mtime": 1795749098.3311188,
     "ast_hash": "ebbdedb70290884e5be064da5e004838",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/market/README.md": {
+    "mtime": 1795749467.2825937,
+    "ast_hash": "f3caba4c06619bf97d21691bc49a8534",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/market/original.html": {
+    "mtime": 1795749155.1959317,
+    "ast_hash": "e9db570b4472854c9c2534b6e9e1ecae",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/market/story-wide.html": {
+    "mtime": 1795749399.1612256,
+    "ast_hash": "8ed1f9c48e5846d2c016b989a9db750d",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/market/story.html": {
+    "mtime": 1795749399.6647568,
+    "ast_hash": "e69b7a183ca9bb0ede9556c6112e2831",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/market/original.live.png": {
+    "mtime": 1795749155.2346692,
+    "ast_hash": "d273d47e2550ada342918f27f0a6a2d8",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/market/screenshots/after-dark.png": {
+    "mtime": 1795749438.8067508,
+    "ast_hash": "7e07096ba309b1a2cea34bc4a917259e",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/market/screenshots/after-light.png": {
+    "mtime": 1795749437.5011396,
+    "ast_hash": "eb45849aca6d36a22fdecc089ecda287",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/market/screenshots/before-dark.png": {
+    "mtime": 1795749152.6400394,
+    "ast_hash": "7396bed69c5e6d55ec84025444b5598e",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/market/screenshots/before-light.png": {
+    "mtime": 1795749151.2150307,
+    "ast_hash": "bd4c2b3c019b820cf2e06430a47d8f0a",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/market/story-wide.mp4": {
+    "mtime": 1795749433.330764,
+    "ast_hash": "c11e3a693fecee7d385d4ccbf590a87b",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/market/story.mp4": {
+    "mtime": 1795749415.764155,
+    "ast_hash": "96d6cf36b539a7b095503087bf4acd83",
     "semantic_hash": ""
   }
 }

@@ -8,6 +8,21 @@ import { PageHeader } from "@/components/page-header";
 export const metadata: Metadata = { title: "Cuts" };
 
 /**
+ * The kill list's reasons are stored in the source's third person ("He has
+ * three", "His own named cut") and its "JDs" shorthand, while every other
+ * line on these pages, the stored table under the chart included, speaks
+ * to you about "job ads". The harvest is a one-time extraction from a file
+ * outside the repo, so the wording is fixed here, at display (2026-11-26
+ * unslop pass, bug #255).
+ */
+function addressed(why: string): string {
+  return why
+    .replace(/\bHe has\b/g, "You have")
+    .replace(/\bHis own\b/g, "Your own")
+    .replace(/\bJDs\b/g, "job ads");
+}
+
+/**
  * `viewCuts` (`dashboard.html:4261–4280`) — `figDemand`, then `DATA.kills`'
  * nine items as plain item/reason rows. No table, no chart for the list
  * itself — the source's own choice (`:4272–4278`), kept as-is.
@@ -31,14 +46,14 @@ export default async function SkillAnalysisCutsPage() {
         <Spread
           sticky={false}
           aside={
-              <div className="flex flex-col">
-                {data.kills.map((k) => (
-                  <div key={k.item} className="grid grid-cols-[1fr_2fr] gap-x-6 gap-y-1 border-t py-3">
-                    <span className="text-sm font-medium">{k.item}</span>
-                    <span className="text-muted-foreground text-sm">{k.why}</span>
-                  </div>
-                ))}
-              </div>
+            <div className="flex flex-col">
+              {data.kills.map((k) => (
+                <div key={k.item} className="grid grid-cols-[1fr_2fr] gap-x-6 gap-y-1 border-t py-3">
+                  <span className="text-sm font-medium">{k.item}</span>
+                  <span className="text-muted-foreground text-sm">{addressed(k.why)}</span>
+                </div>
+              ))}
+            </div>
           }
         >
           <DemandChart freq={data.freq} jdDistinct={data.meta.jd_distinct} />

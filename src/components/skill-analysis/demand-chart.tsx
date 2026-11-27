@@ -21,9 +21,11 @@ const TRACK_W = 340;
  *
  * The "dead-stop" treatment (`dead = r.v === 0`) is exact: a capability at
  * literally 0% renders no bar at all — a bar of width 0 would be invisible
- * anyway — and gets a short stop-line plus "zero of N" in the destructive
- * hue instead, so a true zero reads as a stated fact rather than a blank
- * space that could just as easily be a rendering bug.
+ * anyway — and gets a short stop-line plus "zero of N" instead, so a true
+ * zero reads as a stated fact rather than a blank space that could just as
+ * easily be a rendering bug. In foreground ink at 500, not the destructive
+ * hue it had until the 2026-11-26 unslop pass: a zero is the finding, not a
+ * failure, and DESIGN.md › Colour keeps that token for status (bug #254).
  */
 export function DemandChart({ freq, jdDistinct }: { freq: FreqRow[]; jdDistinct: number }) {
   const rows = demandRows(freq);
@@ -71,8 +73,8 @@ export function DemandChart({ freq, jdDistinct }: { freq: FreqRow[]; jdDistinct:
                 y={y + 14}
                 textAnchor="end"
                 fontSize={11.5}
-                fontWeight={dead ? 600 : 400}
-                fill={dead ? "var(--destructive)" : "var(--foreground)"}
+                fontWeight={dead ? 500 : 400}
+                fill="var(--foreground)"
               >
                 {r.capability}
               </text>
@@ -83,15 +85,15 @@ export function DemandChart({ freq, jdDistinct }: { freq: FreqRow[]; jdDistinct:
                     y1={y + 9}
                     x2={TRACK_X + 34}
                     y2={y + 9}
-                    stroke="var(--destructive)"
+                    stroke="var(--foreground)"
                     strokeWidth={1.6}
                   />
                   <text
                     x={TRACK_X + 42}
                     y={y + 14}
                     fontSize={11.5}
-                    fontWeight={600}
-                    fill="var(--destructive)"
+                    fontWeight={500}
+                    fill="var(--foreground)"
                   >
                     zero of {jdDistinct}
                   </text>
