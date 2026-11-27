@@ -912,6 +912,7 @@ not style choices.
 |---|---|---|---|---|
 | 236 | `/pipeline` broke two DESIGN.md rules: its empty state's full sentences were 12px (the stock `EmptyDescription`), and its group counts were built by hand instead of `plural()`, so a group over 999 would lose its thousands separator | minor (pre-existing) | Unslop audit of `/pipeline` | fixed — `text-sm/relaxed` on the description, `plural(rows.length, "role", "roles")` |
 | 237 | The `/funded` lede called the companies with no design role "the interesting half", but they are 36 of 56; the raise dates under it showed the stored form `2026-11` while the lede wrote "Nov 2026" | minor (pre-existing; a wrong claim in the copy) | Unslop audit of `/funded` | fixed — the lede drops "half", dates go through a new `monthLabel()` |
+| 238 | On `/newgrad` the verdict icon (check, cross, question mark) was `aria-hidden`, so on the 18 cards whose finding states no verdict word, a screen reader never heard whether the company was eligible | moderate (pre-existing; accessibility) | Unslop audit of `/newgrad` | fixed — `role="img"` with an `aria-label` (Eligible, Not eligible, Eligibility unclear) |
 
 ---
 
