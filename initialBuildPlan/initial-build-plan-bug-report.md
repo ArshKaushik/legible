@@ -905,7 +905,7 @@ went too. Space above the table: 206px → about 120px at 1440px.
 ## Unslop pass across the app (2026-11-26, outside the phase plan)
 
 The `unslop` skill run page by page in polish mode (`/pipeline`, `/funded`, `/newgrad`,
-`/companies`, then the five Social pages, then the Skill pages' Action and Analysis tabs), with the records in `unslop/<route>/`. Rows here are defects found on the way,
+`/companies`, then the five Social pages, then the Skill pages' Action, Analysis and Reference tabs), with the records in `unslop/<route>/`. Rows here are defects found on the way,
 not style choices.
 
 | # | Bug | Severity | How found | Status |
@@ -923,6 +923,7 @@ not style choices.
 | 246 | On `/skill-analysis/gaps` the legends of the capability scatter and the Pareto showed no swatch for either series: the swatches read `--color-legibility`/`--color-capability`, which `ChartStyle` defines only under the chart's own `[data-chart]` box, and both legends sit outside it, so the backgrounds were undefined | minor (pre-existing; the key to the page's two charts was missing) | Unslop screenshot of `/skill-analysis/gaps` | fixed — swatches use the theme utilities `bg-chart-5 dark:bg-chart-1` and `bg-chart-2`, the same tokens as the charts' config |
 | 247 | My own: on the `/skill-analysis/queue` run the new wrapper around the stat row was committed with its inner block un-indented; I assumed `pnpm exec prettier` had formatted it, but the project has no Prettier and the error went to `/dev/null` | minor (formatting only) | Reading `queue-view.tsx` while editing the Diagnosis charts | fixed — re-indented by hand in the `/skill-analysis/gaps` commit |
 | 248 | The Calendar strip on `/skill-analysis/plan` drew the 15 Dec reweight line and its label in `--destructive` red: a planned decision date, not a failure, while DESIGN.md › Colour keeps that token for status | minor (pre-existing; DESIGN.md › Colour) | Unslop audit of `/skill-analysis/plan` | fixed — foreground colour, weight 500 |
+| 249 | The Scorecard's last stored paragraph (`caveat.html`) read "The your answers were discursive" | minor (pre-existing; a typo in stored text) | Unslop audit of `/skill-analysis/score` | fixed — "Your answers were discursive" |
 
 ---
 
