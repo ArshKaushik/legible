@@ -888,6 +888,19 @@ Reported by the user after trying the table.
 | 232 | The new AI-facing header truncated to "AI-faci…" at 88px; the first truncation check only looked at whole cells, not the clipped span inside the sort button | minor (self-inflicted) | Screenshot | fixed — 96px, and the check now walks every text element |
 | 233 | At 1024px with the sidebar open the table still scrolls sideways by about 136px even with three columns hidden; it did before this change too | minor (pre-existing) | Same measurement | accepted by the user — sideways scroll is fine at that width, provided P, Company and Role stay pinned, which they now do (sticky, opaque, with a hairline once scrolled) |
 
+## Open roles: compact filters (2026-11-26, outside the phase plan)
+
+The user's design: every filter is one button that shows only its name until set, then its name
+and value with a × to clear it. Search keeps a magnifying glass instead of a label. Fit, Comp
+and Hide actioned became buttons too (Fit's slider sits in a popover), and the active-filter
+chip row was removed since the buttons show their own values; the count and Reset share the
+sort line, the sort on the left and the count on the right, and the divider under the filters
+went too. Space above the table: 206px → about 120px at 1440px.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 234 | Choosing "Any" for Posting worked until a reload or a shared link, then silently became Live again: Live is the default, and `?live=` failed to parse | moderate (pre-existing) | Testing the new Posting button's × | fixed — an explicit `all` value (`?live=all`), with a test that it survives a reload |
+
 ---
 
 ## Open

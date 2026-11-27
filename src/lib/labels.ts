@@ -83,6 +83,7 @@ const CODE: Record<string, string> = {
 const LEVEL: Record<string, string> = { low: "Low", medium: "Medium", high: "High" };
 
 const LIVE: Record<string, string> = {
+  all: "Any",
   live: "Live",
   closed: "Closed",
   unverified: "Unverified",

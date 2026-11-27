@@ -40,70 +40,30 @@ function renderAdapted(children: React.ReactElement) {
 }
 
 describe("ActiveFilters", () => {
-  it("shows the count against the total, and no chips at the default", () => {
+  // The chip row is gone (2026-11-26): the filter buttons show their own
+  // values. What is left is the count and Reset.
+  it("shows the count against the total, and no Reset at the defaults", () => {
     renderAdapted(
-      <ActiveFilters
-        filters={DEFAULTS}
-        defaults={DEFAULTS}
-        count={600}
-        total={841}
-        onClear={() => {}}
-        onReset={() => {}}
-      />
+      <ActiveFilters filters={DEFAULTS} defaults={DEFAULTS} count={600} total={841} onReset={() => {}} />
     );
     expect(screen.getByText("600 of 841 roles")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /reset filters/i })).not.toBeInTheDocument();
   });
 
-  it("renders one removable chip per active filter", () => {
+  it("no longer repeats the active filters as chips", () => {
     const filters = { ...DEFAULTS, fam: "research", fit: 95 };
     renderAdapted(
-      <ActiveFilters
-        filters={filters}
-        defaults={DEFAULTS}
-        count={0}
-        total={841}
-        onClear={() => {}}
-        onReset={() => {}}
-      />
+      <ActiveFilters filters={filters} defaults={DEFAULTS} count={0} total={841} onReset={() => {}} />
     );
-    expect(screen.getByText(/Family: Research/)).toBeInTheDocument();
-    expect(screen.getByText(/Fit: ≥ 95/)).toBeInTheDocument();
+    expect(screen.queryByText(/Family: Research/)).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: /reset filters/i })).toBeInTheDocument();
   });
 
-  it("a chip's × calls onClear with exactly that key", async () => {
-    const onClear = vi.fn();
-    const filters = { ...DEFAULTS, fam: "research" };
-    renderAdapted(
-      <ActiveFilters
-        filters={filters}
-        defaults={DEFAULTS}
-        count={5}
-        total={841}
-        onClear={onClear}
-        onReset={() => {}}
-      />
-    );
-    const user = userEvent.setup();
-    await act(async () => {
-      await user.click(screen.getByRole("button", { name: /remove family filter/i }));
-    });
-    expect(onClear).toHaveBeenCalledWith("fam");
-  });
-
-  it("reset filters calls onReset, not onClear", async () => {
+  it("reset filters calls onReset", async () => {
     const onReset = vi.fn();
     const filters = { ...DEFAULTS, fam: "research", fit: 95 };
     renderAdapted(
-      <ActiveFilters
-        filters={filters}
-        defaults={DEFAULTS}
-        count={0}
-        total={841}
-        onClear={() => {}}
-        onReset={onReset}
-      />
+      <ActiveFilters filters={filters} defaults={DEFAULTS} count={0} total={841} onReset={onReset} />
     );
     const user = userEvent.setup();
     await act(async () => {
@@ -123,7 +83,7 @@ describe("EmptyFilterState", () => {
     expect(screen.getByText(/Fit: ≥ 95/)).toBeInTheDocument();
   });
 
-  it("its reset button is the same mechanism as the chip row's", async () => {
+  it("its reset button calls the same onReset as the count line's", async () => {
     const onReset = vi.fn();
     const filters = { ...DEFAULTS, fam: "research", fit: 95 };
     renderAdapted(

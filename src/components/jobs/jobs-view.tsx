@@ -214,15 +214,21 @@ export function JobsView({
           the user's request: the table is the product, and the "Fit ≥"
           slider in the filter bar already sets the same threshold. */}
       <FilterBar facets={facets} />
-      <ActiveFilters
-        filters={filters}
-        defaults={defaults}
-        count={rows.length}
-        total={jobs.length}
-        onClear={(key) => setFilters({ [key]: defaults[key] })}
-        onReset={() => setFilters(null)}
-      />
-      <SortBar table={table} soft={soft} />
+      {/* One line: the sort on the left; the count (and Reset, once anything
+          differs from the defaults) on the right. Was two lines plus a row of
+          filter chips. */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <SortBar table={table} soft={soft} />
+        <div className="ml-auto">
+          <ActiveFilters
+            filters={filters}
+            defaults={defaults}
+            count={rows.length}
+            total={jobs.length}
+            onReset={() => setFilters(null)}
+          />
+        </div>
+      </div>
       {jobs.length === 0 ? (
         <NoRolesState />
       ) : rows.length === 0 ? (

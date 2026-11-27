@@ -108,12 +108,23 @@ describe("defaults are omitted from the URL", () => {
   });
 
   it("reset filters (setFilters(null)) clears every key at once", async () => {
-    const { onUrlUpdate } = renderBar("?fit=90&live=closed&hideDone=true");
-    const resetButton = screen.getByRole("button", { name: /reset filters/i });
-    const user = userEvent.setup();
+    // Reset moved from the filter bar to the count line (2026-11-26), whose
+    // button calls exactly this; the hook is what is under test here.
+    let setFilters!: ReturnType<typeof useJobFilters>[1];
+    function Probe() {
+      const [, sf] = useJobFilters(FACETS);
+      setFilters = sf;
+      return null;
+    }
+    const onUrlUpdate = vi.fn();
+    render(
+      <NuqsTestingAdapter hasMemory searchParams="?fit=90&live=closed&hideDone=true" onUrlUpdate={onUrlUpdate}>
+        <Probe />
+      </NuqsTestingAdapter>
+    );
 
     await act(async () => {
-      await user.click(resetButton);
+      setFilters(null);
       await new Promise((r) => setTimeout(r, SETTLE_MS));
     });
 

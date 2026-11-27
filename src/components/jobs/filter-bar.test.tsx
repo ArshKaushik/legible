@@ -69,31 +69,28 @@ describe("all sixteen controls are present", () => {
       "Family", "Archetype", "Seniority", "Platform", "Friction",
       "Kind", "Sponsor", "AI-facing", "Workplace", "Posting", "Posted",
     ]) {
-      expect(screen.getByText(label)).toBeInTheDocument();
+      expect(screen.getByRole("combobox", { name: label })).toBeInTheDocument();
     }
   });
 
   it("renders arch with REAL labels, not bare letters", () => {
     // The spec's own done-condition names this specifically: a bare-letter
     // select is a fix nobody uses.
-    renderBar();
-    const archTrigger = screen.getByText("Archetype").parentElement!.querySelector(
-      '[data-slot="select-trigger"]'
-    )!;
-    expect(archTrigger).toBeInTheDocument();
+    renderBar("?arch=D");
+    expect(screen.getByRole("combobox", { name: "Archetype" }).textContent).toMatch(/D — /);
   });
 
-  it("renders the fit slider, comp select, hide-actioned checkbox, and reset", () => {
+  it("renders fit, comp and hide actioned as buttons; reset lives on the count line now", () => {
     renderBar();
-    expect(screen.getByText(/Fit ≥ 60/)).toBeInTheDocument();
-    expect(screen.getByText("Comp ≥")).toBeInTheDocument();
-    expect(screen.getByText("Hide actioned")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /reset filters/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Minimum fit: 60" })).toHaveTextContent("Fit≥ 60");
+    expect(screen.getByRole("combobox", { name: "Comp" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Hide actioned" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /reset filters/i })).not.toBeInTheDocument();
   });
 
   it("renders 'posted' (fresh) — present in the data layer and the prototype, missing from the spec's own control table", () => {
     renderBar();
-    expect(screen.getByText("Posted")).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "Posted" })).toBeInTheDocument();
   });
 });
 
@@ -110,14 +107,16 @@ describe("all sixteen controls are present", () => {
 describe("every control has a REAL accessible name, not just visible text", () => {
   it.each([
     "Family", "Archetype", "Seniority", "Platform", "Friction",
-    "Kind", "Sponsor", "AI-facing", "Workplace", "Posting", "Posted", "Comp ≥",
+    "Kind", "Sponsor", "AI-facing", "Workplace", "Posting", "Posted", "Comp",
   ])("%s is reachable by its label, not just visible nearby", (label) => {
     renderBar();
     expect(screen.getByLabelText(label)).toBeInTheDocument();
   });
 
-  it("the fit slider has an accessible name distinct from its ever-changing visible text", () => {
+  it("the fit slider has an accessible name distinct from its ever-changing visible text", async () => {
     renderBar();
+    // The slider lives in the Fit button's popover.
+    await act(async () => screen.getByRole("button", { name: "Minimum fit: 60" }).click());
     // The visible span reads "fit ≥ 60" and changes with the value; the
     // slider's OWN name is stable, via aria-label on the underlying input
     // (Slider.Root's aria-label does not reach it — see slider.tsx).
@@ -130,17 +129,17 @@ describe("hide actioned — must show its own state", () => {
   // class was computed once when the bar was built and the bar was never
   // rebuilt on a filter change, so the chip silently lied about whether
   // hideDone was active.
-  it("is unfilled by default and fills when checked", async () => {
+  it("is a toggle that shows its own state", async () => {
     const user = userEvent.setup();
     renderBar();
-    const checkbox = screen.getByRole("checkbox");
-    const chip = checkbox.closest("label")!;
-    expect(chip.className).not.toMatch(/bg-primary/);
+    const toggle = screen.getByRole("button", { name: "Hide actioned" });
+    expect(toggle).toHaveAttribute("aria-pressed", "false");
+    expect(toggle.className).toMatch(/border-dashed/);
 
-    await act(() => user.click(checkbox));
+    await act(() => user.click(toggle));
 
-    expect(chip.className).toMatch(/bg-primary/);
-    expect(checkbox).toBeChecked();
+    expect(toggle).toHaveAttribute("aria-pressed", "true");
+    expect(toggle.className).not.toMatch(/border-dashed/);
   });
 
   it("spells out exactly what it hides and keeps, from the real STATUSES list", async () => {
@@ -159,6 +158,36 @@ describe("a stale or hand-edited URL degrades to the default", () => {
   it("does not crash or zero the effective value on an unknown facet", () => {
     // `?fam=deleted-family` — a family that no longer exists in the harvest.
     renderBar("?fam=deleted-family&sen=mid");
-    expect(screen.getByText("Seniority")).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "Family" })).toHaveTextContent(/^Family▼?$/);
+    expect(screen.getByRole("combobox", { name: "Seniority" })).toHaveTextContent("Seniority:Mid");
+  });
+});
+
+describe("compact filter buttons (2026-11-26)", () => {
+  it("shows only the name while unset, and name plus value once set", () => {
+    renderBar("?sen=mid");
+    expect(screen.getByRole("combobox", { name: "Family" })).toHaveTextContent(/^Family▼?$/);
+    expect(screen.getByRole("combobox", { name: "Seniority" })).toHaveTextContent("Seniority:Mid");
+  });
+
+  it("a set filter's × clears it, and an unset one has no ×", async () => {
+    renderBar("?sen=mid");
+    expect(screen.queryByRole("button", { name: "Clear Family" })).not.toBeInTheDocument();
+    await act(async () => screen.getByRole("button", { name: "Clear Seniority" }).click());
+    expect(screen.getByRole("combobox", { name: "Seniority" })).toHaveTextContent(/^Seniority▼?$/);
+  });
+
+  it("Posting starts on Live, and 'any posting' is a real value that survives a reload", () => {
+    renderBar();
+    expect(screen.getByRole("combobox", { name: "Posting" })).toHaveTextContent("Posting:Live");
+    cleanup();
+    renderBar("?live=all");
+    expect(screen.getByRole("combobox", { name: "Posting" })).toHaveTextContent(/^Posting▼?$/);
+  });
+
+  it("search has no visible label, only its icon, and keeps its accessible name", () => {
+    renderBar();
+    expect(screen.queryByText("Search")).not.toBeInTheDocument();
+    expect(screen.getByRole("searchbox", { name: "Search" })).toHaveAttribute("id", "job-search");
   });
 });
