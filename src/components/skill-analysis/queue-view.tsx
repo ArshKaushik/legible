@@ -135,33 +135,33 @@ export function QueueView({ rows, now }: { rows: QueueRow[]; now: number }) {
       {/* The figures keep their cap (audit 31's "stat row"); the hairline
           under them runs the table's full width, so it doesn't stop mid-page. */}
       <div className="mb-4 border-b pb-4">
-      <div className="grid max-w-2xl grid-cols-3 gap-4">
-        <div>
-          <p className="text-muted-foreground text-xs">Hours remaining</p>
-          <p className="text-lg font-medium tabular-nums">
-            {range(totalLo - doneLo, totalHi - doneHi)}
-          </p>
+        <div className="grid max-w-2xl grid-cols-3 gap-4">
+          <div>
+            <p className="text-muted-foreground text-xs">Hours remaining</p>
+            <p className="text-lg font-medium tabular-nums">
+              {range(totalLo - doneLo, totalHi - doneHi)}
+            </p>
+          </div>
+          <div>
+            <p className="text-muted-foreground text-xs">Hours done</p>
+            <p className="text-lg font-medium tabular-nums">
+              {range(doneLo, doneHi)}
+            </p>
+          </div>
+          <div>
+            <p className="text-muted-foreground text-xs">Moves cleared</p>
+            <p className="text-lg font-medium tabular-nums">
+              {doneN} of {rows.length}
+            </p>
+          </div>
+          <div
+            role="img"
+            aria-label={`${Math.round(frac * 100)}% of planned hours cleared`}
+            className="bg-muted col-span-3 h-1.5 overflow-hidden rounded-full"
+          >
+            <div className="bg-primary h-full" style={{ width: `${(frac * 100).toFixed(2)}%` }} />
+          </div>
         </div>
-        <div>
-          <p className="text-muted-foreground text-xs">Hours done</p>
-          <p className="text-lg font-medium tabular-nums">
-            {range(doneLo, doneHi)}
-          </p>
-        </div>
-        <div>
-          <p className="text-muted-foreground text-xs">Moves cleared</p>
-          <p className="text-lg font-medium tabular-nums">
-            {doneN} of {rows.length}
-          </p>
-        </div>
-        <div
-          role="img"
-          aria-label={`${Math.round(frac * 100)}% of planned hours cleared`}
-          className="bg-muted col-span-3 h-1.5 overflow-hidden rounded-full"
-        >
-          <div className="bg-primary h-full" style={{ width: `${(frac * 100).toFixed(2)}%` }} />
-        </div>
-      </div>
       </div>
 
       {/* No outer `overflow-hidden`: `Table` already wraps itself in an

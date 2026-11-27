@@ -117,19 +117,11 @@ export function ParetoChart({
     >
       <div className="text-muted-foreground mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
         <span className="flex items-center gap-1.5">
-          <i
-            className="size-2.5 rounded-sm"
-            style={{ background: "var(--color-legibility)" }}
-            aria-hidden
-          />
+          <i className="bg-chart-5 dark:bg-chart-1 size-2.5 rounded-sm" aria-hidden />
           legibility
         </span>
         <span className="flex items-center gap-1.5">
-          <i
-            className="size-2.5 rounded-sm"
-            style={{ background: "var(--color-capability)" }}
-            aria-hidden
-          />
+          <i className="bg-chart-2 size-2.5 rounded-sm" aria-hidden />
           capability
         </span>
         <span className="flex items-center gap-1.5">

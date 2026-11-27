@@ -207,30 +207,17 @@ export function CapabilityScatter({
       tableView={<ScatterTable scatter={scatter} />}
     >
       <div className="text-muted-foreground mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-        {/* Inline `style` rather than an arbitrary-value background utility:
-            these variables are injected per-chart by `ChartStyle` at
-            runtime, and such a utility is also exactly the drift audit
-            check 27 exists to catch.
-
-            Do NOT write the utility form in a comment either — Tailwind v4's
-            scanner reads raw file text and does not skip comments, so merely
-            naming one here generates it, and a wildcard inside the brackets
-            compiles to invalid CSS that fails the whole stylesheet. Cost one
-            round of a 500 on this page to find out. */}
+        {/* The swatches use the theme's chart utilities directly. They once
+            read the per-chart variables `ChartStyle` injects, but this legend
+            sits outside the chart's `data-chart` scope, so those variables
+            were undefined here and the two swatches rendered empty (bug #246).
+            Same tokens as the config below, same light/dark swap. */}
         <span className="flex items-center gap-1.5">
-          <i
-            className="size-2.5 rounded-full"
-            style={{ background: "var(--color-legibility)" }}
-            aria-hidden
-          />
+          <i className="bg-chart-5 dark:bg-chart-1 size-2.5 rounded-full" aria-hidden />
           legibility-bound gap
         </span>
         <span className="flex items-center gap-1.5">
-          <i
-            className="size-2.5 rounded-full"
-            style={{ background: "var(--color-capability)" }}
-            aria-hidden
-          />
+          <i className="bg-chart-2 size-2.5 rounded-full" aria-hidden />
           capability-bound gap
         </span>
         <span className="flex items-center gap-1.5">
