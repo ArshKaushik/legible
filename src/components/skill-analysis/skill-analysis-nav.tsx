@@ -26,7 +26,7 @@ export function SkillAnalysisNav({ badges }: { badges: Record<string, ViewBadge 
 
   return (
     <nav aria-label={group} className="border-b">
-      <ul className="flex gap-1 overflow-x-auto">
+      <ul className="flex gap-7 overflow-x-auto">
         {viewsIn(group).map((view) => {
           const href = `/skill-analysis/${view.slug}`;
           const active = pathname === href;
@@ -37,7 +37,7 @@ export function SkillAnalysisNav({ badges }: { badges: Record<string, ViewBadge 
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative inline-flex items-baseline gap-1.5 whitespace-nowrap px-3 py-2.5 text-sm transition-colors",
+                  "relative inline-flex items-baseline gap-1.5 whitespace-nowrap py-2.5 text-sm transition-colors",
                   active
                     ? "font-medium text-foreground after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-foreground"
                     : "text-muted-foreground hover:text-foreground"

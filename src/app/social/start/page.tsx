@@ -45,7 +45,7 @@ export default async function SocialStartPage() {
           <Fact value={meta.n_ideas} label="ideas, each sourced from something you already have" />
           <Fact value={meta.n_repeat} label="you can run again and again" />
           <Fact value={meta.posts_needed} label="posts to fill twelve weeks at two a week" />
-          <Fact value="2-3h" label="a week, which is what M6 already budgets" />
+          <Fact value="2–3h" label="a week, which is what M6 already budgets" />
         </div>
 
         {/* The reasons and constraints on the left, the caveat that qualifies

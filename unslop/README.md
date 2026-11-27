@@ -10,6 +10,7 @@ record of why they were made.
 |---|---|---|---|
 | `/jobs` | 2026-11-25 | polish, black as the accent | [jobs/](jobs/README.md) |
 | `/` | 2026-11-26 | polish, close to no slop | [home/](home/README.md) |
+| `/social/start` | 2026-11-26 | polish, close to no slop | [social/start/](social/start/README.md) |
 | `/pipeline` | 2026-11-26 | polish, close to no slop | [pipeline/](pipeline/README.md) |
 | `/funded` | 2026-11-26 | polish, close to no slop | [funded/](funded/README.md) |
 | `/newgrad` | 2026-11-26 | polish, close to no slop | [newgrad/](newgrad/README.md) |

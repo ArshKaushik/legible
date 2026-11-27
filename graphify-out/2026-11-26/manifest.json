@@ -260,8 +260,8 @@
     "semantic_hash": "d2516da24c459577bb95e81521599f60"
   },
   "src/app/companies/page.tsx": {
-    "mtime": 1795661008.0375087,
-    "ast_hash": "304247579598395a861dda9b28e73f55",
+    "mtime": 1795745712.1175609,
+    "ast_hash": "e4f6992855dea8aef03abde7b408ea15",
     "semantic_hash": ""
   },
   "src/app/funded/page.tsx": {
@@ -830,14 +830,14 @@
     "semantic_hash": ""
   },
   "src/components/jobs/company-tab.test.tsx": {
-    "mtime": 1789569369.3309565,
-    "ast_hash": "b098ec141f2096488d2472c61fa8b435",
-    "semantic_hash": "b098ec141f2096488d2472c61fa8b435"
+    "mtime": 1795745867.4018238,
+    "ast_hash": "e7153f35821afaed11687be8804f47ff",
+    "semantic_hash": ""
   },
   "src/components/jobs/company-tab.tsx": {
-    "mtime": 1789569401.1012063,
-    "ast_hash": "aa619e3f46d33321b5009495969768b2",
-    "semantic_hash": "aa619e3f46d33321b5009495969768b2"
+    "mtime": 1795745867.4016864,
+    "ast_hash": "30158818d0d38c02125c7f4d2e0d4efc",
+    "semantic_hash": ""
   },
   "src/components/jobs/dl-row.tsx": {
     "mtime": 1789569217.1432142,
@@ -1725,8 +1725,8 @@
     "semantic_hash": "b80ce09d92f5733b99bb64006ccde9a1"
   },
   "initialBuildPlan/initial-build-plan-bug-report.md": {
-    "mtime": 1795745652.2751806,
-    "ast_hash": "85f99753813641779e9d7bff23693987",
+    "mtime": 1795745867.4023097,
+    "ast_hash": "f76fd4c32712e20f063f88a11a6535dc",
     "semantic_hash": ""
   },
   "initialBuildPlan/phase-14/phase-14.md": {
@@ -1795,8 +1795,8 @@
     "semantic_hash": ""
   },
   "unslop/README.md": {
-    "mtime": 1795745652.2722871,
-    "ast_hash": "99ae64811d3b4a0c947de2201686d724",
+    "mtime": 1795745852.9748755,
+    "ast_hash": "b3e7f22a1d30f1e879ae67b24c313304",
     "semantic_hash": ""
   },
   "unslop/jobs/README.md": {
@@ -9800,13 +9800,13 @@
     "semantic_hash": ""
   },
   "src/lib/labels.ts": {
-    "mtime": 1795745330.4720628,
-    "ast_hash": "67a87289e4025ced7d1a2f56b25f0c17",
+    "mtime": 1795745712.1168416,
+    "ast_hash": "ffc6524751d4679e476e98db614a2dd8",
     "semantic_hash": ""
   },
   "src/lib/labels.test.ts": {
-    "mtime": 1795745336.1468003,
-    "ast_hash": "f175e21c7eb1ff90d227535eb546b6ae",
+    "mtime": 1795745712.1171558,
+    "ast_hash": "11b7189d0f5fcd8d7530d97b83278a0c",
     "semantic_hash": ""
   },
   "DESIGN.md": {
@@ -9990,8 +9990,8 @@
     "semantic_hash": ""
   },
   "unslop/newgrad/README.md": {
-    "mtime": 1795745652.239803,
-    "ast_hash": "50fd80bd1161b88ad629f3dabe862ae4",
+    "mtime": 1795745667.531615,
+    "ast_hash": "9517f0346a298cb99a14d5c7b1b5f941",
     "semantic_hash": ""
   },
   "unslop/newgrad/original.html": {
@@ -10042,6 +10042,61 @@
   "unslop/newgrad/story.mp4": {
     "mtime": 1795745593.2149796,
     "ast_hash": "ca6a575c997c353334c5ea55ae1ae05e",
+    "semantic_hash": ""
+  },
+  "unslop/companies/README.md": {
+    "mtime": 1795745867.4241927,
+    "ast_hash": "217eedc51b988416b39c0cb22bcadec3",
+    "semantic_hash": ""
+  },
+  "unslop/companies/original.html": {
+    "mtime": 1795745677.8328886,
+    "ast_hash": "9bc90edcf9e4257382d21694f6df83f9",
+    "semantic_hash": ""
+  },
+  "unslop/companies/story-wide.html": {
+    "mtime": 1795745796.9434562,
+    "ast_hash": "aef1210230a3a0d6c088b2460c3b98ae",
+    "semantic_hash": ""
+  },
+  "unslop/companies/story.html": {
+    "mtime": 1795745797.4537337,
+    "ast_hash": "900488e5973b1443c6386e4e348c926e",
+    "semantic_hash": ""
+  },
+  "unslop/companies/original.live.png": {
+    "mtime": 1795745677.8809378,
+    "ast_hash": "2b872af76fe5856b7c3b3b50d2a7a925",
+    "semantic_hash": ""
+  },
+  "unslop/companies/screenshots/after-dark.png": {
+    "mtime": 1795745834.9281008,
+    "ast_hash": "e0e7efdb1a2875a23a1e1753f69b71ac",
+    "semantic_hash": ""
+  },
+  "unslop/companies/screenshots/after-light.png": {
+    "mtime": 1795745833.1556945,
+    "ast_hash": "83270a7097ce8e609c6efb4402a9ffae",
+    "semantic_hash": ""
+  },
+  "unslop/companies/screenshots/before-dark.png": {
+    "mtime": 1795745673.3462045,
+    "ast_hash": "7f3636de403c9326cbe0593f7ef7984e",
+    "semantic_hash": ""
+  },
+  "unslop/companies/screenshots/before-light.png": {
+    "mtime": 1795745671.5796998,
+    "ast_hash": "71446cb3e165ee872636607c68d7f800",
+    "semantic_hash": ""
+  },
+  "unslop/companies/story-wide.mp4": {
+    "mtime": 1795745830.9943993,
+    "ast_hash": "7fb364b0f18cea02a5ac51a599dce655",
+    "semantic_hash": ""
+  },
+  "unslop/companies/story.mp4": {
+    "mtime": 1795745813.6663864,
+    "ast_hash": "db70d8eb8285489cad064fb6d878e14d",
     "semantic_hash": ""
   }
 }
