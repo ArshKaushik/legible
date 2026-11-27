@@ -98,9 +98,9 @@ describe("WeekRow", () => {
 
   it("toggling shipped dispatches week.set with only `shipped`, not a `result` it would clobber", async () => {
     renderRow();
-    await userEvent.click(screen.getByRole("button", { name: "mark shipped" }));
+    await userEvent.click(screen.getByRole("button", { name: "Mark shipped" }));
     await waitFor(() =>
-      expect(screen.getByRole("button", { name: "shipped" })).toBeInTheDocument()
+      expect(screen.getByRole("button", { name: "Shipped" })).toBeInTheDocument()
     );
     expect(applyStatePatches).toHaveBeenCalledWith([
       { kind: "week.set", week: "1", shipped: true },
@@ -109,9 +109,9 @@ describe("WeekRow", () => {
 
   it("editing the result on blur dispatches week.set with only `result`, preserving shipped", async () => {
     renderRow();
-    await userEvent.click(screen.getByRole("button", { name: "mark shipped" }));
+    await userEvent.click(screen.getByRole("button", { name: "Mark shipped" }));
     await waitFor(() =>
-      expect(screen.getByRole("button", { name: "shipped" })).toBeInTheDocument()
+      expect(screen.getByRole("button", { name: "Shipped" })).toBeInTheDocument()
     );
 
     const input = screen.getByLabelText("Week 1 result");
@@ -124,7 +124,7 @@ describe("WeekRow", () => {
     ]);
     // The earlier `shipped: true` must still hold — this is the exact
     // clobbering `patch.ts`'s own merge semantics exist to prevent.
-    expect(screen.getByRole("button", { name: "shipped" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Shipped" })).toBeInTheDocument();
   });
 
   it("does not write on blur when the result text is unchanged", async () => {

@@ -765,8 +765,8 @@
     "semantic_hash": ""
   },
   "src/app/social/books/page.tsx": {
-    "mtime": 1795740424.5668018,
-    "ast_hash": "a756654a4335622f42805207176b9947",
+    "mtime": 1795746403.6482558,
+    "ast_hash": "6dce4822b9aea9117cda381fb103a700",
     "semantic_hash": ""
   },
   "src/app/social/ideas/page.tsx": {
@@ -1160,8 +1160,8 @@
     "semantic_hash": "b61a79d3f20c82d5c867dcc50834aeab"
   },
   "src/components/social/book-card.tsx": {
-    "mtime": 1795661058.6567192,
-    "ast_hash": "f1bd11092ae439c397f6ae1bf9651b12",
+    "mtime": 1795746403.6475987,
+    "ast_hash": "376c55da2225413c2ff65735d610f94a",
     "semantic_hash": ""
   },
   "src/components/social/caveat.tsx": {
@@ -1175,9 +1175,9 @@
     "semantic_hash": "eac3f935e1415e152b642ecd04162594"
   },
   "src/components/social/chapter-grid.tsx": {
-    "mtime": 1789603866.5879838,
-    "ast_hash": "1853ce9ff5b412d0881562efabe3c51f",
-    "semantic_hash": "1853ce9ff5b412d0881562efabe3c51f"
+    "mtime": 1795746403.6479926,
+    "ast_hash": "a92a9fc597bab97a788684d57b16651a",
+    "semantic_hash": ""
   },
   "src/components/social/idea-filter-bar.test.tsx": {
     "mtime": 1795661517.3148508,
@@ -1795,8 +1795,8 @@
     "semantic_hash": ""
   },
   "unslop/README.md": {
-    "mtime": 1795746372.2373228,
-    "ast_hash": "8e42539b600b8bd0acadbd9760d3eea4",
+    "mtime": 1795746524.2627993,
+    "ast_hash": "7c3e00f84ea1237301a7ca7b8178d94f",
     "semantic_hash": ""
   },
   "unslop/jobs/README.md": {
@@ -10207,6 +10207,61 @@
   "unslop/social/ideas/story.mp4": {
     "mtime": 1795746320.359839,
     "ast_hash": "5561c0a1e18286b9366128ba3f8d3093",
+    "semantic_hash": ""
+  },
+  "unslop/social/books/README.md": {
+    "mtime": 1795746524.2321053,
+    "ast_hash": "3b19652e13f5a925e4861646c07b2ef3",
+    "semantic_hash": ""
+  },
+  "unslop/social/books/original.html": {
+    "mtime": 1795746385.9515612,
+    "ast_hash": "4b98a3fcd3809b738a984d3604ff2eaf",
+    "semantic_hash": ""
+  },
+  "unslop/social/books/story-wide.html": {
+    "mtime": 1795746448.0409186,
+    "ast_hash": "82134445f04a3bd730a4190c2fee9511",
+    "semantic_hash": ""
+  },
+  "unslop/social/books/story.html": {
+    "mtime": 1795746448.4950526,
+    "ast_hash": "043d24aa520212d2e6ae7e84f9cdc4e6",
+    "semantic_hash": ""
+  },
+  "unslop/social/books/original.live.png": {
+    "mtime": 1795746385.9947245,
+    "ast_hash": "fccfcf3b5014e1ecd187883f49360d54",
+    "semantic_hash": ""
+  },
+  "unslop/social/books/screenshots/after-dark.png": {
+    "mtime": 1795746429.8140173,
+    "ast_hash": "7eb4b4fd57ab98ad17d3d2cc6e94ba87",
+    "semantic_hash": ""
+  },
+  "unslop/social/books/screenshots/after-light.png": {
+    "mtime": 1795746428.5732481,
+    "ast_hash": "249e0b7b9d253cedcc0cf9e8deeab109",
+    "semantic_hash": ""
+  },
+  "unslop/social/books/screenshots/before-dark.png": {
+    "mtime": 1795746383.6639848,
+    "ast_hash": "63060cb480a55f0a9dce833ea0c0a488",
+    "semantic_hash": ""
+  },
+  "unslop/social/books/screenshots/before-light.png": {
+    "mtime": 1795746382.3629715,
+    "ast_hash": "ed7acab5f6dc4f3ea75bc2a194d4d968",
+    "semantic_hash": ""
+  },
+  "unslop/social/books/story-wide.mp4": {
+    "mtime": 1795746502.0304253,
+    "ast_hash": "2a7fe002ca44d9294dc34b8539fe1937",
+    "semantic_hash": ""
+  },
+  "unslop/social/books/story.mp4": {
+    "mtime": 1795746471.5468225,
+    "ast_hash": "50ebef9840dd9cbddcb24745f36d47cf",
     "semantic_hash": ""
   }
 }

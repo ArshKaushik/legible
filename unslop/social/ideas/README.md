@@ -40,8 +40,8 @@ The idea panel (shared by every Social page) had more left than the page did:
 - **Layout (panel):** the role panel's width rule, 30% of the window with a 320px floor (432px at
   1440); title on its own line with the button under it, as in the role panel
 
-Shared pieces: the panel (`idea-sheet.tsx`) opens from every Social page, and the button
-(`mark-posted-button.tsx`) is also on `/social/weeks`. The Skill page's corpus table
+Shared pieces: the panel (`idea-sheet.tsx`) opens from every Social page; the button
+(`mark-posted-button.tsx`) is used only in the panel. The Skill page's corpus table
 (`corpus-table.tsx`) had the same 24px select, so it lost `size="sm"` as well. Tests updated for
 the new button copy; one test added for the label.
 

@@ -63,15 +63,15 @@ export function WeekRow({
         <p className="text-muted-foreground text-xs">Checkpoint: {week.check}</p>
 
         <div className="mt-1.5 flex flex-wrap items-center gap-2">
+          {/* Default size (28px), the same height as the result field beside it. */}
           <Button
             type="button"
-            size="sm"
             variant={log?.shipped ? "secondary" : "outline"}
             disabled={pending}
             className={cn(pending && "opacity-70")}
             onClick={() => setWeek(String(week.n), { shipped: !log?.shipped })}
           >
-            {log?.shipped ? "shipped" : "mark shipped"}
+            {log?.shipped ? "Shipped" : "Mark shipped"}
           </Button>
           <Input
             value={result}
@@ -79,7 +79,7 @@ export function WeekRow({
             onBlur={() => {
               if (result !== (log?.result ?? "")) setWeek(String(week.n), { result });
             }}
-            placeholder="what it did, in your own words"
+            placeholder="What it did, in your own words"
             className="h-7 min-w-48 flex-1 text-xs"
             aria-label={`Week ${week.n} result`}
           />

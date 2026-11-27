@@ -917,6 +917,8 @@ not style choices.
 | 240 | The idea panel on every `/social` page was 384px wide, not the 512px `idea-sheet.tsx` asks for (same cause as #235: the stock `data-[side=right]:sm:max-w-sm` beats `sm:max-w-lg`); in that width the title was cut to ~25 characters and "mark as posted" ran under the close cross | minor (pre-existing) | Unslop audit of `/social/ideas`, panel opened by URL | fixed — the role panel's width rule (30% of the window, 320px floor) and its header layout: title on its own line, button under it, `pr-8` |
 | 241 | The idea panel's Platform row printed stored codes ("linkedin, x") | minor (pre-existing; DESIGN.md › Copy) | Same | fixed — new `socialPlatformLabel()` in `labels.ts`, also used by the filter bar instead of its own map |
 | 242 | The idea bank's three filter selects were 24px tall in a 28px bar: `SelectTrigger size="sm"` sets `data-[size=sm]:h-6`, which beats the `h-7` passed in `className`. The Skill corpus table's filter had the same | minor (pre-existing) | Unslop screenshot of `/social/ideas`: the select labels sat 4px below "Search" | fixed — both drop `size="sm"`; the default size is 28px |
+| 243 | `/social/weeks`' shipped button was 24px (`size="sm"`) beside its 28px result field | minor (pre-existing) | Unslop screenshot of `/social/weeks` | fixed — default button size |
+| 244 | My own: the `/social/ideas` unslop record said `mark-posted-button.tsx` is also used on `/social/weeks`; it is used only in the idea panel | minor (a wrong claim in a record) | Reading `week-row.tsx` during the `/social/weeks` run | fixed — the sentence in `unslop/social/ideas/README.md` corrected |
 
 ---
 
