@@ -919,6 +919,7 @@ not style choices.
 | 242 | The idea bank's three filter selects were 24px tall in a 28px bar: `SelectTrigger size="sm"` sets `data-[size=sm]:h-6`, which beats the `h-7` passed in `className`. The Skill corpus table's filter had the same | minor (pre-existing) | Unslop screenshot of `/social/ideas`: the select labels sat 4px below "Search" | fixed — both drop `size="sm"`; the default size is 28px |
 | 243 | `/social/weeks`' shipped button was 24px (`size="sm"`) beside its 28px result field | minor (pre-existing) | Unslop screenshot of `/social/weeks` | fixed — default button size |
 | 244 | My own: the `/social/ideas` unslop record said `mark-posted-button.tsx` is also used on `/social/weeks`; it is used only in the idea panel | minor (a wrong claim in a record) | Reading `week-row.tsx` during the `/social/weeks` run | fixed — the sentence in `unslop/social/ideas/README.md` corrected |
+| 245 | On `/skill-analysis/moves` the six cards' bodies and the artifacts table rendered with browser defaults (centred bold headers, no row rules, 700 weight, "40-60" wrapping): the cards asked for a `longform` class that no stylesheet defines, and the artifacts block never went through `Prose` like every other stored fragment | minor (pre-existing; DESIGN.md type rules) | Unslop audit of `/skill-analysis/moves`, cards opened in a headless browser | fixed — both render through `Prose`; the cards keep their label column |
 
 ---
 

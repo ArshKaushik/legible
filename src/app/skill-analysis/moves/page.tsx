@@ -3,6 +3,8 @@ import { Pair } from "@/components/layout/spread";
 import { MoveTrack } from "@/components/skill-analysis/move-track";
 import { getMoves, getProse, getSkillAnalysis } from "@/server/skill-analysis";
 import { PageHeader } from "@/components/page-header";
+import { Prose } from "@/components/skill-analysis/prose";
+import { range } from "@/lib/labels";
 
 export const metadata: Metadata = { title: "Moves" };
 
@@ -61,7 +63,7 @@ export default async function SkillAnalysisMovesPage() {
                   </span>
                   {q ? (
                     <span className="text-muted-foreground shrink-0 text-xs tabular-nums">
-                      {q.lo}–{q.hi} hrs
+                      {range(q.lo, q.hi)} hrs
                     </span>
                   ) : null}
                 </summary>
@@ -69,20 +71,23 @@ export default async function SkillAnalysisMovesPage() {
                     longer exists (self-generated at analysis time, never
                     user input — the same trust boundary the source
                     document itself states, dashboard.html:2283-2284). */}
-                <div
-                  className="longform mt-3 max-w-none text-sm [&_hr]:my-3 [&_table]:w-full [&_td]:py-1 [&_td:first-child]:w-40 [&_td:first-child]:align-top [&_td:first-child]:font-medium"
-                  dangerouslySetInnerHTML={{ __html: m.html }}
+                <Prose
+                  html={m.html}
+                  className="mt-3 max-w-none [&_hr]:my-3 [&_table]:text-sm [&_td:first-child]:w-40 [&_td:first-child]:font-medium [&_td:first-child]:text-foreground"
                 />
               </details>
             );
           })}
         </Pair>
 
-        <div
-          // Full width, not `max-w-prose`: this fragment is mostly a five-column
-          // table, which wrapped its headers inside a reading-width box.
-          className="mt-2 text-sm [&_p:not(:last-child)]:mb-3 [&_p]:max-w-prose [&_table]:mb-4"
-          dangerouslySetInnerHTML={{ __html: artifacts }}
+        {/* Full width, not `max-w-prose`: this fragment is mostly a five-column
+            table, which wrapped its headers inside a reading-width box. Its
+            paragraphs keep the reading width. Through `Prose` (2026-11-26) so
+            the table gets the same hairlines and left-aligned headers as every
+            other fragment's; it was rendering with browser defaults. */}
+        <Prose
+          html={artifacts}
+          className="mt-2 max-w-none [&_p]:max-w-prose [&_td:nth-child(3)]:whitespace-nowrap"
         />
       </div>
     </div>

@@ -3,6 +3,7 @@
 import { useId } from "react";
 import { ChartStyle, type ChartConfig } from "@/components/ui/chart";
 import { Figure } from "@/components/viz/figure";
+import { range } from "@/lib/labels";
 import type { QueueRow } from "@/lib/skill-analysis";
 
 /**
@@ -90,10 +91,10 @@ export function MoveTrack({ queue }: { queue: QueueRow[] }) {
               <tr key={m.id}>
                 <td className="px-2 py-1">{m.id}</td>
                 <td className="px-2 py-1 tabular-nums">
-                  {m.lo}–{m.hi}
+                  {range(m.lo, m.hi)}
                 </td>
                 <td className="px-2 py-1 tabular-nums">
-                  {m.cum_lo}–{m.cum_hi}
+                  {range(m.cum_lo, m.cum_hi)}
                 </td>
               </tr>
             ))}
