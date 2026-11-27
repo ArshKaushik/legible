@@ -76,18 +76,18 @@ export default function SocialPlaybookPage() {
             <h2 className="text-base font-medium">The same idea, cut twice</h2>
             <dl className="mt-2 grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-2 text-sm">
               <dt className="font-medium">LinkedIn</dt>
-              <dd className="text-muted-foreground">
+              <dd>
                 Longer. Put the finding in the first two lines, because that is all that shows
                 before the fold. Method note at the bottom earns the claim. No link in the post body
                 if you can avoid it.
               </dd>
               <dt className="font-medium">X</dt>
-              <dd className="text-muted-foreground">
+              <dd>
                 Under 280 or it is a thread. The number goes first. Cut every sentence that is
                 context rather than claim. A thread only if each post stands alone.
               </dd>
               <dt className="font-medium">Both</dt>
-              <dd className="text-muted-foreground">
+              <dd>
                 Write the LinkedIn version first, then cut it to X. Cutting is the compression drill,
                 and compression is the capability you scored 2 on.
               </dd>

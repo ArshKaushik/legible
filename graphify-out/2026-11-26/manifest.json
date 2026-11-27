@@ -1260,13 +1260,13 @@
     "semantic_hash": "58b25de0677a1b246f43db273df7b975"
   },
   "src/components/social/week-row.test.tsx": {
-    "mtime": 1789604548.5044835,
-    "ast_hash": "2694b2f1de30f0f135427f0876072327",
-    "semantic_hash": "2694b2f1de30f0f135427f0876072327"
+    "mtime": 1795746565.7242484,
+    "ast_hash": "71251266ebd12c8510f2387990f0aaed",
+    "semantic_hash": ""
   },
   "src/components/social/week-row.tsx": {
-    "mtime": 1795659579.742064,
-    "ast_hash": "2a150ef37158feaf63f3f3561aac2fb3",
+    "mtime": 1795746565.7238212,
+    "ast_hash": "b8ecb6c40d00678f1a2b660df67f2f35",
     "semantic_hash": ""
   },
   "src/components/social/weeks-view.test.tsx": {
@@ -1275,8 +1275,8 @@
     "semantic_hash": "9e973d532f1774cbc7b8cd7ff94f4f13"
   },
   "src/components/social/weeks-view.tsx": {
-    "mtime": 1795659579.742273,
-    "ast_hash": "2c38e1ae525242987034cccd5d031168",
+    "mtime": 1795746565.7239354,
+    "ast_hash": "9253774b500d1e9a200ad77ec0981206",
     "semantic_hash": ""
   },
   "src/components/status-badge.test.tsx": {
@@ -1725,8 +1725,8 @@
     "semantic_hash": "b80ce09d92f5733b99bb64006ccde9a1"
   },
   "initialBuildPlan/initial-build-plan-bug-report.md": {
-    "mtime": 1795746372.2381847,
-    "ast_hash": "c6402d0fd329dd62f0367c8ce630ba00",
+    "mtime": 1795746799.2699268,
+    "ast_hash": "33785665451f62f30b4b1dac1271a9d7",
     "semantic_hash": ""
   },
   "initialBuildPlan/phase-14/phase-14.md": {
@@ -1795,8 +1795,8 @@
     "semantic_hash": ""
   },
   "unslop/README.md": {
-    "mtime": 1795746524.2627993,
-    "ast_hash": "7c3e00f84ea1237301a7ca7b8178d94f",
+    "mtime": 1795746799.2679498,
+    "ast_hash": "bbc2a9a4e61debfc711acc21d893b3ed",
     "semantic_hash": ""
   },
   "unslop/jobs/README.md": {
@@ -10155,8 +10155,8 @@
     "semantic_hash": ""
   },
   "unslop/social/ideas/README.md": {
-    "mtime": 1795746372.2118964,
-    "ast_hash": "74381819be415b6b393e050df0fcddc0",
+    "mtime": 1795746565.7243915,
+    "ast_hash": "459f7744bc5ed102e42ac8429fed188d",
     "semantic_hash": ""
   },
   "unslop/social/ideas/original.html": {
@@ -10262,6 +10262,61 @@
   "unslop/social/books/story.mp4": {
     "mtime": 1795746471.5468225,
     "ast_hash": "50ebef9840dd9cbddcb24745f36d47cf",
+    "semantic_hash": ""
+  },
+  "unslop/social/weeks/README.md": {
+    "mtime": 1795746799.2390149,
+    "ast_hash": "6c361e3507a99d7feaeba837e51eb120",
+    "semantic_hash": ""
+  },
+  "unslop/social/weeks/original.html": {
+    "mtime": 1795746538.362765,
+    "ast_hash": "0f47ec6cfc03903e87351125a5643aba",
+    "semantic_hash": ""
+  },
+  "unslop/social/weeks/story-wide.html": {
+    "mtime": 1795746730.565907,
+    "ast_hash": "8047b05f664379f454cb6476aa321ee5",
+    "semantic_hash": ""
+  },
+  "unslop/social/weeks/story.html": {
+    "mtime": 1795746731.032007,
+    "ast_hash": "a67c9fa74647809081a6c0307c8a6126",
+    "semantic_hash": ""
+  },
+  "unslop/social/weeks/original.live.png": {
+    "mtime": 1795746538.4102032,
+    "ast_hash": "979eefbf6d9d48532b961feb63114527",
+    "semantic_hash": ""
+  },
+  "unslop/social/weeks/screenshots/after-dark.png": {
+    "mtime": 1795746591.0182016,
+    "ast_hash": "eb38f87ebb6f484aeb36dade319ec63b",
+    "semantic_hash": ""
+  },
+  "unslop/social/weeks/screenshots/after-light.png": {
+    "mtime": 1795746589.777429,
+    "ast_hash": "739fb1488ef290e9cf14398e3e82f2d0",
+    "semantic_hash": ""
+  },
+  "unslop/social/weeks/screenshots/before-dark.png": {
+    "mtime": 1795746536.2295258,
+    "ast_hash": "1fb8500969ff870cad0a61fadccefa04",
+    "semantic_hash": ""
+  },
+  "unslop/social/weeks/screenshots/before-light.png": {
+    "mtime": 1795746534.9662514,
+    "ast_hash": "c68613e21bfbb5213935806214d6d783",
+    "semantic_hash": ""
+  },
+  "unslop/social/weeks/story-wide.mp4": {
+    "mtime": 1795746782.4059253,
+    "ast_hash": "18700229595918ef268feb4fafe71251",
+    "semantic_hash": ""
+  },
+  "unslop/social/weeks/story.mp4": {
+    "mtime": 1795746752.9739928,
+    "ast_hash": "dd5e7b046fc6e72cb5ba4d123970f08b",
     "semantic_hash": ""
   }
 }

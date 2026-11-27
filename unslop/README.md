@@ -14,6 +14,7 @@ record of why they were made.
 | `/social/ideas` | 2026-11-26 | polish, close to no slop | [social/ideas/](social/ideas/README.md) |
 | `/social/books` | 2026-11-26 | polish, close to no slop | [social/books/](social/books/README.md) |
 | `/social/weeks` | 2026-11-26 | polish, close to no slop | [social/weeks/](social/weeks/README.md) |
+| `/social/play` | 2026-11-26 | polish, no slop | [social/play/](social/play/README.md) |
 | `/pipeline` | 2026-11-26 | polish, close to no slop | [pipeline/](pipeline/README.md) |
 | `/funded` | 2026-11-26 | polish, close to no slop | [funded/](funded/README.md) |
 | `/newgrad` | 2026-11-26 | polish, close to no slop | [newgrad/](newgrad/README.md) |
