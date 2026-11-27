@@ -20,6 +20,16 @@ import { applyStatePatches } from "@/app/_actions/state";
 import { markPendingResolved } from "@/app/_actions/import";
 import { canFanOut, resolutionPatches, type Choice, type PendingItem } from "@/lib/import-resolve";
 import type { Candidate } from "@/app/import/page";
+import {
+  count,
+  liveLabel,
+  longDate,
+  noun,
+  plural,
+  stalenessLabel,
+  workplaceLabel,
+} from "@/lib/labels";
+import { STATUSES, UNTOUCHED_LABEL } from "@/lib/statuses";
 
 /**
  * One question per unplaceable record, with everything needed to answer it.
@@ -55,9 +65,9 @@ export function ImportView({
             <Inbox />
           </EmptyMedia>
           <EmptyTitle>Nothing imported yet</EmptyTitle>
-          <EmptyDescription>
+          <EmptyDescription className="text-sm/relaxed">
             Run the export snippet in the old pages, then{" "}
-            <code>pnpm import:legacy --write ~/Downloads/ls-export-*.json</code>. Anything
+            <code className="sm:whitespace-nowrap">pnpm import:legacy --write ~/Downloads/ls-export-*.json</code>. Anything
             it cannot place with certainty shows up here.
           </EmptyDescription>
         </EmptyHeader>
@@ -130,10 +140,10 @@ export function ImportView({
             <CheckCircle2 />
           </EmptyMedia>
           <EmptyTitle>Everything is placed</EmptyTitle>
-          <EmptyDescription>
+          <EmptyDescription className="text-sm/relaxed">
             {done === 0
               ? "The import had nothing it could not place."
-              : `All ${done} record(s) the import could not place have been resolved. The file keeps them, with what you chose and when.`}
+              : `The ${plural(done, "record", "records")} the import could not place ${noun(done, "has", "have")} been resolved. The file keeps them, with what you chose and when.`}
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
@@ -153,8 +163,8 @@ export function ImportView({
     // pair ends up 900px apart with nothing in between.
     <div className="flex max-w-5xl flex-col gap-6">
       <p className="text-muted-foreground text-sm">
-        {open.length} of {items.length} still to place
-        {done > 0 ? ` · ${done} already resolved` : ""}
+        {count(open.length)} of {count(items.length)} still to place
+        {done > 0 ? ` · ${count(done)} already resolved` : ""}
       </p>
 
       {open.map((item) => (
@@ -193,7 +203,7 @@ function Item({
         <Badge variant={item.kind === "ambiguous" ? "secondary" : "outline"}>
           {item.kind === "ambiguous"
             ? `${item.candidates.length} candidates`
-            : "no longer in the harvest"}
+            : "No longer in the harvest"}
         </Badge>
       </div>
 
@@ -201,16 +211,16 @@ function Item({
           the only thing that says which requisition you meant. */}
       <div className="bg-muted/40 flex flex-col gap-2 border-b px-4 py-3 text-sm">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-muted-foreground text-xs">what you recorded</span>
+          <span className="text-muted-foreground text-xs">What you recorded</span>
           <StatusBadge status={item.record.status ?? null} />
           {item.record.applied ? (
-            <span className="tabular-nums">applied {item.record.applied}</span>
+            <span className="tabular-nums">Applied {longDate(item.record.applied)}</span>
           ) : null}
         </div>
         {item.record.note ? (
           <p className="max-w-prose whitespace-pre-wrap">{item.record.note}</p>
         ) : (
-          <p className="text-muted-foreground text-xs">no note</p>
+          <p className="text-muted-foreground text-xs">No note</p>
         )}
       </div>
 
@@ -234,20 +244,20 @@ function Item({
               <li key={c.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
                 <div className="min-w-0 text-sm">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-medium">{c.loc ?? "location not stated"}</span>
+                    <span className="font-medium">{c.loc ?? "Location not stated"}</span>
                     {c.workplace ? (
-                      <span className="text-muted-foreground text-xs">{c.workplace}</span>
+                      <span className="text-muted-foreground text-xs">{workplaceLabel(c.workplace)}</span>
                     ) : null}
                     {c.live !== "live" ? (
                       <Badge variant="outline" className="text-xs">
-                        {c.live}
+                        {liveLabel(c.live)}
                       </Badge>
                     ) : null}
                   </div>
                   <div className="text-muted-foreground mt-0.5 flex flex-wrap items-center gap-2 text-xs">
                     <span className="tabular-nums">
-                      {c.postedISO ? `posted ${c.postedISO}` : "posted date unknown"}
-                      {c.days != null ? ` · ${c.days}d${c.stale ? `, ${c.stale}` : ""}` : ""}
+                      {c.postedISO ? `Posted ${longDate(c.postedISO)}` : "Posted date unknown"}
+                      {c.days != null ? ` · ${c.days}d${c.stale ? `, ${stalenessLabel(c.stale)}` : ""}` : ""}
                     </span>
                     <span className="font-mono">{c.id}</span>
                     {c.url ? (
@@ -296,7 +306,7 @@ function Item({
               “All of them” is off here:{" "}
               {item.record.applied || item.record.note
                 ? "this record carries a date or a note, which are facts about one requisition."
-                : `“${item.record.status ?? "untouched"}” is a claim about one requisition, not several.`}
+                : `“${STATUSES.find((s) => s.v === item.record.status)?.label ?? UNTOUCHED_LABEL.toLowerCase()}” is a claim about one requisition, not several.`}
             </p>
           ) : null}
         </>

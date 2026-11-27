@@ -34,6 +34,7 @@ record of why they were made.
 | `/skill-analysis/method` | 2026-11-26 | polish, no slop | [skill-analysis/method/](skill-analysis/method/README.md) |
 | `/method` | 2026-11-26 | polish, close to no slop | [method/](method/README.md) |
 | `/system` | 2026-11-26 | polish, close to no slop | [system/](system/README.md) |
+| `/import` | 2026-11-26 | polish, close to no slop | [import/](import/README.md) |
 
 ## Direction
 
