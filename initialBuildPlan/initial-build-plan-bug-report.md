@@ -905,7 +905,7 @@ went too. Space above the table: 206px → about 120px at 1440px.
 ## Unslop pass across the app (2026-11-26, outside the phase plan)
 
 The `unslop` skill run page by page in polish mode (`/pipeline`, `/funded`, `/newgrad`,
-`/companies`, then the five Social pages, then the Skill pages' Action, Analysis and Reference tabs), with the records in `unslop/<route>/`. Rows here are defects found on the way,
+`/companies`, then the five Social pages, then the Skill pages' Action, Analysis and Reference tabs, then the Others pages `/method`, `/system` and `/import`), with the records in `unslop/<route>/`. Rows here are defects found on the way,
 not style choices.
 
 | # | Bug | Severity | How found | Status |
@@ -931,6 +931,9 @@ not style choices.
 | 254 | The demand chart on `/skill-analysis/cuts` drew the two zero-demand skills, their stop lines and "zero of 49" in `--destructive` red at weight 600: a finding, not a failure, while DESIGN.md › Colour keeps that token for status (same as #248) | minor (pre-existing; DESIGN.md › Colour) | Unslop audit of `/skill-analysis/cuts` | fixed — foreground ink, weight 500; the stop line instead of a bar still marks them |
 | 255 | The Cuts kill list spoke about the user in the third person ("He has three", "His own named cut") and in "JDs" shorthand, beside a stored table that says "You have three" and "job ads" | minor (pre-existing; copy, and DESIGN-wide the user is "you") | Unslop audit of `/skill-analysis/cuts` | fixed at display (`addressed()` in the page): `database/harvest/` is git-ignored and was extracted once from a file outside the repo, so the stored text stays as it is |
 | 256 | On `/skill-analysis/method` the note '"AI" was misread as "Al" in 48 of 57 files' rendered as two identical words: the app's sans draws capital I and lower-case l the same, so the OCR finding read as nonsense | minor (pre-existing; copy legibility) | Unslop audit of `/skill-analysis/method` | fixed — both in `<code>` (mono tells them apart) plus "(lower-case L)" in `pipeline-notes.html` |
+| 257 | On `/method` the platform chart's note said "The 23 corpus rows" beside a bar showing 34, and the lede said "Two companies could not be harvested" above Tractian, whose own note says it was reached and is in the list; both counts were typed in by hand | minor (pre-existing; wrong claims in the copy) | Unslop audit of `/method` | fixed — the note takes `by_platform.corpus`, the lede says the companies "have no public job-board API" with the count from `meta.unreachable` |
+| 258 | The platform chart on `/method` and `/system` (`platform-bars.tsx`) and its table view printed stored ATS codes (`ashby`, `corpus`, `smartrecruiters`) though `platformLabel()` already existed | minor (pre-existing; DESIGN.md › Copy) | Unslop audit of `/method` | fixed — both go through `platformLabel()` in the shared component |
+| 259 | My own: the first version of the new `/method` lede rendered "belowhave": a JSX line break before `{noun(…)}` drops the space | minor (introduced and fixed in the same run) | After screenshot of `/method` | fixed — `{" "}` before the line break |
 
 ---
 

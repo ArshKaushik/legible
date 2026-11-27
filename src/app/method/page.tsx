@@ -4,6 +4,7 @@ import { Figure } from "@/components/viz/figure";
 import { PlatformBars, PlatformBarsTable } from "@/components/viz/platform-bars";
 import { getMeta, assertIntegrity } from "@/server/harvest";
 import { PageHeader } from "@/components/page-header";
+import { count, longDate, noun, plural } from "@/lib/labels";
 
 export const metadata: Metadata = { title: "Method" };
 
@@ -41,7 +42,7 @@ export default async function MethodPage() {
     .map(([platform, n]) => ({ platform, n }))
     .sort((a, b) => b.n - a.n);
 
-  const n = (v: number) => v.toLocaleString("en-US");
+  const n = count;
 
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
@@ -71,7 +72,7 @@ export default async function MethodPage() {
                 ((platforms[0]?.n ?? 0) + (platforms[1]?.n ?? 0)) / meta.n_jobs * 100
               )}% of them from two.`}
               caption="Roles by platform"
-              note="Ashby, Greenhouse and Lever publish clean JSON APIs, so they dominate. Amazon and Meta needed their own harvesters. The 23 corpus rows are the job ads captured by hand as screenshots before any of this existed."
+              note={`Ashby, Greenhouse and Lever publish clean JSON APIs, so they dominate. Amazon and Meta needed their own harvesters. The ${n(meta.by_platform.corpus ?? 0)} saved job ads were captured by hand as screenshots before any of this existed.`}
               tableView={<PlatformBarsTable data={platforms} />}
             >
               <PlatformBars data={platforms} />
@@ -97,13 +98,15 @@ export default async function MethodPage() {
         <Pair>
           <Block title="What it misses, by name">
             <p>
-              Two companies could not be harvested. They are named here with the
-              reason rather than left out, because a silent omission reads as
+              The {plural(meta.unreachable.length, "company", "companies")} below{" "}
+              {noun(meta.unreachable.length, "has", "have")} no public job-board
+              API. They are named here with what happened rather than left out,
+              because a silent omission reads as
               &ldquo;no jobs here&rdquo; and that would be false.
             </p>
             <ul className="flex flex-col gap-3">
               {meta.unreachable.map((u) => (
-                <li key={u.co} className="border-destructive border-l-2 pl-3">
+                <li key={u.co} className="border-l-2 pl-3">
                   <p className="text-sm font-medium">{u.co}</p>
                   <p className="text-muted-foreground mt-0.5 text-sm">{u.why}</p>
                 </li>
@@ -127,7 +130,7 @@ export default async function MethodPage() {
             <p>
               This harvest ran on{" "}
               <span className="font-medium tabular-nums">
-                {meta.pipelineGenerated ?? meta.generated}
+                {longDate(meta.pipelineGenerated ?? meta.generated)}
               </span>
               . Re-run it with <code className="bg-muted text-foreground rounded px-1 py-0.5 font-mono text-xs">pnpm refresh</code>.
             </p>

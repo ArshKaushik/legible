@@ -7,6 +7,7 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/components/ui/chart";
+import { platformLabel } from "@/lib/labels";
 
 /**
  * Where the board's rows came from, by ATS platform.
@@ -46,7 +47,7 @@ export function PlatformBarsTable({
       <tbody className="[&_tr]:border-t">
         {data.map((p) => (
           <tr key={p.platform}>
-            <td className="px-2 py-1">{p.platform}</td>
+            <td className="px-2 py-1">{platformLabel(p.platform)}</td>
             <td className="px-2 py-1 tabular-nums">{p.n}</td>
           </tr>
         ))}
@@ -60,6 +61,9 @@ export function PlatformBars({
 }: {
   data: { platform: string; n: number }[];
 }) {
+  // Stored codes (`ashby`, `corpus`) become labels here, so both callers
+  // show "Ashby" and "Saved job ad" without each mapping them (2026-11-26).
+  const rows = data.map((p) => ({ ...p, label: platformLabel(p.platform) }));
   return (
     <ChartContainer
       config={config}
@@ -67,7 +71,7 @@ export function PlatformBars({
     >
       <BarChart
         accessibilityLayer
-        data={data}
+        data={rows}
         layout="vertical"
         margin={{ left: 4, right: 28, top: 4, bottom: 4 }}
         barCategoryGap={4}
@@ -85,7 +89,7 @@ export function PlatformBars({
         />
         <YAxis
           type="category"
-          dataKey="platform"
+          dataKey="label"
           tickLine={false}
           axisLine={false}
           width={110}
