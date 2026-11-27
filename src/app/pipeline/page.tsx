@@ -20,7 +20,7 @@ export default async function PipelinePage() {
     <div className="px-5 py-6 md:px-8 md:py-8">
       <PageHeader
         title="Pipeline"
-        lede="Every role you have touched, grouped by where it is. In pipeline order, not alphabetical — so the page reads as a funnel. Untouched roles stay on the board."
+        lede="Every role you have touched, grouped by stage. Untouched roles stay on the board."
       />
       <PipelineView jobs={jobs} />
     </div>

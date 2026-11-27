@@ -40,8 +40,8 @@
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
-    "mtime": 1795740424.5679843,
-    "ast_hash": "f63e9af2eedcc1559626f93328ae53b0",
+    "mtime": 1795744725.0496173,
+    "ast_hash": "4ce7c54f4e2198d8abc59e1db391b04d",
     "semantic_hash": ""
   },
   "src/app/system/page.tsx": {
@@ -1455,13 +1455,13 @@
     "semantic_hash": "ec37d32079861eda10f670aa9a5d024c"
   },
   "src/lib/skill-analysis-dates.test.ts": {
-    "mtime": 1789607695.648603,
-    "ast_hash": "1861b0b404b88bdf516e79601180407f",
-    "semantic_hash": "1861b0b404b88bdf516e79601180407f"
+    "mtime": 1795744725.04936,
+    "ast_hash": "cc5c3856fc20a7efddb1a18bc14e2ca4",
+    "semantic_hash": ""
   },
   "src/lib/skill-analysis-dates.ts": {
-    "mtime": 1795655688.5697908,
-    "ast_hash": "307907339a4c1648e7408f459f460753",
+    "mtime": 1795744727.6811695,
+    "ast_hash": "e9f521bb4e47cbde38abc89ea17e3993",
     "semantic_hash": ""
   },
   "src/lib/skill-analysis-figures.test.ts": {
@@ -1795,8 +1795,8 @@
     "semantic_hash": ""
   },
   "unslop/README.md": {
-    "mtime": 1795659579.7429068,
-    "ast_hash": "a6d6ab9812e595d92760ea34ebecfe84",
+    "mtime": 1795744898.4947648,
+    "ast_hash": "525fb19ca2e850500f143b53937d0f94",
     "semantic_hash": ""
   },
   "unslop/jobs/README.md": {
@@ -1900,13 +1900,13 @@
     "semantic_hash": ""
   },
   "src/lib/overview.test.ts": {
-    "mtime": 1795658404.9716258,
-    "ast_hash": "cb12fa85078df64eb6af700a4be06768",
+    "mtime": 1795744725.0490632,
+    "ast_hash": "e00923905aa1a0a6db7fb3c85ed77fc9",
     "semantic_hash": ""
   },
   "src/lib/overview.ts": {
-    "mtime": 1795663928.4204257,
-    "ast_hash": "ec587cf2478d2b48680f62f3b0bde6eb",
+    "mtime": 1795744725.0485475,
+    "ast_hash": "2d6faec15278ba84157c41c9bf7a87d6",
     "semantic_hash": ""
   },
   "src/server/overview.ts": {
@@ -9822,6 +9822,81 @@
   "src/lib/rail.ts": {
     "mtime": 1795740871.2189202,
     "ast_hash": "b6e6423999ede5da72656ed8ff600bbb",
+    "semantic_hash": ""
+  },
+  "scripts/.unslop/build-story.mjs": {
+    "mtime": 1795744768.6731973,
+    "ast_hash": "d3cc989a6073be32d758e5021f561c49",
+    "semantic_hash": ""
+  },
+  "scripts/.unslop/shoot.mjs": {
+    "mtime": 1795744898.450573,
+    "ast_hash": "b30151a224e71b803cb75ff4299254b8",
+    "semantic_hash": ""
+  },
+  "scripts/.unslop/story-path.mjs": {
+    "mtime": 1795744778.2990954,
+    "ast_hash": "7294eb8a111e5ba060dd4243d7ece7dd",
+    "semantic_hash": ""
+  },
+  "scripts/.unslop/story-render.mjs": {
+    "mtime": 1795744778.296832,
+    "ast_hash": "0eccceff12d6afcf7e0a03dde57defcc",
+    "semantic_hash": ""
+  },
+  "unslop/home/README.md": {
+    "mtime": 1795744898.4600937,
+    "ast_hash": "91af83490c03228420b728b0fed0d9dd",
+    "semantic_hash": ""
+  },
+  "unslop/home/original.html": {
+    "mtime": 1795744660.752566,
+    "ast_hash": "50b4f259154a351904e885a528a007ac",
+    "semantic_hash": ""
+  },
+  "unslop/home/story-wide.html": {
+    "mtime": 1795744839.254337,
+    "ast_hash": "3483540e2b8a6d3cd31e81196a285ed5",
+    "semantic_hash": ""
+  },
+  "unslop/home/story.html": {
+    "mtime": 1795744839.6987493,
+    "ast_hash": "ed3dc241f40e187699f2d79cef1733ac",
+    "semantic_hash": ""
+  },
+  "unslop/home/original.live.png": {
+    "mtime": 1795744660.805294,
+    "ast_hash": "f62c52fd1cfdf52cebda7e1b90965d41",
+    "semantic_hash": ""
+  },
+  "unslop/home/screenshots/after-dark.png": {
+    "mtime": 1795744883.614465,
+    "ast_hash": "e4201546af875499b3a8c2ff336baaf8",
+    "semantic_hash": ""
+  },
+  "unslop/home/screenshots/after-light.png": {
+    "mtime": 1795744882.3163152,
+    "ast_hash": "6edfaf7f353c80f84ddf965e6ac6432e",
+    "semantic_hash": ""
+  },
+  "unslop/home/screenshots/before-dark.png": {
+    "mtime": 1795744657.6466777,
+    "ast_hash": "04365ae3282b93a4732e86ed70c42c8b",
+    "semantic_hash": ""
+  },
+  "unslop/home/screenshots/before-light.png": {
+    "mtime": 1795744656.4162025,
+    "ast_hash": "0739ad7bebb710530198acaee0bef76a",
+    "semantic_hash": ""
+  },
+  "unslop/home/story-wide.mp4": {
+    "mtime": 1795744872.32848,
+    "ast_hash": "c0520020a9936768724da99e3716a7c7",
+    "semantic_hash": ""
+  },
+  "unslop/home/story.mp4": {
+    "mtime": 1795744855.5801558,
+    "ast_hash": "afd0149e3622a976ec251f48d3b46fb0",
     "semantic_hash": ""
   }
 }
