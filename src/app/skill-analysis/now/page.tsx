@@ -5,6 +5,7 @@ import { GapSplit } from "@/components/skill-analysis/gap-split";
 import { QueueCompact } from "@/components/skill-analysis/queue-compact";
 import { currentMonth, now, quadCounts } from "@/lib/skill-analysis-dates";
 import { assertSkillAnalysisIntegrity, getSkillAnalysis } from "@/server/skill-analysis";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Now" };
 
@@ -40,13 +41,10 @@ export default async function SkillAnalysisNowPage() {
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
       <div className="flex flex-col gap-8">
-        <header className="max-w-prose">
-          <h1 className="text-3xl font-medium">Your problem is visibility, not skill.</h1>
-          <p className="text-muted-foreground mt-2 text-base">
-            {legibilityGaps} of {data.pareto.length} gaps are things you already do at the level
-            the market requires. Nobody can verify them in ninety seconds.
-          </p>
-        </header>
+        <PageHeader title="Your problem is visibility, not skill." className="mb-0">
+          {legibilityGaps} of {data.pareto.length} gaps are things you already do at the level
+          the market requires. Nobody can verify them in ninety seconds.
+        </PageHeader>
 
         {/* What to do on the left, where you stand on the right (2026-11-25). */}
         <Spread

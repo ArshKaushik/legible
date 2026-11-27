@@ -835,6 +835,41 @@ on a planted violation.
 Also found, not this app's bug: the scraper cuts locations at 90 characters
 ("…Emeryville, CA (Hybrid);"), so the full location never reaches the app.
 
+## Sidebar restructure (2026-11-26, outside the phase plan)
+
+The user's new sidebar. Home and Social stand alone at the top. Work and Research merge into Job
+(Open roles, Pipeline, Recently funded, New Grad 2027, Companies). The skill analysis's
+secondary sidebar becomes a Skill section of three items (Action, Analysis, Reference: the old
+Work, Read once and Reference groups), each opening its views as tabs like `/social`. Old
+Reference becomes Others (Method, Design system). Section headings are 10px capitals: the
+user's call, written into DESIGN.md as the one exception to sentence case, with audit 33
+exempting only `rail.tsx`. URLs are unchanged (`/skill-analysis/<view>`).
+
+Also removed, at the user's request: the dev-only stress-test toggle and its `?data=` switch
+(`src/lib/dev/worst-case.ts`, `src/components/dev/data-toggle.tsx`). The user had not asked
+for it to stay on screen. The fixes it led to (#209–218) stay; the user will ask if they want
+a stress pass again.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 220 | Four new nav tests failed on their own assumptions: link text carries the trailing space that keeps a badge apart in the accessible name, and the rail's tagline is also a `<p>` | minor (self-inflicted, tests only) | First test run | fixed — trimmed text, headings selected by their class |
+| 221 | `/import` logged two Base UI console errors: its empty states rendered a `Button` as a link, the same defect #203 fixed on the pipeline page but missed here | minor (pre-existing) | Console check during the page-header change | fixed — links styled with `buttonVariants`, as in pipeline-view |
+
+Page headers (same day): one `PageHeader` for all 27 pages, replacing 22 hand-written copies. A
+title of 20 characters or fewer sits beside its helper text; longer titles (5 of them) keep it
+underneath. Audit 35 fails on a hand-written `<h1>`, proven on a planted probe.
+
+Collapsible sidebar (same day): a button beside the logo, or ⌘\\ / Ctrl+\\, collapses the
+sidebar. First built as a 44px strip holding the expand button; the user asked for the whole
+width, so it is now only a 26px floating button 4px from the corner, inside the 32px gutter
+every page keeps (measured on six pages: it ends at 30px, content starts at 32px). A cookie keeps it
+collapsed across pages and reloads; the layout reads it, so there is no flash of the full
+sidebar. No width animation (a frequent toggle, DESIGN.md › Motion).
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 222 | The collapse button sat on a grey box while the sidebar was open: the stock ghost button shades itself when `aria-expanded` is true | minor (self-inflicted) | Screenshot of the open sidebar | fixed — attribute dropped; the label says which way it goes |
+
 ---
 
 ## Open

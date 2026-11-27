@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Pair } from "@/components/layout/spread";
 import { MoveTrack } from "@/components/skill-analysis/move-track";
 import { getMoves, getProse, getSkillAnalysis } from "@/server/skill-analysis";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Moves" };
 
@@ -24,14 +25,11 @@ export default async function SkillAnalysisMovesPage() {
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
       <div className="flex flex-col gap-6">
-        <header className="max-w-prose">
-          <h1 className="text-3xl font-medium">Six moves</h1>
-          <p className="text-muted-foreground mt-2 text-base">
-            For each one: what to build, why that instead of the obvious alternative, how many
-            hours, what finished looks like, what to post, and the two sentences you say in an
-            interview.
-          </p>
-        </header>
+        <PageHeader title="Six moves" className="mb-0">
+          For each one: what to build, why that instead of the obvious alternative, how many
+          hours, what finished looks like, what to post, and the two sentences you say in an
+          interview.
+        </PageHeader>
 
         <div className="max-w-prose border-t pt-5">
           <p className="text-base font-medium">

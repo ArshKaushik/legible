@@ -3,6 +3,7 @@ import { Spread } from "@/components/layout/spread";
 import { Caveat } from "@/components/social/caveat";
 import { BookCard } from "@/components/social/book-card";
 import { getSocial, assertSocialIntegrity } from "@/server/social";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Book track" };
 
@@ -44,14 +45,11 @@ export default async function SocialBooksPage() {
 
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
-      <header className="mb-6 max-w-prose">
-        <h1 className="text-3xl font-medium">Book track</h1>
-        <p className="text-muted-foreground mt-2 text-base">
-          Five books, in the order worth reading them. This is the repeatable spine of the plan
-          and it is not filler: it closes the one high-demand capability gap you can build your
-          way out of.
-        </p>
-      </header>
+      <PageHeader title="Book track" className="mb-6">
+        Five books, in the order worth reading them. This is the repeatable spine of the plan
+        and it is not filler: it closes the one high-demand capability gap you can build your
+        way out of.
+      </PageHeader>
 
       <div className="flex flex-col gap-8">
         <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">

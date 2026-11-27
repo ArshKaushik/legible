@@ -5,6 +5,7 @@ import { PlanTimeline } from "@/components/skill-analysis/plan-timeline";
 import { Prose } from "@/components/skill-analysis/prose";
 import { currentMonth, now } from "@/lib/skill-analysis-dates";
 import { assertSkillAnalysisIntegrity, getProse, getSkillAnalysis } from "@/server/skill-analysis";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Calendar" };
 
@@ -27,13 +28,10 @@ export default async function SkillAnalysisPlanPage() {
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
       <div className="flex flex-col gap-6">
-        <header className="max-w-prose">
-          <h1 className="text-3xl font-medium">Month by month</h1>
-          <p className="text-muted-foreground mt-2 text-base">
-            The same six things, on a calendar. Nothing new is added here. Each month ends with
-            something you either did or did not do. Missing one pushes everything after it.
-          </p>
-        </header>
+        <PageHeader title="Month by month" className="mb-0">
+          The same six things, on a calendar. Nothing new is added here. Each month ends with
+          something you either did or did not do. Missing one pushes everything after it.
+        </PageHeader>
 
         <PlanTimeline months={data.months} />
 

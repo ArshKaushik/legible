@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { STATUSES } from "@/lib/statuses";
 import { contrast, verdict } from "@/lib/contrast";
 import { getJobs, getMeta } from "@/server/harvest";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Design system" };
 
@@ -133,18 +134,15 @@ export default async function SystemPage() {
 
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
-      <header className="mb-8 max-w-prose">
-        <h1 className="text-3xl font-medium">Design system</h1>
-        <p className="text-muted-foreground mt-2 text-base">
-          The tokens and variants that actually ship, from the shadcn preset{" "}
-          <code className="bg-muted text-foreground rounded px-1 py-0.5 font-mono text-xs">
-            b1D0dxoG
-          </code>{" "}
-          — <span className="font-mono text-xs">base-mira</span>, neutral,
-          Geist, small radius. This page exists so drift is something you can
-          see rather than discover six components later.
-        </p>
-      </header>
+      <PageHeader title="Design system" className="mb-8">
+        The tokens and variants that actually ship, from the shadcn preset{" "}
+        <code className="bg-muted text-foreground rounded px-1 py-0.5 font-mono text-xs">
+        b1D0dxoG
+        </code>{" "}
+        — <span className="font-mono text-xs">base-mira</span>, neutral,
+        Geist, small radius. This page exists so drift is something you can
+        see rather than discover six components later.
+      </PageHeader>
 
       <div className="flex flex-col gap-8">
         <Section

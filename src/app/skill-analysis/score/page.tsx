@@ -3,6 +3,7 @@ import { Spread } from "@/components/layout/spread";
 import { DumbbellChart } from "@/components/skill-analysis/dumbbell-chart";
 import { Claim, Prose } from "@/components/skill-analysis/prose";
 import { assertSkillAnalysisIntegrity, getProse, getSkillAnalysis } from "@/server/skill-analysis";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Scorecard" };
 
@@ -35,13 +36,10 @@ export default async function SkillAnalysisScorePage() {
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
       <div className="flex flex-col gap-6">
-        <header className="max-w-prose">
-          <h1 className="text-3xl font-medium">Scorecard</h1>
-          <p className="text-muted-foreground mt-2 text-base">
-            {data.scatter.length} skills, each scored twice. What you can do, and what anyone can
-            verify.
-          </p>
-        </header>
+        <PageHeader title="Scorecard" className="mb-0">
+          {data.scatter.length} skills, each scored twice. What you can do, and what anyone can
+          verify.
+        </PageHeader>
 
         <Spread aside={<DumbbellChart scatter={data.scatter} />}>
           <Claim sub="The two were kept completely separate. That is what makes the split above a finding rather than a guess.">

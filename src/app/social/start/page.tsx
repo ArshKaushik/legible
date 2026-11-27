@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Spread } from "@/components/layout/spread";
 import { Caveat } from "@/components/social/caveat";
 import { getSocial, assertSocialIntegrity } from "@/server/social";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Start here" };
 
@@ -34,13 +35,10 @@ export default async function SocialStartPage() {
 
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
-      <header className="mb-6 max-w-prose">
-        <h1 className="text-3xl font-medium">Start here</h1>
-        <p className="text-muted-foreground mt-2 text-base">
-          What this is for, and the one thing it will not do. Read once, then live in the idea
-          bank.
-        </p>
-      </header>
+      <PageHeader title="Start here" className="mb-6">
+        What this is for, and the one thing it will not do. Read once, then live in the idea
+        bank.
+      </PageHeader>
 
       <div className="flex flex-col gap-8">
         <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">

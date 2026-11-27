@@ -19,6 +19,15 @@ Reasons marked *approved* were proposed by Claude and accepted by the user ("wri
   Check: audit 31.
   <!-- 2026-11-25: "The home page dashboard content should be taking up the viewport width. Why is it there left up white space on the right side?" -->
 
+- **Every page opens with `PageHeader` (`src/components/page-header.tsx`). A title of 20
+  characters or fewer sits beside its helper text on a shared baseline; a longer title keeps
+  the helper text underneath. The helper text always keeps its reading width.**
+  Why: short titles left the space to their right empty and pushed the page down a line;
+  stretching the helper text to full width instead would give 150-character lines. Long titles
+  stack so the text beside them isn't squeezed into a narrow column.
+  Check: audit 35 (no hand-written `<h1>`).
+  <!-- 2026-11-26: "where the titles are short, let's place the title and the secondary text side by side… a longer title… secondary text coming after the title." -->
+
 ## Colour
 
 - **The palette is grayscale. Emphasis uses `--primary` (black in light mode, white in dark);
@@ -38,6 +47,14 @@ Reasons marked *approved* were proposed by Claude and accepted by the user ("wri
   12px paragraphs read as a template.
   Check: audit 33 (uppercase and tracking).
   <!-- 2026-11-25: approved "one type system" (plan item 2). -->
+
+- **One exception: the main sidebar's section headings (Job, Skill, Others) are 10px capitals
+  with slight tracking. Nowhere else.**
+  Why: "make those headings like 10 pixel and all caps, so they would look a bit different
+  than the other actual clickable options." A heading the same size and case as its links
+  read as one more link.
+  Check: audit 33 exempts `src/components/rail/rail.tsx` only.
+  <!-- 2026-11-26: the user chose this over keeping the rule, knowing it broke it. -->
 
 ## Copy
 

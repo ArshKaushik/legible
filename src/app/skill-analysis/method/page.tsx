@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Spread } from "@/components/layout/spread";
 import { Claim, Prose } from "@/components/skill-analysis/prose";
 import { assertSkillAnalysisIntegrity, getProse, getSkillAnalysis } from "@/server/skill-analysis";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Method" };
 
@@ -35,12 +36,9 @@ export default async function SkillAnalysisMethodPage() {
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
       <div className="flex flex-col gap-6">
-        <header className="max-w-prose">
-          <h1 className="text-3xl font-medium">Method</h1>
-          <p className="text-muted-foreground mt-2 text-base">
-            How this was built, and what was corrected along the way.
-          </p>
-        </header>
+        <PageHeader title="Method" className="mb-0">
+          How this was built, and what was corrected along the way.
+        </PageHeader>
 
         {/* Corrections on the left, the pipeline notes beside them, open by
             default now that they have their own column (2026-11-25). */}

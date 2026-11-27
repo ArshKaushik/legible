@@ -4,6 +4,7 @@ import { CapabilityScatter } from "@/components/skill-analysis/capability-scatte
 import { ParetoChart } from "@/components/skill-analysis/pareto-chart";
 import { Prose } from "@/components/skill-analysis/prose";
 import { assertSkillAnalysisIntegrity, getProse, getSkillAnalysis } from "@/server/skill-analysis";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Diagnosis" };
 
@@ -34,14 +35,11 @@ export default async function SkillAnalysisGapsPage() {
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
       <div className="flex flex-col gap-8">
-        <header className="max-w-prose">
-          <h1 className="text-3xl font-medium">Two axes, never averaged</h1>
-          <p className="text-muted-foreground mt-2 text-base">
-            Every skill gets two scores. Can you actually do it, from what you told me. And could
-            a hiring manager check it in 90 seconds, from what exists online. The gap is whichever
-            score is lower.
-          </p>
-        </header>
+        <PageHeader title="Two axes, never averaged" className="mb-0">
+          Every skill gets two scores. Can you actually do it, from what you told me. And could
+          a hiring manager check it in 90 seconds, from what exists online. The gap is whichever
+          score is lower.
+        </PageHeader>
 
         {/* Charts side by side across the full width (2026-11-25), each at about
             the width bug #157 restored, instead of one capped column leaving the

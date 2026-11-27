@@ -3,6 +3,7 @@ import { Spread } from "@/components/layout/spread";
 import { DemandChart } from "@/components/skill-analysis/demand-chart";
 import { Prose } from "@/components/skill-analysis/prose";
 import { assertSkillAnalysisIntegrity, getProse, getSkillAnalysis } from "@/server/skill-analysis";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Cuts" };
 
@@ -18,13 +19,10 @@ export default async function SkillAnalysisCutsPage() {
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
       <div className="flex flex-col gap-6">
-        <header className="max-w-prose">
-          <h1 className="text-3xl font-medium">Cut on market relevance</h1>
-          <p className="text-muted-foreground mt-2 text-base">
-            {data.kills.length} things to stop doing, each with the number that killed it. Cut
-            because employers do not ask for them, not because you are short of time.
-          </p>
-        </header>
+        <PageHeader title="Cut on market relevance" className="mb-0">
+          {data.kills.length} things to stop doing, each with the number that killed it. Cut
+          because employers do not ask for them, not because you are short of time.
+        </PageHeader>
 
         {/* The chart and its write-up on the left, where the chart keeps close to
             its drawn size; the kill list, which reads well narrow, beside them.

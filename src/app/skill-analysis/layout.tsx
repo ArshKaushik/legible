@@ -70,9 +70,11 @@ export default async function SkillAnalysisLayout({ children }: LayoutProps<"/sk
   );
   const badges = Object.fromEntries(entries);
 
+  // Tabs across the top, like /social (2026-11-26): the group itself is
+  // picked in the main sidebar, so a second sidebar would repeat it.
   return (
-    <div className="flex min-h-dvh flex-col md:flex-row">
-      <div className="shrink-0 border-b px-5 py-6 md:w-52 md:border-r md:border-b-0 md:px-5 md:py-8">
+    <div className="flex min-h-dvh flex-col">
+      <div className="px-5 md:px-8">
         <SkillAnalysisNav badges={badges} />
       </div>
       <div className="min-w-0 flex-1">{children}</div>

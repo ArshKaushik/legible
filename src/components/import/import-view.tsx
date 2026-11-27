@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { CheckCircle2, ExternalLink, Inbox } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Empty,
   EmptyContent,
@@ -62,9 +62,10 @@ export function ImportView({
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <Button variant="outline" size="sm" render={<Link href="/method" />}>
+          {/* A link styled as a button, as in pipeline-view (bug #203). */}
+          <Link href="/method" className={buttonVariants({ variant: "outline", size: "sm" })}>
             How the data was built
-          </Button>
+          </Link>
         </EmptyContent>
       </Empty>
     );
@@ -136,9 +137,10 @@ export function ImportView({
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <Button variant="outline" size="sm" render={<Link href="/jobs" />}>
+          {/* A link styled as a button, as in pipeline-view (bug #203). */}
+          <Link href="/jobs" className={buttonVariants({ variant: "outline", size: "sm" })}>
             Open the board
-          </Button>
+          </Link>
         </EmptyContent>
       </Empty>
     );

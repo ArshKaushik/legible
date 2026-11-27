@@ -4,8 +4,8 @@ import { ChevronRight } from "lucide-react";
 import type { Attention, Overview } from "@/lib/overview";
 import { count, noun, plural } from "@/lib/labels";
 import { cn } from "@/lib/utils";
-import { dataMode } from "@/lib/dev/worst-case";
 import { getOverview } from "@/server/overview";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Home" };
 
@@ -16,22 +16,19 @@ export const metadata: Metadata = { title: "Home" };
  *
  * Replaced the old `redirect("/jobs")` on 2026-11-25.
  */
-export default async function HomePage({ searchParams }: PageProps<"/">) {
+export default async function HomePage() {
   const now = new Date();
   // Local date, matching the rail and the importer's `importedAt`.
   const today = now.toLocaleDateString("en-CA");
-  const o = await getOverview(today, dataMode((await searchParams).data));
+  const o = await getOverview(today);
 
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
       <div className="flex flex-col gap-10">
-        <header>
-          <h1 className="text-3xl font-medium">Home</h1>
-          <p className="text-muted-foreground mt-2 text-base">
-            {now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}
-            {" · "}where you stand across roles, the plan and research
-          </p>
-        </header>
+        <PageHeader title="Home" className="mb-0">
+          {now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}
+          {" · "}where you stand across roles, the plan and research
+        </PageHeader>
 
         <AttentionList items={o.attention} />
         <ApplyBand o={o} />

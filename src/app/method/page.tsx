@@ -3,6 +3,7 @@ import { Pair, Spread } from "@/components/layout/spread";
 import { Figure } from "@/components/viz/figure";
 import { PlatformBars, PlatformBarsTable } from "@/components/viz/platform-bars";
 import { getMeta, assertIntegrity } from "@/server/harvest";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Method" };
 
@@ -44,13 +45,10 @@ export default async function MethodPage() {
 
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
-      <header className="mb-8 max-w-prose">
-        <h1 className="text-3xl font-medium">Method</h1>
-        <p className="text-muted-foreground mt-2 text-base">
-          What this board covers, how it was built, and what it misses. The
-          coverage is not exhaustive and this page says where.
-        </p>
-      </header>
+      <PageHeader title="Method" className="mb-8">
+        What this board covers, how it was built, and what it misses. The
+        coverage is not exhaustive and this page says where.
+      </PageHeader>
 
       <div className="flex flex-col gap-8">
         <section className="border-t pt-5">

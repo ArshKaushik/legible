@@ -28,7 +28,7 @@ import type { SkillAnalysis } from "./skill-analysis";
  * show minutes and only 2 show a number.
  */
 export type SkillAnalysisView = {
-  group: "Work" | "Read once" | "Reference";
+  group: SkillGroup;
   slug: string;
   label: string;
   /** Which harvest array's length to show as a count, when there is no read-time. */
@@ -63,20 +63,20 @@ const SCORE_PROSE = [
 const MARKET_PROSE = ["corpus-patterns", "corpus-evolution", "corpus-2027"];
 
 export const SKILL_ANALYSIS_VIEWS: SkillAnalysisView[] = [
-  { group: "Work", slug: "now", label: "Now" },
-  { group: "Work", slug: "queue", label: "Queue", count: "queue" },
+  { group: "Action", slug: "now", label: "Now" },
+  { group: "Action", slug: "queue", label: "Queue", count: "queue" },
   // Renders `artifacts`, but the prototype leaves it out of the read-time,
   // so the nav shows the move count instead.
-  { group: "Work", slug: "moves", label: "Moves", count: "moves", prose: ["artifacts"] },
+  { group: "Action", slug: "moves", label: "Moves", count: "moves", prose: ["artifacts"] },
   {
-    group: "Read once",
+    group: "Analysis",
     slug: "findings",
     label: "Findings",
     prose: ["findings"],
     readTime: ["findings"],
   },
   {
-    group: "Read once",
+    group: "Analysis",
     slug: "gaps",
     label: "Diagnosis",
     count: "pareto",
@@ -84,7 +84,7 @@ export const SKILL_ANALYSIS_VIEWS: SkillAnalysisView[] = [
     readTime: GAP_PROSE,
   },
   {
-    group: "Read once",
+    group: "Analysis",
     slug: "channels",
     label: "Channels",
     count: "channels",
@@ -92,7 +92,7 @@ export const SKILL_ANALYSIS_VIEWS: SkillAnalysisView[] = [
     readTime: ["channels-prose", "lane"],
   },
   {
-    group: "Read once",
+    group: "Analysis",
     slug: "plan",
     label: "Calendar",
     count: "months",
@@ -132,7 +132,25 @@ export const SKILL_ANALYSIS_VIEWS: SkillAnalysisView[] = [
   { group: "Reference", slug: "method", label: "Method", prose: ["corrections"] },
 ];
 
-export const SKILL_ANALYSIS_GROUPS = ["Work", "Read once", "Reference"] as const;
+/**
+ * The three groups, each its own entry in the main sidebar under Skill
+ * (2026-11-26). The prototype called the first two "Work" and "Read once";
+ * the user renamed them Action and Analysis when the secondary sidebar
+ * became tabs, so the sidebar item and the tab group share one word.
+ */
+export const SKILL_ANALYSIS_GROUPS = ["Action", "Analysis", "Reference"] as const;
+export type SkillGroup = (typeof SKILL_ANALYSIS_GROUPS)[number];
+
+/** The views in one group, in order. */
+export function viewsIn(group: SkillGroup): SkillAnalysisView[] {
+  return SKILL_ANALYSIS_VIEWS.filter((v) => v.group === group);
+}
+
+/** The group a skill-analysis path belongs to, or null outside the section. */
+export function groupOfPath(pathname: string): SkillGroup | null {
+  const slug = pathname.match(/^\/skill-analysis\/([^/]+)/)?.[1];
+  return SKILL_ANALYSIS_VIEWS.find((v) => v.slug === slug)?.group ?? null;
+}
 
 /** What the nav renders to the right of a label: a read-time, a count, or nothing. */
 export type ViewBadge = { kind: "mins" | "count"; value: number };

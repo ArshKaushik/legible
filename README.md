@@ -36,6 +36,8 @@ Node 24, pnpm 11.2.2, Python 3.10 for the harvest scripts.
 
 ## Routes
 
+The sidebar: Home and Social, then three sections — **Job** (Open roles, Pipeline, Recently funded, New Grad 2027, Companies), **Skill** (Action, Analysis, Reference, each opening its views as tabs) and **Others** (Method, Design system). It collapses completely (the button beside the logo, or ⌘\\ / Ctrl+\\), leaving one small floating button in the top-left corner, to give a page the full width, and stays collapsed across pages and reloads until expanded.
+
 | Route | What | Status |
 |---|---|---|
 | `/` | **Home**: the whole project at a glance. A "Needs attention" list first, built from every section and ordered by urgency (a failed refresh, unsorted imports, overdue or due-soon plan moves, an unmarked checkpoint, a stale harvest, saved roles that closed, open new-grad programs), then three bands: Apply (roles matching your filters, pipeline by status), Plan (Skill Analysis moves and checkpoint, Social weeks, ideas and reading) and Research (New Grad, Recently funded, Companies). Every figure is one its linked page shows in full (`src/lib/overview.ts`, pure and unit-tested) | live |
@@ -47,7 +49,7 @@ Node 24, pnpm 11.2.2, Python 3.10 for the harvest scripts.
 | `/method` | What the data covers, and what it misses by name | live |
 | `/import` | The records the migration could not place — each old note beside its candidate requisitions, so you decide which one it belonged to | live |
 | `/system` | Every token, variant and chart in the design system | live |
-| `/skill-analysis` | The assessment itself, ported from `analysis/dashboard.html` — all thirteen views in three groups (Work / Read once / Reference), with read-times and counts matching the prototype's own. `DATA` extracted to `database/harvest/skill-analysis.json` with the scatter's collision jitter precomputed, and `CONTENT`'s 22 hand-authored prose fragments plus the 22KB elicitation record extracted into git-tracked `database/content/skill-analysis/` (the elicitation parsed into 3 sections of 13 blocks rather than left as one blob). Work: Now (current-month status, checkpoint, the top-3 queue), Queue (a full sortable 8-column table with a live progress summary), Moves (six move write-ups plus the cumulative-hours track chart). Read once: Findings (the waffle and the 2×2), Diagnosis (the capability scatter and the Pareto, both Recharts, each with a full data table behind a disclosure), Channels (a five-lane Gantt whose route shapes are parsed from prose), Calendar (the month strip plus a three-state Passed/Missed checkpoint per month). Reference: Scorecard (a dumbbell of the 16 most-demanded capabilities, scored twice), Elicitation (the 22KB record as 13 individually anchored blocks with a working index), Corpus (all 49 job descriptions, filterable on six fields plus search, sortable on six columns), Market (a 34-row grouped frequency bar and a 6-cluster bar — two charts the top-level plan's original graphics count missed entirely), Cuts (the curated 7-capability demand chart plus the nine-item kill list) and Method (how the corpus was built, including the 57-screenshot OCR pipeline notes). Every figure the prototype hardcoded now reads a live aggregate. Design-system and accessibility audit complete: axe clean across all 13 routes (two real heading-order gaps fixed; the rest are documented recurrences of already-accepted boundaries), keyboard-navigable with a visible focus ring at every stop, no motion to disable under `prefers-reduced-motion` | done |
+| `/skill-analysis` | The assessment itself, ported from `analysis/dashboard.html` — all thirteen views in three groups, each its own item under Skill in the sidebar with its views as tabs (Action / Analysis / Reference, formerly Work / Read once / Reference), with read-times and counts matching the prototype's own. `DATA` extracted to `database/harvest/skill-analysis.json` with the scatter's collision jitter precomputed, and `CONTENT`'s 22 hand-authored prose fragments plus the 22KB elicitation record extracted into git-tracked `database/content/skill-analysis/` (the elicitation parsed into 3 sections of 13 blocks rather than left as one blob). Action: Now (current-month status, checkpoint, the top-3 queue), Queue (a full sortable 8-column table with a live progress summary), Moves (six move write-ups plus the cumulative-hours track chart). Analysis: Findings (the waffle and the 2×2), Diagnosis (the capability scatter and the Pareto, both Recharts, each with a full data table behind a disclosure), Channels (a five-lane Gantt whose route shapes are parsed from prose), Calendar (the month strip plus a three-state Passed/Missed checkpoint per month). Reference: Scorecard (a dumbbell of the 16 most-demanded capabilities, scored twice), Elicitation (the 22KB record as 13 individually anchored blocks with a working index), Corpus (all 49 job descriptions, filterable on six fields plus search, sortable on six columns), Market (a 34-row grouped frequency bar and a 6-cluster bar — two charts the top-level plan's original graphics count missed entirely), Cuts (the curated 7-capability demand chart plus the nine-item kill list) and Method (how the corpus was built, including the 57-screenshot OCR pipeline notes). Every figure the prototype hardcoded now reads a live aggregate. Design-system and accessibility audit complete: axe clean across all 13 routes (two real heading-order gaps fixed; the rest are documented recurrences of already-accepted boundaries), keyboard-navigable with a visible focus ring at every stop, no motion to disable under `prefers-reduced-motion` | done |
 | `/social` | Five-view posting tracker (Start here, Idea bank, Book track, Twelve weeks, Playbook), ported from `analysis/social.html`, fully live. The idea bank filters by pillar/platform/minutes, groups by pillar, opens a detail panel with LinkedIn/X/Why tabs and a "mark as posted" control, and a dialog to add your own idea; the book track is five per-chapter toggle grids; the twelve-week log has a shipped toggle and a free-text result per week and opens the SAME idea panel the idea bank uses (shared across routes via a `?idea=` URL param), all saved to disk | live |
 
 ## Design system
@@ -164,19 +166,17 @@ Pipeline keeps showing it. Jobs nobody touched just drop out.
 ## Design rules
 
 `DESIGN.md` holds the design rules learned from the owner's corrections, each with its reason;
-four are enforced by `pnpm run audit` (checks 31–34). In development, `/jobs` and Home take
-`?data=worst|empty|one|huge` (a toggle at the bottom of the screen) to stress-test layouts with
-worst-case data.
+five are enforced by `pnpm run audit` (checks 31–35). Every page opens with one shared header: a short title sits beside its helper text, a long one keeps it underneath.
 
 ## Checks
 
 ```bash
 pnpm run next      # the next unbuilt sub-phase, its model/effort, and bugs it owns
 pnpm run verify    # the database: schema, log/snapshot agreement, replay invariant
-pnpm run audit     # 17 mechanical checks (four enforce DESIGN.md), non-zero on any failure
+pnpm run audit     # 18 mechanical checks (five enforce DESIGN.md), non-zero on any failure
 pnpm run sweep     # every route x 2 desktop widths x light/dark: console errors,
                    #   hydration mismatches, overflow, focus rings, screenshots
-pnpm test          # vitest — 930 tests: state layer, table data, cells, sorting, filters, search,
+pnpm test          # vitest — 941 tests: state layer, table data, cells, sorting, filters, search,
                    #   detail panel, status, pipeline, migration, keyboard nav,
                    #   the posting tracker, the refresh panel, Home, and the whole Skill Analysis port
 pnpm typecheck     # tsc --noEmit; vitest strips types, so it cannot catch these

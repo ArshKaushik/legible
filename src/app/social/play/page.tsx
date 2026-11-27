@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Spread } from "@/components/layout/spread";
 import { Caveat } from "@/components/social/caveat";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Playbook" };
 
@@ -16,13 +17,10 @@ export const metadata: Metadata = { title: "Playbook" };
 export default function SocialPlaybookPage() {
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
-      <header className="mb-6 max-w-prose">
-        <h1 className="text-3xl font-medium">Playbook</h1>
-        <p className="text-muted-foreground mt-2 text-base">
-          Two platforms, one idea, two cuts. Plus the list of things that lose credibility faster
-          than posting nothing.
-        </p>
-      </header>
+      <PageHeader title="Playbook" className="mb-6">
+        Two platforms, one idea, two cuts. Plus the list of things that lose credibility faster
+        than posting nothing.
+      </PageHeader>
 
       <div className="flex flex-col gap-8">
         {/* How to write it on the left; what never to post, and the one line

@@ -3,6 +3,7 @@ import { CorpusTable } from "@/components/skill-analysis/corpus-table";
 import { Prose } from "@/components/skill-analysis/prose";
 import { clusterLabel } from "@/lib/skill-analysis-corpus";
 import { assertSkillAnalysisIntegrity, getProse, getSkillAnalysis } from "@/server/skill-analysis";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Corpus" };
 
@@ -26,14 +27,11 @@ export default async function SkillAnalysisCorpusPage() {
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
       <div className="flex flex-col gap-6">
-        <header className="max-w-prose">
-          <h1 className="text-3xl font-medium">The corpus</h1>
-          <p className="text-muted-foreground mt-2 text-base">
-            {data.meta.jd_distinct} distinct job descriptions recovered from {data.meta.jd_files}{" "}
-            screenshots, with {data.meta.dup_pairs} duplicate pairs removed. Clustered on what the
-            req asks for, never on its title.
-          </p>
-        </header>
+        <PageHeader title="The corpus" className="mb-0">
+          {data.meta.jd_distinct} distinct job descriptions recovered from {data.meta.jd_files}{" "}
+          screenshots, with {data.meta.dup_pairs} duplicate pairs removed. Clustered on what the
+          req asks for, never on its title.
+        </PageHeader>
 
         <div className="text-muted-foreground flex flex-wrap gap-x-4 gap-y-1 text-sm">
           {data.clusters.map((c) => {

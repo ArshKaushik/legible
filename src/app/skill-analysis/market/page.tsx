@@ -4,6 +4,7 @@ import { ClusterChart } from "@/components/skill-analysis/cluster-chart";
 import { FreqChart } from "@/components/skill-analysis/freq-chart";
 import { Prose } from "@/components/skill-analysis/prose";
 import { assertSkillAnalysisIntegrity, getProse, getSkillAnalysis } from "@/server/skill-analysis";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Market" };
 
@@ -34,12 +35,9 @@ export default async function SkillAnalysisMarketPage() {
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
       <div className="flex flex-col gap-6">
-        <header className="max-w-prose">
-          <h1 className="text-3xl font-medium">What the corpus screens on</h1>
-          <p className="text-muted-foreground mt-2 text-base">
-            What the job ads actually ask for, across {data.meta.jd_distinct} job descriptions.
-          </p>
-        </header>
+        <PageHeader title="What the corpus screens on" className="mb-0">
+          What the job ads actually ask for, across {data.meta.jd_distinct} job descriptions.
+        </PageHeader>
 
         {/* Two long columns side by side (2026-11-25): the 34-row frequency chart
             on the left at its drawn size, the clusters and commentary on the

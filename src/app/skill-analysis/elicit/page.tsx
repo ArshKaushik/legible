@@ -8,6 +8,7 @@ import {
   getElicitation,
   getMovedScores,
 } from "@/server/skill-analysis";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Elicitation" };
 
@@ -41,12 +42,9 @@ export default async function SkillAnalysisElicitPage() {
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
       <div className="flex flex-col gap-6">
-        <header className="max-w-prose">
-          <h1 className="text-3xl font-medium">Elicitation</h1>
-          <p className="text-muted-foreground mt-2 text-base">
-            Your answers, quoted, with the score each one produced and why.
-          </p>
-        </header>
+        <PageHeader title="Elicitation" className="mb-0">
+          Your answers, quoted, with the score each one produced and why.
+        </PageHeader>
 
         {/* The record is long and the score changes are what it explains, so
             the claim and the moved scores stay in view beside it (2026-11-25). */}

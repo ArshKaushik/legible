@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/table";
 import { now } from "@/lib/skill-analysis-dates";
 import { assertSkillAnalysisIntegrity, getProse, getSkillAnalysis } from "@/server/skill-analysis";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Channels" };
 
@@ -39,14 +40,11 @@ export default async function SkillAnalysisChannelsPage() {
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
       <div className="flex flex-col gap-8">
-        <header className="max-w-prose">
-          <h1 className="text-3xl font-medium">Five routes, one calendar</h1>
-          <p className="text-muted-foreground mt-2 text-base">
-            Both times you got furthest, it ended on when you could start, not on how good you
-            are. Only one of these routes has a native calendar that produces a signed offer
-            before March 2027, and it expires in December.
-          </p>
-        </header>
+        <PageHeader title="Five routes, one calendar" className="mb-0">
+          Both times you got furthest, it ended on when you could start, not on how good you
+          are. Only one of these routes has a native calendar that produces a signed offer
+          before March 2027, and it expires in December.
+        </PageHeader>
 
         <ChannelTimeline channels={data.channels} months={data.months} now={now()} />
 

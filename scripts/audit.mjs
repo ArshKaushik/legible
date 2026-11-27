@@ -443,7 +443,7 @@ const uiAndApp = files(SRC, { includeUi: true }).map(read).filter((f) => !f.path
   const t = "no hue palette classes (grayscale; emphasis is --primary)";
   const hits = scan(
     /\b(?:text|bg|border|fill|stroke|ring|from|to|via)-(?:red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b/,
-    nonTest.filter((f) => !f.path.includes("/dev/"))
+    nonTest
   );
   if (hits.length) fail(32, t, hits);
   else pass(32, t);
@@ -452,7 +452,13 @@ const uiAndApp = files(SRC, { includeUi: true }).map(read).filter((f) => !f.path
 // 33 ─ sentence case, no tracked capitals (DESIGN.md › Typography).
 {
   const t = "no uppercase or letter-spaced labels";
-  const hits = scan(/\buppercase\b|\btracking-wid(?:e|er|est)\b/, nonTest);
+  // The one exception, chosen by the user on 2026-11-26: the main sidebar's
+  // section headings (Job, Skill, Others) are 10px capitals so they never
+  // read as links. Exempt by file, so caps anywhere else still fail.
+  const EXEMPT = new Set(["src/components/rail/rail.tsx"]);
+  const hits = scan(/\buppercase\b|\btracking-wid(?:e|er|est)\b/, nonTest).filter(
+    (h) => !EXEMPT.has(h.split(":")[0])
+  );
   if (hits.length) fail(33, t, hits);
   else pass(33, t);
 }
@@ -465,6 +471,18 @@ const uiAndApp = files(SRC, { includeUi: true }).map(read).filter((f) => !f.path
   const hits = scan(/\btransition-all\b/, uiAndApp);
   if (hits.length) fail(34, t, hits);
   else pass(34, t);
+}
+
+// 35 ─ one page header (DESIGN.md › Layout). Every page title goes through
+//      PageHeader, which decides beside-or-underneath from the title's
+//      length; a hand-written <h1> skips that rule. error.tsx is exempt: an
+//      error boundary has no helper text and must not import page chrome.
+{
+  const t = "every page title goes through PageHeader";
+  const EXEMPT = new Set(["src/components/page-header.tsx", "src/app/error.tsx"]);
+  const hits = scan(/<h1\b/, nonTest).filter((h) => !EXEMPT.has(h.split(":")[0]));
+  if (hits.length) fail(35, t, hits);
+  else pass(35, t);
 }
 
 console.log(

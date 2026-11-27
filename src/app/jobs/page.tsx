@@ -3,15 +3,12 @@ import { Suspense } from "react";
 import { getCompanies, getFacets, getJobs } from "@/server/harvest";
 import { JobsView } from "@/components/jobs/jobs-view";
 import { Skeleton } from "@/components/ui/skeleton";
-import { dataMode, jobsFor } from "@/lib/dev/worst-case";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Open roles" };
 
-export default async function JobsPage({ searchParams }: PageProps<"/jobs">) {
-  const [real, facets, companies] = await Promise.all([getJobs(), getFacets(), getCompanies()]);
-  // Dev-only stress data (`?data=worst|empty|one|huge`); always the real
-  // harvest outside development. See src/lib/dev/worst-case.ts.
-  const jobs = jobsFor(dataMode((await searchParams).data), real);
+export default async function JobsPage() {
+  const [jobs, facets, companies] = await Promise.all([getJobs(), getFacets(), getCompanies()]);
 
   return (
     // The virtualiser needs a bounded, independently-scrolling region for the
@@ -39,13 +36,10 @@ export default async function JobsPage({ searchParams }: PageProps<"/jobs">) {
     // trade against not needing a runtime measurement for a device size
     // this project no longer targets.)
     <div className="flex h-dvh min-h-[24rem] flex-col px-5 py-6 md:px-8 md:py-8">
-      <header className="mb-6 max-w-prose shrink-0">
-        <h1 className="text-3xl font-medium">Open roles</h1>
-        <p className="text-muted-foreground mt-2 text-base">
-          Every design role reachable through a public job-board API, scored against your
-          profile.
-        </p>
-      </header>
+      <PageHeader title="Open roles" className="mb-6 shrink-0">
+        Every design role reachable through a public job-board API, scored against your
+        profile.
+      </PageHeader>
       {/* nuqs's Next adapter calls useSearchParams() internally (inside
           FilterBar/useJobFilters), which Next refuses to statically
           prerender without a Suspense boundary above it — the page would

@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Suspense } from "react";
 import { Agentation } from "agentation";
-import { DataToggle } from "@/components/dev/data-toggle";
 import { Geist, Geist_Mono } from "next/font/google";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
+import { cookies } from "next/headers";
 import { Rail } from "@/components/rail/rail";
+import { RAIL_COOKIE } from "@/lib/rail";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme/theme-provider";
@@ -65,6 +65,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const lastRefreshed = await getMeta()
     .then((m) => m.importedAt ?? null)
     .catch(() => null);
+  const railCollapsed = (await cookies()).get(RAIL_COOKIE)?.value === "collapsed";
   const refresh = {
     lastRefreshed,
     // LOCAL date, like the importer's `date.today()` that stamps importedAt.
@@ -94,7 +95,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
                   Skip to content
                 </a>
                 <div className="flex min-h-dvh flex-col md:flex-row">
-                  <Rail pendingStatus={pendingStatus} refresh={refresh} />
+                  <Rail pendingStatus={pendingStatus} refresh={refresh} initialCollapsed={railCollapsed} />
                   <main id="main" className="min-w-0 flex-1">
                     {children}
                   </main>
@@ -105,12 +106,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </ThemeProvider>
         </NuqsAdapter>
         {process.env.NODE_ENV === "development" && <Agentation />}
-        {/* Dev-only break-ui stress toggle (?data=worst|empty|one|huge). */}
-        {process.env.NODE_ENV === "development" && (
-          <Suspense fallback={null}>
-            <DataToggle />
-          </Suspense>
-        )}
       </body>
     </html>
   );

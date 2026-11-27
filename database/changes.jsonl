@@ -21,3 +21,5 @@
 {"seq":21,"ts":"2026-09-17T02:05:58.551Z","kind":"check.set","target":"checks/2026-09","ref":"monthly check 2026-09","from":null,"to":"pass","actor":"ui","pid":99685}
 {"seq":22,"ts":"2026-09-17T02:05:59.299Z","kind":"check.set","target":"checks/2026-09","ref":"monthly check 2026-09","from":"pass","to":"fail","actor":"ui","pid":99685}
 {"seq":23,"ts":"2026-09-17T02:06:18.909Z","kind":"check.set","target":"checks/2026-09","ref":"monthly check 2026-09","from":"fail","to":null,"actor":"ui","pid":99685}
+{"seq":24,"ts":"2026-11-27T00:55:36.937Z","kind":"job.status","target":"jobs/ashby_c6307162-44d9-47f3-a147-3adb39adc970","ref":"Zip — Senior/Staff Product Designer — San Francisco","from":null,"to":{"status":"interested","updatedAt":"2026-11-27T00:55:36.937Z"},"actor":"ui","pid":25361}
+{"seq":25,"ts":"2026-11-27T00:55:41.298Z","kind":"job.status","target":"jobs/ashby_c6307162-44d9-47f3-a147-3adb39adc970","ref":"Zip — Senior/Staff Product Designer — San Francisco","from":{"status":"interested","updatedAt":"2026-11-27T00:55:36.937Z"},"to":null,"actor":"ui","pid":25361}
