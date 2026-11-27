@@ -10,6 +10,7 @@ import {
   sentence,
   shortDate,
   stalenessLabel,
+  teamSize,
 } from "./labels";
 
 describe("labels", () => {
@@ -61,5 +62,19 @@ describe("monthLabel", () => {
   it("passes anything else through", () => {
     expect(monthLabel("2026")).toBe("2026");
     expect(monthLabel(null)).toBeNull();
+  });
+});
+
+describe("stage and team labels on Companies", () => {
+  it("reads stored stages", () => {
+    expect(roundLabel("late-stage")).toBe("Late stage");
+    expect(roundLabel("public")).toBe("Public");
+  });
+  it("adds the thousands separator to a plain team size", () => {
+    expect(teamSize("7000")).toBe("7,000");
+    expect(teamSize("~30")).toBe("~30");
+    expect(teamSize("~1200")).toBe("~1,200");
+    expect(teamSize("~6 (YC profile)")).toBe("~6 (YC profile)");
+    expect(teamSize(null)).toBeNull();
   });
 });

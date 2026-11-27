@@ -101,6 +101,10 @@ const ROUND: Record<string, string> = {
   "series-e": "Series E",
   "series-f": "Series F",
   undisclosed: "Round undisclosed",
+  // Stages, not rounds, but stored in the same field on Companies.
+  growth: "Growth",
+  "late-stage": "Late stage",
+  public: "Public",
 };
 
 const PROGRAM: Record<string, string> = {
@@ -192,4 +196,12 @@ export function longDate(iso: string | null | undefined): string | null {
 export function monthLabel(ym: string | null | undefined): string | null {
   const m = ym ? /^(\d{4})-(\d{2})$/.exec(ym) : null;
   return m ? `${MONTHS[Number(m[2]) - 1]} ${m[1]}` : (ym ?? null);
+}
+
+/** "7,000" from "7000", "~30" left as it is: a team size as the research
+ *  stored it, with the thousands separator the rest of the app uses. Text
+ *  that is not a plain number passes through. */
+export function teamSize(v: string | null | undefined): string | null {
+  const m = v ? /^(~?)(\d+)$/.exec(v) : null;
+  return m ? `${m[1]}${count(Number(m[2]))}` : (v ?? null);
 }

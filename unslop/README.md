@@ -13,6 +13,7 @@ record of why they were made.
 | `/pipeline` | 2026-11-26 | polish, close to no slop | [pipeline/](pipeline/README.md) |
 | `/funded` | 2026-11-26 | polish, close to no slop | [funded/](funded/README.md) |
 | `/newgrad` | 2026-11-26 | polish, close to no slop | [newgrad/](newgrad/README.md) |
+| `/companies` | 2026-11-26 | polish, close to no slop | [companies/](companies/README.md) |
 
 ## Direction
 

@@ -275,8 +275,8 @@
     "semantic_hash": ""
   },
   "src/app/newgrad/page.tsx": {
-    "mtime": 1795661045.8537788,
-    "ast_hash": "444ea061fa391845676eb48102cef690",
+    "mtime": 1795745541.8338723,
+    "ast_hash": "fd2e378804dfcd0ebdacae44aab74e60",
     "semantic_hash": ""
   },
   "src/app/pipeline/page.tsx": {
@@ -1725,8 +1725,8 @@
     "semantic_hash": "b80ce09d92f5733b99bb64006ccde9a1"
   },
   "initialBuildPlan/initial-build-plan-bug-report.md": {
-    "mtime": 1795745493.080656,
-    "ast_hash": "47fd338dc190c0016bf9deca5c871416",
+    "mtime": 1795745652.2751806,
+    "ast_hash": "85f99753813641779e9d7bff23693987",
     "semantic_hash": ""
   },
   "initialBuildPlan/phase-14/phase-14.md": {
@@ -1795,8 +1795,8 @@
     "semantic_hash": ""
   },
   "unslop/README.md": {
-    "mtime": 1795745493.0792053,
-    "ast_hash": "6c6351212849e08c3f711f88954163a5",
+    "mtime": 1795745652.2722871,
+    "ast_hash": "99ae64811d3b4a0c947de2201686d724",
     "semantic_hash": ""
   },
   "unslop/jobs/README.md": {
@@ -9987,6 +9987,61 @@
   "unslop/funded/story.mp4": {
     "mtime": 1795745449.4586463,
     "ast_hash": "459e0adb3ca52c687bebf1dfe1fe0333",
+    "semantic_hash": ""
+  },
+  "unslop/newgrad/README.md": {
+    "mtime": 1795745652.239803,
+    "ast_hash": "50fd80bd1161b88ad629f3dabe862ae4",
+    "semantic_hash": ""
+  },
+  "unslop/newgrad/original.html": {
+    "mtime": 1795745510.2073994,
+    "ast_hash": "95a2b362c54dd482009f830fae0fc3e4",
+    "semantic_hash": ""
+  },
+  "unslop/newgrad/story-wide.html": {
+    "mtime": 1795745575.4356434,
+    "ast_hash": "cb52a1332440271fe6921735d2f95012",
+    "semantic_hash": ""
+  },
+  "unslop/newgrad/story.html": {
+    "mtime": 1795745575.8990638,
+    "ast_hash": "89e29456c865f1bcdf055d2391a317db",
+    "semantic_hash": ""
+  },
+  "unslop/newgrad/original.live.png": {
+    "mtime": 1795745510.25817,
+    "ast_hash": "54a1eefeddbdd17d7ed64d59687c7b6a",
+    "semantic_hash": ""
+  },
+  "unslop/newgrad/screenshots/after-dark.png": {
+    "mtime": 1795745627.9060414,
+    "ast_hash": "7644adfe9d8922778a14ab64145206c9",
+    "semantic_hash": ""
+  },
+  "unslop/newgrad/screenshots/after-light.png": {
+    "mtime": 1795745626.3342004,
+    "ast_hash": "a8bfecfb2bf1246ab2e5ae17bbfc4732",
+    "semantic_hash": ""
+  },
+  "unslop/newgrad/screenshots/before-dark.png": {
+    "mtime": 1795745506.1017165,
+    "ast_hash": "938b2aa06e963593162ce08be0b7eb12",
+    "semantic_hash": ""
+  },
+  "unslop/newgrad/screenshots/before-light.png": {
+    "mtime": 1795745504.5357258,
+    "ast_hash": "365c2d8c50721d01157d98e3fd36a814",
+    "semantic_hash": ""
+  },
+  "unslop/newgrad/story-wide.mp4": {
+    "mtime": 1795745615.3501313,
+    "ast_hash": "a9e444c7bb3da4817010916436d011cd",
+    "semantic_hash": ""
+  },
+  "unslop/newgrad/story.mp4": {
+    "mtime": 1795745593.2149796,
+    "ast_hash": "ca6a575c997c353334c5ea55ae1ae05e",
     "semantic_hash": ""
   }
 }
