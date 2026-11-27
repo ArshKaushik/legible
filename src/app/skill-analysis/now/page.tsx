@@ -6,6 +6,7 @@ import { QueueCompact } from "@/components/skill-analysis/queue-compact";
 import { currentMonth, now, quadCounts } from "@/lib/skill-analysis-dates";
 import { assertSkillAnalysisIntegrity, getSkillAnalysis } from "@/server/skill-analysis";
 import { PageHeader } from "@/components/page-header";
+import { count, plural } from "@/lib/labels";
 
 export const metadata: Metadata = { title: "Now" };
 
@@ -41,8 +42,8 @@ export default async function SkillAnalysisNowPage() {
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
       <div className="flex flex-col gap-8">
-        <PageHeader title="Your problem is visibility, not skill." className="mb-0">
-          {legibilityGaps} of {data.pareto.length} gaps are things you already do at the level
+        <PageHeader title="Your problem is visibility, not skill" className="mb-0">
+          {count(legibilityGaps)} of {plural(data.pareto.length, "gap", "gaps")} are things you already do at the level
           the market requires. Nobody can verify them in ninety seconds.
         </PageHeader>
 
@@ -53,13 +54,13 @@ export default async function SkillAnalysisNowPage() {
               <CheckpointBlock month={cm.month} />
               <div className="grid grid-cols-3 gap-6 border-t pt-5">
                 <Fact
-                  value={data.meta.jd_distinct}
-                  label={`job descriptions, from ${data.meta.jd_files} screenshots`}
+                  value={count(data.meta.jd_distinct)}
+                  label={`job descriptions, from ${plural(data.meta.jd_files, "screenshot", "screenshots")}`}
                 />
-                <Fact value={data.meta.hard_reqs} label="hard requirements counted" />
+                <Fact value={count(data.meta.hard_reqs)} label="hard requirements counted" />
                 <Fact
                   value={data.meta.total_gap_mass}
-                  label={`total gap mass across ${data.pareto.length} gaps`}
+                  label={`total gap mass across ${plural(data.pareto.length, "gap", "gaps")}`}
                 />
               </div>
             </>

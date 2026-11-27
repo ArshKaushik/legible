@@ -905,7 +905,7 @@ went too. Space above the table: 206px → about 120px at 1440px.
 ## Unslop pass across the app (2026-11-26, outside the phase plan)
 
 The `unslop` skill run page by page in polish mode (`/pipeline`, `/funded`, `/newgrad`,
-`/companies`, then the five Social pages), with the records in `unslop/<route>/`. Rows here are defects found on the way,
+`/companies`, then the five Social pages, then the Skill pages' Action and Analysis tabs), with the records in `unslop/<route>/`. Rows here are defects found on the way,
 not style choices.
 
 | # | Bug | Severity | How found | Status |

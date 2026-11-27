@@ -1,3 +1,5 @@
+import { plural } from "@/lib/labels";
+
 /**
  * The legibility/capability proportion (`viewNow`'s `.split`,
  * `dashboard.html:3089–3111`). A hand-built diagram, not a chart — two
@@ -28,7 +30,7 @@ export function GapSplit({
         <p className="text-2xl font-medium tabular-nums">{legibilityShare}%</p>
         <p className="text-sm font-medium">Legibility</p>
         <p className="text-muted-foreground mt-1 text-sm">
-          {legibilityCount} capabilities you can already do that no artifact shows. These close in
+          {plural(legibilityCount, "capability", "capabilities")} you can already do that no artifact shows. These close in
           days.
         </p>
       </div>
