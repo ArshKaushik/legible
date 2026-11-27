@@ -35,8 +35,8 @@
     "semantic_hash": ""
   },
   "src/app/method/page.tsx": {
-    "mtime": 1795740424.568197,
-    "ast_hash": "4967de89e8c2f9eaf8307d57ac6c71d0",
+    "mtime": 1795750296.224906,
+    "ast_hash": "d3a353fb106a86c95192c15a28b8a6e1",
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
@@ -175,9 +175,9 @@
     "semantic_hash": ""
   },
   "src/components/viz/platform-bars.tsx": {
-    "mtime": 1789591326.3474486,
-    "ast_hash": "2663ea2c014c05ed1934073f4cf1b526",
-    "semantic_hash": "2663ea2c014c05ed1934073f4cf1b526"
+    "mtime": 1795749980.4815285,
+    "ast_hash": "e9f885065d765f07eb5be0c459687e5f",
+    "semantic_hash": ""
   },
   "src/lib/contrast.ts": {
     "mtime": 1789500683.0512497,
@@ -1725,8 +1725,8 @@
     "semantic_hash": "b80ce09d92f5733b99bb64006ccde9a1"
   },
   "initialBuildPlan/initial-build-plan-bug-report.md": {
-    "mtime": 1795749827.8887434,
-    "ast_hash": "3be27edcc7ec125e01d21aec277c3ca2",
+    "mtime": 1795750328.254191,
+    "ast_hash": "e7bcf8a10575eaf61c7287f593d81da5",
     "semantic_hash": ""
   },
   "initialBuildPlan/phase-14/phase-14.md": {
@@ -1795,8 +1795,8 @@
     "semantic_hash": ""
   },
   "unslop/README.md": {
-    "mtime": 1795749827.8889785,
-    "ast_hash": "b5157af76ea813dd8077938557ee087d",
+    "mtime": 1795750331.7944717,
+    "ast_hash": "a9760fd52deddee2237ecc9bf9801f42",
     "semantic_hash": ""
   },
   "unslop/jobs/README.md": {
@@ -11092,6 +11092,61 @@
   "unslop/skill-analysis/method/story.mp4": {
     "mtime": 1795749795.837667,
     "ast_hash": "02eca25cd03e169a5e40d9cdf9905c1f",
+    "semantic_hash": ""
+  },
+  "unslop/method/README.md": {
+    "mtime": 1795750328.2532113,
+    "ast_hash": "d00054d3d1667954559352e144e384f8",
+    "semantic_hash": ""
+  },
+  "unslop/method/original.html": {
+    "mtime": 1795749923.9332628,
+    "ast_hash": "d5f3bc9686ba6aafbdb6bc8e88e3e95e",
+    "semantic_hash": ""
+  },
+  "unslop/method/story-wide.html": {
+    "mtime": 1795750251.4663994,
+    "ast_hash": "ff48a5bb42060453a52b588f58543131",
+    "semantic_hash": ""
+  },
+  "unslop/method/story.html": {
+    "mtime": 1795750251.4739332,
+    "ast_hash": "c13a7217468e087b3b367be3111b8b60",
+    "semantic_hash": ""
+  },
+  "unslop/method/original.live.png": {
+    "mtime": 1795749923.988222,
+    "ast_hash": "b59511fb87700c485548c58e020edce3",
+    "semantic_hash": ""
+  },
+  "unslop/method/screenshots/after-dark.png": {
+    "mtime": 1795750306.4345503,
+    "ast_hash": "bfe4be3043e87d8c17aeef3b3407ab0d",
+    "semantic_hash": ""
+  },
+  "unslop/method/screenshots/after-light.png": {
+    "mtime": 1795750305.133131,
+    "ast_hash": "e7d9e0a0b2f5e803bb1ec5caf9e506d2",
+    "semantic_hash": ""
+  },
+  "unslop/method/screenshots/before-dark.png": {
+    "mtime": 1795749921.381624,
+    "ast_hash": "31e2d80b47909451863fc7f7f4da4fee",
+    "semantic_hash": ""
+  },
+  "unslop/method/screenshots/before-light.png": {
+    "mtime": 1795749920.09481,
+    "ast_hash": "e02879cbed1d062d5d6cdfeb6b3b4420",
+    "semantic_hash": ""
+  },
+  "unslop/method/story-wide.mp4": {
+    "mtime": 1795750276.1302001,
+    "ast_hash": "e99147638c538a879e2eba9055e79dc1",
+    "semantic_hash": ""
+  },
+  "unslop/method/story.mp4": {
+    "mtime": 1795750173.483412,
+    "ast_hash": "13da863d10af94d5c76bd6b0350e269e",
     "semantic_hash": ""
   }
 }
