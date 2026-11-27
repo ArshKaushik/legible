@@ -3,6 +3,7 @@ import {
   count,
   filterOptionLabel,
   longDate,
+  monthLabel,
   noun,
   plural,
   roundLabel,
@@ -49,5 +50,16 @@ describe("dates (break-ui #3, #7)", () => {
   it("passes through a value that is not an ISO date", () => {
     expect(shortDate("rolling")).toBe("rolling");
     expect(longDate(null)).toBeNull();
+  });
+});
+
+describe("monthLabel", () => {
+  it("writes a stored month as 'Nov 2026'", () => {
+    expect(monthLabel("2026-11")).toBe("Nov 2026");
+    expect(monthLabel("2026-06")).toBe("Jun 2026");
+  });
+  it("passes anything else through", () => {
+    expect(monthLabel("2026")).toBe("2026");
+    expect(monthLabel(null)).toBeNull();
   });
 });

@@ -186,3 +186,10 @@ export function longDate(iso: string | null | undefined): string | null {
   const p = iso ? parts(iso) : null;
   return p ? `${p[2]} ${MONTHS[p[1]]} ${p[0]}` : (iso ?? null);
 }
+
+/** "Nov 2026" from "2026-11": a month-only date, as the research lists store
+ *  them. Anything else passes through unchanged. */
+export function monthLabel(ym: string | null | undefined): string | null {
+  const m = ym ? /^(\d{4})-(\d{2})$/.exec(ym) : null;
+  return m ? `${MONTHS[Number(m[2]) - 1]} ${m[1]}` : (ym ?? null);
+}

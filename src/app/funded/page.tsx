@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
-import { roundLabel } from "@/lib/labels";
+import { count, monthLabel, roundLabel } from "@/lib/labels";
 import { getFunded } from "@/server/harvest";
 import type { Funded } from "@/lib/job";
 
@@ -23,7 +23,7 @@ function Card({ c }: { c: Funded }) {
           ) : null}
         </span>
         <span className="text-muted-foreground ml-auto text-xs tabular-nums">
-          {c.raised_date}
+          {monthLabel(c.raised_date)}
         </span>
       </div>
       <p className="text-muted-foreground mt-2 text-sm">{c.what}</p>
@@ -46,7 +46,7 @@ function Card({ c }: { c: Funded }) {
             rel="noopener"
             className="underline underline-offset-4"
           >
-            careers
+            Careers
           </a>
         ) : null}
         <a
@@ -55,7 +55,7 @@ function Card({ c }: { c: Funded }) {
           rel="noopener"
           className="text-muted-foreground hover:text-foreground underline underline-offset-4"
         >
-          source
+          Source
         </a>
       </div>
     </article>
@@ -94,7 +94,7 @@ export default async function FundedPage() {
     <div className="px-5 py-6 md:px-8 md:py-8">
       <PageHeader
         title="Recently funded"
-        lede={`${rows.length} companies that raised a round ${raisedSpan(rows)}. The ${cold.length} with no design role posted are the interesting half — a company that just raised and has no designer is where a founding-designer conversation starts.`}
+        lede={`${count(rows.length)} companies that raised a round ${raisedSpan(rows)}. The ${count(cold.length)} with no design role posted are where a founding-designer conversation can start.`}
       />
 
       <div className="flex flex-col gap-8">
@@ -102,7 +102,7 @@ export default async function FundedPage() {
           <h2 className="text-base font-medium">
             No design role posted{" "}
             <span className="text-muted-foreground font-normal tabular-nums">
-              {cold.length}
+              {count(cold.length)}
             </span>
           </h2>
           <p className="text-muted-foreground mt-1 max-w-prose text-sm">
@@ -120,7 +120,7 @@ export default async function FundedPage() {
           <h2 className="text-base font-medium">
             Already hiring designers{" "}
             <span className="text-muted-foreground font-normal tabular-nums">
-              {hiring.length}
+              {count(hiring.length)}
             </span>
           </h2>
           <div className="mt-4 grid gap-3 lg:grid-cols-2">
