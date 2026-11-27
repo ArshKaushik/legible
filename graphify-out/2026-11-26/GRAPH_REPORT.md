@@ -1,11 +1,11 @@
 # Graph Report - legible  (2026-11-26)
 
 ## Corpus Check
-- 691 files · ~2,327,205 words
+- 691 files · ~2,327,228 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 5119 nodes · 8880 edges · 392 communities (297 shown, 95 thin omitted)
+- 5119 nodes · 8880 edges · 393 communities (298 shown, 95 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 126 edges (avg confidence: 0.82)
 - Token cost: 0 input · 0 output
 
@@ -341,6 +341,7 @@
 - [[_COMMUNITY_Community 331|Community 331]]
 - [[_COMMUNITY_Community 332|Community 332]]
 - [[_COMMUNITY_Community 333|Community 333]]
+- [[_COMMUNITY_Community 334|Community 334]]
 - [[_COMMUNITY_Community 335|Community 335]]
 - [[_COMMUNITY_Community 337|Community 337]]
 - [[_COMMUNITY_Community 338|Community 338]]
@@ -420,7 +421,7 @@
 - **Detail panel lazy-vs-eager data loading boundary (desc on demand; fitc/pric/start/startx and companies.json eager)** — phase_8_phase_8a_jobs_id_route, phase_8_phase_8b_lazy_fields_correction, phase_8_phase_8c_companies_json_eager [INFERRED 0.85]
 - **Cross-device status sync system — the core rebuild goal (server-truth status, optimistic UI, multi-tab/multi-browser sync)** — phase_9_phase_9a_statusprovider, phase_9_phase_9a_optimistic_shared_reducer, phase_9_phase_9a_crossbrowser_sync, phase_9_phase_9b_statusselect, phase_9_phase_9_collision_fix [EXTRACTED 1.00]
 
-## Communities (392 total, 95 thin omitted)
+## Communities (393 total, 95 thin omitted)
 
 ### Community 0 - "Job Cell Renderers"
 Cohesion: 0.07
@@ -519,8 +520,8 @@ Cohesion: 0.18
 Nodes (21): atomic_write_json(), atomic_write_text(), balanced_span(), die(), eval_js(), js_function_source(), kebab(), load_json_literal() (+13 more)
 
 ### Community 24 - "Channel Timeline Helpers"
-Cohesion: 0.14
-Nodes (15): BadgeVariant, StatusStyle, channel(), contrast(), ContrastVerdict, luminance(), verdict(), BADGE_VARIANTS (+7 more)
+Cohesion: 0.10
+Nodes (21): BadgeVariant, StatusStyle, Card(), FundedPage(), metadata, raisedSpan(), channel(), contrast() (+13 more)
 
 ### Community 25 - "Weekly Log Tracker"
 Cohesion: 0.03
@@ -600,7 +601,7 @@ Nodes (21): Goal, Phase 11 — Keyboard (11b descoped: desktop-only), Sub-phases
 
 ### Community 45 - "Diagnosis Heading-Order Test"
 Cohesion: 0.08
-Nodes (38): CompaniesPage(), Card(), FundedPage(), metadata, raisedSpan(), GET(), JobsPage(), metadata (+30 more)
+Nodes (35): CompaniesPage(), GET(), JobsPage(), metadata, n, NewGrad, programLabel(), sentence() (+27 more)
 
 ### Community 46 - "Company Tab UI"
 Cohesion: 0.06
@@ -639,7 +640,7 @@ Cohesion: 0.05
 Nodes (42): ALIAS, allTypes, args, axisOrder(), block(), buttonInk(), dealTypes(), DEFAULT_MONO (+34 more)
 
 ### Community 55 - "Community 55"
-Cohesion: 0.06
+Cohesion: 0.07
 Nodes (34): BASE_UNIFORMS, CALM_SPOTS, cssToHex(), DEFAULT_PALETTE, enforceBudget(), FOCAL, FOCAL_BY_ID, fromLab() (+26 more)
 
 ### Community 56 - "Community 56"
@@ -803,7 +804,7 @@ Cohesion: 0.20
 Nodes (10): Beyond the job board, Budget — every phase and sub-phase at a glance, Split by model, The principle behind the model column, The table, Three ways to spend it, What breaks these numbers, What can run before phase 1 (+2 more)
 
 ### Community 189 - "Community 189"
-Cohesion: 0.39
+Cohesion: 0.33
 Nodes (7): hd(), layout(), mount(), params, spectrumCentre(), tones(), uniforms()
 
 ### Community 190 - "Community 190"
@@ -815,7 +816,7 @@ Cohesion: 0.20
 Nodes (10): Data source, Goal, Old state → new schema, exactly, Phase 14 — `social.html`: the posting tracker, Risks, Sub-phases, The one fact that resizes this phase, Views, confirmed against the prototype (+2 more)
 
 ### Community 192 - "Community 192"
-Cohesion: 0.12
+Cohesion: 0.20
 Nodes (10): Goal, Naming: this is Skill Analysis, never "the dashboard", Phase 15 — Skill Analysis (porting `dashboard.html`), Risks, Sub-phases, The elicitation blob specifically, The extraction problem, precisely, The one fact that resizes this phase, same as 14 (+2 more)
 
 ### Community 193 - "Community 193"
@@ -823,7 +824,7 @@ Cohesion: 0.20
 Nodes (6): Build, Done means, Goal, Phase 1a — Paths and schema, Three schema decisions that are load-bearing, Verify
 
 ### Community 194 - "Community 194"
-Cohesion: 0.33
+Cohesion: 0.20
 Nodes (6): Correction, applied during 3c, Decisions already made, Goal, Phase 3 — The table, plain, Sub-phases, Why it can run before phase 1
 
 ### Community 195 - "Community 195"
@@ -1051,8 +1052,8 @@ Cohesion: 0.09
 Nodes (21): 10. Gesture design details (the "feel" checklist), 11. Frame-level smoothness, 12. Materials & depth — translucency conveys hierarchy, 13. Multimodal feedback — motion + sound + haptics, 14. Reduced motion & accessibility, 15. Typography — optical sizing, tracking, leading, 16. Design foundations — the eight principles, 17. Process (+13 more)
 
 ### Community 252 - "Community 252"
-Cohesion: 0.08
-Nodes (19): args, child, chrome, guard, here, { heroes }, n, portFile (+11 more)
+Cohesion: 0.09
+Nodes (16): args, child, chrome, guard, here, { heroes }, portFile, profile (+8 more)
 
 ### Community 253 - "Community 253"
 Cohesion: 0.09
@@ -1079,8 +1080,8 @@ Cohesion: 0.14
 Nodes (20): mount(), params, tones(), uniforms(), fallback(), mount(), params, tones() (+12 more)
 
 ### Community 259 - "Community 259"
-Cohesion: 0.06
-Nodes (43): at(), L(), mount(), params, tones(), uniforms(), mount(), params (+35 more)
+Cohesion: 0.07
+Nodes (37): at(), L(), mount(), params, tones(), uniforms(), mount(), params (+29 more)
 
 ### Community 260 - "Community 260"
 Cohesion: 0.25
@@ -1364,7 +1365,7 @@ Nodes (8): line-up, peek-list, people-row, photo-band, photo-pair, Photographs, 
 
 ### Community 331 - "Community 331"
 Cohesion: 0.39
-Nodes (7): aim(), fits(), mount(), params, tones(), uniforms(), warm()
+Nodes (7): guard(), isWarm(), mount(), params, pickEdge(), tones(), uniforms()
 
 ### Community 332 - "Community 332"
 Cohesion: 0.29
@@ -1373,6 +1374,10 @@ Nodes (6): Ask Emil, Common situations, References underneath, Standalone, The m
 ### Community 333 - "Community 333"
 Cohesion: 0.29
 Nodes (8): esc(), lintRead(), sentenceAt(), sentencesOf(), unabbr(), virtueLiteral(), wc(), wordRe()
+
+### Community 334 - "Community 334"
+Cohesion: 0.43
+Nodes (6): cool(), mount(), params, sheenTurn(), tones(), uniforms()
 
 ### Community 335 - "Community 335"
 Cohesion: 0.29
@@ -1510,7 +1515,7 @@ _Questions this graph is uniquely positioned to answer:_
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
 - **Why does `Fit` connect `Community 227` to `Job Cell Renderers`, `Community 291`, `Job Filter Empty State`, `Community 259`, `Community 229`, `Community 53`?**
   _High betweenness centrality (0.120) - this node is a cross-community bridge._
-- **Why does `shader()` connect `Community 259` to `Community 258`, `Community 227`, `Community 292`, `Community 229`, `Community 260`, `Community 233`, `Community 298`, `Community 331`, `Community 268`, `Community 269`, `Status Badge Component`, `Community 55`, `Company/Funded API Routes`, `Community 189`?**
+- **Why does `shader()` connect `Community 259` to `Community 258`, `Community 227`, `Community 292`, `Community 229`, `Community 260`, `Community 233`, `Community 298`, `Community 331`, `Community 268`, `Community 269`, `Status Badge Component`, `Community 334`, `Community 55`, `Company/Funded API Routes`, `Community 189`?**
   _High betweenness centrality (0.113) - this node is a cross-community bridge._
 - **Why does `f()` connect `Community 48` to `Community 312`, `Community 258`, `Community 342`?**
   _High betweenness centrality (0.094) - this node is a cross-community bridge._
