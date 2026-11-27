@@ -27,6 +27,7 @@ record of why they were made.
 | `/skill-analysis/channels` | 2026-11-26 | polish, light slop | [skill-analysis/channels/](skill-analysis/channels/README.md) |
 | `/skill-analysis/plan` | 2026-11-26 | polish, close to no slop | [skill-analysis/plan/](skill-analysis/plan/README.md) |
 | `/skill-analysis/score` | 2026-11-26 | polish, close to no slop | [skill-analysis/score/](skill-analysis/score/README.md) |
+| `/skill-analysis/elicit` | 2026-11-26 | polish, close to no slop | [skill-analysis/elicit/](skill-analysis/elicit/README.md) |
 
 ## Direction
 
