@@ -25,6 +25,7 @@ record of why they were made.
 | `/skill-analysis/findings` | 2026-11-26 | polish, close to no slop | [skill-analysis/findings/](skill-analysis/findings/README.md) |
 | `/skill-analysis/gaps` | 2026-11-26 | polish, close to no slop | [skill-analysis/gaps/](skill-analysis/gaps/README.md) |
 | `/skill-analysis/channels` | 2026-11-26 | polish, light slop | [skill-analysis/channels/](skill-analysis/channels/README.md) |
+| `/skill-analysis/plan` | 2026-11-26 | polish, close to no slop | [skill-analysis/plan/](skill-analysis/plan/README.md) |
 
 ## Direction
 

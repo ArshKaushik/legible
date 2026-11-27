@@ -51,8 +51,8 @@ export default async function SkillAnalysisPlanPage() {
           {/* An explicit `h2` — 15f's axe sweep found `h1` jumping straight to
               `calendar.html`'s own `h3` month recaps with nothing between. */}
           <section>
-          <h2 className="text-base font-medium">What each month actually requires</h2>
-          <Prose html={calendar} />
+            <h2 className="text-base font-medium">What each month actually requires</h2>
+            <Prose html={calendar} />
           </section>
         </Pair>
       </div>

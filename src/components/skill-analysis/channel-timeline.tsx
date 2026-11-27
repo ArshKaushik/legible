@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { Figure } from "@/components/viz/figure";
+import { useDrawWidth } from "@/components/viz/use-draw-width";
 import type { ChannelRow, MonthRow } from "@/lib/skill-analysis";
 import { channelLane, monthLongLabel, monthPosition, reweightMarker } from "@/lib/skill-analysis-figures";
 
@@ -33,32 +33,6 @@ const BAR_OFFSET = 18;
  * plan itself" — which makes `figTimeline`'s hardcoded `segW * 3.5` for the
  * same date the odd one out rather than the norm.
  */
-/**
- * The width to draw at: the box's own width in px, never under `MIN_W`.
- *
- * Why (2026-11-26 unslop pass): drawn at a fixed 720 units and stretched to
- * the full content width, every label scaled with it. At 1440px the route
- * names were 22px and the month labels 19px, larger than the page title's
- * helper text. Drawing at the measured width keeps one unit = one pixel, so
- * the 11.5px labels stay 11.5px and the extra width goes to the months.
- * `ResizeObserver` reports the first size itself, so no state is set during
- * the effect; without it (jsdom) the drawing stays at `MIN_W`.
- */
-function useDrawWidth() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(MIN_W);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(([entry]) => {
-      setWidth(Math.max(MIN_W, Math.round(entry.contentRect.width)));
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  return [ref, width] as const;
-}
-
 export function ChannelTimeline({
   channels,
   months,
@@ -68,7 +42,7 @@ export function ChannelTimeline({
   months: MonthRow[];
   now: number;
 }) {
-  const [boxRef, W] = useDrawWidth();
+  const [boxRef, W] = useDrawWidth(MIN_W);
   const n = months.length;
   const pw = W - PAD.l - PAD.r;
   const colW = pw / n;

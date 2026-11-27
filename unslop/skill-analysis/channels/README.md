@@ -44,7 +44,8 @@ The timeline became a client component for the measurement (`ResizeObserver`). I
 ## Suggestions
 
 - **Measure the other fixed-width SVGs the same way:** the Moves track (720 units, centred) and
-  the Findings 2×2 are capped instead. A shared `useDrawWidth` would let them use the width too
+  the Findings 2×2 are capped instead. The hook moved to `src/components/viz/use-draw-width.ts`
+  on the Calendar run, so they could use it too
 - **The table under the timeline** repeats each route's desirability, probability and share,
   which the timeline's left column already shows. It could keep only "What you give up"
 

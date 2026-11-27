@@ -46,8 +46,10 @@ describe("PlanTimeline — figTimeline's three frozen literals", () => {
     // The source slices to 15 chars with no marker, so a label reads
     // "M1 labelling pa".
     render(<PlanTimeline months={harvest.months} />);
-    expect(screen.getByText("M1 labelling pa…")).toBeInTheDocument();
+    // At the 720px minimum a block holds 20 characters.
+    expect(screen.getByText("M5 visual direction…")).toBeInTheDocument();
     // Short enough to fit: no ellipsis added.
+    expect(screen.getByText("M1 labelling pass")).toBeInTheDocument();
     expect(screen.getByText("M3 first half")).toBeInTheDocument();
   });
 
