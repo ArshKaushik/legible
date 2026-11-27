@@ -990,13 +990,13 @@
     "semantic_hash": "ad725a00dd8984b0a162d1f4f3a21a05"
   },
   "src/components/skill-analysis/corpus-charts.test.tsx": {
-    "mtime": 1789614885.4692707,
-    "ast_hash": "301295732697b4c149f98d204e52ac09",
-    "semantic_hash": "301295732697b4c149f98d204e52ac09"
+    "mtime": 1795748980.926587,
+    "ast_hash": "0ea5d3eb75366a98f0984dcc22572923",
+    "semantic_hash": ""
   },
   "src/components/skill-analysis/corpus-table.tsx": {
-    "mtime": 1795746184.4696133,
-    "ast_hash": "1ffb9f21ceed1b0983534add8e7a9517",
+    "mtime": 1795748980.926891,
+    "ast_hash": "8ec4fe0f3e42a3b5e984f7aeed712249",
     "semantic_hash": ""
   },
   "src/components/skill-analysis/demand-chart.tsx": {
@@ -1445,14 +1445,14 @@
     "semantic_hash": ""
   },
   "src/lib/skill-analysis-corpus.test.ts": {
-    "mtime": 1789613111.147405,
-    "ast_hash": "0c18cb26404e74dc3222a80a042e16f7",
-    "semantic_hash": "0c18cb26404e74dc3222a80a042e16f7"
+    "mtime": 1795748980.9262745,
+    "ast_hash": "1bc3829cc93dc1414572e85ffd887cae",
+    "semantic_hash": ""
   },
   "src/lib/skill-analysis-corpus.ts": {
-    "mtime": 1789613084.0681217,
-    "ast_hash": "ec37d32079861eda10f670aa9a5d024c",
-    "semantic_hash": "ec37d32079861eda10f670aa9a5d024c"
+    "mtime": 1795748980.9258037,
+    "ast_hash": "07059ced065faa4fa6d676bc6d08af1d",
+    "semantic_hash": ""
   },
   "src/lib/skill-analysis-dates.test.ts": {
     "mtime": 1795744725.04936,
@@ -1725,8 +1725,8 @@
     "semantic_hash": "b80ce09d92f5733b99bb64006ccde9a1"
   },
   "initialBuildPlan/initial-build-plan-bug-report.md": {
-    "mtime": 1795748916.0150964,
-    "ast_hash": "71682472b6dca07d7626b04d521ec6ec",
+    "mtime": 1795749128.9059541,
+    "ast_hash": "66892eaceb3f87acea2eb05c17377742",
     "semantic_hash": ""
   },
   "initialBuildPlan/phase-14/phase-14.md": {
@@ -1795,8 +1795,8 @@
     "semantic_hash": ""
   },
   "unslop/README.md": {
-    "mtime": 1795748916.01521,
-    "ast_hash": "79d7fb475e0ec1f6540557ad5c7d0b95",
+    "mtime": 1795749128.9063766,
+    "ast_hash": "e071b8edfe6ad7600cb46f7af236c55d",
     "semantic_hash": ""
   },
   "unslop/jobs/README.md": {
@@ -10872,6 +10872,61 @@
   "unslop/skill-analysis/elicit/story.mp4": {
     "mtime": 1795748886.3656998,
     "ast_hash": "5f0160c7a97e9771c380801ac1471769",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/corpus/README.md": {
+    "mtime": 1795749140.0150769,
+    "ast_hash": "f2f19ab04949299567281a5e79d861aa",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/corpus/original.html": {
+    "mtime": 1795748945.628386,
+    "ast_hash": "d74cd4b42665e1035c0544fe2be40cc8",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/corpus/story-wide.html": {
+    "mtime": 1795749081.3013432,
+    "ast_hash": "981fd907abea0cf8df72278e46ea309f",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/corpus/story.html": {
+    "mtime": 1795749081.7840996,
+    "ast_hash": "b5b236b99db6afb6be8884a457a876e5",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/corpus/original.live.png": {
+    "mtime": 1795748945.678133,
+    "ast_hash": "dc8edc503b0309955158169df9bb7aad",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/corpus/screenshots/after-dark.png": {
+    "mtime": 1795749128.744583,
+    "ast_hash": "37c5a1ab02e9c48989cf755c9fb6d9a6",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/corpus/screenshots/after-light.png": {
+    "mtime": 1795749127.38588,
+    "ast_hash": "22e4a2d271a0b18e79283b23137465b6",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/corpus/screenshots/before-dark.png": {
+    "mtime": 1795748943.091527,
+    "ast_hash": "afe2a477b8a97924db5f630c75de3dec",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/corpus/screenshots/before-light.png": {
+    "mtime": 1795748941.748171,
+    "ast_hash": "b9d656549eece3168b2aa43cfd7ada44",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/corpus/story-wide.mp4": {
+    "mtime": 1795749120.1250236,
+    "ast_hash": "7775f88fa5f7f54addace3d82fadbe19",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/corpus/story.mp4": {
+    "mtime": 1795749098.3311188,
+    "ast_hash": "ebbdedb70290884e5be064da5e004838",
     "semantic_hash": ""
   }
 }

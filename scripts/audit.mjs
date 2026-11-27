@@ -429,7 +429,9 @@ const uiAndApp = files(SRC, { includeUi: true }).map(read).filter((f) => !f.path
     // Fixed-size SVG charts: drawn at a size, scaling them up scales text.
     ["src/components/skill-analysis/demand-chart.tsx", "fixed-size SVG"],
     ["src/components/skill-analysis/cluster-chart.tsx", "fixed-size SVG"],
-    ["src/components/skill-analysis/freq-chart.tsx", "fixed-size SVG"],
+    // Draws at its measured width (useDrawWidth) up to this cap, so text keeps
+    // its size; past 672px the 0–100% bars would only get harder to compare.
+    ["src/components/skill-analysis/freq-chart.tsx", "measured SVG, capped"],
     // A three-figure stat row, not a page: spread across 1,200px the figures
     // stop reading as one group.
     ["src/components/skill-analysis/queue-view.tsx", "stat row"],

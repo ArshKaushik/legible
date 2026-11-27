@@ -56,9 +56,11 @@ export default async function SkillAnalysisMarketPage() {
               {(() => {
                 const zero = data.freq.filter((f) => f.hard_pct === 0).map((f) => f.capability);
                 if (zero.length === 0) return null;
-                const list = new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(
+                const joined = new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(
                   zero
                 );
+                // It opens the sentence, and the stored names are lower case.
+                const list = joined[0].toUpperCase() + joined.slice(1);
                 const closer =
                   zero.length === 1 ? "It is" : zero.length === 2 ? "Both are" : "All of it is";
                 return (
