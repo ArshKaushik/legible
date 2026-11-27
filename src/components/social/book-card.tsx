@@ -29,9 +29,8 @@ export function BookCard({ book }: { book: Book }) {
       <p className="text-muted-foreground mt-2 text-sm">Look for: {book.look_for}</p>
 
       <ChapterGrid bookId={book.id} chapters={book.chapters} />
-      <p className="text-muted-foreground mt-1.5 text-sm">
-        {postedCount} of {book.chapters} posted. Chapter count is a starting guess, correct it if
-        the book disagrees.
+      <p className="text-muted-foreground mt-2 text-sm">
+        {postedCount} of {book.chapters} posted
       </p>
     </div>
   );

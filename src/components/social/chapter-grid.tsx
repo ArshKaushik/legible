@@ -22,7 +22,7 @@ export function ChapterGrid({ bookId, chapters }: { bookId: string; chapters: nu
   const { setChapter, pending } = useSetChapter();
 
   return (
-    <div className="mt-2.5 flex flex-wrap gap-1">
+    <div className="mt-3 flex flex-wrap gap-1">
       {Array.from({ length: chapters }, (_, i) => i + 1).map((n) => {
         const on = Boolean(posted[n]);
         return (

@@ -56,7 +56,7 @@ export default async function SocialBooksPage() {
           <Fact value={book_facts.n} label="books on the shelf" />
           <Fact
             value={book_facts.newest}
-            label="the newest one. Every book here predates language models."
+            label="the newest one, so every book here predates language models"
           />
           <Fact
             value={asOfYear - book_facts.oldest}
@@ -113,6 +113,10 @@ export default async function SocialBooksPage() {
 
         <section>
           <h2 className="text-base font-medium">Reading order</h2>
+          {/* Said once here, not under each of the five cards (2026-11-26 unslop). */}
+          <p className="text-muted-foreground mt-2 text-sm">
+            Chapter counts are a starting guess. Correct one if the book disagrees.
+          </p>
           <div className="mt-3 grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">
             {books
               .slice()
