@@ -1,16 +1,16 @@
 # Graph Report - legible  (2026-11-26)
 
 ## Corpus Check
-- 691 files · ~2,326,708 words
+- 691 files · ~2,327,205 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 5115 nodes · 8867 edges · 384 communities (290 shown, 94 thin omitted)
+- 5119 nodes · 8880 edges · 392 communities (297 shown, 95 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 126 edges (avg confidence: 0.82)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f7a5d3ad`
+- Built from commit: `3e035326`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -85,6 +85,7 @@
 - [[_COMMUNITY_Phase 5–6 — Filters and Search|Phase 5–6 — Filters and Search]]
 - [[_COMMUNITY_Filter Predicate and Search Bitset|Filter Predicate and Search Bitset]]
 - [[_COMMUNITY_visual-sweep.mjs Route Discovery|visual-sweep.mjs Route Discovery]]
+- [[_COMMUNITY_shadcn Popover|shadcn Popover]]
 - [[_COMMUNITY_Build-Plan Phase-Check Rule|Build-Plan Phase-Check Rule]]
 - [[_COMMUNITY_Atomic Write Tests|Atomic Write Tests]]
 - [[_COMMUNITY_shadcn Alert Component|shadcn Alert Component]]
@@ -285,6 +286,7 @@
 - [[_COMMUNITY_Community 276|Community 276]]
 - [[_COMMUNITY_Community 277|Community 277]]
 - [[_COMMUNITY_Community 278|Community 278]]
+- [[_COMMUNITY_Community 279|Community 279]]
 - [[_COMMUNITY_Community 280|Community 280]]
 - [[_COMMUNITY_Community 281|Community 281]]
 - [[_COMMUNITY_Community 282|Community 282]]
@@ -296,6 +298,7 @@
 - [[_COMMUNITY_Community 288|Community 288]]
 - [[_COMMUNITY_Community 289|Community 289]]
 - [[_COMMUNITY_Community 290|Community 290]]
+- [[_COMMUNITY_Community 291|Community 291]]
 - [[_COMMUNITY_Community 292|Community 292]]
 - [[_COMMUNITY_Community 293|Community 293]]
 - [[_COMMUNITY_Community 294|Community 294]]
@@ -308,6 +311,7 @@
 - [[_COMMUNITY_Community 301|Community 301]]
 - [[_COMMUNITY_Community 302|Community 302]]
 - [[_COMMUNITY_Community 303|Community 303]]
+- [[_COMMUNITY_Community 304|Community 304]]
 - [[_COMMUNITY_Community 305|Community 305]]
 - [[_COMMUNITY_Community 306|Community 306]]
 - [[_COMMUNITY_Community 307|Community 307]]
@@ -320,17 +324,23 @@
 - [[_COMMUNITY_Community 314|Community 314]]
 - [[_COMMUNITY_Community 315|Community 315]]
 - [[_COMMUNITY_Community 316|Community 316]]
+- [[_COMMUNITY_Community 317|Community 317]]
 - [[_COMMUNITY_Community 318|Community 318]]
 - [[_COMMUNITY_Community 319|Community 319]]
 - [[_COMMUNITY_Community 320|Community 320]]
+- [[_COMMUNITY_Community 321|Community 321]]
+- [[_COMMUNITY_Community 322|Community 322]]
 - [[_COMMUNITY_Community 323|Community 323]]
 - [[_COMMUNITY_Community 324|Community 324]]
+- [[_COMMUNITY_Community 325|Community 325]]
 - [[_COMMUNITY_Community 326|Community 326]]
 - [[_COMMUNITY_Community 327|Community 327]]
 - [[_COMMUNITY_Community 328|Community 328]]
 - [[_COMMUNITY_Community 329|Community 329]]
 - [[_COMMUNITY_Community 330|Community 330]]
+- [[_COMMUNITY_Community 331|Community 331]]
 - [[_COMMUNITY_Community 332|Community 332]]
+- [[_COMMUNITY_Community 333|Community 333]]
 - [[_COMMUNITY_Community 335|Community 335]]
 - [[_COMMUNITY_Community 337|Community 337]]
 - [[_COMMUNITY_Community 338|Community 338]]
@@ -370,7 +380,7 @@
 - [[_COMMUNITY_Community 397|Community 397]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `Initial build plan — bug report` - 59 edges
+1. `Initial build plan — bug report` - 60 edges
 2. `shader()` - 50 edges
 3. `loop()` - 43 edges
 4. `bag()` - 41 edges
@@ -410,19 +420,19 @@
 - **Detail panel lazy-vs-eager data loading boundary (desc on demand; fitc/pric/start/startx and companies.json eager)** — phase_8_phase_8a_jobs_id_route, phase_8_phase_8b_lazy_fields_correction, phase_8_phase_8c_companies_json_eager [INFERRED 0.85]
 - **Cross-device status sync system — the core rebuild goal (server-truth status, optimistic UI, multi-tab/multi-browser sync)** — phase_9_phase_9a_statusprovider, phase_9_phase_9a_optimistic_shared_reducer, phase_9_phase_9a_crossbrowser_sync, phase_9_phase_9b_statusselect, phase_9_phase_9_collision_fix [EXTRACTED 1.00]
 
-## Communities (384 total, 94 thin omitted)
+## Communities (392 total, 95 thin omitted)
 
 ### Community 0 - "Job Cell Renderers"
-Cohesion: 0.06
-Nodes (66): Pri, PriorityCell, Card(), AiValue(), CompanyValue(), CompValue(), fitClass(), FitValue() (+58 more)
+Cohesion: 0.07
+Nodes (58): Pri, PriorityCell, AiValue(), CompanyValue(), CompValue(), fitClass(), FitValue(), FRICTION_CLASS (+50 more)
 
 ### Community 1 - "Legacy Import Ingestion"
-Cohesion: 0.12
-Nodes (29): IDEA_RENDER_DEFAULTS, ImportPlan, isRedundant(), Issue, JobBucket, mergeExports(), mergePending(), monthKey() (+21 more)
+Cohesion: 0.10
+Nodes (33): applyPatches(), readState(), IDEA_RENDER_DEFAULTS, ImportPlan, isRedundant(), Issue, JobBucket, mergeExports() (+25 more)
 
 ### Community 2 - "Atomic State Write Path"
-Cohesion: 0.09
-Nodes (30): Week, EMPTY_CHAPTERS, StatusContext, StatusStore, useChapters(), useCheck(), useIdeaActions(), useMovesMap() (+22 more)
+Cohesion: 0.16
+Nodes (22): NotesField(), StatusSelect(), EMPTY_CHAPTERS, StatusContext, StatusStore, Probe(), useChapters(), useIdeaActions() (+14 more)
 
 ### Community 3 - "Skill Analysis Route Pages"
 Cohesion: 0.05
@@ -430,7 +440,7 @@ Nodes (83): accentPalette(), bag(), fill(), held(), hoverable(), inkPalette(), i
 
 ### Community 4 - "Skill Analysis Route Pages (Cont.)"
 Cohesion: 0.08
-Nodes (57): metadata, PROSE, SkillAnalysisChannelsPage(), PageHeader(), sideBySide(), metadata, SkillAnalysisCorpusPage(), metadata (+49 more)
+Nodes (57): SkillAnalysisChannelsPage(), PageHeader(), sideBySide(), metadata, SkillAnalysisCorpusPage(), metadata, SkillAnalysisCutsPage(), metadata (+49 more)
 
 ### Community 5 - "State Schema and Patch Types"
 Cohesion: 0.20
@@ -441,56 +451,56 @@ Cohesion: 0.06
 Nodes (39): acquire_lock(), backup(), build(), chunk_file_for(), discover(), harvest(), harvest_looks_wrong(), log() (+31 more)
 
 ### Community 7 - "Corpus Cluster Helpers"
-Cohesion: 0.11
-Nodes (28): ClusterRow, clusterLabel(), CUT_LIST_PICK, DemandRow, demandRows(), EMPTY_JD_FILTERS, filterJds(), FreqGroup (+20 more)
+Cohesion: 0.12
+Nodes (24): ClusterRow, clusterLabel(), CUT_LIST_PICK, DemandRow, demandRows(), EMPTY_JD_FILTERS, filterJds(), FreqGroup (+16 more)
 
 ### Community 8 - "Social Route Pages"
-Cohesion: 0.10
-Nodes (21): DRAFT_SHAPE, metadata, SocialBooksPage(), metadata, SocialIdeasPage(), SocialHarvest, metadata, assertSocialIntegrity (+13 more)
+Cohesion: 0.21
+Nodes (13): SocialBooksPage(), metadata, SocialIdeasPage(), SocialHarvest, assertSocialIntegrity, FILE, g, getSocial (+5 more)
 
 ### Community 9 - "Elicitation Record Parsing"
-Cohesion: 0.10
-Nodes (22): AnchoredBlock, anchoredBlocks(), elicitationStats, slugify(), record, Elicitation, ElicitationBlock, MovedScore (+14 more)
+Cohesion: 0.11
+Nodes (21): AnchoredBlock, anchoredBlocks(), elicitationStats, slugify(), record, Elicitation, ElicitationBlock, MovedScore (+13 more)
 
 ### Community 10 - "Server Action State Types"
-Cohesion: 0.06
-Nodes (54): applyStatePatches(), appendLineDurable(), syncDir(), writeFileAtomic(), appendChanges(), buildRef(), defaultJobLookup(), isStateTarget() (+46 more)
+Cohesion: 0.07
+Nodes (48): appendLineDurable(), syncDir(), writeFileAtomic(), appendChanges(), buildRef(), defaultJobLookup(), isStateTarget(), JobLike (+40 more)
 
 ### Community 11 - "Bug Report and Build Plan"
 Cohesion: 0.33
 Nodes (11): Spend Opus where a mistake is expensive or hard to detect; Sonnet everywhere else, Hardcoded ROUTES list silently stops covering new routes as the app grows (bugs #151, #182), Initial build plan bug report — every defect found while building, Legacy localStorage key migration problem (44/41 collision groups, s: prefix, dual done namespaces), readState() globalThis memo has no cross-process invalidation (bug #124), Status write reset table scroll to top — wrong identity signal (bug #105), Verification habits (probe after green gates, negative-test new checks, read source not plan, look at rendered output, read test counts not colour), Phase 10 — Migration (localStorage to database/state.json) (+3 more)
 
 ### Community 12 - "Skill Analysis Queue/Scatter Data"
-Cohesion: 0.10
-Nodes (22): NotesField(), ACTIONED, Item(), NEEDS_YOU, StatusSelect(), statusLabel(), Probe(), useSetStatus() (+14 more)
+Cohesion: 0.08
+Nodes (26): addLevel(), columnLabel(), flipLevel(), remainingColumns(), removeLevel(), resetSort(), SORT_WORD, SortBar() (+18 more)
 
 ### Community 13 - "Status Badge Component"
 Cohesion: 0.29
 Nodes (9): ADD, at(), DEAL, L(), mount(), params, sat(), tones() (+1 more)
 
 ### Community 14 - "Atomic Filesystem Writes"
-Cohesion: 0.13
-Nodes (18): bump(), HERE, LockTimeoutError, acquire(), ageMs(), enqueue(), Held, Holder (+10 more)
+Cohesion: 0.11
+Nodes (19): bump(), HERE, HarvestUnavailableError, LockTimeoutError, acquire(), ageMs(), enqueue(), Held (+11 more)
 
 ### Community 15 - "Pure Patch Reducer"
 Cohesion: 0.13
 Nodes (25): applyPatch(), compact(), ContainerName, CONTAINERS, dateOf(), getPath(), has(), isContainer() (+17 more)
 
 ### Community 16 - "shadcn Button/Error Primitives"
-Cohesion: 0.09
-Nodes (12): Dialog(), DialogContent(), DialogDescription(), DialogFooter(), DialogHeader(), DialogTitle(), InputGroup(), InputGroupAddon() (+4 more)
+Cohesion: 0.08
+Nodes (17): AddIdeaDialog(), applyStatePatches, Button(), Dialog(), DialogContent(), DialogDescription(), DialogFooter(), DialogHeader() (+9 more)
 
 ### Community 17 - "Skill Analysis Nav Config"
-Cohesion: 0.16
-Nodes (15): skillItem(), GAP_PROSE, groupOfPath(), MARKET_PROSE, SCORE_PROSE, SKILL_ANALYSIS_GROUPS, SKILL_ANALYSIS_VIEWS, SkillAnalysisView (+7 more)
+Cohesion: 0.18
+Nodes (14): skillItem(), GAP_PROSE, groupOfPath(), MARKET_PROSE, SCORE_PROSE, SKILL_ANALYSIS_GROUPS, SKILL_ANALYSIS_VIEWS, SkillAnalysisView (+6 more)
 
 ### Community 18 - "Social Domain Types"
-Cohesion: 0.11
-Nodes (30): contentDir, harvest, ChannelRow, parseAbbrevMonth(), axisSplit(), channelLane, channelLanes(), ChannelShape (+22 more)
+Cohesion: 0.10
+Nodes (34): contentDir, harvest, ChannelRow, ElicitationSection, axisSplit(), channelLane, channelLanes(), ChannelShape (+26 more)
 
 ### Community 19 - "Idea Sheet and Role Sheet UI"
-Cohesion: 0.11
-Nodes (17): RoleSheet(), JobDetail, JobDetailState, DETAIL, Probe(), useJobDetail(), CHAR_LIMIT, Sheet() (+9 more)
+Cohesion: 0.13
+Nodes (13): RoleSheet(), JOB, CHAR_LIMIT, Sheet(), SheetContent(), SheetDescription(), SheetHeader(), SheetTitle() (+5 more)
 
 ### Community 20 - "Moves View Content"
 Cohesion: 0.09
@@ -509,12 +519,12 @@ Cohesion: 0.18
 Nodes (21): atomic_write_json(), atomic_write_text(), balanced_span(), die(), eval_js(), js_function_source(), kebab(), load_json_literal() (+13 more)
 
 ### Community 24 - "Channel Timeline Helpers"
-Cohesion: 0.17
-Nodes (11): channel(), contrast(), ContrastVerdict, luminance(), verdict(), BADGE_VARIANTS, BUTTON_VARIANTS, CHART (+3 more)
+Cohesion: 0.14
+Nodes (15): BadgeVariant, StatusStyle, channel(), contrast(), ContrastVerdict, luminance(), verdict(), BADGE_VARIANTS (+7 more)
 
 ### Community 25 - "Weekly Log Tracker"
 Cohesion: 0.03
-Nodes (62): addressMod, areaMod, argv, asJson, AUDIENCE, BANNED, basicsMod, BUSY_EDGE (+54 more)
+Nodes (64): addressMod, areaMod, argv, asJson, AUDIENCE, BANNED, basicsMod, BUSY_EDGE (+56 more)
 
 ### Community 26 - "package.json Scripts"
 Cohesion: 0.10
@@ -537,44 +547,44 @@ Cohesion: 0.25
 Nodes (7): Colour, Copy, Design rules, Layout, Motion, Surfaces, Typography
 
 ### Community 31 - "Job Filter Bar"
-Cohesion: 0.18
-Nodes (16): BadgeVariant, STATUS_STYLE, StatusBadge(), StatusStyle, NoRolesState(), Badge(), badgeVariants, Button() (+8 more)
+Cohesion: 0.16
+Nodes (19): Input, markPendingResolved(), PENDING_PATH, ResolveResult, StatusBadge(), ImportView(), Item(), NoRolesState() (+11 more)
 
 ### Community 32 - "Fit Histogram Chart"
-Cohesion: 0.11
-Nodes (21): ApplyBand(), DOT, HomePage(), metadata, PlanBand(), ResearchBand(), Stat(), count() (+13 more)
+Cohesion: 0.10
+Nodes (22): ApplyBand(), DOT, HomePage(), metadata, PlanBand(), ResearchBand(), Stat(), count() (+14 more)
 
 ### Community 33 - "Funded Page Header"
 Cohesion: 0.03
-Nodes (59): Ad-hoc — UI polish pass on `/jobs`, direct user report (2026-09-16), Ad-hoc — visual and operational sweep after phase 9 (2026-09-16), Design-skill polish: labels, type, badges (2026-11-25, outside the phase plan), Full refresh (2026-11-25, outside the phase plan), Full-width layouts (2026-11-25, outside the phase plan), Home overview (2026-11-25, outside the phase plan), Initial build plan — bug report, Motion, stress test and design rules (2026-11-25, outside the phase plan) (+51 more)
+Nodes (60): Ad-hoc — UI polish pass on `/jobs`, direct user report (2026-09-16), Ad-hoc — visual and operational sweep after phase 9 (2026-09-16), Design-skill polish: labels, type, badges (2026-11-25, outside the phase plan), Full refresh (2026-11-25, outside the phase plan), Full-width layouts (2026-11-25, outside the phase plan), Home overview (2026-11-25, outside the phase plan), Initial build plan — bug report, Motion, stress test and design rules (2026-11-25, outside the phase plan) (+52 more)
 
 ### Community 34 - "Elicitation Route Page"
 Cohesion: 0.06
 Nodes (32): Already in place, Goal, Phase 10 — Migration, Sub-phases, The problem this has to solve honestly, Build, Done means, Phase 10a — Export and import, dry run (+24 more)
 
 ### Community 35 - "Community 35"
-Cohesion: 0.08
-Nodes (26): metadata, JobsTable(), PinnableColumn, PINNED_CELL, MANY_ROWS, Probe(), ROWS, useScrollToTopOnChange() (+18 more)
+Cohesion: 0.11
+Nodes (26): metadata, PROSE, metadata, PinnableColumn, PINNED_CELL, currentMonth, daysBetween(), dueText() (+18 more)
 
 ### Community 36 - "Idea Filter Helpers"
-Cohesion: 0.06
-Nodes (34): Book, BookFacts, buildIdeaFilterParsers(), defaultIdeaFilters(), IdeaFilterParsers, IdeaFilters, ideaPasses(), DEFAULTS (+26 more)
+Cohesion: 0.10
+Nodes (20): BookFacts, Idea, MyIdea, Pillar, SocialMeta, HARVEST, useIdeas(), IdeaList() (+12 more)
 
 ### Community 37 - "Shared Status Store Hooks"
-Cohesion: 0.05
-Nodes (28): ActionResult, ActorSchema, InputSchema, IsoDate, JobId, PatchSchema, Status, Actor (+20 more)
+Cohesion: 0.09
+Nodes (15): ActionResult, ActorSchema, applyStatePatches(), InputSchema, IsoDate, JobId, PatchSchema, Status (+7 more)
 
 ### Community 38 - "package.json Dev Dependencies"
 Cohesion: 0.12
 Nodes (17): devDependencies, @axe-core/playwright, babel-plugin-react-compiler, eslint, eslint-config-next, jsdom, playwright, tailwindcss (+9 more)
 
 ### Community 39 - "Jobs View and Filter Parsers"
-Cohesion: 0.09
-Nodes (30): addLevel(), columnLabel(), flipLevel(), remainingColumns(), removeLevel(), resetSort(), SORT_WORD, SortBar() (+22 more)
+Cohesion: 0.10
+Nodes (19): JobsTable(), MANY_ROWS, Probe(), ROWS, useScrollToTopOnChange(), TABLE_COLUMNS, COLUMN_ORDER, ColumnId (+11 more)
 
 ### Community 41 - "Search Bitset Filters"
-Cohesion: 0.19
-Nodes (13): startRefreshAction(), GET(), alive(), LEGIBLE, LOCK, PIPELINE, readRefreshStatus(), refreshAvailable() (+5 more)
+Cohesion: 0.20
+Nodes (12): startRefreshAction(), GET(), alive(), LEGIBLE, LOCK, PIPELINE, readRefreshStatus(), RUN_DIR (+4 more)
 
 ### Community 42 - "Social.html Port (Phase 14)"
 Cohesion: 0.20
@@ -589,8 +599,8 @@ Cohesion: 0.08
 Nodes (21): Goal, Phase 11 — Keyboard (11b descoped: desktop-only), Sub-phases, The one gap being closed, Build, Built — annotations against the spec, Done means, One layer NOT tested at the component level, and why (+13 more)
 
 ### Community 45 - "Diagnosis Heading-Order Test"
-Cohesion: 0.14
-Nodes (18): FundedPage(), metadata, raisedSpan(), GET(), Funded, NewGrad, Stat(), currentBuildId() (+10 more)
+Cohesion: 0.08
+Nodes (38): CompaniesPage(), Card(), FundedPage(), metadata, raisedSpan(), GET(), JobsPage(), metadata (+30 more)
 
 ### Community 46 - "Company Tab UI"
 Cohesion: 0.06
@@ -602,7 +612,7 @@ Nodes (46): cloudCanvas(), mount(), mount(), mount(), mount(), mount(), mount(),
 
 ### Community 48 - "Community 48"
 Cohesion: 0.06
-Nodes (51): add(), AXES, axisAngle(), axisOf(), build(), BUILTIN, checkSpec(), colorOf() (+43 more)
+Nodes (52): money(), add(), AXES, axisAngle(), axisOf(), build(), BUILTIN, checkSpec() (+44 more)
 
 ### Community 49 - "next-phase.mjs CLI Output"
 Cohesion: 0.14
@@ -621,8 +631,8 @@ Cohesion: 0.08
 Nodes (52): ALIAS, argv, CACHE, checkCmd(), clean(), colours(), contentBox(), fetchCached() (+44 more)
 
 ### Community 53 - "Community 53"
-Cohesion: 0.06
-Nodes (37): atlas, CELL, clamp(), COMMON_PARAMS, config, cssHex(), DEFAULT_PALETTE, DPR_CAP (+29 more)
+Cohesion: 0.05
+Nodes (29): EFFECT_LABEL, PAPERS, atlas, CELL, clamp(), COMMON_PARAMS, config, DEFAULT_PALETTE (+21 more)
 
 ### Community 54 - "Calendar Checkpoint Block"
 Cohesion: 0.05
@@ -633,8 +643,8 @@ Cohesion: 0.06
 Nodes (34): BASE_UNIFORMS, CALM_SPOTS, cssToHex(), DEFAULT_PALETTE, enforceBudget(), FOCAL, FOCAL_BY_ID, fromLab() (+26 more)
 
 ### Community 56 - "Community 56"
-Cohesion: 0.19
-Nodes (15): RootLayout(), CompaniesPage(), JobsPage(), metadata, mergeIdeas(), metadata, PipelinePage(), getCompanies (+7 more)
+Cohesion: 0.20
+Nodes (9): geistMono, geistSans, metadata, RootLayout(), viewport, Rail(), refreshAvailable(), Toaster() (+1 more)
 
 ### Community 57 - "Job-Board Method Page"
 Cohesion: 0.20
@@ -677,8 +687,8 @@ Cohesion: 0.05
 Nodes (35): Goal, Phase 8 — The detail panel, Sub-phases, Why on demand, Build, Done means, Phase 8a — Route and Sheet shell, Verify (+27 more)
 
 ### Community 67 - "Job Filter Empty State"
-Cohesion: 0.07
-Nodes (43): ActiveFilters(), EmptyFilterState(), DEFAULTS, FACETS, AI_FACING, COMP_PRESETS, FilterBar(), FilterSelect() (+35 more)
+Cohesion: 0.08
+Nodes (38): ActiveFilters(), EmptyFilterState(), DEFAULTS, FACETS, FilterBar(), JobsView(), NARROW_HIDDEN, useFitsAllColumns() (+30 more)
 
 ### Community 68 - "Phase 5–6 — Filters and Search"
 Cohesion: 0.06
@@ -691,6 +701,10 @@ Nodes (7): filterParsers map (single source of filter defaults), rowPasses conju
 ### Community 70 - "visual-sweep.mjs Route Discovery"
 Cohesion: 0.29
 Nodes (4): ALL_ROUTES, filterArg, findings, SRC
+
+### Community 71 - "shadcn Popover"
+Cohesion: 0.12
+Nodes (12): AI_FACING, chipClass(), COMP_PRESETS, FilterChip(), FRESH_PRESETS, WORKPLACE, Checkbox(), Label() (+4 more)
 
 ### Community 72 - "Build-Plan Phase-Check Rule"
 Cohesion: 0.47
@@ -793,15 +807,15 @@ Cohesion: 0.39
 Nodes (7): hd(), layout(), mount(), params, spectrumCentre(), tones(), uniforms()
 
 ### Community 190 - "Community 190"
-Cohesion: 0.39
-Nodes (7): aim(), fits(), mount(), params, tones(), uniforms(), warm()
+Cohesion: 0.15
+Nodes (13): buildIdeaFilterParsers(), defaultIdeaFilters(), IdeaFilterParsers, IdeaFilters, ideaPasses(), DEFAULTS, PILLAR_KEYS, IdeaFilterBar() (+5 more)
 
 ### Community 191 - "Community 191"
 Cohesion: 0.20
 Nodes (10): Data source, Goal, Old state → new schema, exactly, Phase 14 — `social.html`: the posting tracker, Risks, Sub-phases, The one fact that resizes this phase, Views, confirmed against the prototype (+2 more)
 
 ### Community 192 - "Community 192"
-Cohesion: 0.20
+Cohesion: 0.12
 Nodes (10): Goal, Naming: this is Skill Analysis, never "the dashboard", Phase 15 — Skill Analysis (porting `dashboard.html`), Risks, Sub-phases, The elicitation blob specifically, The extraction problem, precisely, The one fact that resizes this phase, same as 14 (+2 more)
 
 ### Community 193 - "Community 193"
@@ -837,8 +851,8 @@ Cohesion: 0.25
 Nodes (8): `2026` verified, not reproduced, Accessible name fix, not just the toggle state, Built — annotations against the spec, One thing the spec's own draft missed: "The shape of one post", Store extension, following 14b's own pattern exactly, The `content/social/` question, answered the same way 14a answered it, Two of my own test mistakes, caught before commit, Verify — live
 
 ### Community 201 - "Community 201"
-Cohesion: 0.05
-Nodes (32): Patch, ChaptersSchema, ChecksSchema, DEFAULT_STATE, ISO_DATE, ISO_TS, JOB_ID, JobRecordSchema (+24 more)
+Cohesion: 0.07
+Nodes (28): Patch, ChaptersSchema, ChecksSchema, DEFAULT_STATE, ISO_DATE, ISO_TS, JOB_ID, JobRecordSchema (+20 more)
 
 ### Community 202 - "Community 202"
 Cohesion: 0.25
@@ -857,12 +871,12 @@ Cohesion: 0.20
 Nodes (10): FitHistogram chart component, Bug #158 — MoveTrack ChartContainer/ResponsiveContainer 0x0 collapse, figMoved rewired to moved-scores.json content file, Build, Built — annotations against the spec, Done means, Goal, Phase 15e — Reference II: Corpus, Market, Cuts, Method (+2 more)
 
 ### Community 206 - "Community 206"
-Cohesion: 0.10
-Nodes (18): geistMono, geistSans, metadata, viewport, isActive(), NAV, NavCounts, NavGroup (+10 more)
+Cohesion: 0.24
+Nodes (6): ThemeProvider(), ICON, LABEL, ORDER, ThemeToggle(), useIsHydrated()
 
 ### Community 207 - "Community 207"
-Cohesion: 0.16
-Nodes (11): ScatterPoint, CapabilityScatter(), LABELLED, prepare(), Row, SHORT, TICKS, harvest (+3 more)
+Cohesion: 0.13
+Nodes (8): STATUS_STYLE, FACETS, applyStatePatches, HIDDEN_BY_ACTIONED, JobStatus, KEPT_BY_ACTIONED, STATUSES, JOBS
 
 ### Community 208 - "Community 208"
 Cohesion: 0.25
@@ -989,8 +1003,8 @@ Cohesion: 0.19
 Nodes (25): DEFAULT_SEQUENCE, mount(), cutOut(), DEFAULT_PHOTO, LUT, mount(), oklab(), DEFAULT_PHOTO (+17 more)
 
 ### Community 240 - "Community 240"
-Cohesion: 0.06
-Nodes (46): Meta, APART, args, attrOf(), BLOCK, brandsOf(), CAST, CAST_CO (+38 more)
+Cohesion: 0.07
+Nodes (26): APART, args, BLOCK, CAST, CAST_CO, COINED, cross, ENT (+18 more)
 
 ### Community 241 - "Community 241"
 Cohesion: 0.10
@@ -1021,8 +1035,8 @@ Cohesion: 0.08
 Nodes (22): 1. Purpose & frequency, 2. Easing & duration, 3. Physicality & origin, 4. Interruptibility, 5. Performance, 6. Accessibility, 7. Cohesion & tokens, 8. Missed opportunities (+14 more)
 
 ### Community 248 - "Community 248"
-Cohesion: 0.11
-Nodes (22): auditFindings(), CDP, clusterLooks(), extrasFindings(), groupLike(), groupSame(), has(), invertedLook() (+14 more)
+Cohesion: 0.15
+Nodes (16): clusterLooks(), groupLike(), invertedLook(), isLocal(), lookName(), median(), mergeCut(), modOff() (+8 more)
 
 ### Community 249 - "Community 249"
 Cohesion: 0.09
@@ -1105,8 +1119,8 @@ Cohesion: 0.38
 Nodes (6): clamp(), lit(), mount(), params, tones(), uniforms()
 
 ### Community 270 - "Community 270"
-Cohesion: 0.21
-Nodes (11): currentMonth, daysBetween(), dueText(), formatISODate(), MONTH_ABBREV, MONTH_FULL, parseISODate(), quadCounts (+3 more)
+Cohesion: 0.16
+Nodes (10): useCheck(), useSetCheck(), metadata, CheckpointBlock(), month, CheckpointToggle(), OPTIONS, GapSplit() (+2 more)
 
 ### Community 271 - "Community 271"
 Cohesion: 0.18
@@ -1137,8 +1151,12 @@ Cohesion: 0.17
 Nodes (12): ATTRS, cache, claimed, json(), optsOf(), placeOf(), productOf(), products (+4 more)
 
 ### Community 278 - "Community 278"
-Cohesion: 0.09
-Nodes (25): Input, markPendingResolved(), PENDING_PATH, ResolveResult, ImportView(), Item(), applyStatePatches, CANDIDATES (+17 more)
+Cohesion: 0.13
+Nodes (20): applyStatePatches, CANDIDATES, markPendingResolved, routerRefresh, toastError, Candidate, ImportPage(), metadata (+12 more)
+
+### Community 279 - "Community 279"
+Cohesion: 0.22
+Nodes (9): Week, useSetWeek(), useShippedCount(), useWeek(), PostButton(), WeekRow(), IDEA_BY_ID, WEEKS (+1 more)
 
 ### Community 280 - "Community 280"
 Cohesion: 0.19
@@ -1181,16 +1199,20 @@ Cohesion: 0.15
 Nodes (12): A photograph with copy (`fx-photo`), Colour, Cost: light enough for a laptop's integrated GPU, Effects beyond backgrounds, Feature cards with inset panels (`fx-feature-card`), Objects in dither (`fx-dither-object`), Picking the effect, Street map of the place (`fx-map`) (+4 more)
 
 ### Community 290 - "Community 290"
-Cohesion: 0.40
-Nodes (3): EFFECT_LABEL, PAPERS, EFFECTS
+Cohesion: 0.53
+Nodes (3): RowKeyboardNavConfig, setup(), useRowKeyboardNav()
+
+### Community 291 - "Community 291"
+Cohesion: 0.21
+Nodes (8): FULL_JOB, NULL_JOB, READY_EMPTY, JobDetail, JobDetailState, DETAIL, Probe(), useJobDetail()
 
 ### Community 292 - "Community 292"
 Cohesion: 0.30
 Nodes (11): clamp(), f1(), fallback(), holdStill(), inkOf(), layout(), lin(), mount() (+3 more)
 
 ### Community 293 - "Community 293"
-Cohesion: 0.12
-Nodes (17): QueueRow, MoveTrack(), queue, metadata, ChartConfig, ChartContainer(), ChartContext, ChartContextProps (+9 more)
+Cohesion: 0.08
+Nodes (27): QueueRow, ScatterPoint, CapabilityScatter(), LABELLED, prepare(), Row, SHORT, TICKS (+19 more)
 
 ### Community 294 - "Community 294"
 Cohesion: 0.21
@@ -1213,8 +1235,8 @@ Cohesion: 0.33
 Nodes (10): clamp(), f1(), fallback(), inks(), layout(), lin(), mount(), params (+2 more)
 
 ### Community 299 - "Community 299"
-Cohesion: 0.50
-Nodes (4): glslIn(), isGLSL(), lintGLSL(), shaderLint()
+Cohesion: 0.23
+Nodes (9): isActive(), NAV, NavCounts, NavGroup, NavItem, SkillGroup, Tooltip(), TooltipContent() (+1 more)
 
 ### Community 300 - "Community 300"
 Cohesion: 0.18
@@ -1231,6 +1253,10 @@ Nodes (9): 1. The kind of business decides everything, 2. The page plan by kind,
 ### Community 303 - "Community 303"
 Cohesion: 0.22
 Nodes (8): s(), claimed, IDS, json(), LOOPING, scenes, srcOf(), narrowProbe()
+
+### Community 304 - "Community 304"
+Cohesion: 0.21
+Nodes (12): Meta, attrOf(), brandsOf(), declaredKind(), decode(), hasAttr(), hiddenOrMock(), lint() (+4 more)
 
 ### Community 305 - "Community 305"
 Cohesion: 0.20
@@ -1280,6 +1306,10 @@ Nodes (9): app-frame, bento, chapter, Features, features-2x2, product-statement,
 Cohesion: 0.22
 Nodes (6): glslLint(), files, here, MUST_CATCH, MUST_PASS, OBJECTS
 
+### Community 317 - "Community 317"
+Cohesion: 0.18
+Nodes (9): key(), auditFindings(), CDP, extrasFindings(), groupSame(), has(), lostFindings(), moreFindings() (+1 more)
+
 ### Community 318 - "Community 318"
 Cohesion: 0.22
 Nodes (9): attrs(), cssRefs(), has(), jsRefs(), kindOf(), merge(), metas(), refsOf() (+1 more)
@@ -1292,6 +1322,14 @@ Nodes (8): go(), codeOnly(), hashOf(), kitIndex(), kitTwin(), norm(), sourceFile
 Cohesion: 0.25
 Nodes (8): Animate enter states with @starting-style, Buttons must feel responsive, Component Building Principles, Make popovers origin-aware, Never animate from scale(0), Tooltips: skip delay on subsequent hovers, Use blur to mask imperfect transitions, Use CSS transitions over keyframes for interruptible UI
 
+### Community 321 - "Community 321"
+Cohesion: 0.30
+Nodes (12): cssHex(), fromOklab(), groundPalette(), hexRgb(), isDarkPaper(), lightness(), mixColor(), normalizePalette() (+4 more)
+
+### Community 322 - "Community 322"
+Cohesion: 0.24
+Nodes (4): DRAFT_SHAPE, metadata, Caveat(), metadata
+
 ### Community 323 - "Community 323"
 Cohesion: 0.25
 Nodes (7): Cost, Credit, Mount, Photo prints, The photograph, When it cannot draw, Where a print goes, and where not
@@ -1299,6 +1337,10 @@ Nodes (7): Cost, Credit, Mount, Photo prints, The photograph, When it cannot dra
 ### Community 324 - "Community 324"
 Cohesion: 0.25
 Nodes (7): A new object, Do and don't, It always shows a picture, Light on a laptop GPU, Objects (`assets/objects/print-*`), Posters, Put one on a page
+
+### Community 325 - "Community 325"
+Cohesion: 0.31
+Nodes (4): decodeBits(), hasBit(), Probe(), useSearchBits()
 
 ### Community 326 - "Community 326"
 Cohesion: 0.25
@@ -1320,17 +1362,21 @@ Nodes (8): booking-form, calendar-frame, client-slots, integrations-grid, menu-i
 Cohesion: 0.25
 Nodes (8): line-up, peek-list, people-row, photo-band, photo-pair, Photographs, rooms, services and people, rooms-list, services-list
 
+### Community 331 - "Community 331"
+Cohesion: 0.39
+Nodes (7): aim(), fits(), mount(), params, tones(), uniforms(), warm()
+
 ### Community 332 - "Community 332"
 Cohesion: 0.29
 Nodes (6): Ask Emil, Common situations, References underneath, Standalone, The main flow: idea → ship, Upkeep: a codebase that already exists
 
+### Community 333 - "Community 333"
+Cohesion: 0.29
+Nodes (8): esc(), lintRead(), sentenceAt(), sentencesOf(), unabbr(), virtueLiteral(), wc(), wordRe()
+
 ### Community 335 - "Community 335"
 Cohesion: 0.29
 Nodes (6): Adding an effect, Commands, Effects, Mount, Random pick, The list
-
-### Community 337 - "Community 337"
-Cohesion: 0.18
-Nodes (3): definePrint(), LAKES, LAND
 
 ### Community 338 - "Community 338"
 Cohesion: 0.29
@@ -1453,24 +1499,24 @@ Nodes (3): idsOf(), line(), printAll()
   initialBuildPlan/phase-5/phase-5.md · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **2114 isolated node(s):** `HERE`, `SKILL`, `args`, `profile`, `zones` (+2109 more)
+- **2115 isolated node(s):** `HERE`, `SKILL`, `args`, `profile`, `zones` (+2110 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **94 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **95 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **What is the exact relationship between `Why nuqs` and `arch and wp — two filters missing from the prototype`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **Why does `Fit` connect `Community 227` to `Job Cell Renderers`, `Job Filter Empty State`, `Community 259`, `Community 229`, `Idea Sheet and Role Sheet UI`, `Community 53`?**
-  _High betweenness centrality (0.125) - this node is a cross-community bridge._
-- **Why does `shader()` connect `Community 259` to `Community 258`, `Community 227`, `Community 292`, `Community 229`, `Community 260`, `Community 233`, `Community 298`, `Community 268`, `Community 269`, `Status Badge Component`, `Community 55`, `Company/Funded API Routes`, `Community 189`, `Community 190`?**
-  _High betweenness centrality (0.117) - this node is a cross-community bridge._
-- **Why does `f()` connect `Community 48` to `Job Cell Renderers`, `Community 258`, `Community 312`, `Community 342`?**
-  _High betweenness centrality (0.090) - this node is a cross-community bridge._
+- **Why does `Fit` connect `Community 227` to `Job Cell Renderers`, `Community 291`, `Job Filter Empty State`, `Community 259`, `Community 229`, `Community 53`?**
+  _High betweenness centrality (0.120) - this node is a cross-community bridge._
+- **Why does `shader()` connect `Community 259` to `Community 258`, `Community 227`, `Community 292`, `Community 229`, `Community 260`, `Community 233`, `Community 298`, `Community 331`, `Community 268`, `Community 269`, `Status Badge Component`, `Community 55`, `Company/Funded API Routes`, `Community 189`?**
+  _High betweenness centrality (0.113) - this node is a cross-community bridge._
+- **Why does `f()` connect `Community 48` to `Community 312`, `Community 258`, `Community 342`?**
+  _High betweenness centrality (0.094) - this node is a cross-community bridge._
 - **What connects `HERE`, `SKILL`, `args` to the rest of the system?**
-  _2186 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _2187 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Job Cell Renderers` be split into smaller, more focused modules?**
-  _Cohesion score 0.05741626794258373 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07155399473222125 - nodes in this community are weakly interconnected._
 - **Should `Legacy Import Ingestion` be split into smaller, more focused modules?**
-  _Cohesion score 0.11746031746031746 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09872241579558652 - nodes in this community are weakly interconnected._
