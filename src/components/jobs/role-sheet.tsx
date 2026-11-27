@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import {
   Sheet,
   SheetContent,
@@ -45,6 +46,7 @@ export function RoleSheet({
   jobs,
   companies,
   onOpenChange,
+  instant = false,
 }: {
   /** `null` closes the sheet. The row's ALREADY-LOADED fields (co, t, loc,
    *  comp, fitc, pric, start, startx, …) come with it — `getJobs()` returns
@@ -57,17 +59,35 @@ export function RoleSheet({
   jobs: JobWithStatus[];
   companies: Company[];
   onOpenChange: (open: boolean) => void;
+  /** Skip the open/close animation (the panel was opened from the keyboard). */
+  instant?: boolean;
 }) {
   const detail = useJobDetail(job?.id ?? null);
 
   return (
     <Sheet open={job !== null} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="w-3/4 sm:max-w-lg">
+      {/* A 150ms fade, not the stock 40px slide over 200ms: this panel opens
+          tens of times a day, so it gets the near-imperceptible version, and
+          none at all when opened from the keyboard (installed
+          `remove-animations` skill). The translate overrides replace the
+          stock ones by variant, so only opacity is left to animate. */}
+      <SheetContent
+        side="right"
+        className={cn(
+          "w-3/4 transition-opacity duration-150 ease-out sm:max-w-lg",
+          "data-[side=right]:data-starting-style:translate-x-0 data-[side=right]:data-ending-style:translate-x-0",
+          instant && "transition-none"
+        )}
+      >
         {job ? (
           <>
-            <SheetHeader className="flex-row items-start justify-between gap-3">
+            {/* Title on its own full-width line, the status under it: beside the
+                select a long title squeezed into ~150px and ran to six lines.
+                `pr-8` keeps it clear of the close button. */}
+            <SheetHeader className="flex-col items-start gap-3 pr-8">
               <div className="min-w-0">
-                <SheetTitle className="truncate">{job.t}</SheetTitle>
+                {/* Wraps, never truncates: this is where the full title is read (break-ui #1). */}
+                <SheetTitle className="leading-snug">{job.t}</SheetTitle>
                 <SheetDescription>{job.co}</SheetDescription>
               </div>
               <StatusSelect id={job.id} />

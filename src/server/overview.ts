@@ -1,6 +1,7 @@
 import "server-only";
 
 import { readState } from "@/lib/db";
+import { overviewInputsFor, type DataMode } from "@/lib/dev/worst-case";
 import { buildOverview, type Overview } from "@/lib/overview";
 import { mergeIdeas } from "@/lib/social";
 import { getCompanies, getFacets, getFunded, getJobs, getMeta, getNewGrad } from "./harvest";
@@ -15,7 +16,7 @@ import { getSocial } from "./social";
  * whose data is missing — a fresh checkout with no harvest yet — degrades to
  * empty rather than failing the page.
  */
-export async function getOverview(today: string): Promise<Overview> {
+export async function getOverview(today: string, mode: DataMode = "demo"): Promise<Overview> {
   const [jobs, facets, meta, companies, funded, newgrad, state, pending, refresh, skill, social] =
     await Promise.all([
       getJobs().catch(() => []),
@@ -31,7 +32,7 @@ export async function getOverview(today: string): Promise<Overview> {
       getSocial().catch(() => null),
     ]);
 
-  return buildOverview({
+  return buildOverview(overviewInputsFor(mode, {
     today,
     jobs,
     facets,
@@ -47,5 +48,5 @@ export async function getOverview(today: string): Promise<Overview> {
     newgrad,
     funded,
     companies: companies.length,
-  });
+  }));
 }

@@ -90,7 +90,9 @@ export function JobsTable({
   /** Fires with the row's id — skipped when the click lands on an
    *  interactive descendant (the Company cell's link), so opening the
    *  detail panel does not also trigger alongside a link navigation. */
-  onRowClick?: (id: string) => void;
+  /** `via` says how the row was opened: the detail panel skips its
+   *  animation for keyboard opens (keyboard actions never animate). */
+  onRowClick?: (id: string, via: "pointer" | "keyboard") => void;
   /**
    * Escape, from anywhere in the grid. The prototype's own (and only)
    * keyboard binding was exactly this — `closePanel()` on Escape, globally
@@ -165,7 +167,7 @@ export function JobsTable({
       scrollRef.current?.querySelector<HTMLElement>(`[data-index="${index}"]`) ?? null,
     onActivate: (index) => {
       const row = rows[index];
-      if (row) onRowClick?.(row.original.id);
+      if (row) onRowClick?.(row.original.id, "keyboard");
     },
     onEscape,
     // A DOM query rather than a ref threaded through `FilterBar`: the search
@@ -239,7 +241,11 @@ export function JobsTable({
                     // flex item's position comes from `justify-content`,
                     // not `text-align`, once the parent is `display: flex`.
                     style={{
-                      width: header.getSize(),
+                      // rem, not px: column sizes are written in px at the
+                      // default 16px root, and scale with the reader's text
+                      // size, so a larger font never truncates the headers
+                      // (break-ui #11).
+                      width: `${header.getSize() / 16}rem`,
                       flexShrink: 0,
                       display: "flex",
                       alignItems: "center",
@@ -338,7 +344,7 @@ export function JobsTable({
                 aria-selected={active}
                 onClick={(e) => {
                   if ((e.target as HTMLElement).closest("a, button")) return;
-                  onRowClick?.(row.original.id);
+                  onRowClick?.(row.original.id, "pointer");
                 }}
                 className={cn(
                   onRowClick && "cursor-pointer",
@@ -360,7 +366,7 @@ export function JobsTable({
                     <TableCell
                       key={cell.id}
                       role="gridcell"
-                      style={{ width: cell.column.getSize(), flexShrink: 0 }}
+                      style={{ width: `${cell.column.getSize() / 16}rem`, flexShrink: 0 }}
                       className={cn(
                         "truncate",
                         meta?.hideSm && "hidden sm:table-cell",

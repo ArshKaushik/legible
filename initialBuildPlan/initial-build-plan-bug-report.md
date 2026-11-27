@@ -807,6 +807,34 @@ text. Status labels are sentence case wherever they stand alone and stay lower c
 | 207 | Bug #204's fix took 8px from the Live column, which truncated Live's own header to "L…" | minor (self-inflicted, one fix later) | Screenshot of `/jobs` after the label pass | fixed — Live back to 64px; Seniority 110 → 102 pays the 8px instead (its longest label is "Not stated"); no header truncates and the table fits at 1440 |
 | 208 | A role whose location is "Remote" showed "Remote" twice in the Location cell (location, then workplace). The lower-case "remote" had disguised the repetition | minor | A test failing with "Found multiple elements with the text: Remote" once the labels were capitalised | fixed — the workplace line is dropped when it only repeats the location; a test covers it |
 
+## Motion, stress test and design rules (2026-11-25, outside the phase plan)
+
+Items 4–6 of the design-skill plan. Motion: one strong ease-out and ease-in-out in the theme
+(documented as globals.css addition 2), named transition properties, a 0.97 press, instant
+neighbouring tooltips, a 150ms fade for the role panel and none when it opens from the keyboard,
+and reduced motion that keeps fades. Stress test: the installed `break-ui` skill's dev-only
+toggle (`?data=worst|empty|one|huge`, `src/lib/dev/worst-case.ts`), fed plausible values (the
+harvest's own longest title and location, its oldest posting, its comp ceiling). Rules: the
+user's corrections written to DESIGN.md, four of them as audit checks 31–34, each proven to fail
+on a planted violation.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 209 | The role panel truncated its own title, the one place the full title is read | medium | break-ui worst case | fixed — wraps; the title gets its own full-width line above the status select |
+| 210 | Company and role were cut at one line in the table with no way to read the rest | medium | break-ui worst case | fixed — two lines then clamped, full text on hover; the first attempt was hard-clipped by the stock cell's `whitespace-nowrap`, caught on the screenshot |
+| 211 | The Posted cell cut a date mid-value ("1d · due 202…") | minor | break-ui worst case | fixed — "due Dec 1" |
+| 212 | Home printed counts without separators ("1284 imported records", "12840 companies") | minor | break-ui worst case | fixed — `count()` everywhere a count is shown |
+| 213 | Hard-coded plurals: "1 roles tracked", "1 companies", "1 of 1 roles", "of 1 plan moves" | minor | break-ui "One" | fixed — `plural()` / `noun()` with the plural given |
+| 214 | An empty harvest said "No roles match these filters", sending you to look for a filter | minor | break-ui "Empty" | fixed — "No roles yet", pointing to Refresh jobs |
+| 215 | The panel's deadline read "2026-12-01 (stated)" | minor | break-ui worst case | fixed — "1 Dec 2026, stated in the posting" |
+| 216 | At 1024px Fit and Status, the board's two most important columns, were off-screen behind a sideways scroll | medium | break-ui at 1024 | fixed — below 1280px Platform, Posted and Live are hidden instead (all three remain in the panel) |
+| 217 | An empty Home showed columns of zeros ("0 of 0 plan moves done") | minor | break-ui "Empty" | fixed — a "nothing yet" line per empty section |
+| 218 | At 150% text size the fixed-pixel columns truncated their own headers ("Se…") and the P badge | minor | break-ui zoom check | fixed — column widths in rem; at large text the table scrolls sideways instead of cutting anything |
+| 219 | The stock `tabs` and `badge` components still used `transition-all` after the motion pass | minor (self-inflicted, missed in item 4) | Measuring what the proposed audit check would flag | fixed — and audit 34 now prevents it |
+
+Also found, not this app's bug: the scraper cuts locations at 90 characters
+("…Emeryville, CA (Hybrid);"), so the full location never reaches the app.
+
 ---
 
 ## Open

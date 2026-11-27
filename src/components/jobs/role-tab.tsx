@@ -11,6 +11,7 @@ import {
   platformLabel,
   seniorityLabel,
   sponsorshipLabel,
+  longDate,
   stalenessLabel,
   workplaceLabel,
   yearsLabel,
@@ -99,7 +100,10 @@ function postedRowValue(job: JobWithStatus): string | null {
  *  row is written to be correct if that ever changes, not to be seen. */
 function deadlineRowValue(job: JobWithStatus): string | null {
   if (!job.dl) return null;
-  return job.dlk ? `${job.dl} (${job.dlk})` : job.dl;
+  const date = longDate(job.dl);
+  if (job.dlk === "stated") return `${date}, stated in the posting`;
+  if (job.dlk === "estimated") return `${date}, estimated`;
+  return date;
 }
 
 function FitBreakdown({ job }: { job: JobWithStatus }) {

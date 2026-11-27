@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState, useSyncExternalStore } from "react";
 import {
   getCoreRowModel,
   getFilteredRowModel,
@@ -20,13 +20,33 @@ import {
   MAX_SORT_LEVELS,
   resolveSorting,
 } from "@/lib/sort";
-import { ActiveFilters, EmptyFilterState } from "./active-filters";
+import { ActiveFilters, EmptyFilterState, NoRolesState } from "./active-filters";
 import { FilterBar } from "./filter-bar";
 import { JobsTable } from "./jobs-table";
 import { RoleSheet } from "./role-sheet";
 import { SortBar } from "./sort-bar";
 import { TABLE_COLUMNS } from "./table-columns";
 import { useJobFilters } from "./use-job-filters";
+
+/**
+ * Below 1280px the board cannot show every column, and the sideways scroll
+ * hid Fit and Status, its two most important ones (break-ui #9). There it
+ * drops Platform, Posted and Live instead; all three stay in the detail
+ * panel. The server snapshot assumes a wide screen.
+ */
+const WIDE = "(min-width: 1280px)";
+const NARROW_HIDDEN = { plat: false, days: false, live: false };
+function useWide(): boolean {
+  return useSyncExternalStore(
+    (onChange) => {
+      const mq = window.matchMedia(WIDE);
+      mq.addEventListener("change", onChange);
+      return () => mq.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(WIDE).matches,
+    () => true
+  );
+}
 
 /**
  * The orchestrator. Holds sort state and the table instance; the virtualiser
@@ -104,6 +124,7 @@ export function JobsView({
   const resetScrollOn = useMemo(() => ({ filters, bits }), [filters, bits]);
 
   const [sorting, setSorting] = useState<SortingState>(DEFAULT_SORTING);
+  const wide = useWide();
   const [soft, setSoft] = useState(true);
 
   // The FULL job, not just its id: the sheet's title/company render
@@ -114,6 +135,9 @@ export function JobsView({
   // the role tab's Status row reads the live status rather than a stale
   // pre-merge row.
   const [openId, setOpenId] = useState<string | null>(null);
+  // Opened from the keyboard (Enter on a row): the panel appears with no
+  // animation, since keyboard actions are repeated too often to animate.
+  const [openedByKeyboard, setOpenedByKeyboard] = useState(false);
   const openJob = openId ? (withStatus.find((j) => j.id === openId) ?? null) : null;
 
   const onSortingChange: OnChangeFn<SortingState> = (updater) => {
@@ -132,7 +156,7 @@ export function JobsView({
     data,
     columns: TABLE_COLUMNS,
     getRowId: (row) => row.id, // stable identity across data recreation
-    state: { sorting },
+    state: { sorting, columnVisibility: wide ? {} : NARROW_HIDDEN },
     onSortingChange,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
@@ -181,7 +205,9 @@ export function JobsView({
         onReset={() => setFilters(null)}
       />
       <SortBar table={table} soft={soft} />
-      {rows.length === 0 ? (
+      {jobs.length === 0 ? (
+        <NoRolesState />
+      ) : rows.length === 0 ? (
         <EmptyFilterState
           filters={filters}
           defaults={defaults}
@@ -191,7 +217,10 @@ export function JobsView({
         <JobsTable
           table={table}
           resetScrollOn={resetScrollOn}
-          onRowClick={setOpenId}
+          onRowClick={(id, via) => {
+            setOpenedByKeyboard(via === "keyboard");
+            setOpenId(id);
+          }}
           onEscape={() => setOpenId(null)}
         />
       )}
@@ -199,6 +228,7 @@ export function JobsView({
         job={openJob}
         jobs={withStatus}
         companies={companies}
+        instant={openedByKeyboard}
         onOpenChange={(open) => !open && setOpenId(null)}
       />
     </div>

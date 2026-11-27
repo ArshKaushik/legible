@@ -1,6 +1,6 @@
 "use client";
 
-import { SearchX, X } from "lucide-react";
+import { Inbox, SearchX, X } from "lucide-react";
 import {
   Empty,
   EmptyContent,
@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/empty";
 import { Button } from "@/components/ui/button";
 import { describeActiveFilters, type Filters } from "@/lib/filters";
+import { plural } from "@/lib/labels";
 
 /**
  * The count, the active-filter chips, and the empty state — the three
@@ -45,7 +46,7 @@ export function ActiveFilters({
   return (
     <div className="flex flex-wrap items-center gap-2 text-xs">
       <span className="text-muted-foreground tabular-nums">
-        {count} of {total} roles
+        {count.toLocaleString("en-US")} of {plural(total, "role", "roles")}
       </span>
       {active.map((f) => (
         <span
@@ -117,6 +118,27 @@ export function EmptyFilterState({
           Reset filters
         </Button>
       </EmptyContent>
+    </Empty>
+  );
+}
+
+/**
+ * The board with no roles at all, which is not the same as every role being
+ * filtered out: "No roles match these filters" would send someone hunting
+ * for a filter that is not there (break-ui #6).
+ */
+export function NoRolesState() {
+  return (
+    <Empty className="border">
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <Inbox />
+        </EmptyMedia>
+        <EmptyTitle>No roles yet</EmptyTitle>
+        <EmptyDescription>
+          The harvest is empty. Use Refresh jobs at the bottom of the sidebar to fetch them.
+        </EmptyDescription>
+      </EmptyHeader>
     </Empty>
   );
 }

@@ -127,7 +127,8 @@ describe("Location", () => {
 
   it("drops the workplace line when it only repeats the location", () => {
     const out = html(<LocationValue job={{ ...NULL_ROW, loc: "Remote", workplace: "remote" }} />);
-    expect(out.match(/Remote/g)).toHaveLength(1);
+    // Counted as rendered text; the hover `title` attribute repeats it by design.
+    expect(out.match(/>Remote</g)).toHaveLength(1);
   });
 
   it("shows an em dash with no workplace line when loc is null", () => {
@@ -183,7 +184,7 @@ describe("Posted", () => {
     const out = html(
       <PostedValue job={{ ...NULL_ROW, days: 62, stale: "stale", dl: "2026-10-01" }} />
     );
-    expect(out).toContain("due 2026-10-01");
+    expect(out).toContain("due Oct 1");
     expect(out).not.toContain("stale");
   });
 });

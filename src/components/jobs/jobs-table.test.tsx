@@ -128,7 +128,7 @@ describe("JobsTable row click", () => {
     fireEvent.click(rows[0]!);
 
     expect(onRowClick).toHaveBeenCalledTimes(1);
-    expect(onRowClick).toHaveBeenCalledWith("a_1");
+    expect(onRowClick).toHaveBeenCalledWith("a_1", "pointer");
   });
 
   it("does not fire when the click lands on the Company cell's link", () => {
@@ -232,7 +232,7 @@ describe("JobsTable keyboard navigation", () => {
     const scrollContainer = container.querySelector('[data-index]')!.closest(".overflow-y-auto")!;
 
     fireEvent.keyDown(scrollContainer, { key: "Enter" });
-    expect(onRowClick).toHaveBeenCalledWith("a_0");
+    expect(onRowClick).toHaveBeenCalledWith("a_0", "keyboard");
   });
 
   it("End does not throw when the target row is outside the mounted range", async () => {

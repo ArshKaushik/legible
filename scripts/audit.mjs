@@ -408,6 +408,65 @@ try {
   skip(26, t26, "no dev server on :3000");
 }
 
+// 31–34 ─ the design rules in DESIGN.md that a pattern can catch. Each
+//         comes from a correction the user made on 2026-11-25 (written up
+//         with its reason in DESIGN.md); a check runs every time, where a
+//         sentence in a long file gets skipped.
+const nonTest = appFiles.filter((f) => !f.path.includes(".test."));
+const uiAndApp = files(SRC, { includeUi: true }).map(read).filter((f) => !f.path.includes(".test."));
+
+// 31 ─ pages fill the content width (DESIGN.md › Layout). A reading-width
+//      cap belongs on paragraphs (max-w-prose), never on a page or a view.
+{
+  const t = "no page-wide width caps (pages fill the content width)";
+  const EXEMPT = new Map([
+    // Fixed-size SVG charts: drawn at a size, scaling them up scales text.
+    ["src/components/skill-analysis/demand-chart.tsx", "fixed-size SVG"],
+    ["src/components/skill-analysis/cluster-chart.tsx", "fixed-size SVG"],
+    ["src/components/skill-analysis/freq-chart.tsx", "fixed-size SVG"],
+    // A three-figure stat row, not a page: spread across 1,200px the figures
+    // stop reading as one group.
+    ["src/components/skill-analysis/queue-view.tsx", "stat row"],
+    // Documented in place: label + button pairs would sit 900px apart.
+    ["src/components/import/import-view.tsx", "label/button pairs"],
+  ]);
+  const hits = scan(/\bmax-w-(?:xl|[2-7]xl)\b/, nonTest).filter(
+    (h) => !EXEMPT.has(h.split(":")[0])
+  );
+  if (hits.length) fail(31, t, hits);
+  else pass(31, t);
+}
+
+// 32 ─ grayscale palette (DESIGN.md › Colour): emphasis is --primary, never
+//      a hue. Status colour comes from tokens (--success, --destructive).
+{
+  const t = "no hue palette classes (grayscale; emphasis is --primary)";
+  const hits = scan(
+    /\b(?:text|bg|border|fill|stroke|ring|from|to|via)-(?:red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b/,
+    nonTest.filter((f) => !f.path.includes("/dev/"))
+  );
+  if (hits.length) fail(32, t, hits);
+  else pass(32, t);
+}
+
+// 33 ─ sentence case, no tracked capitals (DESIGN.md › Typography).
+{
+  const t = "no uppercase or letter-spaced labels";
+  const hits = scan(/\buppercase\b|\btracking-wid(?:e|er|est)\b/, nonTest);
+  if (hits.length) fail(33, t, hits);
+  else pass(33, t);
+}
+
+// 34 ─ name what transitions (DESIGN.md › Motion). `transition-all` also
+//      animates layout properties nobody meant to animate. Stock components
+//      included: button, tabs and badge were fixed by hand.
+{
+  const t = "no transition-all (name the properties)";
+  const hits = scan(/\btransition-all\b/, uiAndApp);
+  if (hits.length) fail(34, t, hits);
+  else pass(34, t);
+}
+
 console.log(
   failed
     ? `\n  \x1b[31m${failed} check(s) failed\x1b[0m\n`

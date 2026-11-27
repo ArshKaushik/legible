@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Agentation } from "agentation";
+import { DataToggle } from "@/components/dev/data-toggle";
 import { Geist, Geist_Mono } from "next/font/google";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Rail } from "@/components/rail/rail";
@@ -103,6 +105,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </ThemeProvider>
         </NuqsAdapter>
         {process.env.NODE_ENV === "development" && <Agentation />}
+        {/* Dev-only break-ui stress toggle (?data=worst|empty|one|huge). */}
+        {process.env.NODE_ENV === "development" && (
+          <Suspense fallback={null}>
+            <DataToggle />
+          </Suspense>
+        )}
       </body>
     </html>
   );

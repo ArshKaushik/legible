@@ -11,6 +11,7 @@ import type { State } from "./db/schema";
 import { buildFilterParsers, defaultFilters, rowPasses } from "./filters";
 import type { PendingStatus } from "./import-resolve";
 import type { Facets, Funded, JobRow, Meta, NewGrad } from "./job";
+import { plural } from "./labels";
 import { STALE_AFTER_DAYS, ageLabel, daysBetween, type RefreshStatus } from "./refresh";
 import type { MonthRow, QueueRow } from "./skill-analysis";
 import { currentMonth, parseISODate } from "./skill-analysis-dates";
@@ -175,7 +176,7 @@ export function buildOverview(x: OverviewInputs): Overview {
   if (x.pending.kind === "open") {
     attention.push({
       tone: "urgent",
-      text: `${x.pending.count} imported record${x.pending.count === 1 ? "" : "s"} still need${x.pending.count === 1 ? "s" : ""} a home`,
+      text: `${plural(x.pending.count, "imported record", "imported records")} still need${x.pending.count === 1 ? "s" : ""} a home`,
       href: "/import",
     });
   } else if (x.pending.kind === "error") {

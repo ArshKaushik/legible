@@ -1,5 +1,5 @@
 import type { Funded, JobRow } from "./job";
-import { stalenessLabel } from "./labels";
+import { shortDate, stalenessLabel } from "./labels";
 
 /**
  * Display formatting only. The real normalisation already happened in
@@ -43,7 +43,8 @@ export function compRange(job: Pick<JobRow, "lo" | "hi">): string | null {
  */
 export function postedLabel(job: Pick<JobRow, "days" | "stale" | "dl">): string {
   if (job.days == null) return "—";
-  if (job.dl) return `${job.days}d · due ${job.dl}`;
+  // "due Dec 1", not the ISO date: a date in a cell is never truncated.
+  if (job.dl) return `${job.days}d · due ${shortDate(job.dl)}`;
   return job.stale ? `${job.days}d · ${stalenessLabel(job.stale)}` : `${job.days}d`;
 }
 

@@ -62,13 +62,21 @@ export function StatusValue({ job }: { job: JobWithStatus }) {
  * not render as a dead link.
  */
 export function CompanyValue({ job }: { job: JobWithStatus }) {
-  if (!job.url) return <span className="truncate">{job.co}</span>;
+  // Two lines, then clamped, with the full name on hover: a company is how a
+  // row is identified, so it wraps rather than truncating at one line.
+  if (!job.url)
+    return (
+      <span className="line-clamp-2 whitespace-normal" title={job.co}>
+        {job.co}
+      </span>
+    );
   return (
     <a
       href={job.url}
       target="_blank"
       rel="noopener"
-      className="truncate underline-offset-2 hover:underline"
+      className="line-clamp-2 whitespace-normal underline-offset-2 hover:underline"
+      title={job.co}
     >
       {job.co}
     </a>
@@ -80,7 +88,9 @@ export function CompanyValue({ job }: { job: JobWithStatus }) {
 export function RoleValue({ job }: { job: JobWithStatus }) {
   return (
     <span className="flex min-w-0 items-center gap-1.5">
-      <span className="truncate">{job.t}</span>
+      <span className="line-clamp-2 whitespace-normal" title={job.t}>
+        {job.t}
+      </span>
       {job.ai === "yes" ? (
         <Badge variant="ghost" className="shrink-0 text-[0.625rem]">
           AI
@@ -128,7 +138,9 @@ export function LocationValue({ job }: { job: JobWithStatus }) {
   const repeats = !!workplace && job.loc?.trim().toLowerCase() === workplace.toLowerCase();
   return (
     <span className="flex min-w-0 flex-col leading-tight">
-      <span className="truncate">{job.loc || "—"}</span>
+      <span className="truncate" title={job.loc ?? undefined}>
+        {job.loc || "—"}
+      </span>
       {workplace && !repeats ? (
         <span className="text-muted-foreground text-xs">
           {workplace}

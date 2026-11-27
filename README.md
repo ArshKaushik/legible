@@ -161,15 +161,22 @@ no longer lists is simply absent from it; `import_harvest.py` carries any job wi
 or note forward from the previous harvest as `closed`, with the date it was `lastSeen`, so
 Pipeline keeps showing it. Jobs nobody touched just drop out.
 
+## Design rules
+
+`DESIGN.md` holds the design rules learned from the owner's corrections, each with its reason;
+four are enforced by `pnpm run audit` (checks 31–34). In development, `/jobs` and Home take
+`?data=worst|empty|one|huge` (a toggle at the bottom of the screen) to stress-test layouts with
+worst-case data.
+
 ## Checks
 
 ```bash
 pnpm run next      # the next unbuilt sub-phase, its model/effort, and bugs it owns
 pnpm run verify    # the database: schema, log/snapshot agreement, replay invariant
-pnpm run audit     # 13 mechanical checks, exits non-zero on any failure
+pnpm run audit     # 17 mechanical checks (four enforce DESIGN.md), non-zero on any failure
 pnpm run sweep     # every route x 2 desktop widths x light/dark: console errors,
                    #   hydration mismatches, overflow, focus rings, screenshots
-pnpm test          # vitest — 923 tests: state layer, table data, cells, sorting, filters, search,
+pnpm test          # vitest — 930 tests: state layer, table data, cells, sorting, filters, search,
                    #   detail panel, status, pipeline, migration, keyboard nav,
                    #   the posting tracker, the refresh panel, Home, and the whole Skill Analysis port
 pnpm typecheck     # tsc --noEmit; vitest strips types, so it cannot catch these

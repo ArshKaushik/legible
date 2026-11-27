@@ -127,7 +127,7 @@ export function RefreshPanel({
           onClick={onClick}
           disabled={running || starting}
         >
-          <RefreshCw className={cn("size-4", running && "animate-spin")} aria-hidden />
+          <RefreshCw className={cn("size-4", running && "animate-spin motion-reduce:animate-none")} aria-hidden />
           {running ? "Refreshing…" : "Refresh jobs"}
         </Button>
       ) : null}

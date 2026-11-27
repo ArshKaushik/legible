@@ -3,11 +3,15 @@ import { Suspense } from "react";
 import { getCompanies, getFacets, getJobs } from "@/server/harvest";
 import { JobsView } from "@/components/jobs/jobs-view";
 import { Skeleton } from "@/components/ui/skeleton";
+import { dataMode, jobsFor } from "@/lib/dev/worst-case";
 
 export const metadata: Metadata = { title: "Open roles" };
 
-export default async function JobsPage() {
-  const [jobs, facets, companies] = await Promise.all([getJobs(), getFacets(), getCompanies()]);
+export default async function JobsPage({ searchParams }: PageProps<"/jobs">) {
+  const [real, facets, companies] = await Promise.all([getJobs(), getFacets(), getCompanies()]);
+  // Dev-only stress data (`?data=worst|empty|one|huge`); always the real
+  // harvest outside development. See src/lib/dev/worst-case.ts.
+  const jobs = jobsFor(dataMode((await searchParams).data), real);
 
   return (
     // The virtualiser needs a bounded, independently-scrolling region for the

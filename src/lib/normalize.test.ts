@@ -60,7 +60,7 @@ describe("postedLabel", () => {
     // stale", and the merge must not silently drop it if the harvest ever
     // produces one again.
     expect(postedLabel({ days: 62, stale: "stale", dl: "2026-10-01" })).toBe(
-      "62d · due 2026-10-01"
+      "62d · due Oct 1"
     );
   });
 });

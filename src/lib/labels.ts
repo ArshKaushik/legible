@@ -148,3 +148,40 @@ export function filterOptionLabel(key: string, value: string): string {
   };
   return (byKey[key] ?? sentence)(value) ?? value;
 }
+
+/* ─ numbers, plurals and dates (break-ui pass, 2026-11-25) ──────────────── */
+
+/** "1,284" — every count shown to a person, never a bare `1284`. */
+export function count(n: number): string {
+  return n.toLocaleString("en-US");
+}
+
+/** "1 role", "12 roles", "1,284 records". The plural is given, not guessed,
+ *  because English plurals are irregular ("company" → "companies"). */
+export function plural(n: number, one: string, many: string): string {
+  return `${count(n)} ${n === 1 ? one : many}`;
+}
+
+/** The noun alone, for phrases that place the number elsewhere ("of 1 move"). */
+export function noun(n: number, one: string, many: string): string {
+  return n === 1 ? one : many;
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function parts(iso: string): [number, number, number] | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  return m ? [Number(m[1]), Number(m[2]) - 1, Number(m[3])] : null;
+}
+
+/** "Dec 1" — short enough for a table cell, where a date must never be cut. */
+export function shortDate(iso: string | null | undefined): string | null {
+  const p = iso ? parts(iso) : null;
+  return p ? `${MONTHS[p[1]]} ${p[2]}` : (iso ?? null);
+}
+
+/** "1 Dec 2026" — the detail panel's form. */
+export function longDate(iso: string | null | undefined): string | null {
+  const p = iso ? parts(iso) : null;
+  return p ? `${p[2]} ${MONTHS[p[1]]} ${p[0]}` : (iso ?? null);
+}
