@@ -9,29 +9,31 @@ import type { ClusterRow, FreqRow, JdRow } from "./skill-analysis";
  */
 
 /** `viewCorpus`'s own `LBL` map (`dashboard.html:3778–3792`) — raw values to
- *  the label a reader sees. */
+ *  the label a reader sees. Sentence case since the 2026-11-26 unslop pass
+ *  (DESIGN.md › Copy): the source wrote them lower case, so every cell and
+ *  filter option in the corpus table started with a small letter. */
 const LBL: Record<string, Record<string, string>> = {
   code: {
-    none: "no code expected",
-    "reads-code": "reads code",
-    prototypes: "prototypes in code",
-    "ships-production": "ships production code",
+    none: "No code expected",
+    "reads-code": "Reads code",
+    prototypes: "Prototypes in code",
+    "ships-production": "Ships production code",
   },
-  live: { matched: "live", "req-closed": "closed", "fetch-blocked": "unverified" },
+  live: { matched: "Live", "req-closed": "Closed", "fetch-blocked": "Unverified" },
   stage: {
-    seed: "seed",
-    "series-a-b": "series A–B",
-    "series-c+": "series C+",
-    public: "public",
-    "big-tech": "big tech",
+    seed: "Seed",
+    "series-a-b": "Series A–B",
+    "series-c+": "Series C+",
+    public: "Public",
+    "big-tech": "Big tech",
   },
   domain: {
     "ai-native": "AI-native",
     "b2b-saas": "B2B SaaS",
-    devtools: "devtools",
-    fintech: "fintech",
-    consumer: "consumer",
-    other: "other",
+    devtools: "Devtools",
+    fintech: "Fintech",
+    consumer: "Consumer",
+    other: "Other",
   },
 };
 

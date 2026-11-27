@@ -925,6 +925,7 @@ not style choices.
 | 248 | The Calendar strip on `/skill-analysis/plan` drew the 15 Dec reweight line and its label in `--destructive` red: a planned decision date, not a failure, while DESIGN.md › Colour keeps that token for status | minor (pre-existing; DESIGN.md › Colour) | Unslop audit of `/skill-analysis/plan` | fixed — foreground colour, weight 500 |
 | 249 | The Scorecard's last stored paragraph (`caveat.html`) read "The your answers were discursive" | minor (pre-existing; a typo in stored text) | Unslop audit of `/skill-analysis/score` | fixed — "Your answers were discursive" |
 | 250 | On `/skill-analysis/elicit` the moved-scores chart cut off its longest reason ("you caught two things the agent misse") at the drawing's right edge: the 200-unit column right of the "4" tick was narrower than the text | minor (pre-existing; a figure's text clipped) | Unslop screenshot of `/skill-analysis/elicit` | fixed — the reason column is 216 units; the plot narrows by 16 |
+| 251 | The `/skill-analysis/corpus` table printed the stored seniority codes as-is ("unspecified", "mid, 3 yrs") in its Seniority column and filter, the one field of the table that skipped a label map | minor (pre-existing; DESIGN.md › Copy) | Unslop audit of `/skill-analysis/corpus` | fixed — cells and options go through `seniorityLabel()` ("Not stated", "Mid, 3 yrs") |
 
 ---
 
