@@ -174,6 +174,12 @@ export function plural(n: number, one: string, many: string): string {
   return `${count(n)} ${n === 1 ? one : many}`;
 }
 
+/** "4–6", or "36" when both ends are the same: a range of one value read as
+ *  a typo ("36–36", "0–0"). */
+export function range(lo: number, hi: number): string {
+  return lo === hi ? count(lo) : `${count(lo)}–${count(hi)}`;
+}
+
 /** The noun alone, for phrases that place the number elsewhere ("of 1 move"). */
 export function noun(n: number, one: string, many: string): string {
   return n === 1 ? one : many;

@@ -20,6 +20,7 @@ record of why they were made.
 | `/newgrad` | 2026-11-26 | polish, close to no slop | [newgrad/](newgrad/README.md) |
 | `/companies` | 2026-11-26 | polish, close to no slop | [companies/](companies/README.md) |
 | `/skill-analysis/now` | 2026-11-26 | polish, close to no slop | [skill-analysis/now/](skill-analysis/now/README.md) |
+| `/skill-analysis/queue` | 2026-11-26 | polish, close to no slop | [skill-analysis/queue/](skill-analysis/queue/README.md) |
 
 ## Direction
 

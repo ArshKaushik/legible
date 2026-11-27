@@ -13,6 +13,7 @@ import {
 import type { QueueRow } from "@/lib/skill-analysis";
 import { dueText, formatISODate, parseISODate } from "@/lib/skill-analysis-dates";
 import { useMovesMap } from "@/lib/use-status-store";
+import { range } from "@/lib/labels";
 import { cn } from "@/lib/utils";
 import { MoveCheckbox } from "./move-checkbox";
 
@@ -131,17 +132,20 @@ export function QueueView({ rows, now }: { rows: QueueRow[]; now: number }) {
 
   return (
     <>
-      <div className="mb-4 grid max-w-2xl grid-cols-3 gap-4 border-b pb-4">
+      {/* The figures keep their cap (audit 31's "stat row"); the hairline
+          under them runs the table's full width, so it doesn't stop mid-page. */}
+      <div className="mb-4 border-b pb-4">
+      <div className="grid max-w-2xl grid-cols-3 gap-4">
         <div>
           <p className="text-muted-foreground text-xs">Hours remaining</p>
           <p className="text-lg font-medium tabular-nums">
-            {totalLo - doneLo}–{totalHi - doneHi}
+            {range(totalLo - doneLo, totalHi - doneHi)}
           </p>
         </div>
         <div>
           <p className="text-muted-foreground text-xs">Hours done</p>
           <p className="text-lg font-medium tabular-nums">
-            {doneLo}–{doneHi}
+            {range(doneLo, doneHi)}
           </p>
         </div>
         <div>
@@ -157,6 +161,7 @@ export function QueueView({ rows, now }: { rows: QueueRow[]; now: number }) {
         >
           <div className="bg-primary h-full" style={{ width: `${(frac * 100).toFixed(2)}%` }} />
         </div>
+      </div>
       </div>
 
       {/* No outer `overflow-hidden`: `Table` already wraps itself in an
@@ -227,17 +232,17 @@ export function QueueView({ rows, now }: { rows: QueueRow[]; now: number }) {
                     <span className="text-xs">{axisLabel(r.type)}</span>
                   </TableCell>
                   <TableCell className="text-right tabular-nums">
-                    {r.lo}–{r.hi}
+                    {range(r.lo, r.hi)}
                   </TableCell>
                   <TableCell className="text-muted-foreground hidden text-right tabular-nums lg:table-cell">
-                    {r.cum_lo}–{r.cum_hi}
+                    {range(r.cum_lo, r.cum_hi)}
                   </TableCell>
                   <TableCell className="text-muted-foreground text-xs whitespace-normal">
                     {r.unlocks}
                   </TableCell>
                   <TableCell className="text-right">
                     <p className="tabular-nums">
-                      {r.deadline === "ongoing" ? "ongoing" : formatISODate(r.deadline)}
+                      {r.deadline === "ongoing" ? "Ongoing" : formatISODate(r.deadline)}
                     </p>
                     {due ? <p className="text-muted-foreground text-xs">{due}</p> : null}
                   </TableCell>

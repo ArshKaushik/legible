@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   count,
+  range,
   filterOptionLabel,
   longDate,
   monthLabel,
@@ -81,5 +82,14 @@ describe("stage and team labels on Companies", () => {
   it("names a Social post's platform", () => {
     expect(socialPlatformLabel("linkedin")).toBe("LinkedIn");
     expect(socialPlatformLabel("x")).toBe("X");
+  });
+});
+
+describe("range", () => {
+  it("joins two ends with an en dash, and collapses equal ends", () => {
+    expect(range(4, 6)).toBe("4–6");
+    expect(range(36, 36)).toBe("36");
+    expect(range(0, 0)).toBe("0");
+    expect(range(1200, 1500)).toBe("1,200–1,500");
   });
 });
