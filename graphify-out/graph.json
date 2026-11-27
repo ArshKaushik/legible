@@ -1228,7 +1228,7 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "fx_map_bake_dist",
-      "community": 24,
+      "community": 216,
       "norm_label": "dist()"
     },
     {
@@ -2228,7 +2228,7 @@
       "source_location": "L96",
       "_origin": "ast",
       "id": "diagrams_diagram_s",
-      "community": 225,
+      "community": 303,
       "norm_label": "s()"
     },
     {
@@ -2388,7 +2388,7 @@
       "source_location": "L250",
       "_origin": "ast",
       "id": "diagrams_diagram_normalise",
-      "community": 238,
+      "community": 317,
       "norm_label": "normalise()"
     },
     {
@@ -2578,7 +2578,7 @@
       "source_location": "L1051",
       "_origin": "ast",
       "id": "diagrams_diagram_diagram_constructor",
-      "community": 238,
+      "community": 317,
       "norm_label": ".constructor()"
     },
     {
@@ -2618,7 +2618,7 @@
       "source_location": "L1086",
       "_origin": "ast",
       "id": "diagrams_diagram_diagram_alttext",
-      "community": 238,
+      "community": 317,
       "norm_label": ".alttext()"
     },
     {
@@ -2658,7 +2658,7 @@
       "source_location": "L1128",
       "_origin": "ast",
       "id": "diagrams_diagram_diagram_bindcard",
-      "community": 238,
+      "community": 317,
       "norm_label": ".bindcard()"
     },
     {
@@ -3078,7 +3078,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "aurora_curtains_effect",
-      "community": 233,
+      "community": 258,
       "norm_label": "effect.js"
     },
     {
@@ -3088,7 +3088,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "aurora_curtains_effect_params",
-      "community": 233,
+      "community": 258,
       "norm_label": "params"
     },
     {
@@ -3098,7 +3098,7 @@
       "source_location": "L102",
       "_origin": "ast",
       "id": "aurora_curtains_effect_l",
-      "community": 233,
+      "community": 258,
       "norm_label": "l()"
     },
     {
@@ -3108,7 +3108,7 @@
       "source_location": "L103",
       "_origin": "ast",
       "id": "aurora_curtains_effect_at",
-      "community": 233,
+      "community": 258,
       "norm_label": "at()"
     },
     {
@@ -3118,7 +3118,7 @@
       "source_location": "L107",
       "_origin": "ast",
       "id": "aurora_curtains_effect_tones",
-      "community": 233,
+      "community": 258,
       "norm_label": "tones()"
     },
     {
@@ -3128,7 +3128,7 @@
       "source_location": "L145",
       "_origin": "ast",
       "id": "aurora_curtains_effect_uniforms",
-      "community": 233,
+      "community": 258,
       "norm_label": "uniforms()"
     },
     {
@@ -3138,7 +3138,7 @@
       "source_location": "L175",
       "_origin": "ast",
       "id": "aurora_curtains_effect_mount",
-      "community": 233,
+      "community": 258,
       "norm_label": "mount()"
     },
     {
@@ -3588,7 +3588,7 @@
       "source_location": "L271",
       "_origin": "ast",
       "id": "dotted_globe_effect_place",
-      "community": 227,
+      "community": 12,
       "norm_label": "place()"
     },
     {
@@ -4008,7 +4008,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "edge_glow_effect",
-      "community": 24,
+      "community": 189,
       "norm_label": "effect.js"
     },
     {
@@ -4018,7 +4018,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "edge_glow_effect_params",
-      "community": 24,
+      "community": 189,
       "norm_label": "params"
     },
     {
@@ -4028,7 +4028,7 @@
       "source_location": "L136",
       "_origin": "ast",
       "id": "edge_glow_effect_neighbour",
-      "community": 24,
+      "community": 189,
       "norm_label": "neighbour()"
     },
     {
@@ -4038,7 +4038,7 @@
       "source_location": "L144",
       "_origin": "ast",
       "id": "edge_glow_effect_crossesviolet",
-      "community": 24,
+      "community": 189,
       "norm_label": "crossesviolet()"
     },
     {
@@ -4048,7 +4048,7 @@
       "source_location": "L152",
       "_origin": "ast",
       "id": "edge_glow_effect_clearofviolet",
-      "community": 24,
+      "community": 189,
       "norm_label": "clearofviolet()"
     },
     {
@@ -4058,7 +4058,7 @@
       "source_location": "L159",
       "_origin": "ast",
       "id": "edge_glow_effect_tones",
-      "community": 24,
+      "community": 189,
       "norm_label": "tones()"
     },
     {
@@ -4068,7 +4068,7 @@
       "source_location": "L194",
       "_origin": "ast",
       "id": "edge_glow_effect_uniforms",
-      "community": 24,
+      "community": 189,
       "norm_label": "uniforms()"
     },
     {
@@ -4078,7 +4078,7 @@
       "source_location": "L207",
       "_origin": "ast",
       "id": "edge_glow_effect_mount",
-      "community": 24,
+      "community": 189,
       "norm_label": "mount()"
     },
     {
@@ -4168,7 +4168,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "fluted_glass_effect",
-      "community": 258,
+      "community": 219,
       "norm_label": "effect.js"
     },
     {
@@ -4178,7 +4178,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "fluted_glass_effect_params",
-      "community": 258,
+      "community": 219,
       "norm_label": "params"
     },
     {
@@ -4188,7 +4188,7 @@
       "source_location": "L105",
       "_origin": "ast",
       "id": "fluted_glass_effect_lit",
-      "community": 258,
+      "community": 219,
       "norm_label": "lit()"
     },
     {
@@ -4198,7 +4198,7 @@
       "source_location": "L116",
       "_origin": "ast",
       "id": "fluted_glass_effect_tones",
-      "community": 258,
+      "community": 219,
       "norm_label": "tones()"
     },
     {
@@ -4208,7 +4208,7 @@
       "source_location": "L148",
       "_origin": "ast",
       "id": "fluted_glass_effect_uniforms",
-      "community": 258,
+      "community": 219,
       "norm_label": "uniforms()"
     },
     {
@@ -4218,7 +4218,7 @@
       "source_location": "L190",
       "_origin": "ast",
       "id": "fluted_glass_effect_mount",
-      "community": 258,
+      "community": 219,
       "norm_label": "mount()"
     },
     {
@@ -4248,7 +4248,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "effects_fx_clamp",
-      "community": 258,
+      "community": 219,
       "norm_label": "clamp()"
     },
     {
@@ -4448,7 +4448,7 @@
       "source_location": "L203",
       "_origin": "ast",
       "id": "effects_fx_readpalette",
-      "community": 55,
+      "community": 227,
       "norm_label": "readpalette()"
     },
     {
@@ -4518,7 +4518,7 @@
       "source_location": "L274",
       "_origin": "ast",
       "id": "effects_fx_compose",
-      "community": 55,
+      "community": 227,
       "norm_label": "compose()"
     },
     {
@@ -4528,7 +4528,7 @@
       "source_location": "L294",
       "_origin": "ast",
       "id": "effects_fx_graincss",
-      "community": 233,
+      "community": 227,
       "norm_label": "graincss()"
     },
     {
@@ -4538,7 +4538,7 @@
       "source_location": "L300",
       "_origin": "ast",
       "id": "effects_fx_fallbackcss",
-      "community": 258,
+      "community": 227,
       "norm_label": "fallbackcss()"
     },
     {
@@ -4698,7 +4698,7 @@
       "source_location": "L551",
       "_origin": "ast",
       "id": "effects_fx_liveset_clear",
-      "community": 55,
+      "community": 400,
       "norm_label": ".clear()"
     },
     {
@@ -4808,7 +4808,7 @@
       "source_location": "L884",
       "_origin": "ast",
       "id": "effects_fx_mount",
-      "community": 55,
+      "community": 227,
       "norm_label": "mount()"
     },
     {
@@ -4868,7 +4868,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "god_rays_effect",
-      "community": 399,
+      "community": 258,
       "norm_label": "effect.js"
     },
     {
@@ -4878,7 +4878,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "god_rays_effect_params",
-      "community": 399,
+      "community": 258,
       "norm_label": "params"
     },
     {
@@ -4888,7 +4888,7 @@
       "source_location": "L105",
       "_origin": "ast",
       "id": "god_rays_effect_fits",
-      "community": 399,
+      "community": 258,
       "norm_label": "fits()"
     },
     {
@@ -4898,7 +4898,7 @@
       "source_location": "L106",
       "_origin": "ast",
       "id": "god_rays_effect_warm",
-      "community": 399,
+      "community": 258,
       "norm_label": "warm()"
     },
     {
@@ -4908,7 +4908,7 @@
       "source_location": "L108",
       "_origin": "ast",
       "id": "god_rays_effect_tones",
-      "community": 399,
+      "community": 258,
       "norm_label": "tones()"
     },
     {
@@ -4918,7 +4918,7 @@
       "source_location": "L146",
       "_origin": "ast",
       "id": "god_rays_effect_aim",
-      "community": 399,
+      "community": 258,
       "norm_label": "aim()"
     },
     {
@@ -4928,7 +4928,7 @@
       "source_location": "L153",
       "_origin": "ast",
       "id": "god_rays_effect_uniforms",
-      "community": 399,
+      "community": 258,
       "norm_label": "uniforms()"
     },
     {
@@ -4938,7 +4938,7 @@
       "source_location": "L168",
       "_origin": "ast",
       "id": "god_rays_effect_mount",
-      "community": 399,
+      "community": 258,
       "norm_label": "mount()"
     },
     {
@@ -5418,7 +5418,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "orb_sphere_effect",
-      "community": 208,
+      "community": 27,
       "norm_label": "effect.js"
     },
     {
@@ -5428,7 +5428,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "orb_sphere_effect_params",
-      "community": 208,
+      "community": 27,
       "norm_label": "params"
     },
     {
@@ -5438,7 +5438,7 @@
       "source_location": "L157",
       "_origin": "ast",
       "id": "orb_sphere_effect_lin",
-      "community": 208,
+      "community": 27,
       "norm_label": "lin()"
     },
     {
@@ -5448,7 +5448,7 @@
       "source_location": "L158",
       "_origin": "ast",
       "id": "orb_sphere_effect_clamp",
-      "community": 208,
+      "community": 27,
       "norm_label": "clamp()"
     },
     {
@@ -5458,7 +5458,7 @@
       "source_location": "L159",
       "_origin": "ast",
       "id": "orb_sphere_effect_lc",
-      "community": 208,
+      "community": 27,
       "norm_label": "lc()"
     },
     {
@@ -5468,7 +5468,7 @@
       "source_location": "L161",
       "_origin": "ast",
       "id": "orb_sphere_effect_nolavender",
-      "community": 208,
+      "community": 27,
       "norm_label": "nolavender()"
     },
     {
@@ -5478,7 +5478,7 @@
       "source_location": "L169",
       "_origin": "ast",
       "id": "orb_sphere_effect_tones",
-      "community": 208,
+      "community": 27,
       "norm_label": "tones()"
     },
     {
@@ -5488,7 +5488,7 @@
       "source_location": "L209",
       "_origin": "ast",
       "id": "orb_sphere_effect_placeorb",
-      "community": 208,
+      "community": 27,
       "norm_label": "placeorb()"
     },
     {
@@ -5498,7 +5498,7 @@
       "source_location": "L239",
       "_origin": "ast",
       "id": "orb_sphere_effect_uniforms",
-      "community": 208,
+      "community": 27,
       "norm_label": "uniforms()"
     },
     {
@@ -5508,7 +5508,7 @@
       "source_location": "L263",
       "_origin": "ast",
       "id": "orb_sphere_effect_fallback",
-      "community": 208,
+      "community": 27,
       "norm_label": "fallback()"
     },
     {
@@ -5518,7 +5518,7 @@
       "source_location": "L290",
       "_origin": "ast",
       "id": "orb_sphere_effect_mount",
-      "community": 208,
+      "community": 27,
       "norm_label": "mount()"
     },
     {
@@ -5988,7 +5988,7 @@
       "source_location": "L209",
       "_origin": "ast",
       "id": "ruled_grounds_effect_mount",
-      "community": 258,
+      "community": 233,
       "norm_label": "mount()"
     },
     {
@@ -5998,7 +5998,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "silk_folds_effect",
-      "community": 258,
+      "community": 290,
       "norm_label": "effect.js"
     },
     {
@@ -6008,7 +6008,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "silk_folds_effect_params",
-      "community": 258,
+      "community": 290,
       "norm_label": "params"
     },
     {
@@ -6018,7 +6018,7 @@
       "source_location": "L147",
       "_origin": "ast",
       "id": "silk_folds_effect_cool",
-      "community": 258,
+      "community": 290,
       "norm_label": "cool()"
     },
     {
@@ -6028,7 +6028,7 @@
       "source_location": "L155",
       "_origin": "ast",
       "id": "silk_folds_effect_sheenturn",
-      "community": 258,
+      "community": 290,
       "norm_label": "sheenturn()"
     },
     {
@@ -6038,7 +6038,7 @@
       "source_location": "L162",
       "_origin": "ast",
       "id": "silk_folds_effect_tones",
-      "community": 258,
+      "community": 290,
       "norm_label": "tones()"
     },
     {
@@ -6048,7 +6048,7 @@
       "source_location": "L201",
       "_origin": "ast",
       "id": "silk_folds_effect_uniforms",
-      "community": 258,
+      "community": 290,
       "norm_label": "uniforms()"
     },
     {
@@ -6058,7 +6058,7 @@
       "source_location": "L211",
       "_origin": "ast",
       "id": "silk_folds_effect_mount",
-      "community": 258,
+      "community": 290,
       "norm_label": "mount()"
     },
     {
@@ -7738,7 +7738,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "print_core_demo",
-      "community": 53,
+      "community": 293,
       "norm_label": "demo.js"
     },
     {
@@ -7748,7 +7748,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "print_core_demo_papers",
-      "community": 53,
+      "community": 293,
       "norm_label": "papers"
     },
     {
@@ -7758,7 +7758,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "print_core_demo_effect_label",
-      "community": 53,
+      "community": 293,
       "norm_label": "effect_label"
     },
     {
@@ -7768,7 +7768,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "print_core_demo_demo",
-      "community": 53,
+      "community": 293,
       "norm_label": "demo()"
     },
     {
@@ -7828,7 +7828,7 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "print_core_print3d_effects",
-      "community": 53,
+      "community": 293,
       "norm_label": "effects"
     },
     {
@@ -7978,7 +7978,7 @@
       "source_location": "L181",
       "_origin": "ast",
       "id": "print_core_print3d_hexrgb",
-      "community": 37,
+      "community": 53,
       "norm_label": "hexrgb()"
     },
     {
@@ -8028,7 +8028,7 @@
       "source_location": "L198",
       "_origin": "ast",
       "id": "print_core_print3d_rgbhex",
-      "community": 37,
+      "community": 53,
       "norm_label": "rgbhex()"
     },
     {
@@ -8038,7 +8038,7 @@
       "source_location": "L199",
       "_origin": "ast",
       "id": "print_core_print3d_oklab",
-      "community": 37,
+      "community": 53,
       "norm_label": "oklab()"
     },
     {
@@ -8048,7 +8048,7 @@
       "source_location": "L206",
       "_origin": "ast",
       "id": "print_core_print3d_fromoklab",
-      "community": 37,
+      "community": 53,
       "norm_label": "fromoklab()"
     },
     {
@@ -8058,7 +8058,7 @@
       "source_location": "L210",
       "_origin": "ast",
       "id": "print_core_print3d_mixcolor",
-      "community": 37,
+      "community": 53,
       "norm_label": "mixcolor()"
     },
     {
@@ -8068,7 +8068,7 @@
       "source_location": "L211",
       "_origin": "ast",
       "id": "print_core_print3d_lightness",
-      "community": 37,
+      "community": 53,
       "norm_label": "lightness()"
     },
     {
@@ -8088,7 +8088,7 @@
       "source_location": "L221",
       "_origin": "ast",
       "id": "print_core_print3d_paintcolor",
-      "community": 37,
+      "community": 53,
       "norm_label": "paintcolor()"
     },
     {
@@ -8108,7 +8108,7 @@
       "source_location": "L235",
       "_origin": "ast",
       "id": "print_core_print3d_csshex",
-      "community": 37,
+      "community": 53,
       "norm_label": "csshex()"
     },
     {
@@ -8118,7 +8118,7 @@
       "source_location": "L251",
       "_origin": "ast",
       "id": "print_core_print3d_readpalette",
-      "community": 37,
+      "community": 53,
       "norm_label": "readpalette()"
     },
     {
@@ -8128,7 +8128,7 @@
       "source_location": "L257",
       "_origin": "ast",
       "id": "print_core_print3d_normalizepalette",
-      "community": 37,
+      "community": 53,
       "norm_label": "normalizepalette()"
     },
     {
@@ -8138,7 +8138,7 @@
       "source_location": "L269",
       "_origin": "ast",
       "id": "print_core_print3d_isdarkpaper",
-      "community": 37,
+      "community": 53,
       "norm_label": "isdarkpaper()"
     },
     {
@@ -8148,7 +8148,7 @@
       "source_location": "L276",
       "_origin": "ast",
       "id": "print_core_print3d_groundpalette",
-      "community": 37,
+      "community": 53,
       "norm_label": "groundpalette()"
     },
     {
@@ -8478,7 +8478,7 @@
       "source_location": "L943",
       "_origin": "ast",
       "id": "print_core_print3d_defineprint",
-      "community": 53,
+      "community": 337,
       "norm_label": "defineprint()"
     },
     {
@@ -9758,7 +9758,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "print_cards_object",
-      "community": 53,
+      "community": 337,
       "norm_label": "object.js"
     },
     {
@@ -9768,7 +9768,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "print_cup_object",
-      "community": 53,
+      "community": 337,
       "norm_label": "object.js"
     },
     {
@@ -9848,7 +9848,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "print_lamp_object",
-      "community": 53,
+      "community": 337,
       "norm_label": "object.js"
     },
     {
@@ -9858,7 +9858,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "print_wheel_object",
-      "community": 53,
+      "community": 337,
       "norm_label": "object.js"
     },
     {
@@ -9868,7 +9868,7 @@
       "source_location": "L137",
       "_origin": "ast",
       "id": "print_wheel_object_update",
-      "community": 53,
+      "community": 337,
       "norm_label": "update()"
     },
     {
@@ -10198,7 +10198,7 @@
       "source_location": "L71",
       "_origin": "ast",
       "id": "product_render_build_f",
-      "community": 208,
+      "community": 48,
       "norm_label": "f()"
     },
     {
@@ -10208,7 +10208,7 @@
       "source_location": "L72",
       "_origin": "ast",
       "id": "product_render_build_v3",
-      "community": 208,
+      "community": 48,
       "norm_label": "v3()"
     },
     {
@@ -10248,7 +10248,7 @@
       "source_location": "L103",
       "_origin": "ast",
       "id": "product_render_build_materialglsl",
-      "community": 208,
+      "community": 48,
       "norm_label": "materialglsl()"
     },
     {
@@ -13288,7 +13288,7 @@
       "source_location": "L291",
       "_origin": "ast",
       "id": "scripts_consistency_has",
-      "community": 248,
+      "community": 32,
       "norm_label": "has()"
     },
     {
@@ -13718,7 +13718,7 @@
       "source_location": "L4661",
       "_origin": "ast",
       "id": "scripts_consistency_cdp",
-      "community": 248,
+      "community": 32,
       "norm_label": "cdp"
     },
     {
@@ -13728,7 +13728,7 @@
       "source_location": "L4662",
       "_origin": "ast",
       "id": "scripts_consistency_cdp_connect",
-      "community": 248,
+      "community": 32,
       "norm_label": ".connect()"
     },
     {
@@ -13738,7 +13738,7 @@
       "source_location": "L4679",
       "_origin": "ast",
       "id": "scripts_consistency_cdp_send",
-      "community": 248,
+      "community": 32,
       "norm_label": ".send()"
     },
     {
@@ -13748,7 +13748,7 @@
       "source_location": "L4688",
       "_origin": "ast",
       "id": "scripts_consistency_cdp_on",
-      "community": 248,
+      "community": 32,
       "norm_label": ".on()"
     },
     {
@@ -13858,7 +13858,7 @@
       "source_location": "L9196",
       "_origin": "ast",
       "id": "scripts_consistency_rellum",
-      "community": 248,
+      "community": 48,
       "norm_label": "rellum()"
     },
     {
@@ -14068,7 +14068,7 @@
       "source_location": "L9472",
       "_origin": "ast",
       "id": "scripts_consistency_pagekind",
-      "community": 25,
+      "community": 248,
       "norm_label": "pagekind()"
     },
     {
@@ -14078,7 +14078,7 @@
       "source_location": "L9480",
       "_origin": "ast",
       "id": "scripts_consistency_pagetype",
-      "community": 25,
+      "community": 248,
       "norm_label": "pagetype()"
     },
     {
@@ -14088,7 +14088,7 @@
       "source_location": "L9485",
       "_origin": "ast",
       "id": "scripts_consistency_auditfindings",
-      "community": 248,
+      "community": 208,
       "norm_label": "auditfindings()"
     },
     {
@@ -14098,7 +14098,7 @@
       "source_location": "L9524",
       "_origin": "ast",
       "id": "scripts_consistency_extrasfindings",
-      "community": 248,
+      "community": 32,
       "norm_label": "extrasfindings()"
     },
     {
@@ -14108,7 +14108,7 @@
       "source_location": "L9593",
       "_origin": "ast",
       "id": "scripts_consistency_morefindings",
-      "community": 248,
+      "community": 32,
       "norm_label": "morefindings()"
     },
     {
@@ -14308,7 +14308,7 @@
       "source_location": "L10119",
       "_origin": "ast",
       "id": "scripts_consistency_lostfindings",
-      "community": 248,
+      "community": 32,
       "norm_label": "lostfindings()"
     },
     {
@@ -14428,7 +14428,7 @@
       "source_location": "L10180",
       "_origin": "ast",
       "id": "scripts_consistency_groupsame",
-      "community": 248,
+      "community": 32,
       "norm_label": "groupsame()"
     },
     {
@@ -14538,7 +14538,7 @@
       "source_location": "L11325",
       "_origin": "ast",
       "id": "scripts_consistency_runsweep",
-      "community": 248,
+      "community": 32,
       "norm_label": "runsweep()"
     },
     {
@@ -17528,7 +17528,7 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "scripts_perf_spread",
-      "community": 342,
+      "community": 48,
       "norm_label": "spread()"
     },
     {
@@ -22378,7 +22378,7 @@
       "source_location": "L109",
       "_origin": "ast",
       "id": "actions_state_applystatepatches",
-      "community": 13,
+      "community": 10,
       "norm_label": "applystatepatches()"
     },
     {
@@ -22428,7 +22428,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "search_route",
-      "community": 223,
+      "community": 333,
       "norm_label": "route.ts"
     },
     {
@@ -22438,7 +22438,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "search_route_get",
-      "community": 223,
+      "community": 333,
       "norm_label": "get()"
     },
     {
@@ -22508,7 +22508,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "companies_page_companiespage",
-      "community": 333,
+      "community": 37,
       "norm_label": "companiespage()"
     },
     {
@@ -22658,7 +22658,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_layout",
-      "community": 189,
+      "community": 41,
       "norm_label": "layout.tsx"
     },
     {
@@ -22668,7 +22668,7 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "app_layout_geistsans",
-      "community": 189,
+      "community": 41,
       "norm_label": "geistsans"
     },
     {
@@ -22678,7 +22678,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "app_layout_geistmono",
-      "community": 189,
+      "community": 41,
       "norm_label": "geistmono"
     },
     {
@@ -22688,7 +22688,7 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "app_layout_metadata",
-      "community": 189,
+      "community": 41,
       "norm_label": "metadata"
     },
     {
@@ -22698,7 +22698,7 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "app_layout_viewport",
-      "community": 189,
+      "community": 41,
       "norm_label": "viewport"
     },
     {
@@ -22708,7 +22708,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "app_layout_rootlayout",
-      "community": 189,
+      "community": 333,
       "norm_label": "rootlayout()"
     },
     {
@@ -22818,7 +22818,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_page",
-      "community": 0,
+      "community": 37,
       "norm_label": "page.tsx"
     },
     {
@@ -22828,7 +22828,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_page_metadata",
-      "community": 0,
+      "community": 37,
       "norm_label": "metadata"
     },
     {
@@ -22838,7 +22838,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "app_page_homepage",
-      "community": 333,
+      "community": 37,
       "norm_label": "homepage()"
     },
     {
@@ -22848,7 +22848,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "app_page_dot",
-      "community": 0,
+      "community": 37,
       "norm_label": "dot"
     },
     {
@@ -22858,7 +22858,7 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "app_page_attentionlist",
-      "community": 0,
+      "community": 37,
       "norm_label": "attentionlist()"
     },
     {
@@ -22868,7 +22868,7 @@
       "source_location": "L81",
       "_origin": "ast",
       "id": "app_page_applyband",
-      "community": 0,
+      "community": 37,
       "norm_label": "applyband()"
     },
     {
@@ -22878,7 +22878,7 @@
       "source_location": "L150",
       "_origin": "ast",
       "id": "app_page_planband",
-      "community": 0,
+      "community": 37,
       "norm_label": "planband()"
     },
     {
@@ -22888,7 +22888,7 @@
       "source_location": "L224",
       "_origin": "ast",
       "id": "app_page_researchband",
-      "community": 0,
+      "community": 37,
       "norm_label": "researchband()"
     },
     {
@@ -22898,7 +22898,7 @@
       "source_location": "L260",
       "_origin": "ast",
       "id": "app_page_sectiontitle",
-      "community": 0,
+      "community": 37,
       "norm_label": "sectiontitle()"
     },
     {
@@ -22908,7 +22908,7 @@
       "source_location": "L268",
       "_origin": "ast",
       "id": "app_page_cardlabel",
-      "community": 0,
+      "community": 37,
       "norm_label": "cardlabel()"
     },
     {
@@ -22918,7 +22918,7 @@
       "source_location": "L280",
       "_origin": "ast",
       "id": "app_page_card",
-      "community": 0,
+      "community": 37,
       "norm_label": "card()"
     },
     {
@@ -22928,7 +22928,7 @@
       "source_location": "L302",
       "_origin": "ast",
       "id": "app_page_stat",
-      "community": 0,
+      "community": 37,
       "norm_label": "stat()"
     },
     {
@@ -23268,7 +23268,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "skill_analysis_layout_badgefor",
-      "community": 4,
+      "community": 17,
       "norm_label": "badgefor()"
     },
     {
@@ -24068,7 +24068,7 @@
       "source_location": "L107",
       "_origin": "ast",
       "id": "jobs_active_filters_norolesstate",
-      "community": 2,
+      "community": 67,
       "norm_label": "norolesstate()"
     },
     {
@@ -24288,7 +24288,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "jobs_company_tab",
-      "community": 312,
+      "community": 207,
       "norm_label": "company-tab.tsx"
     },
     {
@@ -24308,7 +24308,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "jobs_dl_row",
-      "community": 312,
+      "community": 19,
       "norm_label": "dl-row.tsx"
     },
     {
@@ -24318,7 +24318,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "jobs_dl_row_row",
-      "community": 312,
+      "community": 19,
       "norm_label": "row()"
     },
     {
@@ -24328,7 +24328,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "jobs_filter_bar_test",
-      "community": 13,
+      "community": 304,
       "norm_label": "filter-bar.test.tsx"
     },
     {
@@ -24338,7 +24338,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "jobs_filter_bar_test_facets",
-      "community": 13,
+      "community": 304,
       "norm_label": "facets"
     },
     {
@@ -24348,7 +24348,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "jobs_filter_bar_test_renderbar",
-      "community": 13,
+      "community": 304,
       "norm_label": "renderbar()"
     },
     {
@@ -24458,7 +24458,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "jobs_jobs_table_test",
-      "community": 35,
+      "community": 207,
       "norm_label": "jobs-table.test.tsx"
     },
     {
@@ -24468,7 +24468,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "jobs_jobs_table_test_probe",
-      "community": 35,
+      "community": 207,
       "norm_label": "probe()"
     },
     {
@@ -24478,7 +24478,7 @@
       "source_location": "L84",
       "_origin": "ast",
       "id": "jobs_jobs_table_test_row",
-      "community": 35,
+      "community": 207,
       "norm_label": "row()"
     },
     {
@@ -24488,7 +24488,7 @@
       "source_location": "L94",
       "_origin": "ast",
       "id": "jobs_jobs_table_test_rows",
-      "community": 35,
+      "community": 207,
       "norm_label": "rows"
     },
     {
@@ -24498,7 +24498,7 @@
       "source_location": "L96",
       "_origin": "ast",
       "id": "jobs_jobs_table_test_tableprobe",
-      "community": 35,
+      "community": 207,
       "norm_label": "tableprobe()"
     },
     {
@@ -24508,7 +24508,7 @@
       "source_location": "L169",
       "_origin": "ast",
       "id": "jobs_jobs_table_test_many_rows",
-      "community": 35,
+      "community": 207,
       "norm_label": "many_rows"
     },
     {
@@ -24518,7 +24518,7 @@
       "source_location": "L171",
       "_origin": "ast",
       "id": "jobs_jobs_table_test_keyboardprobe",
-      "community": 35,
+      "community": 207,
       "norm_label": "keyboardprobe()"
     },
     {
@@ -24578,7 +24578,7 @@
       "source_location": "L88",
       "_origin": "ast",
       "id": "jobs_jobs_table_usescrolltotoponchange",
-      "community": 35,
+      "community": 207,
       "norm_label": "usescrolltotoponchange()"
     },
     {
@@ -24588,7 +24588,7 @@
       "source_location": "L109",
       "_origin": "ast",
       "id": "jobs_jobs_table_jobstable",
-      "community": 35,
+      "community": 207,
       "norm_label": "jobstable()"
     },
     {
@@ -24718,7 +24718,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "jobs_role_sheet_test",
-      "community": 13,
+      "community": 71,
       "norm_label": "role-sheet.test.tsx"
     },
     {
@@ -24728,7 +24728,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "jobs_role_sheet_test_render",
-      "community": 13,
+      "community": 71,
       "norm_label": "render()"
     },
     {
@@ -24738,7 +24738,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "jobs_role_sheet_test_job",
-      "community": 13,
+      "community": 71,
       "norm_label": "job"
     },
     {
@@ -25168,7 +25168,7 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "jobs_table_columns_table_columns",
-      "community": 35,
+      "community": 207,
       "norm_label": "table_columns"
     },
     {
@@ -25308,7 +25308,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pipeline_pipeline_view_test",
-      "community": 13,
+      "community": 304,
       "norm_label": "pipeline-view.test.tsx"
     },
     {
@@ -25318,7 +25318,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "pipeline_pipeline_view_test_job",
-      "community": 13,
+      "community": 304,
       "norm_label": "job()"
     },
     {
@@ -25328,7 +25328,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "pipeline_pipeline_view_test_jobs",
-      "community": 13,
+      "community": 304,
       "norm_label": "jobs"
     },
     {
@@ -25338,7 +25338,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "pipeline_pipeline_view_test_statewith",
-      "community": 13,
+      "community": 304,
       "norm_label": "statewith()"
     },
     {
@@ -25348,7 +25348,7 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "pipeline_pipeline_view_test_render",
-      "community": 13,
+      "community": 304,
       "norm_label": "render()"
     },
     {
@@ -25358,7 +25358,7 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "pipeline_pipeline_view_test_rec",
-      "community": 13,
+      "community": 304,
       "norm_label": "rec()"
     },
     {
@@ -25378,7 +25378,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "pipeline_pipeline_view_pipelineview",
-      "community": 205,
+      "community": 2,
       "norm_label": "pipelineview()"
     },
     {
@@ -25388,7 +25388,7 @@
       "source_location": "L106",
       "_origin": "ast",
       "id": "pipeline_pipeline_view_group",
-      "community": 0,
+      "community": 37,
       "norm_label": "group()"
     },
     {
@@ -25448,7 +25448,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "rail_rail",
-      "community": 189,
+      "community": 41,
       "norm_label": "rail.tsx"
     },
     {
@@ -25458,7 +25458,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "rail_rail_collapsebutton",
-      "community": 189,
+      "community": 41,
       "norm_label": "collapsebutton()"
     },
     {
@@ -25468,7 +25468,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "rail_rail_rail",
-      "community": 189,
+      "community": 41,
       "norm_label": "rail()"
     },
     {
@@ -25668,7 +25668,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "skill_analysis_charts_test",
-      "community": 321,
+      "community": 18,
       "norm_label": "charts.test.tsx"
     },
     {
@@ -25678,7 +25678,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "skill_analysis_charts_test_harvest",
-      "community": 321,
+      "community": 18,
       "norm_label": "harvest"
     },
     {
@@ -25738,7 +25738,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "skill_analysis_checkpoint_toggle_test",
-      "community": 205,
+      "community": 201,
       "norm_label": "checkpoint-toggle.test.tsx"
     },
     {
@@ -25748,7 +25748,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "skill_analysis_checkpoint_toggle_test_applystatepatches",
-      "community": 205,
+      "community": 201,
       "norm_label": "applystatepatches"
     },
     {
@@ -25758,7 +25758,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "skill_analysis_checkpoint_toggle_test_render",
-      "community": 205,
+      "community": 201,
       "norm_label": "render()"
     },
     {
@@ -25768,7 +25768,7 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "skill_analysis_checkpoint_toggle_test_pressed",
-      "community": 205,
+      "community": 201,
       "norm_label": "pressed()"
     },
     {
@@ -25848,7 +25848,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "skill_analysis_corpus_table",
-      "community": 304,
+      "community": 7,
       "norm_label": "corpus-table.tsx"
     },
     {
@@ -25858,7 +25858,7 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "skill_analysis_corpus_table_field_labels",
-      "community": 304,
+      "community": 7,
       "norm_label": "field_labels"
     },
     {
@@ -25868,7 +25868,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "skill_analysis_corpus_table_filterselect",
-      "community": 304,
+      "community": 7,
       "norm_label": "filterselect()"
     },
     {
@@ -25878,7 +25878,7 @@
       "source_location": "L92",
       "_origin": "ast",
       "id": "skill_analysis_corpus_table_sorthead",
-      "community": 304,
+      "community": 7,
       "norm_label": "sorthead()"
     },
     {
@@ -26018,7 +26018,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "skill_analysis_gap_split_test",
-      "community": 0,
+      "community": 37,
       "norm_label": "gap-split.test.tsx"
     },
     {
@@ -26028,7 +26028,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "skill_analysis_gap_split",
-      "community": 0,
+      "community": 37,
       "norm_label": "gap-split.tsx"
     },
     {
@@ -26038,7 +26038,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "skill_analysis_gap_split_gapsplit",
-      "community": 0,
+      "community": 37,
       "norm_label": "gapsplit()"
     },
     {
@@ -26068,7 +26068,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "skill_analysis_month_plan_row",
-      "community": 205,
+      "community": 18,
       "norm_label": "month-plan-row.tsx"
     },
     {
@@ -26078,7 +26078,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "skill_analysis_month_plan_row_monthplanrow",
-      "community": 205,
+      "community": 18,
       "norm_label": "monthplanrow()"
     },
     {
@@ -26088,7 +26088,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "skill_analysis_move_checkbox_test",
-      "community": 205,
+      "community": 201,
       "norm_label": "move-checkbox.test.tsx"
     },
     {
@@ -26098,7 +26098,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "skill_analysis_move_checkbox_test_applystatepatches",
-      "community": 205,
+      "community": 201,
       "norm_label": "applystatepatches"
     },
     {
@@ -26108,7 +26108,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "skill_analysis_move_checkbox_test_render",
-      "community": 205,
+      "community": 201,
       "norm_label": "render()"
     },
     {
@@ -26118,7 +26118,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "skill_analysis_move_checkbox",
-      "community": 205,
+      "community": 56,
       "norm_label": "move-checkbox.tsx"
     },
     {
@@ -26128,7 +26128,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "skill_analysis_move_checkbox_movecheckbox",
-      "community": 205,
+      "community": 56,
       "norm_label": "movecheckbox()"
     },
     {
@@ -26228,7 +26228,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "skill_analysis_pareto_chart",
-      "community": 321,
+      "community": 18,
       "norm_label": "pareto-chart.tsx"
     },
     {
@@ -26238,7 +26238,7 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "skill_analysis_pareto_chart_row",
-      "community": 321,
+      "community": 18,
       "norm_label": "row"
     },
     {
@@ -26248,7 +26248,7 @@
       "source_location": "L70",
       "_origin": "ast",
       "id": "skill_analysis_pareto_chart_paretotip",
-      "community": 321,
+      "community": 18,
       "norm_label": "paretotip()"
     },
     {
@@ -26258,7 +26258,7 @@
       "source_location": "L94",
       "_origin": "ast",
       "id": "skill_analysis_pareto_chart_paretochart",
-      "community": 321,
+      "community": 18,
       "norm_label": "paretochart()"
     },
     {
@@ -26268,7 +26268,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "skill_analysis_pareto_table",
-      "community": 321,
+      "community": 18,
       "norm_label": "pareto-table.tsx"
     },
     {
@@ -26278,7 +26278,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "skill_analysis_pareto_table_paretotable",
-      "community": 321,
+      "community": 18,
       "norm_label": "paretotable()"
     },
     {
@@ -26315,7 +26315,7 @@
       "label": "Prose()",
       "file_type": "code",
       "source_file": "src/components/skill-analysis/prose.tsx",
-      "source_location": "L32",
+      "source_location": "L34",
       "_origin": "ast",
       "id": "skill_analysis_prose_prose",
       "community": 4,
@@ -26325,7 +26325,7 @@
       "label": "Claim()",
       "file_type": "code",
       "source_file": "src/components/skill-analysis/prose.tsx",
-      "source_location": "L68",
+      "source_location": "L70",
       "_origin": "ast",
       "id": "skill_analysis_prose_claim",
       "community": 4,
@@ -26338,7 +26338,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "skill_analysis_queue_compact_test",
-      "community": 13,
+      "community": 71,
       "norm_label": "queue-compact.test.tsx"
     },
     {
@@ -26348,7 +26348,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "skill_analysis_queue_compact_test_rows",
-      "community": 13,
+      "community": 71,
       "norm_label": "rows"
     },
     {
@@ -26358,7 +26358,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "skill_analysis_queue_compact_test_render",
-      "community": 13,
+      "community": 71,
       "norm_label": "render()"
     },
     {
@@ -26388,7 +26388,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "skill_analysis_queue_view_test",
-      "community": 13,
+      "community": 201,
       "norm_label": "queue-view.test.tsx"
     },
     {
@@ -26398,7 +26398,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "skill_analysis_queue_view_test_applystatepatches",
-      "community": 13,
+      "community": 201,
       "norm_label": "applystatepatches"
     },
     {
@@ -26408,7 +26408,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "skill_analysis_queue_view_test_rows",
-      "community": 13,
+      "community": 201,
       "norm_label": "rows"
     },
     {
@@ -26418,7 +26418,7 @@
       "source_location": "L63",
       "_origin": "ast",
       "id": "skill_analysis_queue_view_test_render",
-      "community": 13,
+      "community": 201,
       "norm_label": "render()"
     },
     {
@@ -26428,7 +26428,7 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "skill_analysis_queue_view_test_bodyrowids",
-      "community": 13,
+      "community": 201,
       "norm_label": "bodyrowids()"
     },
     {
@@ -26498,7 +26498,7 @@
       "source_location": "L85",
       "_origin": "ast",
       "id": "skill_analysis_queue_view_queueview",
-      "community": 205,
+      "community": 201,
       "norm_label": "queueview()"
     },
     {
@@ -26688,7 +26688,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "social_add_idea_dialog_test",
-      "community": 205,
+      "community": 36,
       "norm_label": "add-idea-dialog.test.tsx"
     },
     {
@@ -26698,7 +26698,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "social_add_idea_dialog_test_applystatepatches",
-      "community": 205,
+      "community": 36,
       "norm_label": "applystatepatches"
     },
     {
@@ -26708,7 +26708,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "social_add_idea_dialog_test_render",
-      "community": 205,
+      "community": 36,
       "norm_label": "render()"
     },
     {
@@ -26728,7 +26728,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "social_add_idea_dialog_addideadialog",
-      "community": 205,
+      "community": 36,
       "norm_label": "addideadialog()"
     },
     {
@@ -26818,7 +26818,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "social_chapter_grid_test",
-      "community": 15,
+      "community": 201,
       "norm_label": "chapter-grid.test.tsx"
     },
     {
@@ -26828,7 +26828,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "social_chapter_grid_test_applystatepatches",
-      "community": 15,
+      "community": 201,
       "norm_label": "applystatepatches"
     },
     {
@@ -26838,7 +26838,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "social_chapter_grid_test_render",
-      "community": 15,
+      "community": 201,
       "norm_label": "render()"
     },
     {
@@ -26868,7 +26868,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "social_idea_filter_bar_test",
-      "community": 36,
+      "community": 56,
       "norm_label": "idea-filter-bar.test.tsx"
     },
     {
@@ -26878,7 +26878,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "social_idea_filter_bar_test_pillars",
-      "community": 36,
+      "community": 56,
       "norm_label": "pillars"
     },
     {
@@ -26888,7 +26888,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "social_idea_filter_bar_test_renderbar",
-      "community": 36,
+      "community": 56,
       "norm_label": "renderbar()"
     },
     {
@@ -26898,7 +26898,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "social_idea_filter_bar",
-      "community": 36,
+      "community": 56,
       "norm_label": "idea-filter-bar.tsx"
     },
     {
@@ -26908,7 +26908,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "social_idea_filter_bar_platforms",
-      "community": 36,
+      "community": 56,
       "norm_label": "platforms"
     },
     {
@@ -26918,7 +26918,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "social_idea_filter_bar_min_presets",
-      "community": 36,
+      "community": 56,
       "norm_label": "min_presets"
     },
     {
@@ -26928,7 +26928,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "social_idea_filter_bar_filterselect",
-      "community": 36,
+      "community": 56,
       "norm_label": "filterselect()"
     },
     {
@@ -26938,7 +26938,7 @@
       "source_location": "L69",
       "_origin": "ast",
       "id": "social_idea_filter_bar_ideafilterbar",
-      "community": 36,
+      "community": 56,
       "norm_label": "ideafilterbar()"
     },
     {
@@ -27188,7 +27188,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "social_idea_sheet_charcount",
-      "community": 0,
+      "community": 37,
       "norm_label": "charcount()"
     },
     {
@@ -27228,7 +27228,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "social_ideas_view",
-      "community": 36,
+      "community": 56,
       "norm_label": "ideas-view.tsx"
     },
     {
@@ -27238,7 +27238,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "social_ideas_view_ideasview",
-      "community": 36,
+      "community": 56,
       "norm_label": "ideasview()"
     },
     {
@@ -27248,7 +27248,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "social_mark_posted_button_test",
-      "community": 205,
+      "community": 201,
       "norm_label": "mark-posted-button.test.tsx"
     },
     {
@@ -27258,7 +27258,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "social_mark_posted_button_test_applystatepatches",
-      "community": 205,
+      "community": 201,
       "norm_label": "applystatepatches"
     },
     {
@@ -27268,7 +27268,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "social_mark_posted_button_test_render",
-      "community": 205,
+      "community": 201,
       "norm_label": "render()"
     },
     {
@@ -27278,7 +27278,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "social_mark_posted_button",
-      "community": 205,
+      "community": 36,
       "norm_label": "mark-posted-button.tsx"
     },
     {
@@ -27288,7 +27288,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "social_mark_posted_button_markpostedbutton",
-      "community": 205,
+      "community": 36,
       "norm_label": "markpostedbutton()"
     },
     {
@@ -27328,7 +27328,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "social_use_idea_filters",
-      "community": 36,
+      "community": 56,
       "norm_label": "use-idea-filters.ts"
     },
     {
@@ -27338,7 +27338,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "social_use_idea_filters_useideafilters",
-      "community": 36,
+      "community": 56,
       "norm_label": "useideafilters()"
     },
     {
@@ -27458,7 +27458,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "social_week_row_weekrow",
-      "community": 205,
+      "community": 36,
       "norm_label": "weekrow()"
     },
     {
@@ -27548,7 +27548,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_status_badge",
-      "community": 304,
+      "community": 312,
       "norm_label": "status-badge.tsx"
     },
     {
@@ -27558,7 +27558,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "components_status_badge_badgevariant",
-      "community": 304,
+      "community": 312,
       "norm_label": "badgevariant"
     },
     {
@@ -27568,7 +27568,7 @@
       "source_location": "L61",
       "_origin": "ast",
       "id": "components_status_badge_statusstyle",
-      "community": 304,
+      "community": 312,
       "norm_label": "statusstyle"
     },
     {
@@ -27598,7 +27598,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "theme_theme_provider",
-      "community": 189,
+      "community": 41,
       "norm_label": "theme-provider.tsx"
     },
     {
@@ -27608,7 +27608,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "theme_theme_provider_themeprovider",
-      "community": 189,
+      "community": 41,
       "norm_label": "themeprovider()"
     },
     {
@@ -27618,7 +27618,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "theme_theme_toggle_test",
-      "community": 189,
+      "community": 41,
       "norm_label": "theme-toggle.test.tsx"
     },
     {
@@ -27628,7 +27628,7 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "theme_theme_toggle_test_servermarkup",
-      "community": 189,
+      "community": 41,
       "norm_label": "servermarkup()"
     },
     {
@@ -27638,7 +27638,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "theme_theme_toggle",
-      "community": 189,
+      "community": 41,
       "norm_label": "theme-toggle.tsx"
     },
     {
@@ -27648,7 +27648,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "theme_theme_toggle_order",
-      "community": 189,
+      "community": 41,
       "norm_label": "order"
     },
     {
@@ -27658,7 +27658,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "theme_theme_toggle_icon",
-      "community": 189,
+      "community": 41,
       "norm_label": "icon"
     },
     {
@@ -27668,7 +27668,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "theme_theme_toggle_label",
-      "community": 189,
+      "community": 41,
       "norm_label": "label"
     },
     {
@@ -27678,7 +27678,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "theme_theme_toggle_neverchanges",
-      "community": 189,
+      "community": 41,
       "norm_label": "neverchanges()"
     },
     {
@@ -27688,7 +27688,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "theme_theme_toggle_useishydrated",
-      "community": 189,
+      "community": 41,
       "norm_label": "useishydrated()"
     },
     {
@@ -27698,7 +27698,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "theme_theme_toggle_themetoggle",
-      "community": 189,
+      "community": 41,
       "norm_label": "themetoggle()"
     },
     {
@@ -27828,7 +27828,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_card",
-      "community": 312,
+      "community": 207,
       "norm_label": "card.tsx"
     },
     {
@@ -27838,7 +27838,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "ui_card_card",
-      "community": 312,
+      "community": 207,
       "norm_label": "card()"
     },
     {
@@ -27848,7 +27848,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "ui_card_cardheader",
-      "community": 312,
+      "community": 207,
       "norm_label": "cardheader()"
     },
     {
@@ -27858,7 +27858,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "ui_card_cardtitle",
-      "community": 312,
+      "community": 207,
       "norm_label": "cardtitle()"
     },
     {
@@ -27868,7 +27868,7 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "ui_card_carddescription",
-      "community": 312,
+      "community": 207,
       "norm_label": "carddescription()"
     },
     {
@@ -27878,7 +27878,7 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "ui_card_cardaction",
-      "community": 312,
+      "community": 207,
       "norm_label": "cardaction()"
     },
     {
@@ -27888,7 +27888,7 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "ui_card_cardcontent",
-      "community": 312,
+      "community": 207,
       "norm_label": "cardcontent()"
     },
     {
@@ -27898,7 +27898,7 @@
       "source_location": "L78",
       "_origin": "ast",
       "id": "ui_card_cardfooter",
-      "community": 312,
+      "community": 207,
       "norm_label": "cardfooter()"
     },
     {
@@ -28038,7 +28038,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_checkbox",
-      "community": 36,
+      "community": 56,
       "norm_label": "checkbox.tsx"
     },
     {
@@ -28048,7 +28048,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "ui_checkbox_checkbox",
-      "community": 36,
+      "community": 56,
       "norm_label": "checkbox()"
     },
     {
@@ -28598,7 +28598,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_input",
-      "community": 16,
+      "community": 56,
       "norm_label": "input.tsx"
     },
     {
@@ -28608,7 +28608,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "ui_input_input",
-      "community": 16,
+      "community": 56,
       "norm_label": "input()"
     },
     {
@@ -28938,7 +28938,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_skeleton",
-      "community": 0,
+      "community": 333,
       "norm_label": "skeleton.tsx"
     },
     {
@@ -28948,7 +28948,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "ui_skeleton_skeleton",
-      "community": 0,
+      "community": 333,
       "norm_label": "skeleton()"
     },
     {
@@ -28978,7 +28978,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_sonner",
-      "community": 189,
+      "community": 41,
       "norm_label": "sonner.tsx"
     },
     {
@@ -28988,7 +28988,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "ui_sonner_toaster",
-      "community": 189,
+      "community": 41,
       "norm_label": "toaster()"
     },
     {
@@ -29168,7 +29168,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_tooltip",
-      "community": 189,
+      "community": 41,
       "norm_label": "tooltip.tsx"
     },
     {
@@ -29178,7 +29178,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "ui_tooltip_tooltipprovider",
-      "community": 189,
+      "community": 41,
       "norm_label": "tooltipprovider()"
     },
     {
@@ -29188,7 +29188,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "ui_tooltip_tooltip",
-      "community": 189,
+      "community": 41,
       "norm_label": "tooltip()"
     },
     {
@@ -29198,7 +29198,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "ui_tooltip_tooltiptrigger",
-      "community": 189,
+      "community": 41,
       "norm_label": "tooltiptrigger()"
     },
     {
@@ -29208,7 +29208,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "ui_tooltip_tooltipcontent",
-      "community": 189,
+      "community": 41,
       "norm_label": "tooltipcontent()"
     },
     {
@@ -29218,7 +29218,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "viz_figure_test",
-      "community": 7,
+      "community": 18,
       "norm_label": "figure.test.tsx"
     },
     {
@@ -29228,7 +29228,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "viz_figure",
-      "community": 7,
+      "community": 18,
       "norm_label": "figure.tsx"
     },
     {
@@ -29238,7 +29238,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "viz_figure_figure",
-      "community": 7,
+      "community": 18,
       "norm_label": "figure()"
     },
     {
@@ -29308,7 +29308,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "lib_archetypes_archetypelabel",
-      "community": 304,
+      "community": 0,
       "norm_label": "archetypelabel()"
     },
     {
@@ -29508,7 +29508,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_db",
-      "community": 10,
+      "community": 201,
       "norm_label": "db.ts"
     },
     {
@@ -29608,7 +29608,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "db_changes_actor",
-      "community": 10,
+      "community": 13,
       "norm_label": "actor"
     },
     {
@@ -29728,7 +29728,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "db_concurrency_test",
-      "community": 10,
+      "community": 14,
       "norm_label": "concurrency.test.ts"
     },
     {
@@ -29738,7 +29738,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "db_concurrency_test_here",
-      "community": 10,
+      "community": 14,
       "norm_label": "here"
     },
     {
@@ -29748,7 +29748,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "db_concurrency_test_bump",
-      "community": 10,
+      "community": 14,
       "norm_label": "bump()"
     },
     {
@@ -29758,7 +29758,7 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "db_concurrency_test_loggedseqs",
-      "community": 10,
+      "community": 14,
       "norm_label": "loggedseqs()"
     },
     {
@@ -29768,7 +29768,7 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "db_concurrency_test_expectcontiguous",
-      "community": 10,
+      "community": 14,
       "norm_label": "expectcontiguous()"
     },
     {
@@ -29778,7 +29778,7 @@
       "source_location": "L386",
       "_origin": "ast",
       "id": "db_concurrency_test_deadpid",
-      "community": 10,
+      "community": 14,
       "norm_label": "deadpid()"
     },
     {
@@ -29788,7 +29788,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "db_errors",
-      "community": 10,
+      "community": 14,
       "norm_label": "errors.ts"
     },
     {
@@ -29818,7 +29818,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "db_errors_locktimeouterror",
-      "community": 10,
+      "community": 14,
       "norm_label": "locktimeouterror"
     },
     {
@@ -29828,7 +29828,7 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "db_errors_locktimeouterror_constructor",
-      "community": 10,
+      "community": 14,
       "norm_label": ".constructor()"
     },
     {
@@ -29838,7 +29838,7 @@
       "source_location": "L63",
       "_origin": "ast",
       "id": "db_errors_harvestunavailableerror",
-      "community": 10,
+      "community": 14,
       "norm_label": "harvestunavailableerror"
     },
     {
@@ -29848,7 +29848,7 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "db_errors_harvestunavailableerror_constructor",
-      "community": 10,
+      "community": 14,
       "norm_label": ".constructor()"
     },
     {
@@ -29998,7 +29998,7 @@
       "source_location": "L230",
       "_origin": "ast",
       "id": "db_lock_withlock",
-      "community": 10,
+      "community": 14,
       "norm_label": "withlock()"
     },
     {
@@ -30008,7 +30008,7 @@
       "source_location": "L257",
       "_origin": "ast",
       "id": "db_lock_islocked",
-      "community": 10,
+      "community": 14,
       "norm_label": "islocked()"
     },
     {
@@ -30158,7 +30158,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "db_patch_patch",
-      "community": 1,
+      "community": 201,
       "norm_label": "patch"
     },
     {
@@ -30188,7 +30188,7 @@
       "source_location": "L84",
       "_origin": "ast",
       "id": "db_patch_patchchange",
-      "community": 201,
+      "community": 10,
       "norm_label": "patchchange"
     },
     {
@@ -30338,7 +30338,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "db_paths",
-      "community": 223,
+      "community": 10,
       "norm_label": "paths.ts"
     },
     {
@@ -30348,7 +30348,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "db_paths_dbpaths",
-      "community": 223,
+      "community": 10,
       "norm_label": "dbpaths"
     },
     {
@@ -30358,7 +30358,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "db_paths_makepaths",
-      "community": 223,
+      "community": 10,
       "norm_label": "makepaths()"
     },
     {
@@ -30368,7 +30368,7 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "db_paths_paths",
-      "community": 223,
+      "community": 10,
       "norm_label": "paths"
     },
     {
@@ -30378,7 +30378,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "db_schema_test",
-      "community": 13,
+      "community": 10,
       "norm_label": "schema.test.ts"
     },
     {
@@ -30388,7 +30388,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "db_schema_test_fixture",
-      "community": 13,
+      "community": 10,
       "norm_label": "fixture"
     },
     {
@@ -30398,7 +30398,7 @@
       "source_location": "L60",
       "_origin": "ast",
       "id": "db_schema_test_issues",
-      "community": 13,
+      "community": 10,
       "norm_label": "issues()"
     },
     {
@@ -30408,7 +30408,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "db_schema",
-      "community": 13,
+      "community": 71,
       "norm_label": "schema.ts"
     },
     {
@@ -30418,7 +30418,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "db_schema_iso_ts",
-      "community": 13,
+      "community": 71,
       "norm_label": "iso_ts"
     },
     {
@@ -30428,7 +30428,7 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "db_schema_iso_date",
-      "community": 13,
+      "community": 71,
       "norm_label": "iso_date"
     },
     {
@@ -30438,7 +30438,7 @@
       "source_location": "L51",
       "_origin": "ast",
       "id": "db_schema_job_id",
-      "community": 13,
+      "community": 71,
       "norm_label": "job_id"
     },
     {
@@ -30448,7 +30448,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "db_schema_status",
-      "community": 13,
+      "community": 71,
       "norm_label": "status"
     },
     {
@@ -30458,7 +30458,7 @@
       "source_location": "L80",
       "_origin": "ast",
       "id": "db_schema_jobrecordschema",
-      "community": 13,
+      "community": 71,
       "norm_label": "jobrecordschema"
     },
     {
@@ -30468,7 +30468,7 @@
       "source_location": "L93",
       "_origin": "ast",
       "id": "db_schema_movesschema",
-      "community": 13,
+      "community": 71,
       "norm_label": "movesschema"
     },
     {
@@ -30478,7 +30478,7 @@
       "source_location": "L102",
       "_origin": "ast",
       "id": "db_schema_checksschema",
-      "community": 13,
+      "community": 71,
       "norm_label": "checksschema"
     },
     {
@@ -30488,7 +30488,7 @@
       "source_location": "L107",
       "_origin": "ast",
       "id": "db_schema_postedschema",
-      "community": 13,
+      "community": 71,
       "norm_label": "postedschema"
     },
     {
@@ -30498,7 +30498,7 @@
       "source_location": "L122",
       "_origin": "ast",
       "id": "db_schema_myideasschema",
-      "community": 13,
+      "community": 71,
       "norm_label": "myideasschema"
     },
     {
@@ -30508,7 +30508,7 @@
       "source_location": "L141",
       "_origin": "ast",
       "id": "db_schema_weeksschema",
-      "community": 13,
+      "community": 71,
       "norm_label": "weeksschema"
     },
     {
@@ -30518,7 +30518,7 @@
       "source_location": "L154",
       "_origin": "ast",
       "id": "db_schema_chaptersschema",
-      "community": 13,
+      "community": 71,
       "norm_label": "chaptersschema"
     },
     {
@@ -30538,7 +30538,7 @@
       "source_location": "L181",
       "_origin": "ast",
       "id": "db_schema_state",
-      "community": 13,
+      "community": 201,
       "norm_label": "state"
     },
     {
@@ -30548,7 +30548,7 @@
       "source_location": "L182",
       "_origin": "ast",
       "id": "db_schema_jobrecord",
-      "community": 13,
+      "community": 201,
       "norm_label": "jobrecord"
     },
     {
@@ -30558,7 +30558,7 @@
       "source_location": "L198",
       "_origin": "ast",
       "id": "db_schema_deepfreeze",
-      "community": 13,
+      "community": 71,
       "norm_label": "deepfreeze()"
     },
     {
@@ -30568,7 +30568,7 @@
       "source_location": "L214",
       "_origin": "ast",
       "id": "db_schema_default_state",
-      "community": 13,
+      "community": 201,
       "norm_label": "default_state"
     },
     {
@@ -30688,7 +30688,7 @@
       "source_location": "L61",
       "_origin": "ast",
       "id": "db_state_currentmtime",
-      "community": 10,
+      "community": 14,
       "norm_label": "currentmtime()"
     },
     {
@@ -30948,7 +30948,7 @@
       "source_location": "L82",
       "_origin": "ast",
       "id": "lib_filters_defaultfilters",
-      "community": 67,
+      "community": 37,
       "norm_label": "defaultfilters()"
     },
     {
@@ -31278,7 +31278,7 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "lib_import_resolve_pendingstatus",
-      "community": 189,
+      "community": 2,
       "norm_label": "pendingstatus"
     },
     {
@@ -31338,7 +31338,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_job",
-      "community": 67,
+      "community": 207,
       "norm_label": "job.ts"
     },
     {
@@ -31348,7 +31348,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "lib_job_fit",
-      "community": 53,
+      "community": 227,
       "norm_label": "fit"
     },
     {
@@ -31358,7 +31358,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "lib_job_jobrow",
-      "community": 67,
+      "community": 207,
       "norm_label": "jobrow"
     },
     {
@@ -31378,7 +31378,7 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "lib_job_meta",
-      "community": 333,
+      "community": 223,
       "norm_label": "meta"
     },
     {
@@ -31388,7 +31388,7 @@
       "source_location": "L75",
       "_origin": "ast",
       "id": "lib_job_founder",
-      "community": 67,
+      "community": 207,
       "norm_label": "founder"
     },
     {
@@ -31398,7 +31398,7 @@
       "source_location": "L82",
       "_origin": "ast",
       "id": "lib_job_company",
-      "community": 67,
+      "community": 207,
       "norm_label": "company"
     },
     {
@@ -31418,7 +31418,7 @@
       "source_location": "L117",
       "_origin": "ast",
       "id": "lib_job_newgrad",
-      "community": 333,
+      "community": 37,
       "norm_label": "newgrad"
     },
     {
@@ -31708,7 +31708,7 @@
       "source_location": "L135",
       "_origin": "ast",
       "id": "lib_labels_socialplatformlabel",
-      "community": 19,
+      "community": 0,
       "norm_label": "socialplatformlabel()"
     },
     {
@@ -31758,7 +31758,7 @@
       "source_location": "L167",
       "_origin": "ast",
       "id": "lib_labels_count",
-      "community": 0,
+      "community": 37,
       "norm_label": "count()"
     },
     {
@@ -31768,7 +31768,7 @@
       "source_location": "L173",
       "_origin": "ast",
       "id": "lib_labels_plural",
-      "community": 0,
+      "community": 37,
       "norm_label": "plural()"
     },
     {
@@ -31778,7 +31778,7 @@
       "source_location": "L179",
       "_origin": "ast",
       "id": "lib_labels_range",
-      "community": 0,
+      "community": 35,
       "norm_label": "range()"
     },
     {
@@ -31788,7 +31788,7 @@
       "source_location": "L184",
       "_origin": "ast",
       "id": "lib_labels_noun",
-      "community": 0,
+      "community": 37,
       "norm_label": "noun()"
     },
     {
@@ -31858,7 +31858,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_merge_status_test",
-      "community": 13,
+      "community": 207,
       "norm_label": "merge-status.test.ts"
     },
     {
@@ -31868,7 +31868,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "lib_merge_status_test_harvest",
-      "community": 13,
+      "community": 207,
       "norm_label": "harvest"
     },
     {
@@ -31878,7 +31878,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "lib_merge_status_test_jobs",
-      "community": 13,
+      "community": 207,
       "norm_label": "{ jobs }"
     },
     {
@@ -31888,7 +31888,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "lib_merge_status_test_withstatus",
-      "community": 13,
+      "community": 207,
       "norm_label": "withstatus()"
     },
     {
@@ -31898,7 +31898,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_nav",
-      "community": 17,
+      "community": 41,
       "norm_label": "nav.ts"
     },
     {
@@ -31908,7 +31908,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "lib_nav_navitem",
-      "community": 17,
+      "community": 41,
       "norm_label": "navitem"
     },
     {
@@ -31918,7 +31918,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "lib_nav_navgroup",
-      "community": 17,
+      "community": 41,
       "norm_label": "navgroup"
     },
     {
@@ -31928,7 +31928,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "lib_nav_skillitem",
-      "community": 17,
+      "community": 41,
       "norm_label": "skillitem()"
     },
     {
@@ -31938,7 +31938,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "lib_nav_nav",
-      "community": 17,
+      "community": 41,
       "norm_label": "nav"
     },
     {
@@ -31948,7 +31948,7 @@
       "source_location": "L70",
       "_origin": "ast",
       "id": "lib_nav_isactive",
-      "community": 17,
+      "community": 41,
       "norm_label": "isactive()"
     },
     {
@@ -31958,7 +31958,7 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "lib_nav_navcounts",
-      "community": 17,
+      "community": 41,
       "norm_label": "navcounts"
     },
     {
@@ -32038,7 +32038,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_overview_test",
-      "community": 67,
+      "community": 37,
       "norm_label": "overview.test.ts"
     },
     {
@@ -32048,7 +32048,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "lib_overview_test_job",
-      "community": 67,
+      "community": 37,
       "norm_label": "job()"
     },
     {
@@ -32058,7 +32058,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "lib_overview_test_q",
-      "community": 67,
+      "community": 37,
       "norm_label": "q()"
     },
     {
@@ -32068,7 +32068,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "lib_overview_test_state",
-      "community": 67,
+      "community": 37,
       "norm_label": "state()"
     },
     {
@@ -32078,7 +32078,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "lib_overview_test_inputs",
-      "community": 67,
+      "community": 37,
       "norm_label": "inputs()"
     },
     {
@@ -32088,7 +32088,7 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "lib_overview_test_texts",
-      "community": 67,
+      "community": 37,
       "norm_label": "texts()"
     },
     {
@@ -32098,7 +32098,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_overview",
-      "community": 67,
+      "community": 37,
       "norm_label": "overview.ts"
     },
     {
@@ -32108,7 +32108,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "lib_overview_overviewinputs",
-      "community": 67,
+      "community": 37,
       "norm_label": "overviewinputs"
     },
     {
@@ -32118,7 +32118,7 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "lib_overview_attention",
-      "community": 67,
+      "community": 37,
       "norm_label": "attention"
     },
     {
@@ -32128,7 +32128,7 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "lib_overview_overview",
-      "community": 333,
+      "community": 37,
       "norm_label": "overview"
     },
     {
@@ -32138,7 +32138,7 @@
       "source_location": "L87",
       "_origin": "ast",
       "id": "lib_overview_open_intent",
-      "community": 67,
+      "community": 37,
       "norm_label": "open_intent"
     },
     {
@@ -32148,7 +32148,7 @@
       "source_location": "L89",
       "_origin": "ast",
       "id": "lib_overview_todayms",
-      "community": 67,
+      "community": 37,
       "norm_label": "todayms()"
     },
     {
@@ -32158,7 +32158,7 @@
       "source_location": "L94",
       "_origin": "ast",
       "id": "lib_overview_shortmove",
-      "community": 67,
+      "community": 37,
       "norm_label": "shortmove()"
     },
     {
@@ -32168,7 +32168,7 @@
       "source_location": "L99",
       "_origin": "ast",
       "id": "lib_overview_lastdayofmonth",
-      "community": 67,
+      "community": 37,
       "norm_label": "lastdayofmonth()"
     },
     {
@@ -32178,7 +32178,7 @@
       "source_location": "L105",
       "_origin": "ast",
       "id": "lib_overview_buildoverview",
-      "community": 67,
+      "community": 37,
       "norm_label": "buildoverview()"
     },
     {
@@ -32188,7 +32188,7 @@
       "source_location": "L285",
       "_origin": "ast",
       "id": "lib_overview_duelabel",
-      "community": 67,
+      "community": 37,
       "norm_label": "duelabel()"
     },
     {
@@ -32198,7 +32198,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_rail",
-      "community": 189,
+      "community": 41,
       "norm_label": "rail.ts"
     },
     {
@@ -32348,7 +32348,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "lib_skill_analysis_corpus_money",
-      "community": 208,
+      "community": 7,
       "norm_label": "money()"
     },
     {
@@ -32498,7 +32498,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_skill_analysis_dates_test",
-      "community": 18,
+      "community": 35,
       "norm_label": "skill-analysis-dates.test.ts"
     },
     {
@@ -32508,7 +32508,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "lib_skill_analysis_dates_test_harvest",
-      "community": 18,
+      "community": 35,
       "norm_label": "harvest"
     },
     {
@@ -32518,7 +32518,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_skill_analysis_dates",
-      "community": 18,
+      "community": 35,
       "norm_label": "skill-analysis-dates.ts"
     },
     {
@@ -32538,7 +32538,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "lib_skill_analysis_dates_month_abbrev",
-      "community": 18,
+      "community": 35,
       "norm_label": "month_abbrev"
     },
     {
@@ -32548,7 +32548,7 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "lib_skill_analysis_dates_month_full",
-      "community": 18,
+      "community": 35,
       "norm_label": "month_full"
     },
     {
@@ -32568,7 +32568,7 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "lib_skill_analysis_dates_parseisodate",
-      "community": 18,
+      "community": 35,
       "norm_label": "parseisodate()"
     },
     {
@@ -32578,7 +32578,7 @@
       "source_location": "L72",
       "_origin": "ast",
       "id": "lib_skill_analysis_dates_daysbetween",
-      "community": 18,
+      "community": 35,
       "norm_label": "daysbetween()"
     },
     {
@@ -32588,7 +32588,7 @@
       "source_location": "L80",
       "_origin": "ast",
       "id": "lib_skill_analysis_dates_duetext",
-      "community": 18,
+      "community": 35,
       "norm_label": "duetext()"
     },
     {
@@ -32598,7 +32598,7 @@
       "source_location": "L96",
       "_origin": "ast",
       "id": "lib_skill_analysis_dates_formatisodate",
-      "community": 18,
+      "community": 35,
       "norm_label": "formatisodate()"
     },
     {
@@ -32608,7 +32608,7 @@
       "source_location": "L115",
       "_origin": "ast",
       "id": "lib_skill_analysis_dates_currentmonth",
-      "community": 18,
+      "community": 35,
       "norm_label": "currentmonth"
     },
     {
@@ -32618,7 +32618,7 @@
       "source_location": "L152",
       "_origin": "ast",
       "id": "lib_skill_analysis_dates_quadcounts",
-      "community": 18,
+      "community": 35,
       "norm_label": "quadcounts"
     },
     {
@@ -32658,7 +32658,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "lib_skill_analysis_figures_pct",
-      "community": 321,
+      "community": 18,
       "norm_label": "pct()"
     },
     {
@@ -32858,7 +32858,7 @@
       "source_location": "L142",
       "_origin": "ast",
       "id": "lib_skill_analysis_nav_skillgroup",
-      "community": 17,
+      "community": 41,
       "norm_label": "skillgroup"
     },
     {
@@ -32988,7 +32988,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "lib_skill_analysis_paretorow",
-      "community": 321,
+      "community": 18,
       "norm_label": "paretorow"
     },
     {
@@ -32998,7 +32998,7 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "lib_skill_analysis_queuerow",
-      "community": 35,
+      "community": 321,
       "norm_label": "queuerow"
     },
     {
@@ -33128,7 +33128,7 @@
       "source_location": "L191",
       "_origin": "ast",
       "id": "lib_skill_analysis_readminutes",
-      "community": 9,
+      "community": 17,
       "norm_label": "readminutes()"
     },
     {
@@ -33138,7 +33138,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_social_filters_test",
-      "community": 36,
+      "community": 56,
       "norm_label": "social-filters.test.ts"
     },
     {
@@ -33148,7 +33148,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "lib_social_filters_test_idea",
-      "community": 36,
+      "community": 56,
       "norm_label": "idea()"
     },
     {
@@ -33158,7 +33158,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "lib_social_filters_test_pillar_keys",
-      "community": 36,
+      "community": 56,
       "norm_label": "pillar_keys"
     },
     {
@@ -33168,7 +33168,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "lib_social_filters_test_defaults",
-      "community": 36,
+      "community": 56,
       "norm_label": "defaults"
     },
     {
@@ -33178,7 +33178,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "lib_social_filters_test_noposted",
-      "community": 36,
+      "community": 56,
       "norm_label": "noposted()"
     },
     {
@@ -33188,7 +33188,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_social_filters",
-      "community": 36,
+      "community": 56,
       "norm_label": "social-filters.ts"
     },
     {
@@ -33198,7 +33198,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "lib_social_filters_buildideafilterparsers",
-      "community": 36,
+      "community": 56,
       "norm_label": "buildideafilterparsers()"
     },
     {
@@ -33208,7 +33208,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "lib_social_filters_ideafilterparsers",
-      "community": 36,
+      "community": 56,
       "norm_label": "ideafilterparsers"
     },
     {
@@ -33218,7 +33218,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "lib_social_filters_ideafilters",
-      "community": 36,
+      "community": 56,
       "norm_label": "ideafilters"
     },
     {
@@ -33228,7 +33228,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "lib_social_filters_defaultideafilters",
-      "community": 36,
+      "community": 56,
       "norm_label": "defaultideafilters()"
     },
     {
@@ -33238,7 +33238,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "lib_social_filters_ideapasses",
-      "community": 36,
+      "community": 56,
       "norm_label": "ideapasses()"
     },
     {
@@ -33508,7 +33508,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_status_merge",
-      "community": 205,
+      "community": 71,
       "norm_label": "status-merge.ts"
     },
     {
@@ -33518,7 +33518,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "lib_status_merge_statusmap",
-      "community": 205,
+      "community": 71,
       "norm_label": "statusmap"
     },
     {
@@ -33528,7 +33528,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "lib_status_merge_statusmapof",
-      "community": 205,
+      "community": 71,
       "norm_label": "statusmapof()"
     },
     {
@@ -33538,7 +33538,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "lib_status_merge_mergestatus",
-      "community": 205,
+      "community": 2,
       "norm_label": "mergestatus()"
     },
     {
@@ -33548,7 +33548,7 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "lib_status_merge_shouldadopt",
-      "community": 205,
+      "community": 71,
       "norm_label": "shouldadopt()"
     },
     {
@@ -33558,7 +33558,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_statuses",
-      "community": 13,
+      "community": 304,
       "norm_label": "statuses.ts"
     },
     {
@@ -33568,7 +33568,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "lib_statuses_statuses",
-      "community": 13,
+      "community": 304,
       "norm_label": "statuses"
     },
     {
@@ -33578,7 +33578,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "lib_statuses_jobstatus",
-      "community": 205,
+      "community": 71,
       "norm_label": "jobstatus"
     },
     {
@@ -33628,7 +33628,7 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "lib_statuses_hidden_by_actioned",
-      "community": 13,
+      "community": 304,
       "norm_label": "hidden_by_actioned"
     },
     {
@@ -33638,7 +33638,7 @@
       "source_location": "L60",
       "_origin": "ast",
       "id": "lib_statuses_kept_by_actioned",
-      "community": 13,
+      "community": 304,
       "norm_label": "kept_by_actioned"
     },
     {
@@ -33728,7 +33728,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_use_row_keyboard_nav_test",
-      "community": 35,
+      "community": 208,
       "norm_label": "use-row-keyboard-nav.test.ts"
     },
     {
@@ -33738,7 +33738,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "lib_use_row_keyboard_nav_test_key",
-      "community": 35,
+      "community": 208,
       "norm_label": "key()"
     },
     {
@@ -33748,7 +33748,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "lib_use_row_keyboard_nav_test_setup",
-      "community": 35,
+      "community": 208,
       "norm_label": "setup()"
     },
     {
@@ -33758,7 +33758,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_use_row_keyboard_nav",
-      "community": 35,
+      "community": 208,
       "norm_label": "use-row-keyboard-nav.ts"
     },
     {
@@ -33768,7 +33768,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "lib_use_row_keyboard_nav_rowkeyboardnavconfig",
-      "community": 35,
+      "community": 208,
       "norm_label": "rowkeyboardnavconfig"
     },
     {
@@ -33778,7 +33778,7 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "lib_use_row_keyboard_nav_clamp",
-      "community": 35,
+      "community": 208,
       "norm_label": "clamp()"
     },
     {
@@ -33788,7 +33788,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "lib_use_row_keyboard_nav_userowkeyboardnav",
-      "community": 35,
+      "community": 208,
       "norm_label": "userowkeyboardnav()"
     },
     {
@@ -33968,7 +33968,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_use_status_store",
-      "community": 205,
+      "community": 36,
       "norm_label": "use-status-store.tsx"
     },
     {
@@ -33978,7 +33978,7 @@
       "source_location": "L51",
       "_origin": "ast",
       "id": "lib_use_status_store_statusstore",
-      "community": 205,
+      "community": 36,
       "norm_label": "statusstore"
     },
     {
@@ -33988,7 +33988,7 @@
       "source_location": "L70",
       "_origin": "ast",
       "id": "lib_use_status_store_statuscontext",
-      "community": 205,
+      "community": 36,
       "norm_label": "statuscontext"
     },
     {
@@ -34008,7 +34008,7 @@
       "source_location": "L296",
       "_origin": "ast",
       "id": "lib_use_status_store_usestore",
-      "community": 205,
+      "community": 36,
       "norm_label": "usestore()"
     },
     {
@@ -34018,7 +34018,7 @@
       "source_location": "L305",
       "_origin": "ast",
       "id": "lib_use_status_store_usestatusmap",
-      "community": 205,
+      "community": 67,
       "norm_label": "usestatusmap()"
     },
     {
@@ -34048,7 +34048,7 @@
       "source_location": "L326",
       "_origin": "ast",
       "id": "lib_use_status_store_useposted",
-      "community": 205,
+      "community": 36,
       "norm_label": "useposted()"
     },
     {
@@ -34058,7 +34058,7 @@
       "source_location": "L333",
       "_origin": "ast",
       "id": "lib_use_status_store_usepostedmap",
-      "community": 36,
+      "community": 56,
       "norm_label": "usepostedmap()"
     },
     {
@@ -34068,7 +34068,7 @@
       "source_location": "L338",
       "_origin": "ast",
       "id": "lib_use_status_store_usesetposted",
-      "community": 205,
+      "community": 36,
       "norm_label": "usesetposted()"
     },
     {
@@ -34088,7 +34088,7 @@
       "source_location": "L355",
       "_origin": "ast",
       "id": "lib_use_status_store_useideaactions",
-      "community": 205,
+      "community": 36,
       "norm_label": "useideaactions()"
     },
     {
@@ -34108,7 +34108,7 @@
       "source_location": "L367",
       "_origin": "ast",
       "id": "lib_use_status_store_empty_chapters",
-      "community": 205,
+      "community": 36,
       "norm_label": "empty_chapters"
     },
     {
@@ -34128,7 +34128,7 @@
       "source_location": "L377",
       "_origin": "ast",
       "id": "lib_use_status_store_useweek",
-      "community": 205,
+      "community": 36,
       "norm_label": "useweek()"
     },
     {
@@ -34138,7 +34138,7 @@
       "source_location": "L383",
       "_origin": "ast",
       "id": "lib_use_status_store_usesetweek",
-      "community": 205,
+      "community": 36,
       "norm_label": "usesetweek()"
     },
     {
@@ -34158,7 +34158,7 @@
       "source_location": "L399",
       "_origin": "ast",
       "id": "lib_use_status_store_usemovedone",
-      "community": 205,
+      "community": 56,
       "norm_label": "usemovedone()"
     },
     {
@@ -34168,7 +34168,7 @@
       "source_location": "L407",
       "_origin": "ast",
       "id": "lib_use_status_store_usemovesmap",
-      "community": 205,
+      "community": 36,
       "norm_label": "usemovesmap()"
     },
     {
@@ -34178,7 +34178,7 @@
       "source_location": "L415",
       "_origin": "ast",
       "id": "lib_use_status_store_usesetmovedone",
-      "community": 205,
+      "community": 56,
       "norm_label": "usesetmovedone()"
     },
     {
@@ -34208,7 +34208,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_utils",
-      "community": 304,
+      "community": 312,
       "norm_label": "utils.ts"
     },
     {
@@ -34368,7 +34368,7 @@
       "source_location": "L121",
       "_origin": "ast",
       "id": "server_harvest_getnewgrad",
-      "community": 0,
+      "community": 333,
       "norm_label": "getnewgrad"
     },
     {
@@ -34468,7 +34468,7 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "server_pending_getpendingstatus",
-      "community": 2,
+      "community": 333,
       "norm_label": "getpendingstatus()"
     },
     {
@@ -34548,7 +34548,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "server_refresh_refreshavailable",
-      "community": 189,
+      "community": 41,
       "norm_label": "refreshavailable()"
     },
     {
@@ -34828,7 +34828,7 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "server_skill_analysis_getmoves",
-      "community": 4,
+      "community": 17,
       "norm_label": "getmoves"
     },
     {
@@ -48655,7 +48655,7 @@
       "label": "Direction",
       "file_type": "document",
       "source_file": "unslop/README.md",
-      "source_location": "L26",
+      "source_location": "L27",
       "_origin": "ast",
       "id": "unslop_readme_direction",
       "community": 299,
@@ -49079,6 +49079,76 @@
       "_origin": "ast",
       "id": "pipeline_readme_files",
       "community": 268,
+      "norm_label": "files"
+    },
+    {
+      "label": "README.md",
+      "file_type": "document",
+      "source_file": "unslop/skill-analysis/findings/README.md",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "findings_readme",
+      "community": 278,
+      "norm_label": "readme.md"
+    },
+    {
+      "label": "Unslop: `/skill-analysis/findings`",
+      "file_type": "document",
+      "source_file": "unslop/skill-analysis/findings/README.md",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "findings_readme_unslop_skill_analysis_findings",
+      "community": 278,
+      "norm_label": "unslop: `/skill-analysis/findings`"
+    },
+    {
+      "label": "Audit",
+      "file_type": "document",
+      "source_file": "unslop/skill-analysis/findings/README.md",
+      "source_location": "L13",
+      "_origin": "ast",
+      "id": "findings_readme_audit",
+      "community": 278,
+      "norm_label": "audit"
+    },
+    {
+      "label": "What changed",
+      "file_type": "document",
+      "source_file": "unslop/skill-analysis/findings/README.md",
+      "source_location": "L25",
+      "_origin": "ast",
+      "id": "findings_readme_what_changed",
+      "community": 278,
+      "norm_label": "what changed"
+    },
+    {
+      "label": "Left alone, on purpose",
+      "file_type": "document",
+      "source_file": "unslop/skill-analysis/findings/README.md",
+      "source_location": "L37",
+      "_origin": "ast",
+      "id": "findings_readme_left_alone_on_purpose",
+      "community": 278,
+      "norm_label": "left alone, on purpose"
+    },
+    {
+      "label": "Suggestions",
+      "file_type": "document",
+      "source_file": "unslop/skill-analysis/findings/README.md",
+      "source_location": "L44",
+      "_origin": "ast",
+      "id": "findings_readme_suggestions",
+      "community": 278,
+      "norm_label": "suggestions"
+    },
+    {
+      "label": "Files",
+      "file_type": "document",
+      "source_file": "unslop/skill-analysis/findings/README.md",
+      "source_location": "L52",
+      "_origin": "ast",
+      "id": "findings_readme_files",
+      "community": 278,
       "norm_label": "files"
     },
     {
@@ -99877,9 +99947,9 @@
       "source_file": "src/app/skill-analysis/moves/page.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "moves_page",
-      "target": "lib_labels",
-      "confidence_score": 1.0
+      "target": "lib_labels"
     },
     {
       "relation": "imports",
@@ -99888,9 +99958,9 @@
       "source_file": "src/app/skill-analysis/moves/page.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "moves_page",
-      "target": "lib_labels_range",
-      "confidence_score": 1.0
+      "target": "lib_labels_range"
     },
     {
       "relation": "contains",
@@ -99985,9 +100055,9 @@
       "source_file": "src/app/skill-analysis/moves/page.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "moves_page",
-      "target": "skill_analysis_prose",
-      "confidence_score": 1.0
+      "target": "skill_analysis_prose"
     },
     {
       "relation": "imports",
@@ -99996,9 +100066,9 @@
       "source_file": "src/app/skill-analysis/moves/page.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "moves_page",
-      "target": "skill_analysis_prose_prose",
-      "confidence_score": 1.0
+      "target": "skill_analysis_prose_prose"
     },
     {
       "relation": "calls",
@@ -111814,9 +111884,9 @@
       "source_file": "src/components/skill-analysis/move-track.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "skill_analysis_move_track",
-      "target": "lib_labels",
-      "confidence_score": 1.0
+      "target": "lib_labels"
     },
     {
       "relation": "imports",
@@ -111825,9 +111895,9 @@
       "source_file": "src/components/skill-analysis/move-track.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "skill_analysis_move_track",
-      "target": "lib_labels_range",
-      "confidence_score": 1.0
+      "target": "lib_labels_range"
     },
     {
       "relation": "imports_from",
@@ -145273,6 +145343,16 @@
     {
       "relation": "references",
       "confidence": "EXTRACTED",
+      "source_file": "unslop/skill-analysis/findings/README.md",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "findings_readme",
+      "target": "unslop_readme",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
       "source_file": "unslop/funded/README.md",
       "source_location": "L4",
       "weight": 1.0,
@@ -145306,9 +145386,9 @@
       "source_file": "unslop/skill-analysis/moves/README.md",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "moves_readme",
-      "target": "unslop_readme",
-      "confidence_score": 1.0
+      "target": "unslop_readme"
     },
     {
       "relation": "references",
@@ -145773,12 +145853,72 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "unslop/skill-analysis/findings/README.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "findings_readme",
+      "target": "findings_readme_unslop_skill_analysis_findings",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "unslop/skill-analysis/findings/README.md",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "findings_readme_unslop_skill_analysis_findings",
+      "target": "findings_readme_audit",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "unslop/skill-analysis/findings/README.md",
+      "source_location": "L52",
+      "weight": 1.0,
+      "source": "findings_readme_unslop_skill_analysis_findings",
+      "target": "findings_readme_files",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "unslop/skill-analysis/findings/README.md",
+      "source_location": "L37",
+      "weight": 1.0,
+      "source": "findings_readme_unslop_skill_analysis_findings",
+      "target": "findings_readme_left_alone_on_purpose",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "unslop/skill-analysis/findings/README.md",
+      "source_location": "L44",
+      "weight": 1.0,
+      "source": "findings_readme_unslop_skill_analysis_findings",
+      "target": "findings_readme_suggestions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "unslop/skill-analysis/findings/README.md",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "findings_readme_unslop_skill_analysis_findings",
+      "target": "findings_readme_what_changed",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "unslop/skill-analysis/moves/README.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "moves_readme",
-      "target": "moves_readme_unslop_skill_analysis_moves",
-      "confidence_score": 1.0
+      "target": "moves_readme_unslop_skill_analysis_moves"
     },
     {
       "relation": "contains",
@@ -145786,9 +145926,9 @@
       "source_file": "unslop/skill-analysis/moves/README.md",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "moves_readme_unslop_skill_analysis_moves",
-      "target": "moves_readme_audit",
-      "confidence_score": 1.0
+      "target": "moves_readme_audit"
     },
     {
       "relation": "contains",
@@ -145796,9 +145936,9 @@
       "source_file": "unslop/skill-analysis/moves/README.md",
       "source_location": "L52",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "moves_readme_unslop_skill_analysis_moves",
-      "target": "moves_readme_files",
-      "confidence_score": 1.0
+      "target": "moves_readme_files"
     },
     {
       "relation": "contains",
@@ -145806,9 +145946,9 @@
       "source_file": "unslop/skill-analysis/moves/README.md",
       "source_location": "L36",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "moves_readme_unslop_skill_analysis_moves",
-      "target": "moves_readme_left_alone_on_purpose",
-      "confidence_score": 1.0
+      "target": "moves_readme_left_alone_on_purpose"
     },
     {
       "relation": "contains",
@@ -145816,9 +145956,9 @@
       "source_file": "unslop/skill-analysis/moves/README.md",
       "source_location": "L45",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "moves_readme_unslop_skill_analysis_moves",
-      "target": "moves_readme_suggestions",
-      "confidence_score": 1.0
+      "target": "moves_readme_suggestions"
     },
     {
       "relation": "contains",
@@ -145826,9 +145966,9 @@
       "source_file": "unslop/skill-analysis/moves/README.md",
       "source_location": "L25",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "moves_readme_unslop_skill_analysis_moves",
-      "target": "moves_readme_what_changed",
-      "confidence_score": 1.0
+      "target": "moves_readme_what_changed"
     },
     {
       "relation": "contains",
@@ -148168,5 +148308,5 @@
       "source_file": "initialBuildPlan/phase-9/phase-9.md"
     }
   ],
-  "built_at_commit": "398a2366e4c001e29efc286488e472de419d0ab7"
+  "built_at_commit": "5c96e9fd968485b78de4d56cab4d9121ac086699"
 }

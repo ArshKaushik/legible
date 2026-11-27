@@ -22,6 +22,7 @@ record of why they were made.
 | `/skill-analysis/now` | 2026-11-26 | polish, close to no slop | [skill-analysis/now/](skill-analysis/now/README.md) |
 | `/skill-analysis/queue` | 2026-11-26 | polish, close to no slop | [skill-analysis/queue/](skill-analysis/queue/README.md) |
 | `/skill-analysis/moves` | 2026-11-26 | polish, light slop | [skill-analysis/moves/](skill-analysis/moves/README.md) |
+| `/skill-analysis/findings` | 2026-11-26 | polish, close to no slop | [skill-analysis/findings/](skill-analysis/findings/README.md) |
 
 ## Direction
 

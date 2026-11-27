@@ -110,7 +110,9 @@ export function TwoByTwo({
               y={L.y}
               textAnchor="middle"
               fontSize={11.5}
-              fontWeight={600}
+              // Only the corner the chart is about carries 600; the other three
+              // are 500, so the shading and the weight point at the same place.
+              fontWeight={L.hot ? 600 : 500}
               fill={L.hot ? "var(--primary)" : "var(--foreground)"}
             >
               {L.t}

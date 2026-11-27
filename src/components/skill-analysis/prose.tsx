@@ -11,13 +11,15 @@ import { cn } from "@/lib/utils";
  * `<table>`s with `thead`/`th`/`tbody`/`td`. Styling that per call site is
  * where the drift would be.
  *
- * Two details that are corrections rather than ports:
+ * Three details that are corrections rather than ports:
  *
  *   - `[&_code]:text-foreground` is explicit. Bug #134 was exactly this
  *     shape — inline `<code>` inheriting an ambient `text-muted-foreground`
  *     from its parent paragraph and landing at 4.34:1. The fragments here
  *     contain `<code>` (channels-prose does, twice), so the fix belongs in
  *     the shared component rather than waiting to be rediscovered.
+ *   - Vertical spacing sits on the 4px grid (2026-11-26 unslop pass): it
+ *     was 14px under paragraphs and lists and 10px/6px under headings.
  *   - `overflow-x-auto` is the safety valve for the table-heavy fragments.
  *     `type-b.html` is a 5-column, 13-row table inside a reading-width
  *     column; if a cell's min-content width ever exceeds that, this scrolls
@@ -35,15 +37,15 @@ export function Prose({ html, className }: { html: string; className?: string })
       className={cn(
         "text-muted-foreground max-w-prose overflow-x-auto text-sm leading-relaxed",
         "[&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
-        "[&_h2]:text-foreground [&_h2]:mt-8 [&_h2]:mb-2.5 [&_h2]:text-lg [&_h2]:font-medium",
+        "[&_h2]:text-foreground [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:text-lg [&_h2]:font-medium",
         "[&_h3]:text-foreground [&_h3]:mt-7 [&_h3]:mb-2 [&_h3]:text-base [&_h3]:font-medium",
-        "[&_h4]:text-foreground [&_h4]:mt-5 [&_h4]:mb-1.5 [&_h4]:text-sm [&_h4]:font-medium",
-        "[&_h5]:text-foreground [&_h5]:mt-5 [&_h5]:mb-1.5 [&_h5]:text-sm [&_h5]:font-medium",
-        "[&_p]:mb-3.5",
+        "[&_h4]:text-foreground [&_h4]:mt-5 [&_h4]:mb-2 [&_h4]:text-sm [&_h4]:font-medium",
+        "[&_h5]:text-foreground [&_h5]:mt-5 [&_h5]:mb-2 [&_h5]:text-sm [&_h5]:font-medium",
+        "[&_p]:mb-4",
         "[&_strong]:text-foreground [&_strong]:font-semibold",
-        "[&_ul]:mb-3.5 [&_ul]:list-disc [&_ul]:pl-5",
-        "[&_ol]:mb-3.5 [&_ol]:list-decimal [&_ol]:pl-5",
-        "[&_li]:mb-1.5",
+        "[&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-5",
+        "[&_ol]:mb-4 [&_ol]:list-decimal [&_ol]:pl-5",
+        "[&_li]:mb-1",
         "[&_blockquote]:border-border [&_blockquote]:text-foreground [&_blockquote]:my-4 [&_blockquote]:border-l-2 [&_blockquote]:pl-4",
         "[&_code]:bg-muted [&_code]:text-foreground [&_code]:rounded-sm [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-xs",
         "[&_hr]:border-border [&_hr]:my-6",
