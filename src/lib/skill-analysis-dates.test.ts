@@ -65,11 +65,11 @@ describe("dueText", () => {
     expect(dueText("2026-09-17", now)).toBe("in 3 days");
   });
 
-  it("says 'N days over' for a past deadline, with correct pluralisation", () => {
+  it("says 'N days overdue' for a past deadline, with correct pluralisation", () => {
     const now = Date.UTC(2026, 8, 16);
-    expect(dueText("2026-09-15", now)).toBe("1 day over");
+    expect(dueText("2026-09-15", now)).toBe("1 day overdue");
     const now2 = Date.UTC(2026, 8, 20);
-    expect(dueText("2026-09-15", now2)).toBe("5 days over");
+    expect(dueText("2026-09-15", now2)).toBe("5 days overdue");
   });
 
   it("returns null for 'ongoing' and unparseable deadlines, not a wrong date", () => {

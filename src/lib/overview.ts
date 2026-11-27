@@ -285,5 +285,5 @@ export function buildOverview(x: OverviewInputs): Overview {
 function dueLabel(days: number): string {
   if (days === 0) return "today";
   if (days > 0) return `in ${days} day${days === 1 ? "" : "s"}`;
-  return `${-days} day${days === -1 ? "" : "s"} over`;
+  return `${-days} day${days === -1 ? "" : "s"} overdue`;
 }

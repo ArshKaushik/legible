@@ -1,16 +1,16 @@
 # Graph Report - legible  (2026-11-26)
 
 ## Corpus Check
-- 691 files · ~2,327,228 words
+- 691 files · ~2,327,357 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 5119 nodes · 8880 edges · 393 communities (298 shown, 95 thin omitted)
+- 5119 nodes · 8880 edges · 392 communities (297 shown, 95 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 126 edges (avg confidence: 0.82)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3e035326`
+- Built from commit: `6dd32a69`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -421,15 +421,15 @@
 - **Detail panel lazy-vs-eager data loading boundary (desc on demand; fitc/pric/start/startx and companies.json eager)** — phase_8_phase_8a_jobs_id_route, phase_8_phase_8b_lazy_fields_correction, phase_8_phase_8c_companies_json_eager [INFERRED 0.85]
 - **Cross-device status sync system — the core rebuild goal (server-truth status, optimistic UI, multi-tab/multi-browser sync)** — phase_9_phase_9a_statusprovider, phase_9_phase_9a_optimistic_shared_reducer, phase_9_phase_9a_crossbrowser_sync, phase_9_phase_9b_statusselect, phase_9_phase_9_collision_fix [EXTRACTED 1.00]
 
-## Communities (393 total, 95 thin omitted)
+## Communities (392 total, 95 thin omitted)
 
 ### Community 0 - "Job Cell Renderers"
 Cohesion: 0.07
 Nodes (58): Pri, PriorityCell, AiValue(), CompanyValue(), CompValue(), fitClass(), FitValue(), FRICTION_CLASS (+50 more)
 
 ### Community 1 - "Legacy Import Ingestion"
-Cohesion: 0.10
-Nodes (33): applyPatches(), readState(), IDEA_RENDER_DEFAULTS, ImportPlan, isRedundant(), Issue, JobBucket, mergeExports() (+25 more)
+Cohesion: 0.12
+Nodes (29): IDEA_RENDER_DEFAULTS, ImportPlan, isRedundant(), Issue, JobBucket, mergeExports(), mergePending(), monthKey() (+21 more)
 
 ### Community 2 - "Atomic State Write Path"
 Cohesion: 0.16
@@ -464,8 +464,8 @@ Cohesion: 0.11
 Nodes (21): AnchoredBlock, anchoredBlocks(), elicitationStats, slugify(), record, Elicitation, ElicitationBlock, MovedScore (+13 more)
 
 ### Community 10 - "Server Action State Types"
-Cohesion: 0.07
-Nodes (48): appendLineDurable(), syncDir(), writeFileAtomic(), appendChanges(), buildRef(), defaultJobLookup(), isStateTarget(), JobLike (+40 more)
+Cohesion: 0.06
+Nodes (51): appendLineDurable(), syncDir(), writeFileAtomic(), Actor, appendChanges(), buildRef(), isStateTarget(), JobLike (+43 more)
 
 ### Community 11 - "Bug Report and Build Plan"
 Cohesion: 0.33
@@ -520,8 +520,8 @@ Cohesion: 0.18
 Nodes (21): atomic_write_json(), atomic_write_text(), balanced_span(), die(), eval_js(), js_function_source(), kebab(), load_json_literal() (+13 more)
 
 ### Community 24 - "Channel Timeline Helpers"
-Cohesion: 0.10
-Nodes (21): BadgeVariant, StatusStyle, Card(), FundedPage(), metadata, raisedSpan(), channel(), contrast() (+13 more)
+Cohesion: 0.14
+Nodes (15): BadgeVariant, StatusStyle, channel(), contrast(), ContrastVerdict, luminance(), verdict(), BADGE_VARIANTS (+7 more)
 
 ### Community 25 - "Weekly Log Tracker"
 Cohesion: 0.03
@@ -573,7 +573,7 @@ Nodes (20): BookFacts, Idea, MyIdea, Pillar, SocialMeta, HARVEST, useIdeas(), Id
 
 ### Community 37 - "Shared Status Store Hooks"
 Cohesion: 0.09
-Nodes (15): ActionResult, ActorSchema, applyStatePatches(), InputSchema, IsoDate, JobId, PatchSchema, Status (+7 more)
+Nodes (16): ActionResult, ActorSchema, applyStatePatches(), InputSchema, IsoDate, JobId, PatchSchema, Status (+8 more)
 
 ### Community 38 - "package.json Dev Dependencies"
 Cohesion: 0.12
@@ -601,7 +601,7 @@ Nodes (21): Goal, Phase 11 — Keyboard (11b descoped: desktop-only), Sub-phases
 
 ### Community 45 - "Diagnosis Heading-Order Test"
 Cohesion: 0.08
-Nodes (35): CompaniesPage(), GET(), JobsPage(), metadata, n, NewGrad, programLabel(), sentence() (+27 more)
+Nodes (38): CompaniesPage(), Card(), FundedPage(), metadata, raisedSpan(), GET(), JobsPage(), metadata (+30 more)
 
 ### Community 46 - "Company Tab UI"
 Cohesion: 0.06
@@ -816,7 +816,7 @@ Cohesion: 0.20
 Nodes (10): Data source, Goal, Old state → new schema, exactly, Phase 14 — `social.html`: the posting tracker, Risks, Sub-phases, The one fact that resizes this phase, Views, confirmed against the prototype (+2 more)
 
 ### Community 192 - "Community 192"
-Cohesion: 0.20
+Cohesion: 0.12
 Nodes (10): Goal, Naming: this is Skill Analysis, never "the dashboard", Phase 15 — Skill Analysis (porting `dashboard.html`), Risks, Sub-phases, The elicitation blob specifically, The extraction problem, precisely, The one fact that resizes this phase, same as 14 (+2 more)
 
 ### Community 193 - "Community 193"
@@ -1052,8 +1052,8 @@ Cohesion: 0.09
 Nodes (21): 10. Gesture design details (the "feel" checklist), 11. Frame-level smoothness, 12. Materials & depth — translucency conveys hierarchy, 13. Multimodal feedback — motion + sound + haptics, 14. Reduced motion & accessibility, 15. Typography — optical sizing, tracking, leading, 16. Design foundations — the eight principles, 17. Process (+13 more)
 
 ### Community 252 - "Community 252"
-Cohesion: 0.09
-Nodes (16): args, child, chrome, guard, here, { heroes }, portFile, profile (+8 more)
+Cohesion: 0.08
+Nodes (19): args, child, chrome, guard, here, { heroes }, n, portFile (+11 more)
 
 ### Community 253 - "Community 253"
 Cohesion: 0.09
@@ -1524,4 +1524,4 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `Job Cell Renderers` be split into smaller, more focused modules?**
   _Cohesion score 0.07155399473222125 - nodes in this community are weakly interconnected._
 - **Should `Legacy Import Ingestion` be split into smaller, more focused modules?**
-  _Cohesion score 0.09872241579558652 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.11746031746031746 - nodes in this community are weakly interconnected._

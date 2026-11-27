@@ -107,7 +107,7 @@ describe("Needs attention", () => {
         state: state({ moves: { M1: true } }),
       })
     );
-    expect(texts(o)).toEqual(["M2 is 5 days over: M2 title"]);
+    expect(texts(o)).toEqual(["M2 is 5 days overdue: M2 title"]);
   });
 
   it("flags moves due within two weeks, but not later ones or undated ones", () => {

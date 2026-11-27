@@ -9,6 +9,23 @@ record of why they were made.
 | Route | Date | Mode | Record |
 |---|---|---|---|
 | `/jobs` | 2026-11-25 | polish, black as the accent | [jobs/](jobs/README.md) |
+| `/` | 2026-11-26 | polish, close to no slop | [home/](home/README.md) |
+
+## Direction
+
+Set on the `/jobs` run and reused for every page from 2026-11-26, at the user's choice:
+
+- **Product:** a personal workbench for a design job search: find roles, plan the skill gap,
+  track applications and posts
+- **Character:** exact, unhurried, a little editorial
+- **World:** a ruled ledger
+- **Accent:** black (`--primary`); the palette stays grayscale (DESIGN.md › Colour)
+- **Moments:** each page's main chart or table
+- **Signature:** decided per page within those rules
+
+Runs from 2026-11-26 are polish mode: each fixes what its audit found; layout changes and new
+visuals go into the page's README as suggestions. Nested routes get nested folders
+(`social/ideas/`, `skill-analysis/gaps/`); `/` is `home/`.
 
 Each folder follows the same layout:
 

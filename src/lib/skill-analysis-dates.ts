@@ -73,7 +73,7 @@ function daysBetween(a: number, b: number): number {
   return Math.round((b - a) / 86_400_000);
 }
 
-/** `"today"` / `"in 12 days"` / `"3 days over"`, or `null` for an unparseable
+/** `"today"` / `"in 12 days"` / `"3 days overdue"`, or `null` for an unparseable
  *  or `"ongoing"` deadline. `now` is injected — never read from `Date.now()`
  *  directly inside a pure helper — so this is testable without faking the
  *  system clock. */
@@ -88,7 +88,7 @@ export function dueText(iso: string, now: number): string | null {
   const d = daysBetween(todayUTC, t);
   if (d === 0) return "today";
   if (d > 0) return `in ${d} day${d === 1 ? "" : "s"}`;
-  return `${-d} day${-d === 1 ? "" : "s"} over`;
+  return `${-d} day${-d === 1 ? "" : "s"} overdue`;
 }
 
 /** `"2026-09-15"` -> `"15 Sep 2026"`. Returns the input unchanged if it does

@@ -123,7 +123,7 @@ function ApplyBand({ o }: { o: Overview }) {
             </>
           ) : (
             <>
-              <p className="mt-3 text-3xl leading-none font-medium tabular-nums">
+              <p className="mt-3 text-2xl leading-none font-medium tabular-nums">
                 {count(a.tracked)}
               </p>
               <p className="text-muted-foreground mt-2 text-sm">
@@ -203,7 +203,7 @@ function PlanBand({ o }: { o: Overview }) {
           )}
           {p.nextWeek ? (
             <p className="mt-3 text-sm leading-snug">
-              <span className="text-muted-foreground">Week {p.nextWeek.n}: </span>
+              <span className="text-muted-foreground">Week {p.nextWeek.n} post: </span>
               {p.nextWeek.big}
             </p>
           ) : null}
