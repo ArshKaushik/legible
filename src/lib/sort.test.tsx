@@ -5,7 +5,7 @@ import {
   useReactTable,
   type SortingState,
 } from "@tanstack/react-table";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { TABLE_COLUMNS } from "@/components/jobs/table-columns";
 import type { JobWithStatus } from "./columns";
 import { STATUS_VALUES } from "./statuses";
@@ -18,6 +18,8 @@ import {
   serializeSortParam,
   sortParser,
 } from "./sort";
+// The Status column is a live picker, which reaches the state action.
+vi.mock("@/app/_actions/state", () => ({ applyStatePatches: vi.fn() }));
 
 /* ─ the encoding ────────────────────────────────────────────────────────── */
 
@@ -306,7 +308,7 @@ describe("sortDescFirst — the trap", () => {
     const dirs = firstSortDirs(rows);
     expect(dirs.fit).toBe("desc");
     expect(dirs.comp).toBe("desc");
-    for (const id of ["pri", "co", "t", "sen", "loc", "plat", "days", "status", "live"]) {
+    for (const id of ["pri", "co", "t", "sen", "loc", "plat", "days", "status"]) {
       expect(dirs[id], `column "${id}" should start ascending`).toBe("asc");
     }
   });

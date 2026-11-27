@@ -4,15 +4,15 @@ import {
   CompValue,
   CompanyValue,
   FitValue,
-  LiveValue,
   LocationValue,
   PlatformValue,
   PostedValue,
   PriorityValue,
   RoleValue,
   SeniorityValue,
-  StatusValue,
+  AiValue,
 } from "./cells";
+import { StatusSelect } from "./status-select";
 
 /**
  * `COLUMNS` (phase 3a) stays pure data — accessors, widths, sort direction —
@@ -28,14 +28,26 @@ const CELL: Record<ColumnId, Renderer> = {
   pri: ({ row }) => <PriorityValue job={row.original} />,
   co: ({ row }) => <CompanyValue job={row.original} />,
   t: ({ row }) => <RoleValue job={row.original} />,
+  ai: ({ row }) => <AiValue job={row.original} />,
   sen: ({ row }) => <SeniorityValue job={row.original} />,
   loc: ({ row }) => <LocationValue job={row.original} />,
   comp: ({ row }) => <CompValue job={row.original} />,
   plat: ({ row }) => <PlatformValue job={row.original} />,
   days: ({ row }) => <PostedValue job={row.original} />,
   fit: ({ row }) => <FitValue job={row.original} />,
-  status: ({ row }) => <StatusValue job={row.original} />,
-  live: ({ row }) => <LiveValue job={row.original} />,
+  // A picker, not a read-only badge (2026-11-26): change a status without
+  // opening the panel. The wrapper keeps its clicks and keys (including
+  // those inside the menu, which React bubbles through the portal) from
+  // reaching the row, which would open the panel or move the focus.
+  status: ({ row }) => (
+    <span
+      className="flex"
+      onClick={(e) => e.stopPropagation()}
+      onKeyDown={(e) => e.stopPropagation()}
+    >
+      <StatusSelect id={row.original.id} variant="cell" />
+    </span>
+  ),
 };
 
 /**

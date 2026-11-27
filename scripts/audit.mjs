@@ -218,7 +218,11 @@ console.log("\n  Legible — design-system audit\n");
                             // verbatim (`dashboard.html:253-254`). No
                             // Tailwind scale step expresses "32% of a table
                             // row"; these are proportions, not sizes
-    /^(?:has-|group-|data-|aria-|supports-|peer-)/, // variant syntax, not a value
+    /bg-\[color-mix\(in_oklch,var\(--muted\)_50%,var\(--background\)\)\]/,
+                            // /jobs' pinned columns (2026-11-26): the row's
+                            // hover tint (bg-muted/50) made opaque, so the
+                            // columns scrolling underneath do not show through
+    /^(?:has-|group-|data-|aria-|supports-|peer-|in-)/, // variant syntax, not a value
   ];
   const hits = [];
   for (const { path, text } of appFiles) {

@@ -47,6 +47,32 @@ import type { JobWithStatus } from "@/lib/columns";
  * restores centering; the stock class was never doing it here.
  */
 /**
+ * The three pinned columns (P, Company, Role) stick to the left edge when
+ * the table scrolls sideways, so every row stays identifiable (2026-11-26).
+ * Each needs an opaque background, or the scrolled columns show through;
+ * on hover, and while its status menu is open, that background matches the
+ * row's own translucent tint mixed over the page. Role, the last pinned
+ * column, gets a hairline once the table is actually scrolled.
+ */
+// Written out in full: Tailwind only generates classes it finds whole in
+// the source, so these cannot be assembled from a shared string.
+const PINNED_CELL = [
+  "sticky z-10 bg-background",
+  "group-hover/row:bg-[color-mix(in_oklch,var(--muted)_50%,var(--background))]",
+  "group-has-aria-expanded/row:bg-[color-mix(in_oklch,var(--muted)_50%,var(--background))]",
+];
+const PIN_EDGE = "border-r border-transparent in-data-[scrolled-x=true]:border-border";
+
+type PinnableColumn = { id: string; getStart: () => number; columnDef: { meta?: { pin?: boolean } } };
+function pinStyle(column: PinnableColumn) {
+  return column.columnDef.meta?.pin ? { left: `${column.getStart() / 16}rem` } : {};
+}
+function pinClass(column: PinnableColumn, base: string | string[]) {
+  if (!column.columnDef.meta?.pin) return null;
+  return cn(base, column.id === "t" && PIN_EDGE);
+}
+
+/**
  * Scroll to top on a NEW filtered set, never on a re-sort of the same one.
  * `dep` is `JobsTable`'s `resetScrollOn` prop — see its doc comment for why
  * that is now an explicit filter/search signal rather than the filtered
@@ -193,6 +219,14 @@ export function JobsTable({
       // scrolling in both directions.
       className="min-h-0 flex-1 overflow-x-auto overflow-y-auto rounded-md border [&>[data-slot=table-container]]:overflow-visible"
       onKeyDown={onKeyDown}
+      // A data attribute, not state: the hairline on the pinned edge only
+      // needs CSS, and a re-render per scroll event would cost the
+      // virtualised table for nothing.
+      onScroll={(e) => {
+        const el = e.currentTarget;
+        const scrolled = String(el.scrollLeft > 0);
+        if (el.dataset.scrolledX !== scrolled) el.dataset.scrolledX = scrolled;
+      }}
     >
       {/*
         `role="grid"` down through `columnheader`/`row`/`gridcell` is
@@ -202,7 +236,18 @@ export function JobsTable({
         `display` stops being a table value. Without these, this entire
         board would read to a screen reader as an unstructured pile of divs.
       */}
-      <Table role="grid" style={{ display: "grid", tableLayout: "fixed", width: "100%" }}>
+      <Table
+        role="grid"
+        // minWidth: rows are `width: 100%` of this, so it must be at least
+        // as wide as the columns, or the pinned cells (sticky within their
+        // row) would run out of row to stick to when scrolled.
+        style={{
+          display: "grid",
+          tableLayout: "fixed",
+          width: "100%",
+          minWidth: `${(table.getTotalSize() + 2) / 16}rem`,
+        }}
+      >
         <TableHeader
           role="rowgroup"
           style={{ display: "grid", position: "sticky", top: 0, zIndex: 1 }}
@@ -247,6 +292,8 @@ export function JobsTable({
                       // (break-ui #11).
                       width: `${header.getSize() / 16}rem`,
                       flexShrink: 0,
+                      flexGrow: meta?.grow ? 1 : 0,
+                      ...pinStyle(header.column),
                       display: "flex",
                       alignItems: "center",
                       justifyContent: meta?.numeric ? "flex-end" : undefined,
@@ -270,7 +317,8 @@ export function JobsTable({
                       // which is why the modifier felt broken in the
                       // prototype (jobs.html never set this).
                       "truncate select-none",
-                      meta?.hideSm && "hidden sm:table-cell"
+                      meta?.hideSm && "hidden sm:table-cell",
+                      pinClass(header.column, "sticky z-20 bg-background")
                     )}
                   >
                     {header.isPlaceholder ? null : canSort ? (
@@ -347,6 +395,7 @@ export function JobsTable({
                   onRowClick?.(row.original.id, "pointer");
                 }}
                 className={cn(
+                  "group/row",
                   onRowClick && "cursor-pointer",
                   "focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-inset focus-visible:outline-none"
                 )}
@@ -366,9 +415,15 @@ export function JobsTable({
                     <TableCell
                       key={cell.id}
                       role="gridcell"
-                      style={{ width: `${cell.column.getSize() / 16}rem`, flexShrink: 0 }}
+                      style={{
+                        width: `${cell.column.getSize() / 16}rem`,
+                        flexShrink: 0,
+                        flexGrow: meta?.grow ? 1 : 0,
+                        ...pinStyle(cell.column),
+                      }}
                       className={cn(
                         "truncate",
+                        pinClass(cell.column, PINNED_CELL),
                         meta?.hideSm && "hidden sm:table-cell",
                         meta?.numeric && "text-right tabular-nums"
                       )}

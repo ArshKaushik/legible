@@ -154,3 +154,33 @@ describe("StatusSelect", () => {
     expect(kinds).toEqual(["job.status"]);
   });
 });
+
+describe("StatusSelect in a table cell (2026-11-26)", () => {
+  const renderCell = (initial: State = DEFAULT_STATE) =>
+    render(
+      <StatusProvider initialState={initial}>
+        <StatusSelect id={ID} variant="cell" />
+      </StatusProvider>
+    );
+
+  it("reads 'Untouched' as quiet text, not a badge, and stays out of the tab order", () => {
+    renderCell();
+    const trigger = screen.getByRole("combobox", { name: "Change status" });
+    expect(trigger).toHaveTextContent("Untouched");
+    expect(trigger.querySelector("[data-slot=badge]")).toBeNull();
+    expect(trigger).toHaveAttribute("tabindex", "-1");
+  });
+
+  it("shows the set status as its badge, and changes it in place", async () => {
+    renderCell(
+      stateWith(1, { [ID]: { status: "interested", updatedAt: "2026-09-16T10:00:00.000Z" } })
+    );
+    const trigger = screen.getByRole("combobox", { name: "Change status" });
+    expect(trigger).toHaveTextContent("Interested");
+    await act(async () => trigger.click());
+    await act(async () => {
+      screen.getByRole("option", { name: "Applied" }).click();
+    });
+    expect(applyStatePatches).toHaveBeenCalledOnce();
+  });
+});

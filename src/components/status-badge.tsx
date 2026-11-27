@@ -117,7 +117,9 @@ export function StatusBadge({
         // and Headphones' lobes vanish — and that interior detail is what
         // discriminates. The glyph is the primary channel, so it gets 12px.
         "[&>svg]:size-3!",
-        !showLabel && "w-5 px-0",
+        // has-[]:pl-0 too: the badge's own `has-data-[icon=inline-start]:pl-1.5`
+        // outranks plain px-0 and pushed the glyph 3px right of centre.
+        !showLabel && "w-5 px-0 has-data-[icon=inline-start]:pl-0",
         style.chip,
         className
       )}

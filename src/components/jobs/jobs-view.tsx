@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useDeferredValue, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
   getCoreRowModel,
   getFilteredRowModel,
@@ -9,7 +9,7 @@ import {
   type OnChangeFn,
   type SortingState,
 } from "@tanstack/react-table";
-import type { JobWithStatus } from "@/lib/columns";
+import { COLUMNS, type JobWithStatus } from "@/lib/columns";
 import type { Company, Facets, JobRow } from "@/lib/job";
 import { defaultFilters, buildFilterParsers, rowPasses } from "@/lib/filters";
 import { useSearchBits } from "@/lib/use-search-bits";
@@ -29,21 +29,38 @@ import { TABLE_COLUMNS } from "./table-columns";
 import { useJobFilters } from "./use-job-filters";
 
 /**
- * Below 1280px the board cannot show every column, and the sideways scroll
- * hid Fit and Status, its two most important ones (break-ui #9). There it
- * drops Platform, Posted and Live instead; all three stay in the detail
- * panel. The server snapshot assumes a wide screen.
+ * When the board has less room than every column needs, the sideways scroll
+ * hid Fit and Status, its two most important columns (break-ui #9). It then
+ * drops Platform, Posted and AI-facing instead; all three stay in the
+ * detail panel.
+ *
+ * Measured on the board itself, not the window (2026-11-26): a 1280px
+ * window query ignored the sidebar, so the table still scrolled sideways
+ * from 1280 to 1440px with the sidebar open, and hid columns needlessly
+ * with it collapsed. The server snapshot assumes there is room.
  */
-const WIDE = "(min-width: 1280px)";
-const NARROW_HIDDEN = { plat: false, days: false, live: false };
-function useWide(): boolean {
-  return useSyncExternalStore(
-    (onChange) => {
-      const mq = window.matchMedia(WIDE);
-      mq.addEventListener("change", onChange);
-      return () => mq.removeEventListener("change", onChange);
+const NARROW_HIDDEN = { plat: false, days: false, ai: false };
+/** Every column's width plus the table's 2px border, in rem (sizes are px at 16px). */
+const NEEDED_REM = (COLUMNS.reduce((n, c) => n + (c.size ?? 150), 0) + 2) / 16;
+function useFitsAllColumns(ref: React.RefObject<HTMLElement | null>): boolean {
+  const subscribe = useCallback(
+    (onChange: () => void) => {
+      const el = ref.current;
+      if (!el) return () => {};
+      const ro = new ResizeObserver(onChange);
+      ro.observe(el);
+      return () => ro.disconnect();
     },
-    () => window.matchMedia(WIDE).matches,
+    [ref]
+  );
+  return useSyncExternalStore(
+    subscribe,
+    () => {
+      const el = ref.current;
+      if (!el) return true;
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      return el.clientWidth >= NEEDED_REM * rem;
+    },
     () => true
   );
 }
@@ -124,7 +141,8 @@ export function JobsView({
   const resetScrollOn = useMemo(() => ({ filters, bits }), [filters, bits]);
 
   const [sorting, setSorting] = useState<SortingState>(DEFAULT_SORTING);
-  const wide = useWide();
+  const boardRef = useRef<HTMLDivElement>(null);
+  const wide = useFitsAllColumns(boardRef);
   const [soft, setSoft] = useState(true);
 
   // The FULL job, not just its id: the sheet's title/company render
@@ -191,7 +209,7 @@ export function JobsView({
   const rows = table.getRowModel().rows;
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-3">
+    <div ref={boardRef} className="flex h-full min-h-0 flex-col gap-3">
       {/* The fit histogram that sat here (12b) was removed on 2026-11-25 at
           the user's request: the table is the product, and the "Fit ≥"
           slider in the filter bar already sets the same threshold. */}

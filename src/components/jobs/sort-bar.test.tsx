@@ -6,7 +6,7 @@ import {
   type SortingState,
   type Table as ReactTable,
 } from "@tanstack/react-table";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { JobWithStatus } from "@/lib/columns";
 import { DEFAULT_SORTING, MAX_SORT_LEVELS, resolveSorting } from "@/lib/sort";
 import { TABLE_COLUMNS } from "./table-columns";
@@ -19,6 +19,8 @@ import {
   resetSort,
   sortWord,
 } from "./sort-bar";
+// The Status column is a live picker, which reaches the state action.
+vi.mock("@/app/_actions/state", () => ({ applyStatePatches: vi.fn() }));
 
 /**
  * The eleven-case matrix, driven the same way as 4a's sort tests: a real

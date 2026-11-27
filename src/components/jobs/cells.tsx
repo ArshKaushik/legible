@@ -1,17 +1,11 @@
-import { CircleHelp } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { PriorityCell } from "@/components/priority";
-import { StatusBadge } from "@/components/status-badge";
-import { compRange, postedLabel } from "@/lib/normalize";
+import { compRange, postedParts } from "@/lib/normalize";
 import {
-  liveLabel,
   platformLabel,
   seniorityLabel,
   workplaceLabel,
   yearsLabel,
 } from "@/lib/labels";
-import { statusLabel, UNTOUCHED_LABEL } from "@/lib/statuses";
 import { cn } from "@/lib/utils";
 import type { JobWithStatus } from "@/lib/columns";
 
@@ -33,26 +27,6 @@ export function PriorityValue({ job }: { job: JobWithStatus }) {
   return <PriorityCell pri={job.pri} />;
 }
 
-/* ─ Status ──────────────────────────────────────────────────────────────── */
-
-/**
- * Icon-only in the table — `showLabel={false}` already renders `aria-label`
- * and an `sr-only` label, so a screen reader has the name without this
- * Tooltip. This is for a SIGHTED user hovering ten unlabelled glyphs: full
- * labels appear in the picker and the detail sheet, but 860 rows of ten
- * word-labels at 10px is 90-140px of ragged text per row.
- */
-export function StatusValue({ job }: { job: JobWithStatus }) {
-  const label = job.status ? statusLabel(job.status) : UNTOUCHED_LABEL;
-  return (
-    <Tooltip>
-      <TooltipTrigger render={<span className="inline-flex" />}>
-        <StatusBadge status={job.status ?? null} showLabel={false} />
-      </TooltipTrigger>
-      <TooltipContent>{label}</TooltipContent>
-    </Tooltip>
-  );
-}
 
 /* ─ Company ─────────────────────────────────────────────────────────────── */
 
@@ -87,15 +61,8 @@ export function CompanyValue({ job }: { job: JobWithStatus }) {
 
 export function RoleValue({ job }: { job: JobWithStatus }) {
   return (
-    <span className="flex min-w-0 items-center gap-1.5">
-      <span className="line-clamp-2 whitespace-normal" title={job.t}>
-        {job.t}
-      </span>
-      {job.ai === "yes" ? (
-        <Badge variant="ghost" className="shrink-0 text-[0.625rem]">
-          AI
-        </Badge>
-      ) : null}
+    <span className="line-clamp-2 whitespace-normal" title={job.t}>
+      {job.t}
     </span>
   );
 }
@@ -135,11 +102,17 @@ export function LocationValue({ job }: { job: JobWithStatus }) {
   const workplace = workplaceLabel(job.workplace);
   // A location of "Remote" already says it; a second "Remote" line under it
   // is noise (it hid as "remote" until the labels were capitalised).
-  const repeats = !!workplace && job.loc?.trim().toLowerCase() === workplace.toLowerCase();
+  // Saved job ads store the workplace CODE as their location ("onsite"), so
+  // compare against the code as well as the label, and show the label.
+  const loc = job.loc?.trim() ?? "";
+  const repeats =
+    !!workplace &&
+    (loc.toLowerCase() === workplace.toLowerCase() || loc.toLowerCase() === job.workplace);
+  const shown = repeats ? workplace : loc;
   return (
     <span className="flex min-w-0 flex-col leading-tight">
-      <span className="truncate" title={job.loc ?? undefined}>
-        {job.loc || "—"}
+      <span className="truncate" title={shown || undefined}>
+        {shown || "—"}
       </span>
       {workplace && !repeats ? (
         <span className="text-muted-foreground text-xs">
@@ -182,7 +155,21 @@ export function PlatformValue({ job }: { job: JobWithStatus }) {
 /* ─ Posted ──────────────────────────────────────────────────────────────── */
 
 export function PostedValue({ job }: { job: JobWithStatus }) {
-  return <span className="text-muted-foreground text-xs tabular-nums">{postedLabel(job)}</span>;
+  const { days, note } = postedParts(job);
+  return (
+    <span className="flex flex-col items-end leading-tight tabular-nums">
+      <span>{days}</span>
+      {note ? <span className="text-muted-foreground text-xs">{note}</span> : null}
+    </span>
+  );
+}
+
+/* ─ AI-facing ───────────────────────────────────────────────────────────── */
+
+export function AiValue({ job }: { job: JobWithStatus }) {
+  if (job.ai === "yes") return <span>Yes</span>;
+  if (job.ai === "no") return <span className="text-muted-foreground">No</span>;
+  return <span className="text-muted-foreground">—</span>;
 }
 
 /* ─ Fit ─────────────────────────────────────────────────────────────────── */
@@ -225,17 +212,3 @@ export function FitValue({ job }: { job: JobWithStatus }) {
  * the majority case is the single biggest available noise reduction. Only
  * the two exceptions get a treatment.
  */
-export function LiveValue({ job }: { job: JobWithStatus }) {
-  if (job.live === "live") return null;
-  if (job.live === "closed") {
-    return <span className="text-muted-foreground line-through">{liveLabel("closed")}</span>;
-  }
-  return (
-    <Tooltip>
-      <TooltipTrigger render={<span className="inline-flex" />}>
-        <CircleHelp className="text-muted-foreground size-3.5" aria-label="Unverified" />
-      </TooltipTrigger>
-      <TooltipContent>Live status unverified</TooltipContent>
-    </Tooltip>
-  );
-}

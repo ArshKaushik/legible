@@ -2,17 +2,16 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import type { JobWithStatus } from "@/lib/columns";
 import {
+  AiValue,
   CompValue,
   CompanyValue,
   FitValue,
-  LiveValue,
   LocationValue,
   PlatformValue,
   PostedValue,
   PriorityValue,
   RoleValue,
   SeniorityValue,
-  StatusValue,
   fitClass,
 } from "./cells";
 
@@ -41,7 +40,7 @@ const NULL_ROW: JobWithStatus = {
 
 const CELLS: [string, (props: { job: JobWithStatus }) => React.ReactElement | null][] = [
   ["Priority", PriorityValue],
-  ["Status", StatusValue],
+  ["AI-facing", AiValue],
   ["Company", CompanyValue],
   ["Role", RoleValue],
   ["Seniority", SeniorityValue],
@@ -50,7 +49,6 @@ const CELLS: [string, (props: { job: JobWithStatus }) => React.ReactElement | nu
   ["Platform", PlatformValue],
   ["Posted", PostedValue],
   ["Fit", FitValue],
-  ["Live", LiveValue],
 ];
 
 describe("every cell renders against the all-null fixture without throwing", () => {
@@ -65,15 +63,29 @@ describe("Priority", () => {
   });
 });
 
-describe("Status", () => {
-  it("shows 'untouched' for an unset status", () => {
-    expect(html(<StatusValue job={NULL_ROW} />)).toContain("Untouched");
+describe("Posted", () => {
+  it("stacks the days above the note instead of joining them with a dot", () => {
+    const out = html(<PostedValue job={{ ...NULL_ROW, days: 27, stale: "aging" }} />);
+    expect(out).toContain("<span>27d</span>");
+    expect(out).toMatch(/<span class="text-muted-foreground text-xs">aging<\/span>/);
+    expect(out).not.toContain("·");
   });
 
-  it("shows the real label for a set status", () => {
-    expect(html(<StatusValue job={{ ...NULL_ROW, status: "applied" }} />)).toContain("Applied");
+  it("puts a closed posting in the note line", () => {
+    const out = html(<PostedValue job={{ ...NULL_ROW, days: 62, stale: "very-stale", live: "closed" }} />);
+    expect(out).toContain(">closed<");
   });
 });
+
+describe("Location codes", () => {
+  it("shows a workplace code stored as the location as its label, once", () => {
+    const out = html(<LocationValue job={{ ...NULL_ROW, loc: "onsite", workplace: "onsite" }} />);
+    expect(out).toContain(">On-site<");
+    expect(out).not.toContain(">onsite<");
+    expect(out.match(/On-site/g)).toHaveLength(2); // the text and its title
+  });
+});
+
 
 describe("Company", () => {
   it("renders plain text when there is no url", () => {
@@ -93,9 +105,14 @@ describe("Company", () => {
 });
 
 describe("Role", () => {
-  it("shows an AI badge only when ai is yes", () => {
-    expect(html(<RoleValue job={{ ...NULL_ROW, ai: "yes" }} />)).toContain(">AI<");
-    expect(html(<RoleValue job={{ ...NULL_ROW, ai: "no" }} />)).not.toContain(">AI<");
+  it("no longer carries an AI tag; AI-facing has its own column", () => {
+    expect(html(<RoleValue job={{ ...NULL_ROW, ai: "yes" }} />)).not.toContain(">AI<");
+  });
+
+  it("AI-facing reads Yes, a quiet No, or a dash when unknown", () => {
+    expect(html(<AiValue job={{ ...NULL_ROW, ai: "yes" }} />)).toBe("<span>Yes</span>");
+    expect(html(<AiValue job={{ ...NULL_ROW, ai: "no" }} />)).toContain("text-muted-foreground");
+    expect(html(<AiValue job={{ ...NULL_ROW, ai: null as never }} />)).toContain("—");
   });
 });
 
@@ -217,19 +234,3 @@ describe("Fit", () => {
   });
 });
 
-describe("Live", () => {
-  it("renders nothing for the ~98% common case", () => {
-    expect(html(<LiveValue job={{ ...NULL_ROW, live: "live" }} />)).toBe("");
-  });
-
-  it("shows a struck-through label for closed", () => {
-    const out = html(<LiveValue job={{ ...NULL_ROW, live: "closed" }} />);
-    expect(out).toContain("Closed");
-    expect(out).toContain("line-through");
-  });
-
-  it("shows a help glyph for unverified", () => {
-    const out = html(<LiveValue job={{ ...NULL_ROW, live: "unverified" }} />);
-    expect(out).toContain("svg");
-  });
-});

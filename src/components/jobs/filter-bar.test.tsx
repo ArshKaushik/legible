@@ -67,7 +67,7 @@ describe("all sixteen controls are present", () => {
     renderBar();
     for (const label of [
       "Family", "Archetype", "Seniority", "Platform", "Friction",
-      "Kind", "Sponsor", "AI-facing", "Workplace", "Status", "Posted",
+      "Kind", "Sponsor", "AI-facing", "Workplace", "Posting", "Posted",
     ]) {
       expect(screen.getByText(label)).toBeInTheDocument();
     }
@@ -110,7 +110,7 @@ describe("all sixteen controls are present", () => {
 describe("every control has a REAL accessible name, not just visible text", () => {
   it.each([
     "Family", "Archetype", "Seniority", "Platform", "Friction",
-    "Kind", "Sponsor", "AI-facing", "Workplace", "Status", "Posted", "Comp ≥",
+    "Kind", "Sponsor", "AI-facing", "Workplace", "Posting", "Posted", "Comp ≥",
   ])("%s is reachable by its label, not just visible nearby", (label) => {
     renderBar();
     expect(screen.getByLabelText(label)).toBeInTheDocument();

@@ -158,7 +158,7 @@ export const FILTER_LABELS: Record<keyof Filters, string> = {
   spons: "Sponsor",
   ai: "AI-facing",
   wp: "Workplace",
-  live: "Status",
+  live: "Posting",
   fit: "Fit",
   fresh: "Posted",
   comp: "Comp",

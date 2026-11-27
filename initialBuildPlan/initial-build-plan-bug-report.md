@@ -870,6 +870,24 @@ sidebar. No width animation (a frequent toggle, DESIGN.md › Motion).
 |---|---|---|---|---|
 | 222 | The collapse button sat on a grey box while the sidebar was open: the stock ghost button shades itself when `aria-expanded` is true | minor (self-inflicted) | Screenshot of the open sidebar | fixed — attribute dropped; the label says which way it goes |
 
+## Open roles: status, posting and the Live column (2026-11-26, outside the phase plan)
+
+Reported by the user after trying the table.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 223 | The Status column drew a faint empty circle on every untouched role (553 of them) and an icon alone on the rest, so it said nothing without hovering | moderate | User report | fixed — the icon and the status name once set; untouched rows say "Untouched" in quiet text (first left blank, which read as a missing value; the user asked for the word); column 88 → 128px |
+| 224 | An icon-only status badge sat 3px right of centre (7px left, 1px right): the badge's own `has-data-[icon=inline-start]:pl-1.5` outranked `px-0` | minor | User report, then measured | fixed — `has-data-[icon=inline-start]:pl-0` in the icon-only case (still used on /system) |
+| 225 | The filter labelled "Status" filtered whether the POSTING is live, while the column labelled "Status" is your application status: two meanings for one word | moderate | User report | fixed — the filter is now "Posting" |
+| 226 | The Live column was empty under default settings: it marked only closed or unverified postings (16 of 789), and the default Posting filter hides exactly those | moderate | User report | fixed — column removed; the Posted cell says "62d · closed" or "unverified" instead |
+| 227 | Saved job ads store the workplace code as their location, so the cell read "onsite" above "On-site" | minor (pre-existing) | Screenshot of the closed-roles view while fixing #226 | fixed — a location equal to the workplace code shows the label, once |
+| 228 | Posted joined days and note with a dot ("27d · aging"), unlike Seniority and Location, which stack | minor | User request | fixed — days on top, note underneath |
+| 229 | Changing a status meant opening the panel, changing it, and closing the panel again | moderate | User request | fixed — the Status cell is a picker (plain text until hovered); its clicks and keys stop at the cell so they neither open the panel nor move the row focus |
+| 230 | An empty band to the right of the last column on wide screens | minor | User report | fixed — Role grows into spare width; AI-facing moved out of the Role cell into its own column |
+| 231 | Columns hid below a 1280px WINDOW, ignoring the sidebar: from 1280 to 1440px with it open the table still scrolled sideways, and with it collapsed columns hid for no reason | moderate (pre-existing) | Measuring the new widths at seven window sizes | fixed — the board measures its own width and hides Platform, Posted and AI-facing only when it lacks room |
+| 232 | The new AI-facing header truncated to "AI-faci…" at 88px; the first truncation check only looked at whole cells, not the clipped span inside the sort button | minor (self-inflicted) | Screenshot | fixed — 96px, and the check now walks every text element |
+| 233 | At 1024px with the sidebar open the table still scrolls sideways by about 136px even with three columns hidden; it did before this change too | minor (pre-existing) | Same measurement | accepted by the user — sideways scroll is fine at that width, provided P, Company and Role stay pinned, which they now do (sticky, opaque, with a hairline once scrolled) |
+
 ---
 
 ## Open
