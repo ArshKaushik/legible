@@ -16,6 +16,10 @@ import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Channels" };
 
+/** "tier 3-ish" → "Tier 3-ish": a cell starts a phrase, as in the stored
+ *  "Desirability against probability" table below. */
+const upperFirst = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+
 /** The order the source's own `withProse(viewChannels, [...])` uses
  *  (`dashboard.html:4443`). */
 const PROSE = ["channels-prose", "lane"] as const;
@@ -75,8 +79,8 @@ export default async function SkillAnalysisChannelsPage() {
                 {data.channels.map((c) => (
                   <TableRow key={c.route}>
                     <TableCell className="font-medium whitespace-normal">{c.route}</TableCell>
-                    <TableCell className="text-muted-foreground">{c.desirability}</TableCell>
-                    <TableCell className="whitespace-normal">{c.prob}</TableCell>
+                    <TableCell className="text-muted-foreground">{upperFirst(c.desirability)}</TableCell>
+                    <TableCell className="whitespace-normal">{upperFirst(c.prob)}</TableCell>
                     <TableCell className="text-right tabular-nums">{c.share}%</TableCell>
                     <TableCell className="text-muted-foreground whitespace-normal">
                       {c.gives_up}

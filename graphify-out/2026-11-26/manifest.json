@@ -950,14 +950,14 @@
     "semantic_hash": ""
   },
   "src/components/skill-analysis/capability-scatter.tsx": {
-    "mtime": 1789611050.0747073,
-    "ast_hash": "a4b1805ab4dc8735f66440cb0248766c",
-    "semantic_hash": "a4b1805ab4dc8735f66440cb0248766c"
+    "mtime": 1795747866.712926,
+    "ast_hash": "4058e1afa1859cf4479b7c7168aff637",
+    "semantic_hash": ""
   },
   "src/components/skill-analysis/channel-timeline.tsx": {
-    "mtime": 1789610611.1947773,
-    "ast_hash": "ea5dfd93e3ecdf44bc0f514320d74c1f",
-    "semantic_hash": "ea5dfd93e3ecdf44bc0f514320d74c1f"
+    "mtime": 1795748048.7672846,
+    "ast_hash": "47f4777a0d78c0553651b10a5853f1bd",
+    "semantic_hash": ""
   },
   "src/components/skill-analysis/charts.test.tsx": {
     "mtime": 1795655688.5654368,
@@ -1070,9 +1070,9 @@
     "semantic_hash": "ca25c494e88692274e54aa4e42aec8aa"
   },
   "src/components/skill-analysis/pareto-chart.tsx": {
-    "mtime": 1789613769.4629898,
-    "ast_hash": "4af646320812296b2134eedbd9f00ed4",
-    "semantic_hash": "4af646320812296b2134eedbd9f00ed4"
+    "mtime": 1795747866.71278,
+    "ast_hash": "fc1692569f1340290b4275f99b8581ec",
+    "semantic_hash": ""
   },
   "src/components/skill-analysis/pareto-table.tsx": {
     "mtime": 1789610251.4965253,
@@ -1105,8 +1105,8 @@
     "semantic_hash": ""
   },
   "src/components/skill-analysis/queue-view.tsx": {
-    "mtime": 1795747261.9534564,
-    "ast_hash": "ea2642ee4f8d94ed1a9408dfc4c19d54",
+    "mtime": 1795747893.497984,
+    "ast_hash": "283f9764cd107ca49a8f0c85d254b0be",
     "semantic_hash": ""
   },
   "src/components/skill-analysis/reference-figures.test.tsx": {
@@ -1725,8 +1725,8 @@
     "semantic_hash": "b80ce09d92f5733b99bb64006ccde9a1"
   },
   "initialBuildPlan/initial-build-plan-bug-report.md": {
-    "mtime": 1795747664.992486,
-    "ast_hash": "cbd0d14289d33342e3957a935baeb22f",
+    "mtime": 1795747980.101334,
+    "ast_hash": "c27acf3aac694cef76f198a9c8efdd68",
     "semantic_hash": ""
   },
   "initialBuildPlan/phase-14/phase-14.md": {
@@ -1795,8 +1795,8 @@
     "semantic_hash": ""
   },
   "unslop/README.md": {
-    "mtime": 1795747823.724069,
-    "ast_hash": "3326f50c1405643eae124b926f018cd5",
+    "mtime": 1795748182.1279428,
+    "ast_hash": "70a622067ab23af50bdd9b8597ce9af8",
     "semantic_hash": ""
   },
   "unslop/jobs/README.md": {
@@ -10592,6 +10592,116 @@
   "unslop/skill-analysis/findings/story.mp4": {
     "mtime": 1795747772.6764793,
     "ast_hash": "243c3890c57e862515028400fbd3bc21",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/gaps/README.md": {
+    "mtime": 1795747980.0723405,
+    "ast_hash": "dd86288f91d6ef460bd9a0645454ba2a",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/gaps/original.html": {
+    "mtime": 1795747842.7769678,
+    "ast_hash": "1d6427bde61636f7226a079d0dd3fd2d",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/gaps/story-wide.html": {
+    "mtime": 1795747922.4468107,
+    "ast_hash": "2b34481adbbc36609414c162500a10bb",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/gaps/story.html": {
+    "mtime": 1795747922.9224405,
+    "ast_hash": "39979d7f643967444269d70f3157e0ac",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/gaps/original.live.png": {
+    "mtime": 1795747842.828606,
+    "ast_hash": "2e744f150c65459cedc1365baab3e994",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/gaps/screenshots/after-dark.png": {
+    "mtime": 1795747904.4019482,
+    "ast_hash": "3803ae10b034e34bba1c579ae1e4fa4c",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/gaps/screenshots/after-light.png": {
+    "mtime": 1795747903.0078099,
+    "ast_hash": "150eaf11a9549b373c7360235e240f34",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/gaps/screenshots/before-dark.png": {
+    "mtime": 1795747840.293445,
+    "ast_hash": "27548934b7b992dbfa0f42d8ba3a9be3",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/gaps/screenshots/before-light.png": {
+    "mtime": 1795747838.8927655,
+    "ast_hash": "d9e556cf421a6b1b7546efa35b988117",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/gaps/story-wide.mp4": {
+    "mtime": 1795747960.7964985,
+    "ast_hash": "a4a00707edc8c1061df8f28825233364",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/gaps/story.mp4": {
+    "mtime": 1795747939.6366215,
+    "ast_hash": "c97887112a2d68fc5dfa1c9cee699bb3",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/channels/README.md": {
+    "mtime": 1795748182.0985036,
+    "ast_hash": "97c753afe0fbdd688b98298e029d7dc4",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/channels/original.html": {
+    "mtime": 1795747997.353975,
+    "ast_hash": "4daa35fd66eb1b4f2b3fa5b9c5e739df",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/channels/story-wide.html": {
+    "mtime": 1795748133.9316397,
+    "ast_hash": "d9c1d29652451e5acc95c5ddd488216f",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/channels/story.html": {
+    "mtime": 1795748134.3909974,
+    "ast_hash": "be960d53d02fa2d1188dc5ca2d8ef598",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/channels/original.live.png": {
+    "mtime": 1795747997.398737,
+    "ast_hash": "6c06bc99cf4a7d2def5a08fbdb3428f1",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/channels/screenshots/after-dark.png": {
+    "mtime": 1795748074.5489068,
+    "ast_hash": "a2e33f29e9e130dfb71a2dce7d25e8c8",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/channels/screenshots/after-light.png": {
+    "mtime": 1795748073.2412612,
+    "ast_hash": "edce0da2105f0058ed448c80befd5280",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/channels/screenshots/before-dark.png": {
+    "mtime": 1795747994.6547008,
+    "ast_hash": "deb94632db4809612ae29f55f6fe51bf",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/channels/screenshots/before-light.png": {
+    "mtime": 1795747993.337504,
+    "ast_hash": "39c0b3c41bb4347acd6ca09c8f160755",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/channels/story-wide.mp4": {
+    "mtime": 1795748168.016448,
+    "ast_hash": "25ca6528a26f9e1b82183668d8de14c5",
+    "semantic_hash": ""
+  },
+  "unslop/skill-analysis/channels/story.mp4": {
+    "mtime": 1795748150.6092732,
+    "ast_hash": "70fa4cda4245153a5f876d65feb8b7da",
     "semantic_hash": ""
   }
 }
