@@ -73,7 +73,7 @@ function FilterSelect({
         {label}
       </Label>
       <Select value={value} onValueChange={(v) => onChange(v as string)}>
-        <SelectTrigger id={id} size="sm" className="h-7 min-w-32 text-xs">
+        <SelectTrigger id={id} className="min-w-32 text-xs">
           <SelectValue placeholder="all" />
         </SelectTrigger>
         <SelectContent>

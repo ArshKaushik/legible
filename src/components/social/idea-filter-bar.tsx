@@ -12,6 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { socialPlatformLabel } from "@/lib/labels";
 import type { Pillar } from "@/lib/social";
 import { defaultIdeaFilters, buildIdeaFilterParsers } from "@/lib/social-filters";
 import { useIdeaFilters } from "./use-idea-filters";
@@ -23,8 +24,6 @@ const MIN_PRESETS: [string, string][] = [
   ["30", "30 min"],
   ["45", "45 min"],
 ];
-
-const PLATFORM_LABEL: Record<string, string> = { linkedin: "LinkedIn", x: "X" };
 
 function FilterSelect({
   id,
@@ -51,7 +50,7 @@ function FilterSelect({
         {label}
       </Label>
       <Select items={items} value={value} onValueChange={(v) => onChange(v as string)}>
-        <SelectTrigger id={id} size="sm" className="h-7 min-w-28 text-xs">
+        <SelectTrigger id={id} className="min-w-28 text-xs">
           <SelectValue placeholder="Any" />
         </SelectTrigger>
         <SelectContent>
@@ -112,7 +111,7 @@ export function IdeaFilterBar({
         label="Platform"
         value={filters.plat}
         options={PLATFORMS}
-        labelFor={(p) => PLATFORM_LABEL[p] ?? p}
+        labelFor={(p) => socialPlatformLabel(p) ?? p}
         onChange={(v) => setFilters({ plat: v })}
       />
       <FilterSelect

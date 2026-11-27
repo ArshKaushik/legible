@@ -107,6 +107,12 @@ const ROUND: Record<string, string> = {
   public: "Public",
 };
 
+/** Where a Social post goes (`social.json` ideas' `platform`), not the ATS above. */
+const SOCIAL_PLATFORM: Record<string, string> = {
+  linkedin: "LinkedIn",
+  x: "X",
+};
+
 const PROGRAM: Record<string, string> = {
   newgrad: "New grad program",
   apprenticeship: "Apprenticeship",
@@ -126,6 +132,7 @@ export const levelLabel = (v: string | null | undefined) => lookup(LEVEL, v);
 export const liveLabel = (v: string | null | undefined) => lookup(LIVE, v);
 export const yesNoLabel = (v: string | null | undefined) => lookup(YES_NO, v);
 export const roundLabel = (v: string | null | undefined) => lookup(ROUND, v);
+export const socialPlatformLabel = (v: string | null | undefined) => lookup(SOCIAL_PLATFORM, v);
 export const programLabel = (v: string | null | undefined) => lookup(PROGRAM, v);
 
 /** Staleness reads mid-phrase ("62d · very stale"), so it stays lower case. */

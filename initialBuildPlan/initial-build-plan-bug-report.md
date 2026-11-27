@@ -905,7 +905,7 @@ went too. Space above the table: 206px → about 120px at 1440px.
 ## Unslop pass across the app (2026-11-26, outside the phase plan)
 
 The `unslop` skill run page by page in polish mode (`/pipeline`, `/funded`, `/newgrad`,
-`/companies`), with the records in `unslop/<route>/`. Rows here are defects found on the way,
+`/companies`, then the five Social pages), with the records in `unslop/<route>/`. Rows here are defects found on the way,
 not style choices.
 
 | # | Bug | Severity | How found | Status |
@@ -914,6 +914,9 @@ not style choices.
 | 237 | The `/funded` lede called the companies with no design role "the interesting half", but they are 36 of 56; the raise dates under it showed the stored form `2026-11` while the lede wrote "Nov 2026" | minor (pre-existing; a wrong claim in the copy) | Unslop audit of `/funded` | fixed — the lede drops "half", dates go through a new `monthLabel()` |
 | 238 | On `/newgrad` the verdict icon (check, cross, question mark) was `aria-hidden`, so on the 18 cards whose finding states no verdict word, a screen reader never heard whether the company was eligible | moderate (pre-existing; accessibility) | Unslop audit of `/newgrad` | fixed — `role="img"` with an `aria-label` (Eligible, Not eligible, Eligibility unclear) |
 | 239 | `/companies` printed stored codes in its Stage column (`late-stage`, `series-b`, `public`) because the cell read `funding.stage` directly, and team sizes without a thousands separator (`7000`) | minor (pre-existing; DESIGN.md › Copy) | Unslop audit of `/companies` | fixed — Stage through `roundLabel()` (gains Late stage, Public, Growth), team through a new `teamSize()`; the same raw stage showed in the role panel's Company tab on `/jobs` (`company-tab.tsx`), fixed the same way |
+| 240 | The idea panel on every `/social` page was 384px wide, not the 512px `idea-sheet.tsx` asks for (same cause as #235: the stock `data-[side=right]:sm:max-w-sm` beats `sm:max-w-lg`); in that width the title was cut to ~25 characters and "mark as posted" ran under the close cross | minor (pre-existing) | Unslop audit of `/social/ideas`, panel opened by URL | fixed — the role panel's width rule (30% of the window, 320px floor) and its header layout: title on its own line, button under it, `pr-8` |
+| 241 | The idea panel's Platform row printed stored codes ("linkedin, x") | minor (pre-existing; DESIGN.md › Copy) | Same | fixed — new `socialPlatformLabel()` in `labels.ts`, also used by the filter bar instead of its own map |
+| 242 | The idea bank's three filter selects were 24px tall in a 28px bar: `SelectTrigger size="sm"` sets `data-[size=sm]:h-6`, which beats the `h-7` passed in `className`. The Skill corpus table's filter had the same | minor (pre-existing) | Unslop screenshot of `/social/ideas`: the select labels sat 4px below "Search" | fixed — both drop `size="sm"`; the default size is 28px |
 
 ---
 

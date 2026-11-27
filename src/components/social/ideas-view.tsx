@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { count, plural } from "@/lib/labels";
 import type { Idea, Pillar } from "@/lib/social";
 import { ideaPasses } from "@/lib/social-filters";
 import { useIdeas, usePostedMap } from "@/lib/use-status-store";
@@ -41,7 +42,7 @@ export function IdeasView({
     <div className="flex flex-col gap-4">
       <IdeaFilterBar pillars={pillars} onAddIdea={() => setAddOpen(true)} />
       <p className="text-muted-foreground text-xs">
-        {visible.length} of {ideas.length} ideas
+        {count(visible.length)} of {plural(ideas.length, "idea", "ideas")}
       </p>
       <IdeaList ideas={visible} pillars={pillars} onOpen={(idea) => setOpenId(idea.id)} />
       <AddIdeaDialog open={addOpen} onOpenChange={setAddOpen} />

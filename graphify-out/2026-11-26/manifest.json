@@ -790,8 +790,8 @@
     "semantic_hash": ""
   },
   "src/app/social/start/page.tsx": {
-    "mtime": 1795740424.5664673,
-    "ast_hash": "7838ecd109f816ec9f855c25b9dfcb0e",
+    "mtime": 1795745998.682845,
+    "ast_hash": "83099506dba7e399e6cefd1dace8a780",
     "semantic_hash": ""
   },
   "src/app/social/weeks/page.tsx": {
@@ -1125,8 +1125,8 @@
     "semantic_hash": ""
   },
   "src/components/skill-analysis/skill-analysis-nav.tsx": {
-    "mtime": 1795739304.624282,
-    "ast_hash": "92284fa14b98a2201d5688a02e250c66",
+    "mtime": 1795745998.6794868,
+    "ast_hash": "f425c74025f7d20aa299166e31ac1faf",
     "semantic_hash": ""
   },
   "src/components/skill-analysis/timelines.test.tsx": {
@@ -1245,9 +1245,9 @@
     "semantic_hash": "48ec0b2b8720836af3454773f126ef58"
   },
   "src/components/social/social-nav.tsx": {
-    "mtime": 1789597207.0418978,
-    "ast_hash": "b0780121ae43772a336bf0eeac69beee",
-    "semantic_hash": "b0780121ae43772a336bf0eeac69beee"
+    "mtime": 1795746003.6289594,
+    "ast_hash": "f779d9c250635fcdfad140023e9c9374",
+    "semantic_hash": ""
   },
   "src/components/social/use-idea-filters.ts": {
     "mtime": 1789598142.8784175,
@@ -1795,8 +1795,8 @@
     "semantic_hash": ""
   },
   "unslop/README.md": {
-    "mtime": 1795745852.9748755,
-    "ast_hash": "b3e7f22a1d30f1e879ae67b24c313304",
+    "mtime": 1795746134.2687442,
+    "ast_hash": "e4571654a78ab96e71cca2c4838be1bb",
     "semantic_hash": ""
   },
   "unslop/jobs/README.md": {
@@ -10097,6 +10097,61 @@
   "unslop/companies/story.mp4": {
     "mtime": 1795745813.6663864,
     "ast_hash": "db70d8eb8285489cad064fb6d878e14d",
+    "semantic_hash": ""
+  },
+  "unslop/social/start/README.md": {
+    "mtime": 1795746129.4093359,
+    "ast_hash": "772b44bc3eef74db0833c2a04a410ee9",
+    "semantic_hash": ""
+  },
+  "unslop/social/start/original.html": {
+    "mtime": 1795745963.8966918,
+    "ast_hash": "760a7f78f46b6eb5123345f9485b8f1c",
+    "semantic_hash": ""
+  },
+  "unslop/social/start/story-wide.html": {
+    "mtime": 1795746041.5905056,
+    "ast_hash": "ad3ef9e16e3f82efa10d02a68859c275",
+    "semantic_hash": ""
+  },
+  "unslop/social/start/story.html": {
+    "mtime": 1795746042.080606,
+    "ast_hash": "6783c2e30d349dbb68d78372ab5e7ee3",
+    "semantic_hash": ""
+  },
+  "unslop/social/start/original.live.png": {
+    "mtime": 1795745963.9524815,
+    "ast_hash": "408c054a21b1272af065f3c95459c9a7",
+    "semantic_hash": ""
+  },
+  "unslop/social/start/screenshots/after-dark.png": {
+    "mtime": 1795746105.7385938,
+    "ast_hash": "b9435de61db9ee1f5b75864fd9add10f",
+    "semantic_hash": ""
+  },
+  "unslop/social/start/screenshots/after-light.png": {
+    "mtime": 1795746104.535771,
+    "ast_hash": "eaa93a17a72c61d6eacf5356ca8bb67f",
+    "semantic_hash": ""
+  },
+  "unslop/social/start/screenshots/before-dark.png": {
+    "mtime": 1795745961.5235903,
+    "ast_hash": "f48255ce9b9d623e0b23254dca3f8b55",
+    "semantic_hash": ""
+  },
+  "unslop/social/start/screenshots/before-light.png": {
+    "mtime": 1795745960.3106763,
+    "ast_hash": "65ac26abbcf900e0a0ab23dfe5886883",
+    "semantic_hash": ""
+  },
+  "unslop/social/start/story-wide.mp4": {
+    "mtime": 1795746094.375397,
+    "ast_hash": "9a99aa2a3d344ddb335ad3fe6c1641ea",
+    "semantic_hash": ""
+  },
+  "unslop/social/start/story.mp4": {
+    "mtime": 1795746064.736658,
+    "ast_hash": "fe1c562a4b3ec77c8a67517786b8fd34",
     "semantic_hash": ""
   }
 }

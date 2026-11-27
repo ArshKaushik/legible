@@ -10,6 +10,7 @@ import {
   sentence,
   shortDate,
   stalenessLabel,
+  socialPlatformLabel,
   teamSize,
 } from "./labels";
 
@@ -76,5 +77,9 @@ describe("stage and team labels on Companies", () => {
     expect(teamSize("~1200")).toBe("~1,200");
     expect(teamSize("~6 (YC profile)")).toBe("~6 (YC profile)");
     expect(teamSize(null)).toBeNull();
+  });
+  it("names a Social post's platform", () => {
+    expect(socialPlatformLabel("linkedin")).toBe("LinkedIn");
+    expect(socialPlatformLabel("x")).toBe("X");
   });
 });
