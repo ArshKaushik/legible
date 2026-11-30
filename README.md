@@ -270,8 +270,8 @@ as the `phase-check` skill.
 Since the plan closed, the app has had a round of refinements outside it: the sidebar regrouped
 into Job, Skill and Others (and collapsible to a floating button with ⌘\), Open roles with
 an inline status picker, a separate AI-facing column, pinned first columns when the table
-scrolls sideways and compact filter chips, a role panel at 30% of the viewport, and the unslop
-pass across every page. Those defects are logged in the same bug report, up to #263.
+scrolls sideways and compact filter chips whose menus fit their longest option, a role panel at 30% of the viewport, and the unslop
+pass across every page. Those defects are logged in the same bug report, up to #264.
 
 A bug deferred to a later phase named that phase as its owner, and **audit check 30 failed the
 build if the owning phase was marked done while the bug was still open**. Because of that, the
