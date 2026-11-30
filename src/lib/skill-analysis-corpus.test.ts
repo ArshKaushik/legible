@@ -21,9 +21,9 @@ const harvest: SkillAnalysis = JSON.parse(
 
 describe("lbl", () => {
   it("maps a known raw value to its label", () => {
-    expect(lbl("stage", "series-a-b")).toBe("series A–B");
-    expect(lbl("code", "ships-production")).toBe("ships production code");
-    expect(lbl("live", "fetch-blocked")).toBe("unverified");
+    expect(lbl("stage", "series-a-b")).toBe("Series A–B");
+    expect(lbl("code", "ships-production")).toBe("Ships production code");
+    expect(lbl("live", "fetch-blocked")).toBe("Unverified");
   });
 
   it("falls back to the raw value for anything unmapped", () => {

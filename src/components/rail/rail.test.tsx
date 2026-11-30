@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 /**
@@ -17,9 +17,16 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("next-themes", () => ({ useTheme: () => ({ theme: "system", setTheme: vi.fn() }) }));
 
 let pathname = "/jobs";
-vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
+vi.mock("next/navigation", () => ({
+  usePathname: () => pathname,
+  useRouter: () => ({ refresh: vi.fn() }),
+}));
+// The refresh panel's action reaches a `server-only` module; Next resolves
+// that boundary at runtime, a plain test import cannot.
+vi.mock("@/app/_actions/refresh", () => ({ startRefreshAction: vi.fn() }));
 
 const { Rail } = await import("./rail");
+const { TooltipProvider } = await import("@/components/ui/tooltip");
 
 afterEach(() => {
   cleanup();
@@ -73,3 +80,88 @@ describe("the pending banner", () => {
   });
 });
 
+
+describe("the restructured nav (2026-11-26)", () => {
+  const headings = () =>
+    Array.from(document.querySelectorAll("nav div > p.uppercase")).map((p) => p.textContent);
+
+  it("has Job, Skill and Others sections, with Home and Social above them", () => {
+    render(<Rail />);
+    expect(headings()).toEqual(["Job", "Skill", "Others"]);
+    const labels = screen.getAllByRole("link").map((a) => a.textContent?.trim());
+    expect(labels.slice(1, 3)).toEqual(["Home", "Social"]);
+    expect(labels).not.toContain("Skill Analysis");
+  });
+
+  it("lists the five job views in the agreed order", () => {
+    render(<Rail />);
+    const names = screen.getAllByRole("link").map((a) => a.textContent?.trim());
+    const i = names.indexOf("Open roles");
+    expect(names.slice(i, i + 5)).toEqual([
+      "Open roles",
+      "Pipeline",
+      "Recently funded",
+      "New Grad 2027",
+      "Companies",
+    ]);
+  });
+
+  it("marks a Skill item current on every tab of its group, and only that item", () => {
+    pathname = "/skill-analysis/gaps";
+    render(<Rail />);
+    const current = screen.getAllByRole("link").filter((a) => a.getAttribute("aria-current"));
+    expect(current.map((a) => a.textContent?.trim())).toEqual(["Analysis"]);
+    expect(screen.getByRole("link", { name: "Action" })).toHaveAttribute(
+      "href",
+      "/skill-analysis/now"
+    );
+  });
+
+  it("does not mark Home current on every page", () => {
+    pathname = "/jobs";
+    render(<Rail />);
+    expect(screen.getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current");
+  });
+});
+
+describe("collapsing the sidebar (2026-11-26)", () => {
+  const renderRail = (initialCollapsed = false) =>
+    render(
+      <TooltipProvider>
+        <Rail initialCollapsed={initialCollapsed} />
+      </TooltipProvider>
+    );
+
+  it("collapses to a strip with only the expand button, and expands back", () => {
+    renderRail();
+    fireEvent.click(screen.getByRole("button", { name: "Collapse sidebar" }));
+    expect(screen.queryByRole("link", { name: "Open roles" })).not.toBeInTheDocument();
+    const expand = screen.getByRole("button", { name: "Expand sidebar" });
+    fireEvent.click(expand);
+    expect(screen.getByRole("link", { name: "Open roles" })).toBeInTheDocument();
+  });
+
+  it("remembers the choice in a cookie the layout reads on the next load", () => {
+    renderRail();
+    fireEvent.click(screen.getByRole("button", { name: "Collapse sidebar" }));
+    expect(document.cookie).toContain("legible-rail=collapsed");
+    fireEvent.click(screen.getByRole("button", { name: "Expand sidebar" }));
+    expect(document.cookie).toContain("legible-rail=open");
+  });
+
+  it("starts collapsed when the cookie says so", () => {
+    renderRail(true);
+    expect(screen.getByRole("button", { name: "Expand sidebar" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Home" })).not.toBeInTheDocument();
+  });
+
+  it("toggles with Cmd+\\ or Ctrl+\\, and ignores a bare backslash", () => {
+    renderRail();
+    fireEvent.keyDown(window, { key: "\\" });
+    expect(screen.getByRole("link", { name: "Home" })).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: "\\", metaKey: true });
+    expect(screen.queryByRole("link", { name: "Home" })).not.toBeInTheDocument();
+    fireEvent.keyDown(window, { key: "\\", ctrlKey: true });
+    expect(screen.getByRole("link", { name: "Home" })).toBeInTheDocument();
+  });
+});

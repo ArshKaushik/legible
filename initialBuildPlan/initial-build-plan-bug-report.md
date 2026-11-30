@@ -717,6 +717,228 @@ carry one (Moves 1, Diagnosis 2, Channels 1, Scorecard 1, Cuts 1, Market 2) — 
 count, verified by counting rendered "View as a table" text rather than assumed from the component
 list.
 
+## Unslop pass on `/jobs` (2026-11-25, outside the phase plan)
+
+A visual polish pass on the job board, run with the `unslop` skill in polish mode: sentence-case
+labels, spacing on the 4px grid, quieter histogram bars, and the fit cut drawn as the one
+full-foreground mark on the chart. Three real defects surfaced while doing it.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 188 | The fit slider in `FilterBar` rendered about 40px wide, the width of its own `fit ≥ 60` label, though it was declared `w-48`: the stock `Slider` root's `data-horizontal:w-full` wins over a width passed through `className`, so the slider filled a wrapper that was only as wide as the label | minor (usable, but a 40px slider over a 0–95 range moves 5 points per 2px) | Screenshot of `/jobs` during the unslop audit | fixed — width moved to a `w-40` wrapper, slider keeps `py-2` to centre in the 28px control row |
+| 189 | The `Comp ≥` select showed the raw value `0` where every other select shows `any`: Base UI's `SelectValue` renders the selected VALUE unless the root is given `items` to map it to a label, and `COMP_PRESETS` labels were only used inside the popup | minor | Same screenshot — one control read differently from its 13 neighbours | fixed — `items={Object.fromEntries(COMP_PRESETS)}` on the root |
+| 190 | `FitHistogram`'s bars were plotted at each bucket's lower bound on a numeric axis, so every bar sat half a bucket right of its range: the 60 tick fell under the middle of the 60–65 bar instead of on the 55/60 boundary | minor (the threshold the chart exists to show was visually off by 2.5 points) | Drawing the cut as a `ReferenceLine` at `x = threshold` landed it inside a bar, not between two | fixed — bars plot at `bucket + BUCKET_SIZE / 2`; click handling still reads `bucket` |
+
+## Full refresh (2026-11-25, outside the phase plan)
+
+First refresh since 2026-09-15: board discovery re-run, full harvest, rebuild, import, and the
+`/funded` and `/newgrad` lists re-researched. Backup of every overwritten file in
+`../jobs/_backup-2026-11-25/`.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 191 | A tracked job that a refresh no longer lists became invisible: Pipeline is built from the harvest and only then given statuses (`pipeline-view.tsx:39`), so the job dropped off it, while its `state.json` record survived holding only `{status, applied, note}` — no company or title to recognise it by | medium (silent loss of visibility of exactly the jobs you acted on; no data was lost, and no job was tracked yet so nothing was hit) | Asked by the user before the refresh ran; traced through `mergeStatus` and `JobRecordSchema` | fixed — `import_harvest.py` `carry_forward()`: a tracked job missing from the new harvest is copied from the previous `jobs.json` with `live: "closed"` and `lastSeen`, its description kept; untracked jobs still drop. 8 unit tests in `scripts/test_import_harvest.py` |
+| 192 | `harvest_all.py` fetched Greenhouse boards with `?content=true` (every job's full description) under a 25s timeout at 14 workers; slow or large boards timed out and `fetch()` reports a failure exactly like an empty board, so **71 design roles at 36 companies** (Okta, Samsara, Justworks, Earnin…) silently vanished from the harvest | severe (wrong output shipped: live roles reported as gone, with nothing in the output to say so) | A post-harvest check re-fetched, one at a time, every board that had design roles in September and none now: 23 still had them, all Greenhouse | fixed for this harvest — every Greenhouse board with no rows re-fetched at 3 workers through `harvest_all.fetch()` itself and the rows added to the chunk files; the remaining 228 verified (180 no design roles, 33 empty, 15 board gone). **Fixed permanently** by `scripts/refresh.py` (step 4), which every refresh now goes through: every board that returns nothing is re-fetched at 3 workers. The pipeline's own code is still unchanged |
+| 193 | `refresh.sh` hard-codes harvest ranges ending at 1200 and `consolidate.py` reads four fixed file names ending `all-900-1200.json`, so any board past index 1,200 in `resolved-all.json` is skipped twice, silently | medium (latent: 1,142 boards today) | Reading both scripts before merging discovery results | fixed — `scripts/refresh.py` fetches every board itself and writes rows into the four chunk files `consolidate.py` reads by board index, the last one open-ended (`chunk_file_for`, unit-tested past 1,200) |
+| 194 | Board discovery under-reports: the three probe scripts cover `universe-seed`, `-wide` and `-vc` but nothing re-probes `universe-yc` (139 boards in `resolved-all.json` came from it), and at ~70 concurrent requests 18 of 20 sampled "not re-found" boards were in fact live | low (discovery only ADDS boards, merged as a union, so a miss costs a new board, never an existing one) | Sampled 20 of the 296 boards the probes did not re-find | mitigated — merge is a union that keeps every existing board (`merge_boards`, unit-tested), now run on every refresh; `universe-yc` still has no probe |
+
+`/funded` and `/newgrad` were re-researched by two background agents, then checked here before
+install: every `has_design_role` claim with an ATS board re-fetched (41/41 agree once a regex
+blind spot — "Member of Design Staff" — is accounted for), two source articles fetched in full,
+and the four eligible product-design new-grad postings re-read from their own APIs. One
+correction made: Thatch's `round` was inferred as `series-c`; TechCrunch does not name it, so it
+is `undisclosed`.
+
+## Refresh button (2026-11-25, outside the phase plan)
+
+`scripts/refresh.py` orchestrates the whole refresh; the rail's **Refresh jobs** button and
+`pnpm refresh` both run it. Unit tests passed first time; both bugs below were found only by
+clicking the real button in the running app and following a full run.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 195 | Clicking **Refresh jobs** started the run, but the button went straight back to "Refresh jobs" with no progress: `startRefresh` returned right after `spawn`, the panel's first poll landed before Python had written `running`, read the previous status, and stopped polling | medium (the run worked; the UI said it had not started, inviting a second click) | Playwright clicking the real button: the rail read "Refresh jobs" 20s in while `status.json` said step 2 | fixed — `startRefresh` waits (up to 10s) until `status.json` says `running` with the child's own pid, and reports the script's real exit reason if it ends first |
+| 196 | The rail said "Jobs refreshed yesterday" for data imported that day: the layout's `today` was `toISOString()` (UTC), while the importer stamps `importedAt` with the local date — so every evening in New York the two disagree by a day | minor | Same run, at 20:26 EST (01:26 UTC the next day) | fixed — `today` is the local date (`toLocaleDateString("en-CA")`) |
+| 197 | The first real run reported **success** with 465 roles against 788: all 737 Ashby boards returned `[]`. Ashby answers a rate-limited request with an empty job list, so a throttled platform is indistinguishable from boards with no openings — and the slow re-check, run immediately, was throttled too. Discovery's ~30k requests straight before the harvest triggered it. The import went through, so the app briefly held the bad harvest | severe (wrong output shipped: 336 live roles reported gone, under a green "done") | The same end-to-end run; the summary's "336 gone" was implausible, and the raw files showed `[]` for every Ashby board while the API served jobs minutes later | fixed — data restored from the run's own step-1 backup; three guards added, each unit-tested against this run's numbers: a 60s pause after discovery; `throttled_platforms` (a platform with 20+ boards under 25% non-empty) triggers slow re-fetch passes after 90s and 180s waits, then fails the run if still refused; `harvest_looks_wrong` refuses to import a build under 60% of the previous total |
+
+After #197, the five tests that pinned literal harvest counts (841, then 788, then 789 rows; 553 passing the defaults; 330 "design system" matches) were rewritten to recount from `database/harvest/` independently, since a refresh button would break a literal on every click; and `refresh.py` now rewrites the README's harvest figures after each import (`update_readme_figures`, mirroring audit check 28's patterns, 4 unit tests).
+
+## Home overview (2026-11-25, outside the phase plan)
+
+`/` stopped redirecting to `/jobs` and became Home: a "Needs attention" list built from every
+section, then Apply, Plan and Research bands. The logic is one pure function,
+`buildOverview` (`src/lib/overview.ts`, 14 unit tests); both bugs below were found by loading the
+page, not by the tests.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 198 | Home crashed on the server with `parseAsString.withDefault is not a function`: `src/lib/filters.ts` imported its parsers from `nuqs`, whose entry under the react-server condition carries no parsers, so the default-filter count could not be computed in a Server Component. Every existing caller was a client component or a test, which is why nothing had hit it | medium (the whole page 500'd) | First render of `/` in the running app; the unit tests ran in plain Node, where `nuqs` resolves to the full build | fixed — `filters.ts` imports from `nuqs/server`, which exports the same parser objects and is safe on both sides; `/jobs` re-checked |
+| 199 | The Social card read "Week 1: a1": a week's `big` field is an idea id, not text | minor | Screenshot of the first render | fixed — resolved to the idea's title, as the Weeks view already does; covered by a unit test |
+
+## Full-width layouts (2026-11-25, outside the phase plan)
+
+Measured at 1440px, 18 routes stopped at 57–92% of the content width because each section capped
+its pages (`max-w-2xl`/`3xl`/`4xl`/`5xl`). Tool pages now fill the width with grids; long-form pages
+use one primitive, `Spread` (`src/components/layout/spread.tsx`: text left, figures right and
+sticky, decided by a container query) and `Pair` (independent blocks two across). Every route
+re-measured at 92–100%, and the visual sweep is clean apart from its two documented false positives.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 200 | Most pages capped their whole layout at a reading width, so at 1440px Social stopped at 57%, Skill Analysis at 74–82% and Home at 88% of the space, with an empty band on the right | medium (the user's read: "not polished or unfinished, or AI slop") | The user; then measured per route with Playwright, counting only rendered text and visual boxes | fixed — page caps removed; `Spread`/`Pair` on the reading pages; grids for weeks and books; paragraphs keep `max-w-prose` |
+| 201 | The first `Spread` split at the `xl` viewport breakpoint with a fixed 68ch text column. On Skill Analysis, which sits beside a second nav, that left the figure column ~190px: the waffle and 2×2 shrank and the key figures wrapped word by word | medium (self-inflicted, same session) | Screenshots of Findings and Now after the first pass | fixed — a container query on the block's own width (`@3xl`, `@4xl` for `Pair`) and a 3:2 split |
+| 202 | Fixed-size SVG charts (Cuts' demand chart) scale with their box, so placing one in the narrow column shrank its labels to ~6px | minor (self-inflicted) | Screenshot of Cuts | fixed — Cuts puts the chart in the wide column and the kill list in the narrow one |
+| 203 | `/pipeline` logged a Base UI console error on every load: its empty-state "Open the board" was a `Button` rendering a `Link`. The obvious fix, `nativeButton={false}`, silences it but gives the link `role="button"`, so it would be announced as a button; the pipeline test caught that | minor (pre-existing; console noise, then a near-miss a11y regression) | The visual sweep's console check, which was already flagging it | fixed — a plain `Link` styled with `buttonVariants` |
+| 204 | The unslop pass widened the jobs table's Status column 76 → 88px, which pushed the virtualised table 3px past its container at 1440px and gave the board a horizontal scrollbar | minor (self-inflicted in the unslop pass) | The visual sweep's overflow check (`TABLE 1171 > 1168`) | fixed — Live column 64 → 56px; table scroll width equals client width at 1440 and 1920 |
+| 205 | Running `npx prettier` on two pages reflowed them to Prettier's default 80 columns; this project has no Prettier and uses 100 | minor (self-inflicted tooling) | The diff | fixed — both files restored from git and the edits reapplied by hand |
+| 206 | Home's "Needs attention" rows used the `-mx-2` hover bleed, so each row overflowed its section by 8px (the visual sweep's overflow check) | minor (self-inflicted) | The visual sweep | fixed — the bleed removed; rows pad inside their own box |
+
+## Design-skill polish: labels, type, badges (2026-11-25, outside the phase plan)
+
+Items 1–3 of the plan drawn from the installed `emil-design-eng` and `design-taste-frontend` skills:
+one formatter (`src/lib/labels.ts`) for every stored code that reaches the screen (`mid` → Mid,
+`series-a` → Series A, `none-open` → Closed this cycle, `any` → Any, `ashby` → Ashby); one type scale
+(every page title 30/500, section headings 500, no uppercase tracked labels, sentences at 14px with
+12px kept for meta); pill badges on Funded, New Grad, Companies and the Idea bank replaced by quiet
+text. Status labels are sentence case wherever they stand alone and stay lower case mid-sentence.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 207 | Bug #204's fix took 8px from the Live column, which truncated Live's own header to "L…" | minor (self-inflicted, one fix later) | Screenshot of `/jobs` after the label pass | fixed — Live back to 64px; Seniority 110 → 102 pays the 8px instead (its longest label is "Not stated"); no header truncates and the table fits at 1440 |
+| 208 | A role whose location is "Remote" showed "Remote" twice in the Location cell (location, then workplace). The lower-case "remote" had disguised the repetition | minor | A test failing with "Found multiple elements with the text: Remote" once the labels were capitalised | fixed — the workplace line is dropped when it only repeats the location; a test covers it |
+
+## Motion, stress test and design rules (2026-11-25, outside the phase plan)
+
+Items 4–6 of the design-skill plan. Motion: one strong ease-out and ease-in-out in the theme
+(documented as globals.css addition 2), named transition properties, a 0.97 press, instant
+neighbouring tooltips, a 150ms fade for the role panel and none when it opens from the keyboard,
+and reduced motion that keeps fades. Stress test: the installed `break-ui` skill's dev-only
+toggle (`?data=worst|empty|one|huge`, `src/lib/dev/worst-case.ts`), fed plausible values (the
+harvest's own longest title and location, its oldest posting, its comp ceiling). Rules: the
+user's corrections written to DESIGN.md, four of them as audit checks 31–34, each proven to fail
+on a planted violation.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 209 | The role panel truncated its own title, the one place the full title is read | medium | break-ui worst case | fixed — wraps; the title gets its own full-width line above the status select |
+| 210 | Company and role were cut at one line in the table with no way to read the rest | medium | break-ui worst case | fixed — two lines then clamped, full text on hover; the first attempt was hard-clipped by the stock cell's `whitespace-nowrap`, caught on the screenshot |
+| 211 | The Posted cell cut a date mid-value ("1d · due 202…") | minor | break-ui worst case | fixed — "due Dec 1" |
+| 212 | Home printed counts without separators ("1284 imported records", "12840 companies") | minor | break-ui worst case | fixed — `count()` everywhere a count is shown |
+| 213 | Hard-coded plurals: "1 roles tracked", "1 companies", "1 of 1 roles", "of 1 plan moves" | minor | break-ui "One" | fixed — `plural()` / `noun()` with the plural given |
+| 214 | An empty harvest said "No roles match these filters", sending you to look for a filter | minor | break-ui "Empty" | fixed — "No roles yet", pointing to Refresh jobs |
+| 215 | The panel's deadline read "2026-12-01 (stated)" | minor | break-ui worst case | fixed — "1 Dec 2026, stated in the posting" |
+| 216 | At 1024px Fit and Status, the board's two most important columns, were off-screen behind a sideways scroll | medium | break-ui at 1024 | fixed — below 1280px Platform, Posted and Live are hidden instead (all three remain in the panel) |
+| 217 | An empty Home showed columns of zeros ("0 of 0 plan moves done") | minor | break-ui "Empty" | fixed — a "nothing yet" line per empty section |
+| 218 | At 150% text size the fixed-pixel columns truncated their own headers ("Se…") and the P badge | minor | break-ui zoom check | fixed — column widths in rem; at large text the table scrolls sideways instead of cutting anything |
+| 219 | The stock `tabs` and `badge` components still used `transition-all` after the motion pass | minor (self-inflicted, missed in item 4) | Measuring what the proposed audit check would flag | fixed — and audit 34 now prevents it |
+
+Also found, not this app's bug: the scraper cuts locations at 90 characters
+("…Emeryville, CA (Hybrid);"), so the full location never reaches the app.
+
+## Sidebar restructure (2026-11-26, outside the phase plan)
+
+The user's new sidebar. Home and Social stand alone at the top. Work and Research merge into Job
+(Open roles, Pipeline, Recently funded, New Grad 2027, Companies). The skill analysis's
+secondary sidebar becomes a Skill section of three items (Action, Analysis, Reference: the old
+Work, Read once and Reference groups), each opening its views as tabs like `/social`. Old
+Reference becomes Others (Method, Design system). Section headings are 10px capitals: the
+user's call, written into DESIGN.md as the one exception to sentence case, with audit 33
+exempting only `rail.tsx`. URLs are unchanged (`/skill-analysis/<view>`).
+
+Also removed, at the user's request: the dev-only stress-test toggle and its `?data=` switch
+(`src/lib/dev/worst-case.ts`, `src/components/dev/data-toggle.tsx`). The user had not asked
+for it to stay on screen. The fixes it led to (#209–218) stay; the user will ask if they want
+a stress pass again.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 220 | Four new nav tests failed on their own assumptions: link text carries the trailing space that keeps a badge apart in the accessible name, and the rail's tagline is also a `<p>` | minor (self-inflicted, tests only) | First test run | fixed — trimmed text, headings selected by their class |
+| 221 | `/import` logged two Base UI console errors: its empty states rendered a `Button` as a link, the same defect #203 fixed on the pipeline page but missed here | minor (pre-existing) | Console check during the page-header change | fixed — links styled with `buttonVariants`, as in pipeline-view |
+
+Page headers (same day): one `PageHeader` for all 27 pages, replacing 22 hand-written copies. A
+title of 20 characters or fewer sits beside its helper text; longer titles (5 of them) keep it
+underneath. Audit 35 fails on a hand-written `<h1>`, proven on a planted probe.
+
+Collapsible sidebar (same day): a button beside the logo, or ⌘\\ / Ctrl+\\, collapses the
+sidebar. First built as a 44px strip holding the expand button; the user asked for the whole
+width, so it is now only a 26px floating button 4px from the corner, inside the 32px gutter
+every page keeps (measured on six pages: it ends at 30px, content starts at 32px). A cookie keeps it
+collapsed across pages and reloads; the layout reads it, so there is no flash of the full
+sidebar. No width animation (a frequent toggle, DESIGN.md › Motion).
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 222 | The collapse button sat on a grey box while the sidebar was open: the stock ghost button shades itself when `aria-expanded` is true | minor (self-inflicted) | Screenshot of the open sidebar | fixed — attribute dropped; the label says which way it goes |
+
+## Open roles: status, posting and the Live column (2026-11-26, outside the phase plan)
+
+Reported by the user after trying the table.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 223 | The Status column drew a faint empty circle on every untouched role (553 of them) and an icon alone on the rest, so it said nothing without hovering | moderate | User report | fixed — the icon and the status name once set; untouched rows say "Untouched" in quiet text (first left blank, which read as a missing value; the user asked for the word); column 88 → 128px |
+| 224 | An icon-only status badge sat 3px right of centre (7px left, 1px right): the badge's own `has-data-[icon=inline-start]:pl-1.5` outranked `px-0` | minor | User report, then measured | fixed — `has-data-[icon=inline-start]:pl-0` in the icon-only case (still used on /system) |
+| 225 | The filter labelled "Status" filtered whether the POSTING is live, while the column labelled "Status" is your application status: two meanings for one word | moderate | User report | fixed — the filter is now "Posting" |
+| 226 | The Live column was empty under default settings: it marked only closed or unverified postings (16 of 789), and the default Posting filter hides exactly those | moderate | User report | fixed — column removed; the Posted cell says "62d · closed" or "unverified" instead |
+| 227 | Saved job ads store the workplace code as their location, so the cell read "onsite" above "On-site" | minor (pre-existing) | Screenshot of the closed-roles view while fixing #226 | fixed — a location equal to the workplace code shows the label, once |
+| 228 | Posted joined days and note with a dot ("27d · aging"), unlike Seniority and Location, which stack | minor | User request | fixed — days on top, note underneath |
+| 229 | Changing a status meant opening the panel, changing it, and closing the panel again | moderate | User request | fixed — the Status cell is a picker (plain text until hovered); its clicks and keys stop at the cell so they neither open the panel nor move the row focus |
+| 230 | An empty band to the right of the last column on wide screens | minor | User report | fixed — Role grows into spare width; AI-facing moved out of the Role cell into its own column |
+| 231 | Columns hid below a 1280px WINDOW, ignoring the sidebar: from 1280 to 1440px with it open the table still scrolled sideways, and with it collapsed columns hid for no reason | moderate (pre-existing) | Measuring the new widths at seven window sizes | fixed — the board measures its own width and hides Platform, Posted and AI-facing only when it lacks room |
+| 232 | The new AI-facing header truncated to "AI-faci…" at 88px; the first truncation check only looked at whole cells, not the clipped span inside the sort button | minor (self-inflicted) | Screenshot | fixed — 96px, and the check now walks every text element |
+| 233 | At 1024px with the sidebar open the table still scrolls sideways by about 136px even with three columns hidden; it did before this change too | minor (pre-existing) | Same measurement | accepted by the user — sideways scroll is fine at that width, provided P, Company and Role stay pinned, which they now do (sticky, opaque, with a hairline once scrolled) |
+
+## Open roles: compact filters (2026-11-26, outside the phase plan)
+
+The user's design: every filter is one button that shows only its name until set, then its name
+and value with a × to clear it. Search keeps a magnifying glass instead of a label. Fit, Comp
+and Hide actioned became buttons too (Fit's slider sits in a popover), and the active-filter
+chip row was removed since the buttons show their own values; the count and Reset share the
+sort line, the sort on the left and the count on the right, and the divider under the filters
+went too. Space above the table: 206px → about 120px at 1440px.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 234 | Choosing "Any" for Posting worked until a reload or a shared link, then silently became Live again: Live is the default, and `?live=` failed to parse | moderate (pre-existing) | Testing the new Posting button's × | fixed — an explicit `all` value (`?live=all`), with a test that it survives a reload |
+| 235 | The role panel is 384px wide on every screen from 640px up, not the 512px its code asks for: the stock sheet's `data-[side=right]:sm:max-w-sm` is more specific than `role-sheet.tsx`'s `sm:max-w-lg`, so tailwind-merge keeps both and the stock cap wins | moderate (pre-existing) | Measured when the user asked how wide the panel is (600 → 450px, 1024/1440/1920 → 384px) | fixed — 30% of the window (the user's rule) with a 320px floor, written with the stock variant so it replaces the cap instead of stacking: 432px at 1440, 576px at 1920 |
+
+## Unslop pass across the app (2026-11-26, outside the phase plan)
+
+The `unslop` skill run page by page in polish mode (`/pipeline`, `/funded`, `/newgrad`,
+`/companies`, then the five Social pages, then the Skill pages' Action, Analysis and Reference tabs, then the Others pages `/method`, `/system` and `/import`), with the records in `unslop/<route>/`. Rows here are defects found on the way,
+not style choices.
+
+| # | Bug | Severity | How found | Status |
+|---|---|---|---|---|
+| 236 | `/pipeline` broke two DESIGN.md rules: its empty state's full sentences were 12px (the stock `EmptyDescription`), and its group counts were built by hand instead of `plural()`, so a group over 999 would lose its thousands separator | minor (pre-existing) | Unslop audit of `/pipeline` | fixed — `text-sm/relaxed` on the description, `plural(rows.length, "role", "roles")` |
+| 237 | The `/funded` lede called the companies with no design role "the interesting half", but they are 36 of 56; the raise dates under it showed the stored form `2026-11` while the lede wrote "Nov 2026" | minor (pre-existing; a wrong claim in the copy) | Unslop audit of `/funded` | fixed — the lede drops "half", dates go through a new `monthLabel()` |
+| 238 | On `/newgrad` the verdict icon (check, cross, question mark) was `aria-hidden`, so on the 18 cards whose finding states no verdict word, a screen reader never heard whether the company was eligible | moderate (pre-existing; accessibility) | Unslop audit of `/newgrad` | fixed — `role="img"` with an `aria-label` (Eligible, Not eligible, Eligibility unclear) |
+| 239 | `/companies` printed stored codes in its Stage column (`late-stage`, `series-b`, `public`) because the cell read `funding.stage` directly, and team sizes without a thousands separator (`7000`) | minor (pre-existing; DESIGN.md › Copy) | Unslop audit of `/companies` | fixed — Stage through `roundLabel()` (gains Late stage, Public, Growth), team through a new `teamSize()`; the same raw stage showed in the role panel's Company tab on `/jobs` (`company-tab.tsx`), fixed the same way |
+| 240 | The idea panel on every `/social` page was 384px wide, not the 512px `idea-sheet.tsx` asks for (same cause as #235: the stock `data-[side=right]:sm:max-w-sm` beats `sm:max-w-lg`); in that width the title was cut to ~25 characters and "mark as posted" ran under the close cross | minor (pre-existing) | Unslop audit of `/social/ideas`, panel opened by URL | fixed — the role panel's width rule (30% of the window, 320px floor) and its header layout: title on its own line, button under it, `pr-8` |
+| 241 | The idea panel's Platform row printed stored codes ("linkedin, x") | minor (pre-existing; DESIGN.md › Copy) | Same | fixed — new `socialPlatformLabel()` in `labels.ts`, also used by the filter bar instead of its own map |
+| 242 | The idea bank's three filter selects were 24px tall in a 28px bar: `SelectTrigger size="sm"` sets `data-[size=sm]:h-6`, which beats the `h-7` passed in `className`. The Skill corpus table's filter had the same | minor (pre-existing) | Unslop screenshot of `/social/ideas`: the select labels sat 4px below "Search" | fixed — both drop `size="sm"`; the default size is 28px |
+| 243 | `/social/weeks`' shipped button was 24px (`size="sm"`) beside its 28px result field | minor (pre-existing) | Unslop screenshot of `/social/weeks` | fixed — default button size |
+| 244 | My own: the `/social/ideas` unslop record said `mark-posted-button.tsx` is also used on `/social/weeks`; it is used only in the idea panel | minor (a wrong claim in a record) | Reading `week-row.tsx` during the `/social/weeks` run | fixed — the sentence in `unslop/social/ideas/README.md` corrected |
+| 245 | On `/skill-analysis/moves` the six cards' bodies and the artifacts table rendered with browser defaults (centred bold headers, no row rules, 700 weight, "40-60" wrapping): the cards asked for a `longform` class that no stylesheet defines, and the artifacts block never went through `Prose` like every other stored fragment | minor (pre-existing; DESIGN.md type rules) | Unslop audit of `/skill-analysis/moves`, cards opened in a headless browser | fixed — both render through `Prose`; the cards keep their label column |
+| 246 | On `/skill-analysis/gaps` the legends of the capability scatter and the Pareto showed no swatch for either series: the swatches read `--color-legibility`/`--color-capability`, which `ChartStyle` defines only under the chart's own `[data-chart]` box, and both legends sit outside it, so the backgrounds were undefined | minor (pre-existing; the key to the page's two charts was missing) | Unslop screenshot of `/skill-analysis/gaps` | fixed — swatches use the theme utilities `bg-chart-5 dark:bg-chart-1` and `bg-chart-2`, the same tokens as the charts' config |
+| 247 | My own: on the `/skill-analysis/queue` run the new wrapper around the stat row was committed with its inner block un-indented; I assumed `pnpm exec prettier` had formatted it, but the project has no Prettier and the error went to `/dev/null` | minor (formatting only) | Reading `queue-view.tsx` while editing the Diagnosis charts | fixed — re-indented by hand in the `/skill-analysis/gaps` commit |
+| 248 | The Calendar strip on `/skill-analysis/plan` drew the 15 Dec reweight line and its label in `--destructive` red: a planned decision date, not a failure, while DESIGN.md › Colour keeps that token for status | minor (pre-existing; DESIGN.md › Colour) | Unslop audit of `/skill-analysis/plan` | fixed — foreground colour, weight 500 |
+| 249 | The Scorecard's last stored paragraph (`caveat.html`) read "The your answers were discursive" | minor (pre-existing; a typo in stored text) | Unslop audit of `/skill-analysis/score` | fixed — "Your answers were discursive" |
+| 250 | On `/skill-analysis/elicit` the moved-scores chart cut off its longest reason ("you caught two things the agent misse") at the drawing's right edge: the 200-unit column right of the "4" tick was narrower than the text | minor (pre-existing; a figure's text clipped) | Unslop screenshot of `/skill-analysis/elicit` | fixed — the reason column is 216 units; the plot narrows by 16 |
+| 251 | The `/skill-analysis/corpus` table printed the stored seniority codes as-is ("unspecified", "mid, 3 yrs") in its Seniority column and filter, the one field of the table that skipped a label map | minor (pre-existing; DESIGN.md › Copy) | Unslop audit of `/skill-analysis/corpus` | fixed — cells and options go through `seniorityLabel()` ("Not stated", "Mid, 3 yrs") |
+| 252 | The stored Skill Analysis text had grammar broken by an old "corpus" → "job ads" and "I" → "you" rewrite: "this job ads cannot show change", "This job ads is 47 full-time…", "across the whole job ads", "Most of the 49 job ads is silent", "you clears", "Where you stands" | minor (pre-existing; copy) | Unslop audit of `/skill-analysis/market`, then a grep of `database/content/skill-analysis/` | fixed — 21 phrases in `corpus-patterns.html`, `corpus-evolution.html`, `type-c.html`, `elicitation.json` and `categories.json` (unused by any page today); the elicitation record's length lock is 21971 |
+| 253 | The Market page's cluster chart cut off every count and share: they sat right of a 260-unit bar track, starting at x=470 in a 460-wide drawing | minor (pre-existing; a figure's numbers missing) | Unslop screenshot of `/skill-analysis/market` | fixed — track 196 units, so the share ends inside the drawing |
+| 254 | The demand chart on `/skill-analysis/cuts` drew the two zero-demand skills, their stop lines and "zero of 49" in `--destructive` red at weight 600: a finding, not a failure, while DESIGN.md › Colour keeps that token for status (same as #248) | minor (pre-existing; DESIGN.md › Colour) | Unslop audit of `/skill-analysis/cuts` | fixed — foreground ink, weight 500; the stop line instead of a bar still marks them |
+| 255 | The Cuts kill list spoke about the user in the third person ("He has three", "His own named cut") and in "JDs" shorthand, beside a stored table that says "You have three" and "job ads" | minor (pre-existing; copy, and DESIGN-wide the user is "you") | Unslop audit of `/skill-analysis/cuts` | fixed at display (`addressed()` in the page): `database/harvest/` is git-ignored and was extracted once from a file outside the repo, so the stored text stays as it is |
+| 256 | On `/skill-analysis/method` the note '"AI" was misread as "Al" in 48 of 57 files' rendered as two identical words: the app's sans draws capital I and lower-case l the same, so the OCR finding read as nonsense | minor (pre-existing; copy legibility) | Unslop audit of `/skill-analysis/method` | fixed — both in `<code>` (mono tells them apart) plus "(lower-case L)" in `pipeline-notes.html` |
+| 257 | On `/method` the platform chart's note said "The 23 corpus rows" beside a bar showing 34, and the lede said "Two companies could not be harvested" above Tractian, whose own note says it was reached and is in the list; both counts were typed in by hand | minor (pre-existing; wrong claims in the copy) | Unslop audit of `/method` | fixed — the note takes `by_platform.corpus`, the lede says the companies "have no public job-board API" with the count from `meta.unreachable` |
+| 258 | The platform chart on `/method` and `/system` (`platform-bars.tsx`) and its table view printed stored ATS codes (`ashby`, `corpus`, `smartrecruiters`) though `platformLabel()` already existed | minor (pre-existing; DESIGN.md › Copy) | Unslop audit of `/method` | fixed — both go through `platformLabel()` in the shared component |
+| 259 | My own: the first version of the new `/method` lede rendered "belowhave": a JSX line break before `{noun(…)}` drops the space | minor (introduced and fixed in the same run) | After screenshot of `/method` | fixed — `{" "}` before the line break |
+| 260 | `/system` said the 789-row table renders status badges icon-only and captioned the icon-only row "as rendered in the table", but the table's status cell shows the label; `showLabel={false}` is used by no page | minor (pre-existing; the design system page documented something that no longer ships) | Unslop audit of `/system`, checked against `status-select.tsx` | fixed — the lede names where badges ship with labels; the row is captioned as the compact form, unused today |
+| 261 | `/system` titled its `--success` section "The one addition beyond the preset", while `globals.css` marks two additions (`--success` and the motion tokens, 2026-11-25) | minor (pre-existing; stale claim) | Unslop audit of `/system` | fixed — "The colour addition beyond the preset"; a motion section left as a suggestion |
+| 262 | The `/import` question cards printed stored codes (workplace `hybrid`, liveness `closed`, staleness `very-stale`, the status `save-later` in the fan-out note) and stored dates (`posted 2026-08-20`), and the finished state said "All N record(s)" | minor (pre-existing; DESIGN.md › Copy; not visible without a pending file) | Unslop audit of `/import`, from the source | fixed — the label helpers, `longDate()`, `plural()`/`noun()` and `count()`; the import-view test asserts the new date |
+| 263 | The `/import` empty states set full sentences at 12px (stock `EmptyDescription`, as #236), and the import command broke mid-word at `ls-export-` | minor (pre-existing) | Unslop screenshot of `/import` | fixed — `text-sm/relaxed`; the command does not wrap from `sm` up |
+
 ---
 
 ## Open

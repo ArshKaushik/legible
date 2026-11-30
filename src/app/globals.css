@@ -12,9 +12,10 @@
    Everything in :root and .dark below is preset output. Do not hand-edit it;
    re-run `pnpm dlx shadcn@latest apply --preset b1D0dxoG -y` instead.
 
-   There is exactly ONE addition, at the bottom of each block and clearly
-   marked, so a future preset re-run shows up as a visible conflict rather
-   than silently dropping it.
+   There are exactly TWO additions, each clearly marked: --success at the
+   bottom of :root and .dark, and the motion tokens after @theme inline, so a
+   future preset re-run shows up as a visible conflict rather than silently
+   dropping either.
    =========================================================================== */
 
 :root {
@@ -57,7 +58,7 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
 
-  /* ---- ADDITION 1 of 1 — not preset output --------------------------- */
+  /* ---- ADDITION 1 of 2 — not preset output --------------------------- */
   /* The neutral palette has a negative pole (--destructive) and no positive
      one, so "offer" — the best outcome in the product — would render
      identically to "applied". Has one consumer forever: the `offer` status,
@@ -107,7 +108,7 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 
-  /* ---- ADDITION 1 of 1 — not preset output --------------------------- */
+  /* ---- ADDITION 1 of 2 — not preset output --------------------------- */
   /* A genuinely different value from :root's, not the same hex reused — the
      light value's lightness would read as too dim against this background,
      the mistake bug #126 found in the chart tokens. Measured on /system:
@@ -168,6 +169,21 @@
   --spacing-rail: 206px;
 }
 
+/* ---- ADDITION 2 — motion tokens, not preset output (2026-11-25) --------
+   The preset ships no easing of its own, so every transition used
+   Tailwind's stock cubic-bezier(0.4, 0, 0.2, 1) and every tw-animate popup
+   the CSS keyword `ease-out`, both too weak to feel intentional (Emil
+   Kowalski's rule, from the installed `emil-design-eng` skill). One strong
+   ease-out for every UI transition and popup, one ease-in-out for anything
+   moving across the screen. Redefining Tailwind's own names means `ease-out`
+   and the default transition pick these up with no per-component edits.
+   Colour-free, so audit check 19 (raw colours) is unaffected. */
+@theme {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --default-transition-timing-function: var(--ease-out);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -189,12 +205,30 @@
  * every transition class across every stock component individually.
  */
 @media (prefers-reduced-motion: reduce) {
+  /* Reduced motion means fewer and gentler, not none (2026-11-25, from the
+     installed `emil-design-eng` skill). The previous blanket rule cut every
+     animation and transition to 0.01ms, fades included, so a popup or a
+     toast simply popped into place. Now: movement goes, fades stay.
+
+     - tw-animate's enter/exit keyframes (popovers, selects, menus, tooltips,
+       dialogs) read these variables; pinning them makes every one a pure
+       opacity fade.
+     - Transitions keep only colour and opacity, so anything that slides or
+       scales (the role sheet, a button press) changes at once instead.
+     - Spinners and other looping motion stop on the element itself
+       (`motion-reduce:animate-none`), since a fade cannot replace a loop. */
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    --tw-enter-translate-x: 0 !important;
+    --tw-enter-translate-y: 0 !important;
+    --tw-enter-scale: 1 !important;
+    --tw-enter-rotate: 0 !important;
+    --tw-exit-translate-x: 0 !important;
+    --tw-exit-translate-y: 0 !important;
+    --tw-exit-scale: 1 !important;
+    --tw-exit-rotate: 0 !important;
+    transition-property: color, background-color, border-color, opacity !important;
     scroll-behavior: auto !important;
   }
 }

@@ -1,10 +1,15 @@
+// `nuqs/server`, not `nuqs`: the same parser objects, but importable from a
+// Server Component too. Under the react-server condition the bare `nuqs`
+// entry has no parsers, so Home's `buildOverview` crashed with
+// "parseAsString.withDefault is not a function" (bug #198).
 import {
   parseAsBoolean,
   parseAsInteger,
   parseAsString,
   parseAsStringLiteral,
-} from "nuqs";
+} from "nuqs/server";
 import { archetypeLabel } from "./archetypes";
+import { filterOptionLabel } from "./labels";
 import { hasBit } from "./bitset";
 import type { Facets, JobRow } from "./job";
 import { statusIsOpen, type JobStatus } from "./statuses";
@@ -29,6 +34,9 @@ import { statusIsOpen, type JobStatus } from "./statuses";
  * would mean a value the CURRENT harvest actually has gets rejected as
  * invalid.
  */
+/** The Posting filter's "any posting" value; see its parser. */
+export const POSTING_ALL = "all";
+
 export function buildFilterParsers(facets: Facets) {
   return {
     q: parseAsString.withDefault(""),
@@ -47,7 +55,10 @@ export function buildFilterParsers(facets: Facets) {
     ai: parseAsStringLiteral(["yes", "no"] as string[]).withDefault(""),
     wp: parseAsStringLiteral(["remote", "hybrid", "onsite"] as string[]).withDefault(""),
     // Non-empty defaults, and both meaningful:
-    live: parseAsStringLiteral(facets.live ?? []).withDefault("live"),
+    // "all" is the explicit "any posting" value. "" cannot be it: Live is
+    // the default, so `?live=` failed to parse and fell back to Live, and
+    // "Any" silently undid itself on reload (2026-11-26).
+    live: parseAsStringLiteral([...(facets.live ?? []), POSTING_ALL]).withDefault("live"),
     fit: parseAsInteger.withDefault(60),
     // `fresh` and `comp` both use 0 as "no filter", matching the prototype's
     // own falsy check (`if (F.fresh)`, `if (F.comp && ...)`) — 0 is exactly
@@ -99,7 +110,7 @@ export function rowPasses(
   filters: Filters,
   bits: Uint8Array | null
 ): boolean {
-  if (filters.live && row.live !== filters.live) return false;
+  if (filters.live && filters.live !== POSTING_ALL && row.live !== filters.live) return false;
   if (filters.fam && row.fam !== filters.fam) return false;
   if (filters.arch && row.arch !== filters.arch) return false;
   if (filters.sen && row.sen !== filters.sen) return false;
@@ -143,21 +154,21 @@ export function rowPasses(
  * derived rather than restated in `sort.ts`.
  */
 export const FILTER_LABELS: Record<keyof Filters, string> = {
-  q: "search",
-  fam: "family",
-  arch: "archetype",
-  sen: "seniority",
-  plat: "platform",
-  fric: "friction",
-  kind: "kind",
-  spons: "sponsor",
+  q: "Search",
+  fam: "Family",
+  arch: "Archetype",
+  sen: "Seniority",
+  plat: "Platform",
+  fric: "Friction",
+  kind: "Kind",
+  spons: "Sponsor",
   ai: "AI-facing",
-  wp: "workplace",
-  live: "status",
-  fit: "fit",
-  fresh: "posted",
-  comp: "comp",
-  hideDone: "hide actioned",
+  wp: "Workplace",
+  live: "Posting",
+  fit: "Fit",
+  fresh: "Posted",
+  comp: "Comp",
+  hideDone: "Hide actioned",
 };
 
 /** One active filter, ready to render as a removable chip. */
@@ -207,7 +218,7 @@ export function describeActiveFilters(
         display = `≥ $${Math.round((filters.comp as number) / 1000)}K`;
         break;
       case "fresh":
-        display = `last ${filters.fresh}d`;
+        display = `last ${filters.fresh} days`;
         break;
       case "hideDone":
         display = null;
@@ -216,7 +227,7 @@ export function describeActiveFilters(
         display = `"${filters.q}"`;
         break;
       default:
-        display = String(filters[key]);
+        display = filterOptionLabel(key, String(filters[key]));
     }
     out.push({ key, label, display });
   }

@@ -9,8 +9,8 @@ describe("COLUMNS", () => {
     // verbatim (dl is non-null on 0 of 841 rows).
     expect(COLUMNS).toHaveLength(11);
     expect(COLUMNS.map((c) => c.id)).toEqual([
-      "pri", "co", "t", "sen", "loc", "comp",
-      "plat", "days", "fit", "status", "live",
+      "pri", "co", "t", "ai", "sen", "loc", "comp",
+      "plat", "days", "fit", "status",
     ]);
     expect(COLUMN_ORDER).toEqual(COLUMNS.map((c) => c.id));
   });

@@ -2,17 +2,16 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import type { JobWithStatus } from "@/lib/columns";
 import {
+  AiValue,
   CompValue,
   CompanyValue,
   FitValue,
-  LiveValue,
   LocationValue,
   PlatformValue,
   PostedValue,
   PriorityValue,
   RoleValue,
   SeniorityValue,
-  StatusValue,
   fitClass,
 } from "./cells";
 
@@ -41,7 +40,7 @@ const NULL_ROW: JobWithStatus = {
 
 const CELLS: [string, (props: { job: JobWithStatus }) => React.ReactElement | null][] = [
   ["Priority", PriorityValue],
-  ["Status", StatusValue],
+  ["AI-facing", AiValue],
   ["Company", CompanyValue],
   ["Role", RoleValue],
   ["Seniority", SeniorityValue],
@@ -50,7 +49,6 @@ const CELLS: [string, (props: { job: JobWithStatus }) => React.ReactElement | nu
   ["Platform", PlatformValue],
   ["Posted", PostedValue],
   ["Fit", FitValue],
-  ["Live", LiveValue],
 ];
 
 describe("every cell renders against the all-null fixture without throwing", () => {
@@ -65,15 +63,29 @@ describe("Priority", () => {
   });
 });
 
-describe("Status", () => {
-  it("shows 'untouched' for an unset status", () => {
-    expect(html(<StatusValue job={NULL_ROW} />)).toContain("untouched");
+describe("Posted", () => {
+  it("stacks the days above the note instead of joining them with a dot", () => {
+    const out = html(<PostedValue job={{ ...NULL_ROW, days: 27, stale: "aging" }} />);
+    expect(out).toContain("<span>27d</span>");
+    expect(out).toMatch(/<span class="text-muted-foreground text-xs">aging<\/span>/);
+    expect(out).not.toContain("·");
   });
 
-  it("shows the real label for a set status", () => {
-    expect(html(<StatusValue job={{ ...NULL_ROW, status: "applied" }} />)).toContain("applied");
+  it("puts a closed posting in the note line", () => {
+    const out = html(<PostedValue job={{ ...NULL_ROW, days: 62, stale: "very-stale", live: "closed" }} />);
+    expect(out).toContain(">closed<");
   });
 });
+
+describe("Location codes", () => {
+  it("shows a workplace code stored as the location as its label, once", () => {
+    const out = html(<LocationValue job={{ ...NULL_ROW, loc: "onsite", workplace: "onsite" }} />);
+    expect(out).toContain(">On-site<");
+    expect(out).not.toContain(">onsite<");
+    expect(out.match(/On-site/g)).toHaveLength(2); // the text and its title
+  });
+});
+
 
 describe("Company", () => {
   it("renders plain text when there is no url", () => {
@@ -93,9 +105,14 @@ describe("Company", () => {
 });
 
 describe("Role", () => {
-  it("shows an AI badge only when ai is yes", () => {
-    expect(html(<RoleValue job={{ ...NULL_ROW, ai: "yes" }} />)).toContain(">AI<");
-    expect(html(<RoleValue job={{ ...NULL_ROW, ai: "no" }} />)).not.toContain(">AI<");
+  it("no longer carries an AI tag; AI-facing has its own column", () => {
+    expect(html(<RoleValue job={{ ...NULL_ROW, ai: "yes" }} />)).not.toContain(">AI<");
+  });
+
+  it("AI-facing reads Yes, a quiet No, or a dash when unknown", () => {
+    expect(html(<AiValue job={{ ...NULL_ROW, ai: "yes" }} />)).toBe("<span>Yes</span>");
+    expect(html(<AiValue job={{ ...NULL_ROW, ai: "no" }} />)).toContain("text-muted-foreground");
+    expect(html(<AiValue job={{ ...NULL_ROW, ai: null as never }} />)).toContain("—");
   });
 });
 
@@ -113,16 +130,22 @@ describe("Seniority", () => {
   });
 
   it("shows years on their own line only when yoe is known — matching Location's convention", () => {
-    expect(html(<SeniorityValue job={{ ...NULL_ROW, yoe: 5 }} />)).toContain("5y+");
+    expect(html(<SeniorityValue job={{ ...NULL_ROW, yoe: 5 }} />)).toContain("5+ yrs");
     expect(html(<SeniorityValue job={{ ...NULL_ROW, yoe: null }} />)).not.toContain("y+");
   });
 });
 
 describe("Location", () => {
   it("shows the workplace under the location when known", () => {
+    const out = html(<LocationValue job={{ ...NULL_ROW, loc: "Austin, TX", workplace: "hybrid" }} />);
+    expect(out).toContain("Austin, TX");
+    expect(out).toContain("Hybrid");
+  });
+
+  it("drops the workplace line when it only repeats the location", () => {
     const out = html(<LocationValue job={{ ...NULL_ROW, loc: "Remote", workplace: "remote" }} />);
-    expect(out).toContain("Remote");
-    expect(out).toContain("remote");
+    // Counted as rendered text; the hover `title` attribute repeats it by design.
+    expect(out.match(/>Remote</g)).toHaveLength(1);
   });
 
   it("shows an em dash with no workplace line when loc is null", () => {
@@ -132,8 +155,8 @@ describe("Location", () => {
 });
 
 describe("Comp", () => {
-  it("shows 'unstated' rather than blank when neither bound is known", () => {
-    expect(html(<CompValue job={{ ...NULL_ROW, lo: null, hi: null }} />)).toContain("unstated");
+  it("shows 'Not stated' rather than blank when neither bound is known", () => {
+    expect(html(<CompValue job={{ ...NULL_ROW, lo: null, hi: null }} />)).toContain("Not stated");
   });
 
   it("shows the range when both bounds are known", () => {
@@ -146,7 +169,7 @@ describe("Comp", () => {
 describe("Platform", () => {
   it("is text, never a chip — no badge/rounded-full markup", () => {
     const out = html(<PlatformValue job={{ ...NULL_ROW, plat: "ashby", fric: "high" }} />);
-    expect(out).toContain("ashby");
+    expect(out).toContain("Ashby");
     expect(out).not.toContain("rounded-full");
   });
 
@@ -156,8 +179,8 @@ describe("Platform", () => {
     const high = html(<PlatformValue job={{ ...NULL_ROW, fric: "high" }} />);
     expect(low).toContain("text-muted-foreground");
     expect(med).toContain("text-foreground");
-    expect(med).not.toContain("font-semibold");
-    expect(high).toContain("font-semibold");
+    expect(med).not.toContain("font-medium");
+    expect(high).toContain("font-medium");
   });
 });
 
@@ -178,7 +201,7 @@ describe("Posted", () => {
     const out = html(
       <PostedValue job={{ ...NULL_ROW, days: 62, stale: "stale", dl: "2026-10-01" }} />
     );
-    expect(out).toContain("due 2026-10-01");
+    expect(out).toContain("due Oct 1");
     expect(out).not.toContain("stale");
   });
 });
@@ -199,7 +222,7 @@ describe("Fit", () => {
   });
 
   it("steps up presence with the score: bold when strong, fading toward weak", () => {
-    expect(fitClass(85)).toBe("text-foreground font-semibold");
+    expect(fitClass(85)).toBe("text-foreground font-medium");
     expect(fitClass(60)).toBe("text-foreground");
     expect(fitClass(45)).toBe("text-muted-foreground");
     expect(fitClass(10)).toBe("text-muted-foreground/70");
@@ -211,19 +234,3 @@ describe("Fit", () => {
   });
 });
 
-describe("Live", () => {
-  it("renders nothing for the ~98% common case", () => {
-    expect(html(<LiveValue job={{ ...NULL_ROW, live: "live" }} />)).toBe("");
-  });
-
-  it("shows a struck-through label for closed", () => {
-    const out = html(<LiveValue job={{ ...NULL_ROW, live: "closed" }} />);
-    expect(out).toContain("closed");
-    expect(out).toContain("line-through");
-  });
-
-  it("shows a help glyph for unverified", () => {
-    const out = html(<LiveValue job={{ ...NULL_ROW, live: "unverified" }} />);
-    expect(out).toContain("svg");
-  });
-});

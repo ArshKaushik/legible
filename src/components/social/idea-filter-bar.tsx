@@ -12,6 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { socialPlatformLabel } from "@/lib/labels";
 import type { Pillar } from "@/lib/social";
 import { defaultIdeaFilters, buildIdeaFilterParsers } from "@/lib/social-filters";
 import { useIdeaFilters } from "./use-idea-filters";
@@ -39,20 +40,24 @@ function FilterSelect({
   labelFor?: (v: string) => string;
   onChange: (v: string) => void;
 }) {
+  const show = labelFor ?? ((v: string) => v);
+  // `items` lets the trigger show the label, not the raw code (as on /jobs).
+  const items: Record<string, string> = { "": "Any" };
+  for (const o of options) items[o] = show(o);
   return (
     <div className="flex flex-col gap-1">
       <Label htmlFor={id} className="text-muted-foreground text-xs">
         {label}
       </Label>
-      <Select value={value} onValueChange={(v) => onChange(v as string)}>
-        <SelectTrigger id={id} size="sm" className="h-7 min-w-28 text-xs">
-          <SelectValue placeholder="any" />
+      <Select items={items} value={value} onValueChange={(v) => onChange(v as string)}>
+        <SelectTrigger id={id} className="min-w-28 text-xs">
+          <SelectValue placeholder="Any" />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="">any</SelectItem>
+          <SelectItem value="">Any</SelectItem>
           {options.map((o) => (
             <SelectItem key={o} value={o}>
-              {labelFor ? labelFor(o) : o}
+              {show(o)}
             </SelectItem>
           ))}
         </SelectContent>
@@ -81,12 +86,12 @@ export function IdeaFilterBar({
     <div className="flex flex-wrap items-end gap-3 border-b pb-3">
       <div className="flex flex-col gap-1">
         <Label htmlFor={searchId} className="text-muted-foreground text-xs">
-          search
+          Search
         </Label>
         <Input
           id={searchId}
           type="search"
-          placeholder="ideas and drafts…"
+          placeholder="Ideas and drafts"
           className="h-7 w-48 text-xs"
           value={filters.q}
           onChange={(e) => setFilters({ q: e.target.value })}
@@ -95,7 +100,7 @@ export function IdeaFilterBar({
 
       <FilterSelect
         id={pillarId}
-        label="pillar"
+        label="Pillar"
         value={filters.pillar}
         options={pillarKeys}
         labelFor={(p) => pillars[p]?.name ?? p}
@@ -103,14 +108,15 @@ export function IdeaFilterBar({
       />
       <FilterSelect
         id={platId}
-        label="platform"
+        label="Platform"
         value={filters.plat}
         options={PLATFORMS}
+        labelFor={(p) => socialPlatformLabel(p) ?? p}
         onChange={(v) => setFilters({ plat: v })}
       />
       <FilterSelect
         id={minsId}
-        label="under"
+        label="Under"
         value={filters.mins === 0 ? "" : String(filters.mins)}
         options={MIN_PRESETS.map(([v]) => v)}
         labelFor={(v) => MIN_PRESETS.find(([value]) => value === v)?.[1] ?? v}
@@ -122,18 +128,18 @@ export function IdeaFilterBar({
           checked={filters.repeat}
           onCheckedChange={(checked) => setFilters({ repeat: checked === true })}
         />
-        repeatable only
+        Repeatable only
       </Label>
       <Label className="flex h-7 cursor-pointer items-center gap-1.5 rounded-md border px-2 text-xs">
         <Checkbox
           checked={filters.hideDone}
           onCheckedChange={(checked) => setFilters({ hideDone: checked === true })}
         />
-        hide posted
+        Hide posted
       </Label>
 
       <Button type="button" variant="outline" size="sm" className="h-7 text-xs" onClick={onAddIdea}>
-        + your own idea
+        Add your own idea
       </Button>
     </div>
   );

@@ -1,23 +1,43 @@
 import type { Metadata } from "next";
 import { CircleCheck, CircleX, CircleHelp } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
-import { Badge } from "@/components/ui/badge";
+import { count, programLabel, sentence } from "@/lib/labels";
 import { getNewGrad } from "@/server/harvest";
 
 export const metadata: Metadata = { title: "New Grad 2027" };
 
+/**
+ * The research wrote its verdicts in capitals ("YES - open…", "Still NO…",
+ * "CHANGED: …"). The icon already carries the verdict, so the words drop to
+ * sentence case instead of shouting on every card. Only these three words,
+ * and only as whole words, so a name or acronym in the finding is untouched.
+ */
+function calm(text: string): string {
+  return text.replace(/\b(YES|NO|CHANGED)\b/g, (w, _word, at: number) =>
+    at === 0 ? w[0] + w.slice(1).toLowerCase() : w.toLowerCase()
+  );
+}
+
+const VERDICT = { yes: "Eligible", no: "Not eligible", unknown: "Eligibility unclear" } as const;
+
 export default async function NewGradPage() {
-  const rows = await getNewGrad();
+  // Eligible first, then unknown, then not eligible: the requisitions you can
+  // act on should not sit below a list of companies that have none. `sort` is
+  // stable, so the research order holds within each group.
+  const rank = (v: boolean | null) => (v === true ? 0 : v === null ? 1 : 2);
+  const rows = [...(await getNewGrad())].sort(
+    (a, b) => rank(a.may2027_eligible) - rank(b.may2027_eligible)
+  );
   const eligible = rows.filter((r) => r.may2027_eligible === true).length;
 
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
       <PageHeader
         title="New Grad 2027"
-        lede={`Nine companies enumerated through their own careers APIs, not search results. ${
+        lede={`${count(rows.length)} companies checked against their own careers sites, each finding citing what was enumerated. ${
           eligible === 0
             ? "Not one has a design early-career requisition a May 2027 graduate can apply to."
-            : `${eligible} of ${rows.length} have a requisition you can apply to.`
+            : `${count(eligible)} of ${count(rows.length)} have a requisition you can apply to.`
         }`}
       />
 
@@ -32,25 +52,39 @@ export default async function NewGradPage() {
           return (
             <article key={r.company} className="rounded-md border p-4">
               <div className="flex flex-wrap items-center gap-2">
+                {/* Labelled, not aria-hidden: for some cards the icon is the only
+                    place the verdict is stated. */}
                 <Icon
-                  aria-hidden
+                  role="img"
+                  aria-label={
+                    VERDICT[
+                      r.may2027_eligible === true
+                        ? "yes"
+                        : r.may2027_eligible === false
+                          ? "no"
+                          : "unknown"
+                    ]
+                  }
                   className={
                     r.may2027_eligible === true
                       ? "text-success size-4"
                       : "text-muted-foreground size-4"
                   }
                 />
-                <h2 className="text-sm font-semibold">{r.company}</h2>
-                <Badge variant="outline">{r.confidence} confidence</Badge>
-                {r.role_type ? (
-                  <Badge variant="ghost">{r.role_type}</Badge>
-                ) : null}
+                <h2 className="text-sm font-medium">{r.company}</h2>
+                {/* The program type and the confidence as one quiet line, not
+                    two pills on every card (2026-11-25). */}
+                <span className="text-muted-foreground text-sm">
+                  {[programLabel(r.role_type), `${sentence(r.confidence)} confidence`]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </span>
               </div>
 
-              <p className="mt-2 max-w-prose text-sm">{r.finding}</p>
+              <p className="mt-2 max-w-prose text-sm">{calm(r.finding)}</p>
 
               {r.eligibility_text ? (
-                <blockquote className="text-muted-foreground mt-3 max-w-prose border-l-2 pl-3 text-sm italic">
+                <blockquote className="text-muted-foreground mt-3 max-w-prose border-l-2 pl-3 text-sm">
                   {r.eligibility_text}
                 </blockquote>
               ) : null}
@@ -75,7 +109,7 @@ export default async function NewGradPage() {
                   rel="noopener"
                   className="text-muted-foreground hover:text-foreground mt-3 inline-block text-xs underline underline-offset-4"
                 >
-                  source
+                  Source
                 </a>
               ) : null}
             </article>

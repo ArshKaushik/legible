@@ -4,7 +4,10 @@ import type { MovedScore } from "@/lib/skill-analysis";
 const ROW_H = 34;
 const PAD_L = 168;
 const W = 600;
-const RIGHT_RESERVE = 200;
+/** Room right of the "4" tick for each row's reason. 200 clipped the longest
+ *  one ("you caught two things the agent missed", ~193 units at 10.5 plus the
+ *  14-unit gap) at the drawing's right edge (2026-11-26 unslop pass). */
+const RIGHT_RESERVE = 216;
 const TICKS = [0, 1, 2, 3, 4];
 
 /** "three"/"one" rather than "3"/"1" — these read inside a sentence. */

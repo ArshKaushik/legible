@@ -1,5 +1,7 @@
 @AGENTS.md
 
+Before building or changing UI, read DESIGN.md.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.

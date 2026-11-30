@@ -6,6 +6,10 @@ import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import type { JobWithStatus } from "@/lib/columns";
 import { TABLE_COLUMNS } from "./table-columns";
 import { JobsTable, useScrollToTopOnChange } from "./jobs-table";
+// The Status column is a live picker, which reaches the state action.
+vi.mock("@/app/_actions/state", () => ({ applyStatePatches: vi.fn() }));
+const { StatusProvider } = await import("@/lib/use-status-store");
+const { DEFAULT_STATE } = await import("@/lib/db/schema");
 
 /**
  * `useScrollToTopOnChange` against a mock `{ scrollToOffset }`, not a real
@@ -96,7 +100,11 @@ function TableProbe({ onRowClick }: { onRowClick: (id: string) => void }) {
     getRowId: (r) => r.id,
     getCoreRowModel: getCoreRowModel(),
   });
-  return <JobsTable table={table} resetScrollOn={ROWS} onRowClick={onRowClick} />;
+  return (
+    <StatusProvider initialState={DEFAULT_STATE}>
+      <JobsTable table={table} resetScrollOn={ROWS} onRowClick={onRowClick} />
+    </StatusProvider>
+  );
 }
 
 describe("JobsTable row click", () => {
@@ -128,7 +136,14 @@ describe("JobsTable row click", () => {
     fireEvent.click(rows[0]!);
 
     expect(onRowClick).toHaveBeenCalledTimes(1);
-    expect(onRowClick).toHaveBeenCalledWith("a_1");
+    expect(onRowClick).toHaveBeenCalledWith("a_1", "pointer");
+  });
+
+  it("does not fire when the click lands on the status picker", () => {
+    const onRowClick = vi.fn();
+    const { getAllByRole } = render(<TableProbe onRowClick={onRowClick} />);
+    fireEvent.click(getAllByRole("combobox", { name: "Change status" })[0]!);
+    expect(onRowClick).not.toHaveBeenCalled();
   });
 
   it("does not fire when the click lands on the Company cell's link", () => {
@@ -172,7 +187,9 @@ function KeyboardProbe({
           `JobsView`, not a descendant of `JobsTable`, which is exactly why
           the hook reaches it by id rather than a prop-drilled ref. */}
       <input id="job-search" aria-label="search" />
-      <JobsTable table={table} resetScrollOn={MANY_ROWS} onRowClick={onRowClick} onEscape={onEscape} />
+      <StatusProvider initialState={DEFAULT_STATE}>
+        <JobsTable table={table} resetScrollOn={MANY_ROWS} onRowClick={onRowClick} onEscape={onEscape} />
+      </StatusProvider>
     </>
   );
 }
@@ -232,7 +249,7 @@ describe("JobsTable keyboard navigation", () => {
     const scrollContainer = container.querySelector('[data-index]')!.closest(".overflow-y-auto")!;
 
     fireEvent.keyDown(scrollContainer, { key: "Enter" });
-    expect(onRowClick).toHaveBeenCalledWith("a_0");
+    expect(onRowClick).toHaveBeenCalledWith("a_0", "keyboard");
   });
 
   it("End does not throw when the target row is outside the mounted range", async () => {

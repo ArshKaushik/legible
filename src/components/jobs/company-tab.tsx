@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import type { JobWithStatus } from "@/lib/columns";
 import type { Company } from "@/lib/job";
+import { roundLabel, teamSize } from "@/lib/labels";
 import { Row } from "./dl-row";
 
 /**
@@ -63,9 +64,9 @@ export function CompanyTab({
         <Row label="What they build" value={company.what} />
         <Row label="HQ" value={company.hq} />
         <Row label="Founded" value={company.founded} />
-        <Row label="Batch/stage" value={company.batch ?? company.funding?.stage} />
+        <Row label="Batch/stage" value={company.batch ?? roundLabel(company.funding?.stage)} />
         <Row label="Industry" value={company.industry} />
-        <Row label="Team size" value={company.teamLabel} />
+        <Row label="Team size" value={teamSize(company.teamLabel)} />
         <Row label="Backed by" value={company.investor} />
         {company.funding ? (
           <>

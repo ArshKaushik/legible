@@ -12,7 +12,7 @@ import { Prose } from "./prose";
 /**
  * `ChartContainer`'s `ResponsiveContainer` falls back to its
  * `initialDimension` under jsdom's zero layout, which is enough for Recharts
- * to compute real geometry — the same thing `fit-histogram.test.tsx` relies
+ * to compute real geometry — the same thing the removed `fit-histogram.test.tsx` relied
  * on, verified there by probing rather than assuming.
  */
 const harvest: SkillAnalysis = JSON.parse(

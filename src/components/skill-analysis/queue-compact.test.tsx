@@ -62,9 +62,9 @@ describe("QueueCompact", () => {
     expect(screen.getByText("in 1 day")).toBeInTheDocument();
   });
 
-  it("renders 'ongoing' verbatim for a row with no deadline, and no due text", () => {
+  it("renders 'Ongoing' in sentence case for a row with no deadline, and no due text", () => {
     render(<QueueCompact rows={rows} now={Date.UTC(2026, 8, 14)} />);
-    expect(screen.getByText("ongoing")).toBeInTheDocument();
+    expect(screen.getByText("Ongoing")).toBeInTheDocument();
   });
 
   it("gives each row its own MoveCheckbox, wired by id", () => {

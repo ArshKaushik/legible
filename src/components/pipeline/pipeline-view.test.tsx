@@ -78,7 +78,7 @@ describe("PipelineView", () => {
         greenhouse_2: rec({ status: "applied" }),
       })
     );
-    const group = screen.getByRole("region", { name: "applied" });
+    const group = screen.getByRole("region", { name: "Applied" });
     expect(group).toBeInTheDocument();
     expect(group).toHaveTextContent("2 roles");
     expect(group).toHaveTextContent("Role greenhouse_1");
@@ -87,7 +87,7 @@ describe("PipelineView", () => {
 
   it("says 'role' not 'roles' for a group of one", () => {
     render(JOBS, stateWith({ greenhouse_1: rec({ status: "offer" }) }));
-    expect(screen.getByRole("region", { name: "offer" })).toHaveTextContent("1 role");
+    expect(screen.getByRole("region", { name: "Offer" })).toHaveTextContent("1 role");
   });
 
   it("renders groups in PIPELINE order, not alphabetical", () => {
@@ -122,8 +122,13 @@ describe("PipelineView", () => {
     render(JOBS, stateWith({ greenhouse_1: rec({ status: "applied" }) }));
     const headers = screen.getAllByRole("columnheader").map((h) => h.textContent?.trim());
     expect(headers).not.toContain("Status");
-    // Exactly one "applied" badge on the page: the group header's.
-    expect(screen.getAllByText("applied")).toHaveLength(1);
+    // Exactly one "Applied" status badge on the page: the group header's.
+    // (The "Applied" date column header is a different thing, so it is
+    // excluded rather than counted.)
+    const badges = screen
+      .getAllByText("Applied")
+      .filter((el) => !el.closest("th"));
+    expect(badges).toHaveLength(1);
   });
 
   it("shows the applied date and the note, which is what this view is for", () => {

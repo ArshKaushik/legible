@@ -58,7 +58,7 @@ describe("IdeaSheet", () => {
     );
     const header = document.querySelector('[data-slot="sheet-header"]')!;
     expect(header).toHaveTextContent("An idea worth posting");
-    expect(header.querySelector("button")).toHaveTextContent("mark as posted");
+    expect(header.querySelector("button")).toHaveTextContent("Mark as posted");
   });
 
   it("the status action survives switching tabs — proof it lives in the header, not a tab body", async () => {
@@ -67,7 +67,7 @@ describe("IdeaSheet", () => {
     );
     await userEvent.click(screen.getByRole("tab", { name: "Why" }));
     const header = document.querySelector('[data-slot="sheet-header"]')!;
-    expect(header.querySelector("button")).toHaveTextContent("mark as posted");
+    expect(header.querySelector("button")).toHaveTextContent("Mark as posted");
     // And there is exactly one — no per-tab duplicate copy.
     expect(screen.getAllByText(/mark as posted/i)).toHaveLength(1);
   });

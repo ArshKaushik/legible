@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
-import { Badge } from "@/components/ui/badge";
 import {
   Table,
   TableBody,
@@ -9,6 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { count, roundLabel, teamSize } from "@/lib/labels";
 import { getCompanies } from "@/server/harvest";
 
 export const metadata: Metadata = { title: "Companies" };
@@ -23,7 +23,7 @@ export default async function CompaniesPage() {
     <div className="px-5 py-6 md:px-8 md:py-8">
       <PageHeader
         title="Companies"
-        lede={`${rows.length} companies behind the board. ${deep} were researched in depth — founders, funding, contact route — because they scored highest on fit. The rest carry what the job payload and the YC directory already knew.`}
+        lede={`${count(rows.length)} companies behind the board. ${count(deep)} were researched in depth (founders, funding, contact route) because they scored highest on fit. The rest carry what the job payload and the YC directory already knew.`}
       />
 
       <div className="overflow-hidden rounded-md border">
@@ -64,16 +64,19 @@ export default async function CompaniesPage() {
                   {c.what ?? "—"}
                 </TableCell>
                 <TableCell className="text-muted-foreground hidden lg:table-cell">
-                  {c.batch ?? c.funding?.stage ?? "—"}
+                  {c.batch ?? roundLabel(c.funding?.stage) ?? "—"}
                 </TableCell>
                 <TableCell className="text-muted-foreground hidden tabular-nums lg:table-cell">
-                  {c.teamLabel ?? "—"}
+                  {teamSize(c.teamLabel) ?? "—"}
                 </TableCell>
                 <TableCell>
+                  {/* "Researched" is the rare, meaningful state, so only it
+                      carries any weight; "Basic" stays quiet text. Both at
+                      the table's own size, like every other cell. */}
                   {c.tier === "deep" ? (
-                    <Badge variant="secondary">deep</Badge>
+                    <span className="font-medium">Researched</span>
                   ) : (
-                    <Badge variant="ghost">light</Badge>
+                    <span className="text-muted-foreground">Basic</span>
                   )}
                 </TableCell>
               </TableRow>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState } from "react";
+import { useCallback, useDeferredValue, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
   getCoreRowModel,
   getFilteredRowModel,
@@ -9,7 +9,7 @@ import {
   type OnChangeFn,
   type SortingState,
 } from "@tanstack/react-table";
-import type { JobWithStatus } from "@/lib/columns";
+import { COLUMNS, type JobWithStatus } from "@/lib/columns";
 import type { Company, Facets, JobRow } from "@/lib/job";
 import { defaultFilters, buildFilterParsers, rowPasses } from "@/lib/filters";
 import { useSearchBits } from "@/lib/use-search-bits";
@@ -20,14 +20,50 @@ import {
   MAX_SORT_LEVELS,
   resolveSorting,
 } from "@/lib/sort";
-import { ActiveFilters, EmptyFilterState } from "./active-filters";
+import { ActiveFilters, EmptyFilterState, NoRolesState } from "./active-filters";
 import { FilterBar } from "./filter-bar";
-import { FitHistogram } from "./fit-histogram";
 import { JobsTable } from "./jobs-table";
 import { RoleSheet } from "./role-sheet";
 import { SortBar } from "./sort-bar";
 import { TABLE_COLUMNS } from "./table-columns";
 import { useJobFilters } from "./use-job-filters";
+
+/**
+ * When the board has less room than every column needs, the sideways scroll
+ * hid Fit and Status, its two most important columns (break-ui #9). It then
+ * drops Platform, Posted and AI-facing instead; all three stay in the
+ * detail panel.
+ *
+ * Measured on the board itself, not the window (2026-11-26): a 1280px
+ * window query ignored the sidebar, so the table still scrolled sideways
+ * from 1280 to 1440px with the sidebar open, and hid columns needlessly
+ * with it collapsed. The server snapshot assumes there is room.
+ */
+const NARROW_HIDDEN = { plat: false, days: false, ai: false };
+/** Every column's width plus the table's 2px border, in rem (sizes are px at 16px). */
+const NEEDED_REM = (COLUMNS.reduce((n, c) => n + (c.size ?? 150), 0) + 2) / 16;
+function useFitsAllColumns(ref: React.RefObject<HTMLElement | null>): boolean {
+  const subscribe = useCallback(
+    (onChange: () => void) => {
+      const el = ref.current;
+      if (!el) return () => {};
+      const ro = new ResizeObserver(onChange);
+      ro.observe(el);
+      return () => ro.disconnect();
+    },
+    [ref]
+  );
+  return useSyncExternalStore(
+    subscribe,
+    () => {
+      const el = ref.current;
+      if (!el) return true;
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      return el.clientWidth >= NEEDED_REM * rem;
+    },
+    () => true
+  );
+}
 
 /**
  * The orchestrator. Holds sort state and the table instance; the virtualiser
@@ -95,18 +131,6 @@ export function JobsView({
     [withStatus, filters, bits]
   );
 
-  // The histogram's own set: every OTHER filter applied, but NOT the fit
-  // threshold — `{ ...filters, fit: 0 }` is the one difference from `data`
-  // above. Computed separately rather than derived from `data` because the
-  // whole point is showing rows `data` has already excluded; the excluded
-  // bars would always read zero otherwise.
-  const fitAgnosticFits = useMemo(
-    () =>
-      withStatus
-        .filter((row, i) => rowPasses(row, i, { ...filters, fit: 0 }, bits))
-        .map((row) => row.fit),
-    [withStatus, filters, bits]
-  );
 
   // The scroll-reset signal, and ONLY that: a new object exactly when the
   // filters or the search bitset change. It used to be `data`'s own
@@ -117,6 +141,8 @@ export function JobsView({
   const resetScrollOn = useMemo(() => ({ filters, bits }), [filters, bits]);
 
   const [sorting, setSorting] = useState<SortingState>(DEFAULT_SORTING);
+  const boardRef = useRef<HTMLDivElement>(null);
+  const wide = useFitsAllColumns(boardRef);
   const [soft, setSoft] = useState(true);
 
   // The FULL job, not just its id: the sheet's title/company render
@@ -127,6 +153,9 @@ export function JobsView({
   // the role tab's Status row reads the live status rather than a stale
   // pre-merge row.
   const [openId, setOpenId] = useState<string | null>(null);
+  // Opened from the keyboard (Enter on a row): the panel appears with no
+  // animation, since keyboard actions are repeated too often to animate.
+  const [openedByKeyboard, setOpenedByKeyboard] = useState(false);
   const openJob = openId ? (withStatus.find((j) => j.id === openId) ?? null) : null;
 
   const onSortingChange: OnChangeFn<SortingState> = (updater) => {
@@ -145,7 +174,7 @@ export function JobsView({
     data,
     columns: TABLE_COLUMNS,
     getRowId: (row) => row.id, // stable identity across data recreation
-    state: { sorting },
+    state: { sorting, columnVisibility: wide ? {} : NARROW_HIDDEN },
     onSortingChange,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
@@ -180,23 +209,29 @@ export function JobsView({
   const rows = table.getRowModel().rows;
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-3">
+    <div ref={boardRef} className="flex h-full min-h-0 flex-col gap-3">
+      {/* The fit histogram that sat here (12b) was removed on 2026-11-25 at
+          the user's request: the table is the product, and the "Fit ≥"
+          slider in the filter bar already sets the same threshold. */}
       <FilterBar facets={facets} />
-      {/* Between the filters and the table, near the fit slider it will
-          replace in 12b — a shrink-to-fit chart, not a scroll-competing
-          one, since the table below is where the actual screen real
-          estate belongs. */}
-      <FitHistogram fits={fitAgnosticFits} facets={facets} />
-      <ActiveFilters
-        filters={filters}
-        defaults={defaults}
-        count={rows.length}
-        total={jobs.length}
-        onClear={(key) => setFilters({ [key]: defaults[key] })}
-        onReset={() => setFilters(null)}
-      />
-      <SortBar table={table} soft={soft} />
-      {rows.length === 0 ? (
+      {/* One line: the sort on the left; the count (and Reset, once anything
+          differs from the defaults) on the right. Was two lines plus a row of
+          filter chips. */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <SortBar table={table} soft={soft} />
+        <div className="ml-auto">
+          <ActiveFilters
+            filters={filters}
+            defaults={defaults}
+            count={rows.length}
+            total={jobs.length}
+            onReset={() => setFilters(null)}
+          />
+        </div>
+      </div>
+      {jobs.length === 0 ? (
+        <NoRolesState />
+      ) : rows.length === 0 ? (
         <EmptyFilterState
           filters={filters}
           defaults={defaults}
@@ -206,7 +241,10 @@ export function JobsView({
         <JobsTable
           table={table}
           resetScrollOn={resetScrollOn}
-          onRowClick={setOpenId}
+          onRowClick={(id, via) => {
+            setOpenedByKeyboard(via === "keyboard");
+            setOpenId(id);
+          }}
           onEscape={() => setOpenId(null)}
         />
       )}
@@ -214,6 +252,7 @@ export function JobsView({
         job={openJob}
         jobs={withStatus}
         companies={companies}
+        instant={openedByKeyboard}
         onOpenChange={(open) => !open && setOpenId(null)}
       />
     </div>

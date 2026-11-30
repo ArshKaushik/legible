@@ -87,10 +87,11 @@ describe("RoleTab", () => {
     expect(screen.getByText("Compensation")).toBeInTheDocument();
     expect(screen.getByText("$180K–$220K")).toBeInTheDocument();
     expect(screen.getByText("Location")).toBeInTheDocument();
-    expect(screen.getByText("Remote")).toBeInTheDocument();
+    // Location and Workplace both read "Remote" for this fixture.
+    expect(screen.getAllByText("Remote")).toHaveLength(2);
     expect(screen.getByText("Workplace")).toBeInTheDocument();
     expect(screen.getByText("Years")).toBeInTheDocument();
-    expect(screen.getByText("5y+")).toBeInTheDocument();
+    expect(screen.getByText("5+ yrs")).toBeInTheDocument();
   });
 
   it("prefers the verbatim stated-start text over the normalised month", () => {
@@ -108,7 +109,7 @@ describe("RoleTab", () => {
   it("uses real archetype and role-family labels, not the bare letter or slug", () => {
     render(<RoleTab job={FULL_JOB} detail={READY_EMPTY} />);
     expect(screen.getByText("Design engineer")).toBeInTheDocument();
-    expect(screen.getByText("design engineer")).toBeInTheDocument();
+    expect(screen.getByText("Design engineering")).toBeInTheDocument();
     expect(screen.queryByText(/^D$/)).not.toBeInTheDocument();
   });
 

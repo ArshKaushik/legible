@@ -126,6 +126,58 @@ def legacy_key(co: str, title: str) -> str:
     return WS_RE.sub(" ", f"{co}|{title}".lower()).strip()
 
 
+def tracked_ids(state: dict) -> set[str]:
+    """Every job the user has touched: a status, an applied date or a note.
+    `JobRecordSchema` refuses an empty record, so presence alone means the
+    user said something about this job."""
+    return set((state.get("jobs") or {}).keys())
+
+
+def carry_forward(
+    new_ids: set[str],
+    prev_rows: list[dict],
+    prev_desc: dict[str, str],
+    tracked: set[str],
+    prev_date: str | None,
+) -> tuple[list[dict], dict[str, str], list[str]]:
+    """A job you tracked never disappears; it becomes `closed`.
+
+    A refresh is a full snapshot, so a posting the board no longer lists is
+    simply absent from the new harvest. Without this, its record in
+    state.json survives but nothing renders it — Pipeline is built from the
+    harvest, and the record itself holds no company or title.
+
+    Returns (rows to append, their descriptions, tracked ids that could not be
+    recovered because the previous harvest did not have them either). Rows
+    keep everything the previous harvest knew, with `live` forced to
+    `closed` and `lastSeen` set to the last harvest that listed them — kept
+    from the row if it was already carried before, so it never drifts
+    forward across repeated refreshes. Untracked jobs are NOT carried: a
+    posting nobody acted on has nothing worth keeping.
+    """
+    prev_by_id = {r["id"]: r for r in prev_rows if r.get("id")}
+    carried: list[dict] = []
+    desc: dict[str, str] = {}
+    lost: list[str] = []
+    for jid in sorted(tracked - new_ids):
+        old = prev_by_id.get(jid)
+        if old is None:
+            lost.append(jid)
+            continue
+        row = {k: v for k, v in old.items() if k != "i"}
+        row["live"] = "closed"
+        row["lastSeen"] = old.get("lastSeen") or prev_date
+        carried.append(row)
+        desc[jid] = prev_desc.get(jid, "")
+    return carried, desc, lost
+
+
+def read_json(path: Path, default: object) -> object:
+    if not path.exists():
+        return default
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def main() -> None:
     harvest_date = os.environ.get("HARVEST_DATE") or dt.date.today().isoformat()
 
@@ -183,6 +235,26 @@ def main() -> None:
         descriptions[jid] = row.get("desc") or ""
         oldkeys.setdefault(r["legacyKey"], []).append(jid)
 
+    # --- tracked jobs that closed since the last harvest ----------------
+    # Read BEFORE anything below overwrites the previous harvest. state.json
+    # is only ever read here; `atomic_write` cannot reach it.
+    prev_jobs = read_json(OUT / "jobs.json", {"jobs": []})
+    prev_meta = read_json(OUT / "meta.json", {})
+    prev_desc = read_json(OUT / "descriptions.json", {})
+    state = read_json(LEGIBLE / "database" / "state.json", {"jobs": {}})
+    carried, carried_desc, lost = carry_forward(
+        set(ids),
+        prev_jobs.get("jobs", []),
+        prev_desc,
+        tracked_ids(state),
+        prev_meta.get("importedAt"),
+    )
+    slim.extend(carried)
+    descriptions.update(carried_desc)
+    for r in carried:
+        if r.get("legacyKey"):
+            oldkeys.setdefault(r["legacyKey"], []).append(r["id"])
+
     # Pre-sort by fit desc ONCE, here, then index. Array.prototype.sort is
     # stable (ES2019), so this reproduces jobs.html's final `b.fit - a.fit`
     # tiebreaker for free on the client, with no comparator config. And `i`
@@ -226,6 +298,7 @@ def main() -> None:
         "pipelineGenerated": upstream.get("generated"),
         "n_jobs": len(slim),
         "n_companies": len(companies),
+        "n_carried": len(carried),
     }
     sizes["meta.json"] = atomic_write("meta.json", meta)
 
@@ -236,7 +309,14 @@ def main() -> None:
         wp_counts[key] = wp_counts.get(key, 0) + 1
 
     print(f"\n  buildId {build_id}   pipeline generated {upstream.get('generated')}")
-    print(f"  {len(slim)} rows, {len(set(ids))} unique ids, 0 url mismatches\n")
+    print(f"  {len(slim)} rows, {len(set(ids))} unique ids, 0 url mismatches")
+    print(f"  {len(carried)} tracked job(s) no longer listed, kept as closed")
+    if lost:
+        print(
+            f"  WARNING: {len(lost)} tracked job(s) missing from both harvests; "
+            f"their records stay in state.json but cannot be shown: {lost[:5]}"
+        )
+    print()
     for name in sorted(sizes):
         print(f"    {name:<22} {sizes[name]:>10,} bytes")
     print(f"\n  workplace normalised: {wp_counts}")

@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_STATE } from "@/lib/db/schema";
 import type { State } from "@/lib/db/schema";
 import type { ActionResult } from "@/app/_actions/state";
-import { HIDDEN_BY_ACTIONED, KEPT_BY_ACTIONED, STATUSES } from "@/lib/statuses";
+import { HIDDEN_BY_ACTIONED, KEPT_BY_ACTIONED, STATUSES, statusLabel } from "@/lib/statuses";
 
 const applyStatePatches = vi.fn<(input: unknown) => Promise<ActionResult>>();
 vi.mock("@/app/_actions/state", () => ({
@@ -56,14 +56,14 @@ const openMenu = async () => {
 describe("StatusSelect", () => {
   it("shows the real badge on the trigger, untouched when there is no record", () => {
     renderSelect();
-    expect(screen.getByRole("combobox")).toHaveTextContent("untouched");
+    expect(screen.getByRole("combobox")).toHaveTextContent("Untouched");
   });
 
   it("shows the current status on the trigger when there is one", () => {
     renderSelect(
       stateWith(1, { [ID]: { status: "screening", updatedAt: "2026-09-16T10:00:00.000Z" } })
     );
-    expect(screen.getByRole("combobox")).toHaveTextContent("screening");
+    expect(screen.getByRole("combobox")).toHaveTextContent("Screening");
   });
 
   it("offers untouched plus all nine statuses — every one from STATUSES, none invented", async () => {
@@ -73,8 +73,8 @@ describe("StatusSelect", () => {
       o.textContent?.trim()
     );
     expect(options).toHaveLength(STATUSES.length + 1);
-    expect(options).toContain("untouched");
-    for (const s of STATUSES) expect(options).toContain(s.label);
+    expect(options).toContain("Untouched");
+    for (const s of STATUSES) expect(options).toContain(statusLabel(s.v));
   });
 
   it("groups on the SAME predicate `hide actioned` uses, so the headings name real semantics", async () => {
@@ -85,7 +85,11 @@ describe("StatusSelect", () => {
 
     const labelled = groups.map((g) => ({
       label: g.textContent?.includes("Needs you") ? "Needs you" : "Actioned",
-      options: [...g.querySelectorAll('[role="option"]')].map((o) => o.textContent?.trim()),
+      // Options are sentence case; the shared lists are the lower-case forms
+      // the "Hide actioned" tooltip reads mid-sentence.
+      options: [...g.querySelectorAll('[role="option"]')].map((o) =>
+        o.textContent?.trim().toLowerCase()
+      ),
     }));
     const needsYou = labelled.find((g) => g.label === "Needs you")!;
     const actioned = labelled.find((g) => g.label === "Actioned")!;
@@ -113,7 +117,7 @@ describe("StatusSelect", () => {
     // Base UI puts no `data-value` on its options, so this goes by the
     // accessible name — which is what a user actually picks by anyway.
     await act(async () => {
-      screen.getByRole("option", { name: "applied" }).click();
+      screen.getByRole("option", { name: "Applied" }).click();
     });
     expect(applyStatePatches).toHaveBeenCalledWith([
       { kind: "job.status", id: ID, status: "applied" },
@@ -127,7 +131,7 @@ describe("StatusSelect", () => {
     );
     await openMenu();
     await act(async () => {
-      screen.getByRole("option", { name: "untouched" }).click();
+      screen.getByRole("option", { name: "Untouched" }).click();
     });
     // `""` is only a UI sentinel — the reducer needs a real null to delete
     // the field rather than store an empty status.
@@ -140,7 +144,7 @@ describe("StatusSelect", () => {
     renderSelect();
     await openMenu();
     await act(async () => {
-      screen.getByRole("option", { name: "applied" }).click();
+      screen.getByRole("option", { name: "Applied" }).click();
     });
     // A `job.applied` patch from here would be a second implementation of a
     // rule `patch.ts` already owns, and the two would drift.
@@ -148,5 +152,35 @@ describe("StatusSelect", () => {
       (input as { kind: string }[]).map((p) => p.kind)
     );
     expect(kinds).toEqual(["job.status"]);
+  });
+});
+
+describe("StatusSelect in a table cell (2026-11-26)", () => {
+  const renderCell = (initial: State = DEFAULT_STATE) =>
+    render(
+      <StatusProvider initialState={initial}>
+        <StatusSelect id={ID} variant="cell" />
+      </StatusProvider>
+    );
+
+  it("reads 'Untouched' as quiet text, not a badge, and stays out of the tab order", () => {
+    renderCell();
+    const trigger = screen.getByRole("combobox", { name: "Change status" });
+    expect(trigger).toHaveTextContent("Untouched");
+    expect(trigger.querySelector("[data-slot=badge]")).toBeNull();
+    expect(trigger).toHaveAttribute("tabindex", "-1");
+  });
+
+  it("shows the set status as its badge, and changes it in place", async () => {
+    renderCell(
+      stateWith(1, { [ID]: { status: "interested", updatedAt: "2026-09-16T10:00:00.000Z" } })
+    );
+    const trigger = screen.getByRole("combobox", { name: "Change status" });
+    expect(trigger).toHaveTextContent("Interested");
+    await act(async () => trigger.click());
+    await act(async () => {
+      screen.getByRole("option", { name: "Applied" }).click();
+    });
+    expect(applyStatePatches).toHaveBeenCalledOnce();
   });
 });

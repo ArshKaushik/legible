@@ -1,7 +1,7 @@
 # Legible
 
 A local job board, posting tracker and skill-gap workbench, built from a September 2026 analysis
-of 49 job descriptions and 841 live design roles.
+of 49 job descriptions, and 789 live design roles from the 2026-11-25 refresh.
 
 The name is the finding: **70% of the gap was legibility, not capability** — twelve of eighteen
 gaps were things already done at the level the market asks for, that no hiring manager could
@@ -36,17 +36,20 @@ Node 24, pnpm 11.2.2, Python 3.10 for the harvest scripts.
 
 ## Routes
 
+The sidebar: Home and Social, then three sections — **Job** (Open roles, Pipeline, Recently funded, New Grad 2027, Companies), **Skill** (Action, Analysis, Reference, each opening its views as tabs) and **Others** (Method, Design system). It collapses completely (the button beside the logo, or ⌘\\ / Ctrl+\\), leaving one small floating button in the top-left corner, to give a page the full width, and stays collapsed across pages and reloads until expanded.
+
 | Route | What | Status |
 |---|---|---|
-| `/jobs` | The 841-role board — sort, filter, search, virtualised (~40 DOM rows, not 841); click a row for the detail panel (19-row audit view, fit breakdown, company tab) and set a status or note there, saved to disk and visible in every browser. Fully keyboard-navigable: arrows/`j`/`k`/Home/End/Page Up/Down move a roving focus ring, Enter opens the panel, Escape closes it, `/` jumps to search. A fit-score histogram sits above the table showing what the current threshold excludes, in the same bold/muted split in both light and dark mode — click or drag a bucket to set the threshold, same as the slider it sits beside | live |
+| `/` | **Home**: the whole project at a glance. A "Needs attention" list first, built from every section and ordered by urgency (a failed refresh, unsorted imports, overdue or due-soon plan moves, an unmarked checkpoint, a stale harvest, saved roles that closed, open new-grad programs), then three bands: Apply (roles matching your filters, pipeline by status), Plan (Skill Analysis moves and checkpoint, Social weeks, ideas and reading) and Research (New Grad, Recently funded, Companies). Every figure is one its linked page shows in full (`src/lib/overview.ts`, pure and unit-tested) | live |
+| `/jobs` | The 789-role board — sort, filter (one row of compact filter buttons: each shows only its name until set, then "Seniority: Mid" with a × to clear), search, virtualised (~40 DOM rows, not 789); click a row for the detail panel (19-row audit view, fit breakdown, company tab) and set a status or note there, saved to disk and visible in every browser. The Status column shows that status with its icon and name (or "Untouched" in grey) and is itself a picker: hover a cell and change the status in place, without opening the panel. AI-facing has its own column, Posted stacks the days above their note (stale, due date, closed), and Role widens to fill the screen so the table has no empty band on the right. When the window is too narrow for every column, Platform, Posted and AI-facing hide first; if it still does not fit, the table scrolls sideways with P, Company and Role pinned in place; the Posting filter (live, closed, unverified) is about the posting itself, and a closed or unverified posting says so in its Posted cell. Fully keyboard-navigable: arrows/`j`/`k`/Home/End/Page Up/Down move a roving focus ring, Enter opens the panel, Escape closes it, `/` jumps to search. | live |
 | `/pipeline` | Every role you have touched, grouped by pipeline stage, with the applied date and your note | live |
-| `/newgrad` | 9 companies enumerated via their own careers APIs | live |
-| `/funded` | 54 recently funded companies, 40 with no designer posted | live |
-| `/companies` | 304 companies behind the board | live |
+| `/newgrad` | 33 findings on design new-grad and early-career programs, 5 open and eligible for a May 2027 start, each enumerated from the company's own careers site | live |
+| `/funded` | 56 recently funded companies (rounds from Jun–Nov 2026), 36 with no designer posted, each role check made against the live board | live |
+| `/companies` | 284 companies behind the board | live |
 | `/method` | What the data covers, and what it misses by name | live |
 | `/import` | The records the migration could not place — each old note beside its candidate requisitions, so you decide which one it belonged to | live |
 | `/system` | Every token, variant and chart in the design system | live |
-| `/skill-analysis` | The assessment itself, ported from `analysis/dashboard.html` — all thirteen views in three groups (Work / Read once / Reference), with read-times and counts matching the prototype's own. `DATA` extracted to `database/harvest/skill-analysis.json` with the scatter's collision jitter precomputed, and `CONTENT`'s 22 hand-authored prose fragments plus the 22KB elicitation record extracted into git-tracked `database/content/skill-analysis/` (the elicitation parsed into 3 sections of 13 blocks rather than left as one blob). Work: Now (current-month status, checkpoint, the top-3 queue), Queue (a full sortable 8-column table with a live progress summary), Moves (six move write-ups plus the cumulative-hours track chart). Read once: Findings (the waffle and the 2×2), Diagnosis (the capability scatter and the Pareto, both Recharts, each with a full data table behind a disclosure), Channels (a five-lane Gantt whose route shapes are parsed from prose), Calendar (the month strip plus a three-state Passed/Missed checkpoint per month). Reference: Scorecard (a dumbbell of the 16 most-demanded capabilities, scored twice), Elicitation (the 22KB record as 13 individually anchored blocks with a working index), Corpus (all 49 job descriptions, filterable on six fields plus search, sortable on six columns), Market (a 34-row grouped frequency bar and a 6-cluster bar — two charts the top-level plan's original graphics count missed entirely), Cuts (the curated 7-capability demand chart plus the nine-item kill list) and Method (how the corpus was built, including the 57-screenshot OCR pipeline notes). Every figure the prototype hardcoded now reads a live aggregate. Design-system and accessibility audit complete: axe clean across all 13 routes (two real heading-order gaps fixed; the rest are documented recurrences of already-accepted boundaries), keyboard-navigable with a visible focus ring at every stop, no motion to disable under `prefers-reduced-motion` | done |
+| `/skill-analysis` | The assessment itself, ported from `analysis/dashboard.html` — all thirteen views in three groups, each its own item under Skill in the sidebar with its views as tabs (Action / Analysis / Reference, formerly Work / Read once / Reference), with read-times and counts matching the prototype's own. `DATA` extracted to `database/harvest/skill-analysis.json` with the scatter's collision jitter precomputed, and `CONTENT`'s 22 hand-authored prose fragments plus the 22KB elicitation record extracted into git-tracked `database/content/skill-analysis/` (the elicitation parsed into 3 sections of 13 blocks rather than left as one blob). Action: Now (current-month status, checkpoint, the top-3 queue), Queue (a full sortable 8-column table with a live progress summary), Moves (six move write-ups plus the cumulative-hours track chart). Analysis: Findings (the waffle and the 2×2), Diagnosis (the capability scatter and the Pareto, both Recharts, each with a full data table behind a disclosure), Channels (a five-lane Gantt whose route shapes are parsed from prose), Calendar (the month strip plus a three-state Passed/Missed checkpoint per month). Reference: Scorecard (a dumbbell of the 16 most-demanded capabilities, scored twice), Elicitation (the 22KB record as 13 individually anchored blocks with a working index), Corpus (all 49 job descriptions, filterable on six fields plus search, sortable on six columns), Market (a 34-row grouped frequency bar and a 6-cluster bar — two charts the top-level plan's original graphics count missed entirely), Cuts (the curated 7-capability demand chart plus the nine-item kill list) and Method (how the corpus was built, including the 57-screenshot OCR pipeline notes). Every figure the prototype hardcoded now reads a live aggregate. Design-system and accessibility audit complete: axe clean across all 13 routes (two real heading-order gaps fixed; the rest are documented recurrences of already-accepted boundaries), keyboard-navigable with a visible focus ring at every stop, no motion to disable under `prefers-reduced-motion` | done |
 | `/social` | Five-view posting tracker (Start here, Idea bank, Book track, Twelve weeks, Playbook), ported from `analysis/social.html`, fully live. The idea bank filters by pillar/platform/minutes, groups by pillar, opens a detail panel with LinkedIn/X/Why tabs and a "mark as posted" control, and a dialog to add your own idea; the book track is five per-chapter toggle grids; the twelve-week log has a shipped toggle and a free-text result per week and opens the SAME idea panel the idea bank uses (shared across routes via a `?idea=` URL param), all saved to disk | live |
 
 ## Design system
@@ -89,7 +92,7 @@ already-running server, with no restart. That gap existed until phase 10c: an al
 server used to report stale progress forever after an out-of-process write, silently.
 
 ```bash
-pnpm refresh       # re-scrape every board, then reshape into database/harvest/
+pnpm refresh       # discover, scrape, build and import (same as the rail's Refresh jobs button)
 pnpm replay        # rebuild state.json from changes.jsonl alone (--write to apply)
 pnpm import:legacy # carry localStorage progress across; DRY RUN unless --write
 ```
@@ -120,28 +123,71 @@ record carries the **whole** previous and next value rather than a diff, so a cr
 log append and the snapshot rename heals automatically on the next read — and because the log is
 always written first, the one unrepairable direction cannot occur.
 
-The pipeline lives in `../jobs/_work/` and is read-only to this app — `scripts/import_harvest.py`
-reads its output and reshapes it, and nothing in `legible/` writes outside `legible/`. One
-exception, agreed explicitly: `harvest_all.py` gained a one-line `isinstance(jobs, list)` guard
-(backup at `harvest_all.py.bak`) because a dead Lever board returns `{"ok": false}` rather than a
-list, which crashed the whole refresh. That tree is not under git, so the `.bak` is the only
-revert path. Current harvest: **2026-09-15**, 841 roles, 825 live, 401 with
-stated pay, from 4,690 companies probed and 33,082 open jobs scanned. Two companies could not be
+The pipeline lives in `../jobs/_work/`, and its **code** is read-only to this app. One exception,
+agreed explicitly: `harvest_all.py` gained a one-line `isinstance(jobs, list)` guard (backup at
+`harvest_all.py.bak`) because a dead Lever board returns `{"ok": false}` rather than a list,
+which crashed the whole refresh. That tree is not under git, so the `.bak` is the only revert
+path.
+
+**Refreshing.** The **Refresh jobs** button at the bottom of the rail and `pnpm refresh` run the
+same thing, `scripts/refresh.py`, and each sees the other's progress. It runs the pipeline's
+scripts in order rather than its `refresh.sh`, which lets it work around three of the pipeline's
+defects without editing it (bug report #192–#194):
+
+1. back up `database/harvest/` (the last three backups are kept in `database/.harvest-backups/`)
+2. look for new job boards: all three probes, merged into `resolved-all.json` as a union, so a
+   board is only ever added
+3. scrape every board with the pipeline's own `harvest_all.fetch`, with no 1,200-board cap
+4. re-fetch every board that came back empty, slowly, because a Greenhouse timeout reads as an
+   empty board and silently dropped 71 roles on 2026-11-25
+5. scrape Amazon, Meta, SmartRecruiters, Workday and the custom sites
+6. score and build (`consolidate → score → merge → gendata`)
+7. import into `database/harvest/`
+
+It takes about 5 minutes. Running the pipeline writes its own data files in `../jobs/_work/`, as
+it always has. Nothing touches `database/harvest/` until step 7, which writes atomically with
+`meta.json` last, and a failure during it restores the backup, so a failed run never leaves the
+app half-updated. Progress lives in `database/refresh/status.json` behind a pid lock, and a run
+that dies mid-way reads as interrupted rather than running forever. The button is hidden
+wherever `../jobs/_work/` is absent, including any deployment. Recently funded and New Grad are
+research, not scrapes, so they are not part of it.
+
+After a successful import it also rewrites the harvest figures this README quotes (the same ones
+audit check 28 verifies), so a refresh never leaves the README or the audit stale. The rail shows
+how old the harvest is and calls it stale after 14 days. Current harvest: **2026-11-25**, 789 roles, 773 live, 352 with
+stated pay, from 4,690 companies probed and 35,504 open jobs scanned. Two companies could not be
 harvested and are named with the reason on `/method`: **IBM** and **Tractian**.
+
+A refresh never drops a job you acted on. Each harvest is a full snapshot, so a posting the board
+no longer lists is simply absent from it; `import_harvest.py` carries any job with a status, date
+or note forward from the previous harvest as `closed`, with the date it was `lastSeen`, so
+Pipeline keeps showing it. Jobs nobody touched just drop out.
+
+## Design rules
+
+`DESIGN.md` holds the design rules learned from the owner's corrections, each with its reason;
+five are enforced by `pnpm run audit` (checks 31–35). Every page opens with one shared header: the title, with its helper text underneath at full width.
+
+## Unslop records
+
+`unslop/` holds a design polish pass (the unslop skill, polish mode) over every page, one folder
+per route, nested the same way (`unslop/social/ideas`, `unslop/skill-analysis/gaps`). Each holds a
+README with the audit, what changed and suggestions left for later, before/after screenshots in
+light and dark, and square and 16:9 videos of the changes. `unslop/README.md` indexes all 27.
 
 ## Checks
 
 ```bash
 pnpm run next      # the next unbuilt sub-phase, its model/effort, and bugs it owns
 pnpm run verify    # the database: schema, log/snapshot agreement, replay invariant
-pnpm run audit     # 13 mechanical checks, exits non-zero on any failure
+pnpm run audit     # 18 mechanical checks (five enforce DESIGN.md), non-zero on any failure
 pnpm run sweep     # every route x 2 desktop widths x light/dark: console errors,
                    #   hydration mismatches, overflow, focus rings, screenshots
-pnpm test          # vitest — 913 tests: state layer, table data, cells, sorting, filters, search,
-                   #   detail panel, status, pipeline, migration, keyboard nav, the fit histogram,
-                   #   the posting tracker, and the whole Skill Analysis port
+pnpm test          # vitest — 951 tests: state layer, table data, cells, sorting, filters, search,
+                   #   detail panel, status, pipeline, migration, keyboard nav,
+                   #   the posting tracker, the refresh panel, Home, and the whole Skill Analysis port
 pnpm typecheck     # tsc --noEmit; vitest strips types, so it cannot catch these
-pnpm lint          # clean: 0 errors, 0 warnings
+pnpm lint          # 0 errors (4 known warnings)
 ```
 
 These assert the *absence* of drift rather than the presence of a palette: no bespoke tokens, no
@@ -196,6 +242,7 @@ scripts/          import_harvest.py, import_social.py, extract_skill_analysis_da
                   export-localstorage.js + import-localstorage.ts (the migration)
 database/         see above
 initialBuildPlan/ the build plan, split into runnable pieces
+unslop/           per-route design polish records (see above)
 .claude/skills/   phase-check — the verification protocol run at every phase boundary
 ```
 
@@ -219,6 +266,12 @@ That second file exists because of what it measures: a meaningful fraction of th
 looking at a rendered screenshot, tracing a mutation, reading the source instead of trusting the
 plan. So closing a phase ran a protocol, not just the tests, every single time: it is written down
 as the `phase-check` skill.
+
+Since the plan closed, the app has had a round of refinements outside it: the sidebar regrouped
+into Job, Skill and Others (and collapsible to a floating button with ⌘\), Open roles with
+an inline status picker, a separate AI-facing column, pinned first columns when the table
+scrolls sideways and compact filter chips, a role panel at 30% of the viewport, and the unslop
+pass across every page. Those defects are logged in the same bug report, up to #263.
 
 A bug deferred to a later phase named that phase as its owner, and **audit check 30 failed the
 build if the owning phase was marked done while the bug was still open**. Because of that, the

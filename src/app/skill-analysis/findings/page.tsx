@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { Spread } from "@/components/layout/spread";
 import { GapWaffle } from "@/components/skill-analysis/gap-waffle";
 import { Claim, Prose } from "@/components/skill-analysis/prose";
 import { TwoByTwo } from "@/components/skill-analysis/two-by-two";
 import { assertSkillAnalysisIntegrity, getProse, getSkillAnalysis } from "@/server/skill-analysis";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Findings" };
 
@@ -27,23 +29,25 @@ export default async function SkillAnalysisFindingsPage() {
 
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
-      <div className="flex max-w-2xl flex-col gap-6">
-        <header>
-          <h1 className="text-2xl font-semibold">Findings</h1>
-          <p className="text-muted-foreground mt-2 text-base">
-            The five things that matter, in the order they matter. Read this before anything else.
-          </p>
-        </header>
+      <div className="flex flex-col gap-6">
+        <PageHeader title="Findings" className="mb-0">
+          The five things that matter, in the order they matter. Read this before anything else.
+        </PageHeader>
 
-        <Claim sub="Nothing here was scored by looking at your files. It came from what you actually said.">
-          {data.meta.legibility_share}% of what is holding you back is that nobody can see what you
-          can already do. It is not that you cannot do it.
-        </Claim>
-
-        <GapWaffle pareto={data.pareto} />
-        <TwoByTwo scatter={data.scatter} thresh={data.meta.thresh} />
-
-        <Prose html={findings} />
+        <Spread
+          aside={
+            <>
+              <GapWaffle pareto={data.pareto} />
+              <TwoByTwo scatter={data.scatter} thresh={data.meta.thresh} />
+            </>
+          }
+        >
+          <Claim sub="Nothing here was scored by looking at your files. It came from what you actually said.">
+            {data.meta.legibility_share}% of what is holding you back is that nobody can see what you
+            can already do. It is not that you cannot do it.
+          </Claim>
+          <Prose html={findings} />
+        </Spread>
       </div>
     </div>
   );

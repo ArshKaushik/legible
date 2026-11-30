@@ -45,7 +45,8 @@ describe("CompanyTab", () => {
     render(<CompanyTab job={job({ id: "x_1", co: "Plaid" })} companies={[DEEP]} jobs={[]} />);
     expect(screen.getByText("San Francisco, CA")).toBeInTheDocument();
     expect(screen.getByText("2013")).toBeInTheDocument();
-    expect(screen.getByText("late-stage")).toBeInTheDocument();
+    // Through roundLabel: the stored code never reaches the screen (#239).
+    expect(screen.getByText("Late stage")).toBeInTheDocument();
     expect(screen.getByText("Zach Perret")).toBeInTheDocument();
     expect(screen.getByText("William Hockey")).toBeInTheDocument();
     expect(screen.queryByText("Not researched yet")).not.toBeInTheDocument();
@@ -123,6 +124,7 @@ describe("CompanyTab", () => {
   it("falls back to funding.stage when batch is absent", () => {
     render(<CompanyTab job={job({ id: "x_1", co: "Plaid" })} companies={[DEEP]} jobs={[]} />);
     expect(screen.getByText("Batch/stage")).toBeInTheDocument();
-    expect(screen.getByText("late-stage")).toBeInTheDocument();
+    // Through roundLabel: the stored code never reaches the screen (#239).
+    expect(screen.getByText("Late stage")).toBeInTheDocument();
   });
 });

@@ -107,7 +107,7 @@ describe("QueueView", () => {
 
   it("starts with zero hours done and updates the live summary once a move is checked", async () => {
     render(<QueueView rows={rows} now={Date.UTC(2026, 8, 14)} />);
-    expect(screen.getByText("0–0")).toBeInTheDocument(); // Hours done
+    expect(screen.getByText("0", { selector: "p" })).toBeInTheDocument(); // Hours done, one value when both ends are 0
     expect(screen.getByText("0 of 3")).toBeInTheDocument(); // Moves cleared
 
     await userEvent.click(screen.getByRole("checkbox", { name: "Mark M1 done" }));

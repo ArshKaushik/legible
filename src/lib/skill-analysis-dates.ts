@@ -4,7 +4,7 @@ import type { MonthRow } from "./skill-analysis";
  * Pure date/quadrant helpers ported from `dashboard.html`'s own utilities
  * (`parseMon`, `parseISO`, `dueText`, `fmtISO`, `currentMonth`, `quadCounts`
  * — lines 2617–2784, 3065–3076). Pure and separate from any component, same
- * reasoning `fit-buckets.ts` and `patch.ts` are: this is where every
+ * reasoning `patch.ts` is (and the removed `fit-buckets.ts` was): this is where every
  * off-by-one in a date or a threshold comparison will live, and it needs to
  * run identically on the server (for the nav badge / metadata) and the
  * client (for `dueText`'s "in N days", which depends on today).
@@ -73,7 +73,7 @@ function daysBetween(a: number, b: number): number {
   return Math.round((b - a) / 86_400_000);
 }
 
-/** `"today"` / `"in 12 days"` / `"3 days over"`, or `null` for an unparseable
+/** `"today"` / `"in 12 days"` / `"3 days overdue"`, or `null` for an unparseable
  *  or `"ongoing"` deadline. `now` is injected — never read from `Date.now()`
  *  directly inside a pure helper — so this is testable without faking the
  *  system clock. */
@@ -88,7 +88,7 @@ export function dueText(iso: string, now: number): string | null {
   const d = daysBetween(todayUTC, t);
   if (d === 0) return "today";
   if (d > 0) return `in ${d} day${d === 1 ? "" : "s"}`;
-  return `${-d} day${-d === 1 ? "" : "s"} over`;
+  return `${-d} day${-d === 1 ? "" : "s"} overdue`;
 }
 
 /** `"2026-09-15"` -> `"15 Sep 2026"`. Returns the input unchanged if it does

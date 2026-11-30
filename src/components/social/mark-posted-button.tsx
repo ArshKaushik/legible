@@ -17,7 +17,7 @@ export function MarkPostedButton({ id, className }: { id: string; className?: st
       className={cn(pending && "opacity-70", className)}
       onClick={() => setPosted(id, !posted)}
     >
-      {posted ? "posted" : "mark as posted"}
+      {posted ? "Posted" : "Mark as posted"}
     </Button>
   );
 }

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ViewBadge } from "@/lib/skill-analysis-nav";
 
@@ -32,15 +32,29 @@ const BADGES: Record<string, ViewBadge | undefined> = {
 };
 
 describe("SkillAnalysisNav", () => {
-  it("renders all thirteen views under the three group headings", () => {
+  it("shows only the current group's views as tabs", () => {
+    pathname = "/skill-analysis/queue";
     render(<SkillAnalysisNav badges={BADGES} />);
-    expect(screen.getAllByRole("link")).toHaveLength(13);
-    for (const group of ["Work", "Read once", "Reference"]) {
-      expect(screen.getByText(group)).toBeInTheDocument();
-    }
+    expect(screen.getByRole("navigation", { name: "Action" })).toBeInTheDocument();
+    expect(screen.getAllByRole("link").map((a) => a.textContent?.trim())).toEqual([
+      "Now",
+      "Queue 6",
+      "Moves 6",
+    ]);
+  });
+
+  it("switches group with the path: Analysis has four tabs, Reference six", () => {
+    pathname = "/skill-analysis/gaps";
+    const { unmount } = render(<SkillAnalysisNav badges={BADGES} />);
+    expect(screen.getAllByRole("link")).toHaveLength(4);
+    unmount();
+    pathname = "/skill-analysis/method";
+    render(<SkillAnalysisNav badges={BADGES} />);
+    expect(screen.getAllByRole("link")).toHaveLength(6);
   });
 
   it("uses the authored labels, not the slugs", () => {
+    pathname = "/skill-analysis/findings";
     render(<SkillAnalysisNav badges={BADGES} />);
     expect(screen.getByRole("link", { name: /Diagnosis/ })).toHaveAttribute(
       "href",
@@ -50,14 +64,10 @@ describe("SkillAnalysisNav", () => {
       "href",
       "/skill-analysis/plan"
     );
-    expect(screen.getByRole("link", { name: /Scorecard/ })).toHaveAttribute(
-      "href",
-      "/skill-analysis/score"
-    );
     expect(screen.queryByRole("link", { name: /^Gaps/ })).not.toBeInTheDocument();
   });
 
-  it("marks exactly the current route, and only on an exact match", () => {
+  it("marks exactly the current route", () => {
     pathname = "/skill-analysis/gaps";
     render(<SkillAnalysisNav badges={BADGES} />);
     const current = screen.getAllByRole("link").filter((a) => a.getAttribute("aria-current"));
@@ -65,19 +75,10 @@ describe("SkillAnalysisNav", () => {
     expect(current[0]).toHaveAttribute("href", "/skill-analysis/gaps");
   });
 
-  it("renders a read-time as minutes and a count as a bare number", () => {
-    render(<SkillAnalysisNav badges={BADGES} />);
-    expect(screen.getByRole("link", { name: "Elicitation 14 min" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Cuts 9" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Queue 6" })).toBeInTheDocument();
-  });
-
   it("separates label from badge in the ACCESSIBLE name, not just visually", () => {
     // React strips whitespace between adjacent JSX elements, so the first
-    // version of this component computed "Cuts9" and "Elicitation14 min" —
-    // correct on screen, glued together for a screen reader. The assertions
-    // above would pass on the broken version if they used a regex, so this
-    // one checks the text content directly.
+    // version computed "Cuts9" — correct on screen, glued for a screen reader.
+    pathname = "/skill-analysis/cuts";
     render(<SkillAnalysisNav badges={BADGES} />);
     expect(screen.getByRole("link", { name: "Cuts 9" }).textContent).toBe("Cuts 9");
     expect(screen.getByRole("link", { name: "Elicitation 14 min" }).textContent).toBe(
@@ -87,23 +88,18 @@ describe("SkillAnalysisNav", () => {
 
   it("renders a bare label for a view with no badge, not an empty slot", () => {
     render(<SkillAnalysisNav badges={BADGES} />);
-    const now = screen.getByRole("link", { name: "Now" });
-    expect(now).toHaveTextContent(/^Now$/);
-    expect(screen.getByRole("link", { name: "Method" })).toHaveTextContent(/^Method$/);
+    expect(screen.getByRole("link", { name: "Now" })).toHaveTextContent(/^Now$/);
   });
 
-  it("keeps each view inside its own group", () => {
-    render(<SkillAnalysisNav badges={BADGES} />);
-    const groupOf = (label: string) =>
-      screen.getByText(label).parentElement as HTMLElement;
-    expect(within(groupOf("Work")).getAllByRole("link")).toHaveLength(3);
-    expect(within(groupOf("Read once")).getAllByRole("link")).toHaveLength(4);
-    expect(within(groupOf("Reference")).getAllByRole("link")).toHaveLength(6);
-  });
-
-  it("survives a badge map with nothing in it — the nav still navigates", () => {
+  it("survives a badge map with nothing in it", () => {
+    pathname = "/skill-analysis/cuts";
     render(<SkillAnalysisNav badges={{}} />);
-    expect(screen.getAllByRole("link")).toHaveLength(13);
     expect(screen.getByRole("link", { name: "Cuts" })).toBeInTheDocument();
+  });
+
+  it("renders nothing outside the section", () => {
+    pathname = "/skill-analysis";
+    const { container } = render(<SkillAnalysisNav badges={BADGES} />);
+    expect(container).toBeEmptyDOMElement();
   });
 });

@@ -61,3 +61,5 @@ graphify-out/manifest.json
 
 # Python bytecode cache from running scripts/*.py directly
 scripts/__pycache__/
+/database/refresh/
+/database/.harvest-backups/

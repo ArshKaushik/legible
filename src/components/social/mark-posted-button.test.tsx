@@ -46,7 +46,7 @@ afterEach(() => {
 describe("MarkPostedButton", () => {
   it("reads 'mark as posted' when untouched", () => {
     render(<MarkPostedButton id="a1" />);
-    expect(screen.getByRole("button")).toHaveTextContent("mark as posted");
+    expect(screen.getByRole("button")).toHaveTextContent("Mark as posted");
   });
 
   it("dispatches post.set with done: true on click", async () => {
@@ -59,13 +59,13 @@ describe("MarkPostedButton", () => {
   it("flips to 'posted' once the write resolves, and back on a second click", async () => {
     render(<MarkPostedButton id="a1" />);
     await userEvent.click(screen.getByRole("button"));
-    await waitFor(() => expect(screen.getByRole("button")).toHaveTextContent("posted"));
+    await waitFor(() => expect(screen.getByRole("button")).toHaveTextContent("Posted"));
 
     await userEvent.click(screen.getByRole("button"));
     await waitFor(() => expect(applyStatePatches).toHaveBeenCalledTimes(2));
     expect(applyStatePatches).toHaveBeenLastCalledWith([
       { kind: "post.set", id: "a1", done: false },
     ]);
-    await waitFor(() => expect(screen.getByRole("button")).toHaveTextContent("mark as posted"));
+    await waitFor(() => expect(screen.getByRole("button")).toHaveTextContent("Mark as posted"));
   });
 });

@@ -40,29 +40,29 @@ const IDEA: Idea = {
 describe("IdeaRow", () => {
   it("shows no tags for a plain idea", () => {
     render(<IdeaRow idea={IDEA} onOpen={() => {}} />);
-    expect(screen.queryByText("repeat")).not.toBeInTheDocument();
-    expect(screen.queryByText("de-id")).not.toBeInTheDocument();
-    expect(screen.queryByText("LI only")).not.toBeInTheDocument();
-    expect(screen.queryByText("yours")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Repeatable/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/De-identified/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/LinkedIn only/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Your idea/)).not.toBeInTheDocument();
   });
 
   it("shows 'LI only' when x is empty and li is not", () => {
     render(<IdeaRow idea={{ ...IDEA, x: "" }} onOpen={() => {}} />);
-    expect(screen.getByText("LI only")).toBeInTheDocument();
+    expect(screen.getByText(/LinkedIn only/)).toBeInTheDocument();
   });
 
   it("does not show 'LI only' when both x and li are empty — a different, if rare, case", () => {
     render(<IdeaRow idea={{ ...IDEA, x: "", li: "" }} onOpen={() => {}} />);
-    expect(screen.queryByText("LI only")).not.toBeInTheDocument();
+    expect(screen.queryByText(/LinkedIn only/)).not.toBeInTheDocument();
   });
 
   it("shows repeat, de-id and yours independently", () => {
     render(
       <IdeaRow idea={{ ...IDEA, repeat: true, deident: true, mine: true }} onOpen={() => {}} />
     );
-    expect(screen.getByText("repeat")).toBeInTheDocument();
-    expect(screen.getByText("de-id")).toBeInTheDocument();
-    expect(screen.getByText("yours")).toBeInTheDocument();
+    expect(screen.getByText(/Repeatable/)).toBeInTheDocument();
+    expect(screen.getByText(/De-identified/)).toBeInTheDocument();
+    expect(screen.getByText(/Your idea/)).toBeInTheDocument();
   });
 
   it("calls onOpen when clicked", async () => {

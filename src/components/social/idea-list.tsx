@@ -32,9 +32,9 @@ export function IdeaList({
         .filter((p) => byPillar.has(p))
         .map((p) => (
           <section key={p}>
-            <h3 className="text-sm font-semibold">{pillars[p].name}</h3>
-            <p className="text-muted-foreground mt-0.5 mb-2 text-xs">{pillars[p].note}</p>
-            <div className="flex flex-col gap-1.5">
+            <h3 className="text-sm font-medium">{pillars[p].name}</h3>
+            <p className="text-muted-foreground mt-0.5 mb-2 text-sm">{pillars[p].note}</p>
+            <div className="flex flex-col gap-2">
               {byPillar.get(p)!.map((idea) => (
                 <IdeaRow key={idea.id} idea={idea} onOpen={() => onOpen(idea)} />
               ))}

@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Row } from "@/components/jobs/dl-row";
+import { count, plural, socialPlatformLabel } from "@/lib/labels";
 import type { Idea, Pillar } from "@/lib/social";
 import { MarkPostedButton } from "./mark-posted-button";
 
@@ -28,8 +29,8 @@ function CharCount({ text, tab }: { text: string; tab: "li" | "x" }) {
   const over = text.length > limit;
   return (
     <p className={over ? "text-destructive text-xs" : "text-muted-foreground text-xs"}>
-      {text.length} characters
-      {over ? `, over the ${limit} ${tab === "li" ? "LinkedIn post" : "X post"} limit` : ""}
+      {plural(text.length, "character", "characters")}
+      {over ? `, over the ${count(limit)} ${tab === "li" ? "LinkedIn post" : "X post"} limit` : ""}
     </p>
   );
 }
@@ -69,7 +70,7 @@ function DraftTab({ idea, tab }: { idea: Idea; tab: "li" | "x" }) {
       ) : null}
       <p className="bg-muted rounded-md p-3 text-sm whitespace-pre-wrap">{text}</p>
       <CharCount text={text} tab={tab} />
-      <p className="text-muted-foreground text-xs">
+      <p className="text-muted-foreground text-sm">
         Select the text above and copy it. Nothing here posts anything for you.
       </p>
     </div>
@@ -82,7 +83,7 @@ function WhyTab({ idea, pillars }: { idea: Idea; pillars: Record<string, Pillar>
       <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-1.5 text-sm">
         <Row label="Pillar" value={pillars[idea.pillar]?.name ?? idea.pillar} />
         <Row label="Effort" value={`${idea.mins} min, estimated`} />
-        <Row label="Platform" value={idea.platform.join(", ")} />
+        <Row label="Platform" value={idea.platform.map((p) => socialPlatformLabel(p) ?? p).join(", ")} />
         <Row label="Repeatable" value={idea.repeat ? "yes, run it again" : "one-off"} />
         <Row label="Sourced from" value={idea.source} />
         <Row label="Closes" value={idea.closes} />
@@ -113,12 +114,21 @@ export function IdeaSheet({
 }) {
   return (
     <Sheet open={idea !== null} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="w-3/4 sm:max-w-lg">
+      {/* Width as the role panel's (`role-sheet.tsx`, bug #235): the stock
+          `data-[side=right]:sm:max-w-sm` beat a plain `sm:max-w-lg`, so this
+          was 384px. Written with the stock variant so it replaces the cap. */}
+      <SheetContent
+        side="right"
+        className="data-[side=right]:w-[30vw] data-[side=right]:min-w-80 data-[side=right]:sm:max-w-none"
+      >
         {idea ? (
           <>
-            <SheetHeader className="flex-row items-start justify-between gap-3">
+            {/* Title on its own line and the button under it, as in the role
+                panel: beside the button the title was cut to ~25 characters,
+                and the button ran under the close cross. `pr-8` clears it. */}
+            <SheetHeader className="flex-col items-start gap-3 pr-8">
               <div className="min-w-0">
-                <SheetTitle className="truncate">{idea.title}</SheetTitle>
+                <SheetTitle>{idea.title}</SheetTitle>
                 <SheetDescription>{idea.source}</SheetDescription>
               </div>
               <MarkPostedButton id={idea.id} />

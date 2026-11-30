@@ -1,4 +1,5 @@
 import type { Funded, JobRow } from "./job";
+import { shortDate, stalenessLabel } from "./labels";
 
 /**
  * Display formatting only. The real normalisation already happened in
@@ -40,10 +41,40 @@ export function compRange(job: Pick<JobRow, "lo" | "hi">): string | null {
  * than "62d old, stale", and merging the columns must not silently drop it
  * if the harvest ever produces one again.
  */
-export function postedLabel(job: Pick<JobRow, "days" | "stale" | "dl">): string {
+function sentenceCase(s: string): string {
+  return s[0].toUpperCase() + s.slice(1);
+}
+
+/**
+ * The Posted cell's two lines (2026-11-26): days on top, and underneath
+ * whichever note applies: a closed or unverified posting, a stated
+ * deadline, or the staleness band. Stacked like Seniority and Location
+ * instead of joined with " · ".
+ */
+export function postedParts(
+  job: Pick<JobRow, "days" | "stale" | "dl"> & { live?: JobRow["live"] }
+): { days: string; note: string | null } {
+  const days = job.days == null ? "—" : `${job.days}d`;
+  if (job.live === "closed" || job.live === "unverified") return { days, note: job.live };
+  if (job.days == null) return { days, note: null };
+  if (job.dl) return { days, note: `due ${shortDate(job.dl)}` };
+  return { days, note: job.stale ? stalenessLabel(job.stale) : null };
+}
+
+export function postedLabel(
+  job: Pick<JobRow, "days" | "stale" | "dl"> & { live?: JobRow["live"] }
+): string {
+  // A closed or unverified posting says so here, in place of its staleness:
+  // the separate Live column was removed (2026-11-26) because the default
+  // Posting filter hid every row it had anything to say about.
+  if (job.live === "closed" || job.live === "unverified") {
+    const state = job.live;
+    return job.days == null ? sentenceCase(state) : `${job.days}d · ${state}`;
+  }
   if (job.days == null) return "—";
-  if (job.dl) return `${job.days}d · due ${job.dl}`;
-  return job.stale ? `${job.days}d · ${job.stale}` : `${job.days}d`;
+  // "due Dec 1", not the ISO date: a date in a cell is never truncated.
+  if (job.dl) return `${job.days}d · due ${shortDate(job.dl)}`;
+  return job.stale ? `${job.days}d · ${stalenessLabel(job.stale)}` : `${job.days}d`;
 }
 
 /**

@@ -1,9 +1,19 @@
+"use client";
+
 import { Figure } from "@/components/viz/figure";
+import { useDrawWidth } from "@/components/viz/use-draw-width";
 import type { FreqRow } from "@/lib/skill-analysis";
 import { groupedFreq } from "@/lib/skill-analysis-corpus";
 
 const ROW_H = 22;
-const TRACK_W = 200;
+const TRACK_X = 200;
+const NUM_COL_W = 36;
+/** The narrowest the chart draws at: a 200-unit bar track. Wider boxes (up
+ *  to the `max-w-2xl` cap) draw at their measured width (`useDrawWidth`) and
+ *  give the extra to the track (2026-11-26 unslop pass). Drawn at a fixed
+ *  482 and stretched to 672px, the skill names rendered at 16px, larger than
+ *  the 14px group headings above them. */
+const MIN_W = TRACK_X + 200 + 10 + 2 * NUM_COL_W;
 
 /**
  * The frequency bars from `viewMarket` (`dashboard.html:3960–3995`) — the
@@ -30,6 +40,8 @@ const TRACK_W = 200;
  * putting this inside `ResponsiveContainer` regardless.
  */
 export function FreqChart({ freq }: { freq: FreqRow[] }) {
+  const [boxRef, w] = useDrawWidth(MIN_W);
+  const trackW = w - TRACK_X - 10 - 2 * NUM_COL_W;
   const grouped = groupedFreq(freq);
 
   return (
@@ -63,13 +75,12 @@ export function FreqChart({ freq }: { freq: FreqRow[] }) {
         </table>
       }
     >
-      <div className="flex flex-col gap-5">
+      <div ref={boxRef} className="flex max-w-2xl flex-col gap-5">
         {grouped.map(({ group, rows }, gi) => {
-          const numColW = 36;
-          const trackX = 200;
-          const hardX = trackX + TRACK_W + 10;
+          const numColW = NUM_COL_W;
+          const trackX = TRACK_X;
+          const hardX = trackX + trackW + 10;
           const rawX = hardX + numColW;
-          const w = rawX + numColW;
           const headerOffset = gi === 0 ? ROW_H : 0;
           const h = rows.length * ROW_H + headerOffset + 4;
           return (
@@ -77,10 +88,10 @@ export function FreqChart({ freq }: { freq: FreqRow[] }) {
               {/* `h3`: the Market page wraps this chart in its own `h2`
                   ("Demand by capability"), so each group name is one level
                   below that — an axe `heading-order` fix from 15f's sweep. */}
-              <h3 className="mb-1.5 text-sm font-semibold">{group}</h3>
+              <h3 className="mb-1.5 text-sm font-medium">{group}</h3>
               <svg
                 viewBox={`0 0 ${w} ${h}`}
-                className="h-auto w-full max-w-2xl"
+                className="h-auto w-full"
                 role="img"
                 aria-label={`${group}: ${rows.map((r) => `${r.capability} ${r.hard_pct}% hard, ${r.raw_pct}% any mention`).join("; ")}.`}
               >
@@ -116,7 +127,7 @@ export function FreqChart({ freq }: { freq: FreqRow[] }) {
                       <rect
                         x={trackX}
                         y={y + 3}
-                        width={(r.raw_pct / 100) * TRACK_W}
+                        width={(r.raw_pct / 100) * trackW}
                         height={13}
                         rx={2}
                         fill="none"
@@ -127,7 +138,7 @@ export function FreqChart({ freq }: { freq: FreqRow[] }) {
                       <rect
                         x={trackX}
                         y={y + 3}
-                        width={(r.hard_pct / 100) * TRACK_W}
+                        width={(r.hard_pct / 100) * trackW}
                         height={13}
                         rx={2}
                         fill="var(--primary)"

@@ -24,8 +24,8 @@ import { statusRank, type JobStatus } from "./statuses";
 
 /** Column ids, in table order. Exported so 3b/3c cannot silently drop one. */
 export const COLUMN_ORDER = [
-  "pri", "co", "t", "sen", "loc", "comp",
-  "plat", "days", "fit", "status", "live",
+  "pri", "co", "t", "ai", "sen", "loc", "comp",
+  "plat", "days", "fit", "status",
 ] as const;
 
 export type ColumnId = (typeof COLUMN_ORDER)[number];
@@ -48,6 +48,12 @@ declare module "@tanstack/react-table" {
     hideSm?: boolean;
     /** Right-aligned, tabular-nums columns: pri, comp, days, fit. */
     numeric?: boolean;
+    /** Takes whatever width the table has left over, so a wide window shows
+     *  no empty band to the right of the last column (2026-11-26). */
+    grow?: boolean;
+    /** Stays put when the table scrolls sideways (P, Company, Role), so a
+     *  row is always identifiable (2026-11-26). Leading columns only. */
+    pin?: boolean;
   }
 }
 
@@ -125,25 +131,43 @@ export const COLUMNS: ColumnDef<JobWithStatus, unknown>[] = [
     accessorKey: "pri",
     size: 52,
     sortDescFirst: false,
-    meta: { numeric: true },
+    meta: { numeric: true, pin: true },
   },
   {
     id: "co",
     header: "Company",
     accessorKey: "co",
-    size: 140,
+    // 132 (2026-11-26): makes room for the AI-facing column.
+    size: 132,
+    meta: { pin: true },
   },
   {
     id: "t",
     header: "Role",
     accessorKey: "t",
-    size: 208,
+    // 160 (2026-11-26): the floor, not the width: Role grows into any spare room.
+    size: 160,
+    // The column that grows: a job title is the text most often cut to two
+    // lines, so spare width does the most good here.
+    meta: { grow: true, pin: true },
+  },
+  {
+    // Its own column since 2026-11-26. It was an "AI" tag after the title
+    // on 298 of 789 rows, which cost the title room on exactly those rows.
+    id: "ai",
+    header: "AI-facing",
+    accessorKey: "ai",
+    // 96: the header and its sort glyph (88 cut it to "AI-faci…"); the cell
+    // is one short word.
+    size: 96,
   },
   {
     id: "sen",
     header: "Seniority",
     accessorKey: "sen",
-    size: 110,
+    // 102, down from 110: "Not stated" is its longest label, and the 8px
+    // lets Live keep its full header after Status widened (bug #204).
+    size: 102,
     meta: { hideSm: true },
   },
   {
@@ -170,7 +194,8 @@ export const COLUMNS: ColumnDef<JobWithStatus, unknown>[] = [
     id: "plat",
     header: "Platform",
     accessorKey: "plat",
-    size: 108,
+    // 100 (2026-11-26): "SmartRecruiters" still fits.
+    size: 100,
   },
   {
     id: "days",
@@ -181,7 +206,8 @@ export const COLUMNS: ColumnDef<JobWithStatus, unknown>[] = [
     // Widened from 80: the merged text ("27d · aging", or "27d · due
     // 2026-10-01" on the rare row with a real dl) needs more room than a
     // bare "Nd" did. Deadline's freed 110px folds in here.
-    size: 95,
+    // 80 (2026-11-26): two short stacked lines now, not "27d · aging".
+    size: 80,
     sortDescFirst: false,
     meta: { hideSm: true, numeric: true },
   },
@@ -197,19 +223,19 @@ export const COLUMNS: ColumnDef<JobWithStatus, unknown>[] = [
     id: "status",
     header: "Status",
     accessorFn: statusAccessor,
-    size: 76,
-  },
-  {
-    id: "live",
-    header: "Live",
-    accessorKey: "live",
-    size: 64,
+    // 136 (2026-11-26): the cell is a status picker showing the name beside
+    // its icon, and "Save for later" with the picker's chevron needs it
+    // (measured at 131 + padding). The removed Live column gave back 64.
+    size: 136,
   },
 ];
 
 // A column without an accessorKey/accessorFn is a TypeScript error under
 // ColumnDef's own types, which is what makes the status bug above
 // structurally unrepeatable rather than merely fixed once.
+// 10 since 2026-11-26, when Live was removed (it was empty under the
+// default Posting filter; the Posted cell now says closed or unverified).
+// 11 again from the same day: AI-facing moved out of the Role cell.
 if (COLUMNS.length !== 11) {
   throw new Error(`COLUMNS must have exactly 11 entries, has ${COLUMNS.length}`);
 }

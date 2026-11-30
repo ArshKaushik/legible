@@ -20,13 +20,17 @@ const TABS = [
  * `Tabs` renders `TabsTrigger` as a button, not an anchor, so it can't carry
  * a real `href` — the same reason `Rail` is hand-built rather than a nav
  * primitive.
+ *
+ * No side padding on the links (2026-11-26 unslop): the first label starts on
+ * the page title's left edge and the underline is as wide as its label. The
+ * gap carries the spacing instead. `skill-analysis-nav.tsx` matches.
  */
 export function SocialNav() {
   const pathname = usePathname();
 
   return (
     <nav aria-label="Social" className="border-b">
-      <ul className="flex gap-1 overflow-x-auto">
+      <ul className="flex gap-7 overflow-x-auto">
         {TABS.map((tab) => {
           const active = pathname === tab.href || pathname.startsWith(`${tab.href}/`);
           return (
@@ -35,7 +39,7 @@ export function SocialNav() {
                 href={tab.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative inline-flex items-center whitespace-nowrap px-3 py-2.5 text-sm transition-colors",
+                  "relative inline-flex items-center whitespace-nowrap py-2.5 text-sm transition-colors",
                   active
                     ? "font-medium text-foreground after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-foreground"
                     : "text-muted-foreground hover:text-foreground"

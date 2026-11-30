@@ -14,7 +14,7 @@ import {
 import type { VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { Badge, badgeVariants } from "@/components/ui/badge";
-import { statusLabel, type JobStatus } from "@/lib/statuses";
+import { statusLabel, UNTOUCHED_LABEL, type JobStatus } from "@/lib/statuses";
 
 type BadgeVariant = NonNullable<VariantProps<typeof badgeVariants>["variant"]>;
 
@@ -106,7 +106,7 @@ export function StatusBadge({
   const key = (status ?? "none") as JobStatus | "none";
   const style = STATUS_STYLE[key] ?? STATUS_STYLE.none;
   const Icon = style.icon;
-  const text = key === "none" ? "untouched" : statusLabel(key);
+  const text = key === "none" ? UNTOUCHED_LABEL : statusLabel(key);
 
   return (
     <Badge
@@ -117,7 +117,9 @@ export function StatusBadge({
         // and Headphones' lobes vanish — and that interior detail is what
         // discriminates. The glyph is the primary channel, so it gets 12px.
         "[&>svg]:size-3!",
-        !showLabel && "w-5 px-0",
+        // has-[]:pl-0 too: the badge's own `has-data-[icon=inline-start]:pl-1.5`
+        // outranks plain px-0 and pushed the glyph 3px right of centre.
+        !showLabel && "w-5 px-0 has-data-[icon=inline-start]:pl-0",
         style.chip,
         className
       )}

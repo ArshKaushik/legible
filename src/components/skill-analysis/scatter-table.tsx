@@ -43,7 +43,7 @@ export function ScatterTable({ scatter }: { scatter: ScatterPoint[] }) {
                 `heading-order` violation caught in 15f's accessibility
                 sweep. `h3` is the correct next level regardless of which
                 page mounts this table. */}
-            <h3 className="text-xs font-semibold">{title as string}</h3>
+            <h3 className="text-sm font-medium">{title as string}</h3>
             <ol className="text-muted-foreground mt-1 flex flex-col gap-0.5 text-xs">
               {(key as string[]).map((t, i) => (
                 <li key={t}>

@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Third-party agent skills installed into the repo (skills-lock.json).
+    // Vendored code with its own conventions, not part of the app.
+    ".agents/**",
   ]),
 ]);
 

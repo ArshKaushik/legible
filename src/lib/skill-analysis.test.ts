@@ -237,7 +237,9 @@ describe("the parsed elicitation record", () => {
         rebuilt += `<h4>${block.headingHtml}</h4>${block.html}`;
       }
     }
-    expect(squash(rebuilt)).toHaveLength(21972);
+    // 21971 since the 2026-11-26 unslop pass fixed "capability in this job
+    // ads is asking for" (bug #252), one character shorter.
+    expect(squash(rebuilt)).toHaveLength(21971);
   });
 });
 

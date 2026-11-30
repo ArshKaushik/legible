@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ListChecks } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import {
   Empty,
   EmptyContent,
@@ -30,6 +30,7 @@ import {
 } from "@/components/jobs/cells";
 import type { JobWithStatus } from "@/lib/columns";
 import type { JobRow } from "@/lib/job";
+import { plural } from "@/lib/labels";
 import { mergeStatus } from "@/lib/status-merge";
 import { STATUSES, type JobStatus } from "@/lib/statuses";
 import { useStatus, useStatusMap } from "@/lib/use-status-store";
@@ -65,16 +66,22 @@ export function PipelineView({ jobs }: { jobs: JobRow[] }) {
             <ListChecks />
           </EmptyMedia>
           <EmptyTitle>Nothing tracked yet</EmptyTitle>
-          <EmptyDescription>
+          {/* text-sm: full sentences are at least 14px (DESIGN.md › Typography);
+              the stock description is 12px. */}
+          <EmptyDescription className="text-sm/relaxed">
             Set a status on a role and it appears here, grouped by where it is in the
             pipeline. Statuses live in <code>database/state.json</code>, so they are the
             same in every browser on this machine.
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <Button variant="outline" size="sm" render={<Link href="/jobs" />}>
+          {/* A link styled as a button, not a Button rendering a link: Base UI's
+              Button warns when it renders a non-<button>, and silencing that
+              with `nativeButton={false}` gives the link role="button", so it
+              would be announced as a button (bug #203). */}
+          <Link href="/jobs" className={buttonVariants({ variant: "outline", size: "sm" })}>
             Open the board
-          </Button>
+          </Link>
         </EmptyContent>
       </Empty>
     );
@@ -104,7 +111,7 @@ function Group({ status, rows }: { status: JobStatus; rows: JobWithStatus[] }) {
           <StatusBadge status={status} />
         </h2>
         <span className="text-muted-foreground text-xs tabular-nums">
-          {rows.length} {rows.length === 1 ? "role" : "roles"}
+          {plural(rows.length, "role", "roles")}
         </span>
       </div>
       <div className="overflow-hidden rounded-md border">

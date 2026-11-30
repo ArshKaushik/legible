@@ -16,7 +16,7 @@ export function BookCard({ book }: { book: Book }) {
 
   return (
     <div className="rounded-lg border p-4">
-      <h4 className="text-sm font-semibold">
+      <h4 className="text-sm font-medium">
         <span className="text-muted-foreground mr-1.5">{book.order}.</span>
         {book.title}
       </h4>
@@ -26,12 +26,11 @@ export function BookCard({ book }: { book: Book }) {
       </p>
       <p className="mt-2 text-sm">{book.why}</p>
       <p className="mt-2 border-l-2 pl-3 text-sm">{book.angle}</p>
-      <p className="text-muted-foreground mt-2 text-xs">Look for: {book.look_for}</p>
+      <p className="text-muted-foreground mt-2 text-sm">Look for: {book.look_for}</p>
 
       <ChapterGrid bookId={book.id} chapters={book.chapters} />
-      <p className="text-muted-foreground mt-1.5 text-xs">
-        {postedCount} of {book.chapters} posted. Chapter count is a starting guess, correct it if
-        the book disagrees.
+      <p className="text-muted-foreground mt-2 text-sm">
+        {postedCount} of {book.chapters} posted
       </p>
     </div>
   );

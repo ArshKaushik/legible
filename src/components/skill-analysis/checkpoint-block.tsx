@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import type { MonthRow } from "@/lib/skill-analysis";
 import { useCheck } from "@/lib/use-status-store";
@@ -26,10 +27,10 @@ export function CheckpointBlock({ month }: { month: MonthRow }) {
   const check = useCheck(month.key);
   return (
     <section className="border-t pt-5">
-      <h2 className="text-base font-semibold">Checkpoint, end of {month.m}</h2>
+      <h2 className="text-base font-medium">Checkpoint, end of {month.m}</h2>
       <div
         className={cn(
-          "mt-2 rounded-md border p-3",
+          "mt-2 rounded-md border p-4",
           check === "fail" && "border-destructive/40 bg-destructive/5"
         )}
       >
@@ -40,8 +41,12 @@ export function CheckpointBlock({ month }: { month: MonthRow }) {
           ))}
         </ul>
       </div>
-      <p className="text-muted-foreground mt-2 text-xs">
-        Mark it passed or missed on the Calendar view.
+      <p className="text-muted-foreground mt-2 text-sm">
+        Mark it passed or missed on the{" "}
+        <Link href="/skill-analysis/plan" className="text-foreground underline underline-offset-2 hover:no-underline">
+          Calendar
+        </Link>{" "}
+        tab.
       </p>
     </section>
   );

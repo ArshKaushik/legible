@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { Pair } from "@/components/layout/spread";
 import { MonthPlanRow } from "@/components/skill-analysis/month-plan-row";
 import { PlanTimeline } from "@/components/skill-analysis/plan-timeline";
 import { Prose } from "@/components/skill-analysis/prose";
 import { currentMonth, now } from "@/lib/skill-analysis-dates";
 import { assertSkillAnalysisIntegrity, getProse, getSkillAnalysis } from "@/server/skill-analysis";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Calendar" };
 
@@ -25,32 +27,34 @@ export default async function SkillAnalysisPlanPage() {
 
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
-      <div className="flex max-w-3xl flex-col gap-6">
-        <header className="max-w-prose">
-          <h1 className="text-2xl font-semibold">Month by month</h1>
-          <p className="text-muted-foreground mt-2 text-base">
-            The same six things, on a calendar. Nothing new is added here. Each month ends with
-            something you either did or did not do. Missing one pushes everything after it.
-          </p>
-        </header>
+      <div className="flex flex-col gap-6">
+        <PageHeader title="Month by month" className="mb-0">
+          The same six things, on a calendar. Nothing new is added here. Each month ends with
+          something you either did or did not do. Missing one pushes everything after it.
+        </PageHeader>
 
         <PlanTimeline months={data.months} />
 
-        <section>
-          {data.months.map((m, i) => (
-            <MonthPlanRow
-              key={m.key}
-              month={m}
-              isCurrent={i === cm.index}
-              isFirst={i === 0}
-            />
-          ))}
-        </section>
+        {/* The month checkpoints beside the month-by-month recap (2026-11-25). */}
+        <Pair>
+          <section>
+            {data.months.map((m, i) => (
+              <MonthPlanRow
+                key={m.key}
+                month={m}
+                isCurrent={i === cm.index}
+                isFirst={i === 0}
+              />
+            ))}
+          </section>
 
-        {/* An explicit `h2` — 15f's axe sweep found `h1` jumping straight to
-            `calendar.html`'s own `h3` month recaps with nothing between. */}
-        <h2 className="text-base font-semibold">What each month actually requires</h2>
-        <Prose html={calendar} />
+          {/* An explicit `h2` — 15f's axe sweep found `h1` jumping straight to
+              `calendar.html`'s own `h3` month recaps with nothing between. */}
+          <section>
+            <h2 className="text-base font-medium">What each month actually requires</h2>
+            <Prose html={calendar} />
+          </section>
+        </Pair>
       </div>
     </div>
   );

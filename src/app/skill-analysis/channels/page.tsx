@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Pair } from "@/components/layout/spread";
 import { ChannelTimeline } from "@/components/skill-analysis/channel-timeline";
 import { Prose } from "@/components/skill-analysis/prose";
 import {
@@ -11,8 +12,13 @@ import {
 } from "@/components/ui/table";
 import { now } from "@/lib/skill-analysis-dates";
 import { assertSkillAnalysisIntegrity, getProse, getSkillAnalysis } from "@/server/skill-analysis";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Channels" };
+
+/** "tier 3-ish" → "Tier 3-ish": a cell starts a phrase, as in the stored
+ *  "Desirability against probability" table below. */
+const upperFirst = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
 /** The order the source's own `withProse(viewChannels, [...])` uses
  *  (`dashboard.html:4443`). */
@@ -37,20 +43,17 @@ export default async function SkillAnalysisChannelsPage() {
 
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
-      <div className="flex max-w-3xl flex-col gap-6">
-        <header className="max-w-prose">
-          <h1 className="text-2xl font-semibold">Five routes, one calendar</h1>
-          <p className="text-muted-foreground mt-2 text-base">
-            Both times you got furthest, it ended on when you could start, not on how good you
-            are. Only one of these routes has a native calendar that produces a signed offer
-            before March 2027, and it expires in December.
-          </p>
-        </header>
+      <div className="flex flex-col gap-8">
+        <PageHeader title="Five routes, one calendar" className="mb-0">
+          Both times you got furthest, it ended on when you could start, not on how good you
+          are. Only one of these routes has a native calendar that produces a signed offer
+          before March 2027, and it expires in December.
+        </PageHeader>
 
         <ChannelTimeline channels={data.channels} months={data.months} now={now()} />
 
         <section>
-          <h2 className="mb-3 text-base font-semibold">What each route costs you</h2>
+          <h2 className="mb-3 text-base font-medium">What each route costs you</h2>
           <div className="rounded-md border">
             <Table>
               <TableHeader>
@@ -76,8 +79,8 @@ export default async function SkillAnalysisChannelsPage() {
                 {data.channels.map((c) => (
                   <TableRow key={c.route}>
                     <TableCell className="font-medium whitespace-normal">{c.route}</TableCell>
-                    <TableCell className="text-muted-foreground">{c.desirability}</TableCell>
-                    <TableCell className="whitespace-normal">{c.prob}</TableCell>
+                    <TableCell className="text-muted-foreground">{upperFirst(c.desirability)}</TableCell>
+                    <TableCell className="whitespace-normal">{upperFirst(c.prob)}</TableCell>
                     <TableCell className="text-right tabular-nums">{c.share}%</TableCell>
                     <TableCell className="text-muted-foreground whitespace-normal">
                       {c.gives_up}
@@ -95,9 +98,13 @@ export default async function SkillAnalysisChannelsPage() {
           </p>
         </section>
 
-        {prose.map((html, i) => (
-          <Prose key={PROSE[i]} html={html} />
-        ))}
+        {/* The source's prose fragments are independent sections, so from xl
+            they sit two across instead of one capped column (2026-11-25). */}
+        <Pair>
+          {prose.map((html, i) => (
+            <Prose key={PROSE[i]} html={html} />
+          ))}
+        </Pair>
       </div>
     </div>
   );

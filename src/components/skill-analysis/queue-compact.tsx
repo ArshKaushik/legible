@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/table";
 import type { QueueRow } from "@/lib/skill-analysis";
 import { dueText, formatISODate } from "@/lib/skill-analysis-dates";
+import { range } from "@/lib/labels";
 import { MoveCheckbox } from "./move-checkbox";
 
 /**
@@ -51,11 +52,11 @@ export function QueueCompact({ rows, now }: { rows: QueueRow[]; now: number }) {
                   <p className="text-muted-foreground text-xs">Unlocks: {r.unlocks}</p>
                 </TableCell>
                 <TableCell className="text-right tabular-nums">
-                  {r.lo}–{r.hi}
+                  {range(r.lo, r.hi)}
                 </TableCell>
                 <TableCell className="text-right">
                   <p className="tabular-nums">
-                    {r.deadline === "ongoing" ? "ongoing" : formatISODate(r.deadline)}
+                    {r.deadline === "ongoing" ? "Ongoing" : formatISODate(r.deadline)}
                   </p>
                   {due ? <p className="text-muted-foreground text-xs">{due}</p> : null}
                 </TableCell>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
-import { Badge } from "@/components/ui/badge";
+import { count, monthLabel, roundLabel } from "@/lib/labels";
 import { getFunded } from "@/server/harvest";
 import type { Funded } from "@/lib/job";
 
@@ -10,13 +10,20 @@ function Card({ c }: { c: Funded }) {
   return (
     <article className="rounded-md border p-4">
       <div className="flex flex-wrap items-baseline gap-2">
-        <h3 className="text-sm font-semibold">{c.name}</h3>
-        <Badge variant="secondary">{c.round}</Badge>
-        {c.amount ? (
-          <span className="text-sm tabular-nums">{c.amount}</span>
-        ) : null}
+        <h3 className="text-sm font-medium">{c.name}</h3>
+        {/* Quiet text, not a pill: every card has a round, so a badge on each
+            only adds noise (2026-11-25). */}
+        <span className="text-muted-foreground text-sm">
+          {roundLabel(c.round)}
+          {c.amount ? (
+            <>
+              {" · "}
+              <span className="text-foreground tabular-nums">{c.amount}</span>
+            </>
+          ) : null}
+        </span>
         <span className="text-muted-foreground ml-auto text-xs tabular-nums">
-          {c.raised_date}
+          {monthLabel(c.raised_date)}
         </span>
       </div>
       <p className="text-muted-foreground mt-2 text-sm">{c.what}</p>
@@ -39,7 +46,7 @@ function Card({ c }: { c: Funded }) {
             rel="noopener"
             className="underline underline-offset-4"
           >
-            careers
+            Careers
           </a>
         ) : null}
         <a
@@ -48,11 +55,32 @@ function Card({ c }: { c: Funded }) {
           rel="noopener"
           className="text-muted-foreground hover:text-foreground underline underline-offset-4"
         >
-          source
+          Source
         </a>
       </div>
     </article>
   );
+}
+
+/**
+ * "between Jun and Nov 2026", read from the data rather than written into the
+ * copy: the lede used to say "the last twelve months" and "seed through
+ * Series B", and both went stale the first time the list was re-researched.
+ */
+function raisedSpan(rows: Funded[]): string {
+  const months = rows.map((r) => r.raised_date).filter(Boolean).sort();
+  if (months.length === 0) return "recently";
+  const fmt = (ym: string, withYear: boolean) =>
+    new Date(`${ym}-01T00:00:00Z`).toLocaleString("en-US", {
+      month: "short",
+      ...(withYear ? { year: "numeric" } : {}),
+      timeZone: "UTC",
+    });
+  const first = months[0];
+  const last = months[months.length - 1];
+  if (first === last) return `in ${fmt(first, true)}`;
+  const sameYear = first.slice(0, 4) === last.slice(0, 4);
+  return `between ${fmt(first, !sameYear)} and ${fmt(last, true)}`;
 }
 
 export default async function FundedPage() {
@@ -66,15 +94,15 @@ export default async function FundedPage() {
     <div className="px-5 py-6 md:px-8 md:py-8">
       <PageHeader
         title="Recently funded"
-        lede={`${rows.length} US companies that raised seed through Series B in the last twelve months. The ${cold.length} with no design role posted are the interesting half — a company that just raised and has no designer is where a founding-designer conversation starts.`}
+        lede={`${count(rows.length)} companies that raised a round ${raisedSpan(rows)}. The ${count(cold.length)} with no design role posted are where a founding-designer conversation can start.`}
       />
 
       <div className="flex flex-col gap-8">
         <section>
-          <h2 className="text-base font-semibold">
+          <h2 className="text-base font-medium">
             No design role posted{" "}
             <span className="text-muted-foreground font-normal tabular-nums">
-              {cold.length}
+              {count(cold.length)}
             </span>
           </h2>
           <p className="text-muted-foreground mt-1 max-w-prose text-sm">
@@ -89,10 +117,10 @@ export default async function FundedPage() {
         </section>
 
         <section>
-          <h2 className="text-base font-semibold">
+          <h2 className="text-base font-medium">
             Already hiring designers{" "}
             <span className="text-muted-foreground font-normal tabular-nums">
-              {hiring.length}
+              {count(hiring.length)}
             </span>
           </h2>
           <div className="mt-4 grid gap-3 lg:grid-cols-2">

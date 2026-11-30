@@ -32,6 +32,7 @@ import {
   type JdSortKey,
 } from "@/lib/skill-analysis-corpus";
 import type { JdRow } from "@/lib/skill-analysis";
+import { seniorityLabel } from "@/lib/labels";
 import { cn } from "@/lib/utils";
 
 /**
@@ -73,11 +74,11 @@ function FilterSelect({
         {label}
       </Label>
       <Select value={value} onValueChange={(v) => onChange(v as string)}>
-        <SelectTrigger id={id} size="sm" className="h-7 min-w-32 text-xs">
-          <SelectValue placeholder="all" />
+        <SelectTrigger id={id} className="min-w-32 text-xs">
+          <SelectValue placeholder="All" />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="">all</SelectItem>
+          <SelectItem value="">All</SelectItem>
           {options.map((o) => (
             <SelectItem key={o} value={o}>
               {labelFor ? labelFor(o) : o}
@@ -181,6 +182,7 @@ export function CorpusTable({ jds }: { jds: JdRow[] }) {
           value={filters.seniority}
           options={options.seniority}
           onChange={setField("seniority")}
+          labelFor={(v) => seniorityLabel(v) ?? v}
         />
         <FilterSelect
           label={FIELD_LABELS.stage}
@@ -217,7 +219,7 @@ export function CorpusTable({ jds }: { jds: JdRow[] }) {
           <Input
             id="corpus-search"
             type="search"
-            placeholder="company or role"
+            placeholder="Company or role"
             value={filters.q}
             onChange={(e) => setField("q")(e.target.value)}
             className="h-7 w-40 text-xs"
@@ -305,7 +307,7 @@ export function CorpusTable({ jds }: { jds: JdRow[] }) {
                 <TableCell className="whitespace-normal">{j.role}</TableCell>
                 <TableCell className="text-right tabular-nums">{j.archetype}</TableCell>
                 <TableCell className="text-muted-foreground hidden whitespace-normal xl:table-cell">
-                  {j.seniority}
+                  {seniorityLabel(j.seniority)}
                   {j.yoe != null ? `, ${j.yoe} yrs` : ""}
                 </TableCell>
                 <TableCell className="text-muted-foreground whitespace-normal">

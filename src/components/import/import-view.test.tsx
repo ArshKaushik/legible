@@ -108,7 +108,7 @@ describe("what it shows", () => {
     view([item()]);
     expect(screen.getByText("San Francisco")).toBeInTheDocument();
     expect(screen.getByText("New York")).toBeInTheDocument();
-    expect(screen.getByText(/posted 2026-08-20/)).toBeInTheDocument();
+    expect(screen.getByText(/Posted 20 Aug 2026/)).toBeInTheDocument();
     expect(screen.getByText("greenhouse_3")).toBeInTheDocument();
   });
 

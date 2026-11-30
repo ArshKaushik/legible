@@ -57,7 +57,7 @@ function Block({ block }: { block: AnchoredBlock }) {
       {/* The heading's own markup, not the stripped form — 2 of 13 carry a
           `<strong>` that `heading` drops. */}
       <h3
-        className="text-base font-semibold"
+        className="text-base font-medium"
         dangerouslySetInnerHTML={{ __html: block.headingHtml }}
       />
       <Prose html={block.html} className="mt-3" />
@@ -82,10 +82,10 @@ export function ElicitationRecord({ elicitation }: { elicitation: Elicitation })
           it describes the shape of the record instead of repeating its text
           (see `Block`'s note). */}
       <nav aria-label="Jump to a question" className="rounded-md border p-4">
-        <p className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+        <p className="text-muted-foreground text-xs font-medium">
           In this record
         </p>
-        <p className="text-muted-foreground mt-1 text-xs">
+        <p className="text-muted-foreground mt-1 text-sm">
           {stats.blocks} entries across {stats.sections} passes.{" "}
           {stats.withVerbatimAnswer} quote your answer verbatim; {stats.withScore} record a score.
         </p>
@@ -115,7 +115,7 @@ export function ElicitationRecord({ elicitation }: { elicitation: Elicitation })
       {elicitation.sections.map((section) => (
         <section key={section.heading} className="flex flex-col gap-5">
           <div>
-            <h2 className="text-lg font-semibold">{section.heading}</h2>
+            <h2 className="text-lg font-medium">{section.heading}</h2>
             {section.lead ? <Prose html={section.lead} className="mt-2" /> : null}
           </div>
           {blocks

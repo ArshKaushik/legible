@@ -4,7 +4,10 @@ import { clusterLabel, sortClustersByCount } from "@/lib/skill-analysis-corpus";
 
 const ROW_H = 28;
 const TRACK_X = 200;
-const TRACK_W = 260;
+/** 196, not 260: the count and share sit right of the bar, and at 260 they
+ *  started at x=470 in a 460-wide drawing, so both were cut off (2026-11-26
+ *  unslop pass, bug #253). */
+const TRACK_W = 196;
 
 /**
  * The six-cluster bar from `viewMarket` (`dashboard.html:3997–4012`) — the

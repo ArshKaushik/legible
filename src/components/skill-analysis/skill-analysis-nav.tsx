@@ -2,23 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  SKILL_ANALYSIS_GROUPS,
-  SKILL_ANALYSIS_VIEWS,
-  type ViewBadge,
-} from "@/lib/skill-analysis-nav";
+import { groupOfPath, viewsIn, type ViewBadge } from "@/lib/skill-analysis-nav";
 import { cn } from "@/lib/utils";
 
 /**
- * Thirteen views in three groups, the same grouping the prototype used
- * (`dashboard.html:4433`) — "grouping matters once there are more than about
- * six destinations", as `nav.ts`'s own doc comment puts it, citing this very
- * document.
+ * The tabs across the top of a Skill page.
  *
- * A sidebar rather than `/social`'s tab strip: thirteen tabs in three
- * labelled groups is not a tab strip, and this is a desktop-only tool with
- * room for a second rail. Real `Link`s with `aria-current`, same as `Rail`
- * and `SocialNav` — and for the same reason neither uses a nav primitive.
+ * Until 2026-11-26 this was a second sidebar listing all thirteen views in
+ * three groups. The user moved the groups into the main sidebar (Skill →
+ * Action, Analysis, Reference), so this now shows only the current group's
+ * views, styled like `/social`'s tab strip (`social-nav.tsx`) and built the
+ * same way: real `Link`s, because shadcn's `Tabs` triggers are buttons and
+ * can't carry an `href`.
  *
  * Badges arrive precomputed from the layout (a server component) because a
  * read-time needs the prose files and a count needs the harvest; neither
@@ -26,51 +21,41 @@ import { cn } from "@/lib/utils";
  */
 export function SkillAnalysisNav({ badges }: { badges: Record<string, ViewBadge | undefined> }) {
   const pathname = usePathname();
+  const group = groupOfPath(pathname);
+  if (!group) return null;
 
   return (
-    <nav aria-label="Skill analysis" className="flex flex-col gap-5">
-      {SKILL_ANALYSIS_GROUPS.map((group) => (
-        <div key={group}>
-          <p className="text-muted-foreground mb-1.5 text-xs font-medium tracking-wider uppercase">
-            {group}
-          </p>
-          <ul className="flex flex-col">
-            {SKILL_ANALYSIS_VIEWS.filter((v) => v.group === group).map((view) => {
-              const href = `/skill-analysis/${view.slug}`;
-              const active = pathname === href;
-              const badge = badges[view.slug];
-              return (
-                <li key={view.slug}>
-                  <Link
-                    href={href}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "-mx-2 flex items-baseline justify-between gap-2 rounded-md px-2 py-1 text-sm transition-colors",
-                      active
-                        ? "bg-accent font-medium text-foreground"
-                        : "text-muted-foreground hover:text-foreground"
-                    )}
-                  >
-                    <span>{view.label}</span>{" "}
-                    {/* The space is load-bearing, not formatting: React
-                        strips whitespace between adjacent JSX elements, and
-                        without it the accessible name computes as "Cuts9"
-                        and "Elicitation14 min" — a screen reader reads the
-                        badge glued to the label. Whitespace-only text nodes
-                        are not rendered as flex items, so it costs nothing
-                        visually. */}
-                    {badge ? (
-                      <span className="text-muted-foreground text-xs tabular-nums">
-                        {badge.kind === "mins" ? `${badge.value} min` : badge.value}
-                      </span>
-                    ) : null}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
+    <nav aria-label={group} className="border-b">
+      <ul className="flex gap-7 overflow-x-auto">
+        {viewsIn(group).map((view) => {
+          const href = `/skill-analysis/${view.slug}`;
+          const active = pathname === href;
+          const badge = badges[view.slug];
+          return (
+            <li key={view.slug}>
+              <Link
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "relative inline-flex items-baseline gap-1.5 whitespace-nowrap py-2.5 text-sm transition-colors",
+                  active
+                    ? "font-medium text-foreground after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                <span>{view.label}</span>{" "}
+                {/* The space is load-bearing: without it React glues the
+                    badge to the label in the accessible name ("Cuts9"). */}
+                {badge ? (
+                  <span className="text-xs font-normal tabular-nums text-muted-foreground">
+                    {badge.kind === "mins" ? `${badge.value} min` : badge.value}
+                  </span>
+                ) : null}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </nav>
   );
 }

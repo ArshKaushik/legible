@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Legible unslop story</title>
+<meta name="unslop-steps" content="Spacing, Type and copy, Details">
+<meta name="unslop-frame" content="0 0 1000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap" rel="stylesheet">
+<style>
+  /* ---------- step 0: the screen as it was ---------- */
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: #ffffff; }
+  body { width: 1440px; min-height: 1000px; font-family: Geist, system-ui, sans-serif; color: #0a0a0a; -webkit-font-smoothing: antialiased; }
+  .app { display: flex; min-height: 1000px; }
+
+  .rail { width: 206px; flex: none; border-right: 1px solid #e5e5e5; padding: 24px 20px; display: flex; flex-direction: column; }
+  .brand { margin-bottom: 24px; }
+  .logo { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+  .tagline { margin-top: 4px; font-size: 12px; color: #737373; }
+  .group { margin-bottom: 20px; }
+  .glabel { font-size: 12px; font-weight: 500; color: #737373; letter-spacing: 0.06em; margin-bottom: 6px; display: block; }
+  .nav { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .nav a { display: block; margin: 0 -8px; padding: 4px 8px; border-radius: 7px; font-size: 14px; line-height: 20px; color: #737373; text-decoration: none; }
+  .nav a.on { background: #f5f5f5; color: #0a0a0a; font-weight: 500; }
+  .theme { margin-top: 4px; border-top: 1px solid #e5e5e5; padding-top: 12px; font-size: 13px; color: #404040; }
+
+  .main { padding: 32px; width: 794px; }
+  .head { margin-bottom: 24px; }
+  h1 { font-size: 24px; line-height: 32px; font-weight: 600; }
+  .sub { margin-top: 8px; font-size: 16px; line-height: 24px; color: #737373; }
+
+  .filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; border-bottom: 1px solid #e5e5e5; padding-bottom: 12px; }
+  .f { display: flex; flex-direction: column; gap: 4px; }
+  .flabel { font-size: 12px; line-height: 16px; color: #737373; display: inline-block; }
+  .ctl { height: 28px; min-width: 112px; border: 1px solid #e5e5e5; border-radius: 6px; padding: 0 8px; font-size: 12px; display: flex; align-items: center; justify-content: space-between; color: #0a0a0a; }
+  .ctl::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid #737373; border-bottom: 1.5px solid #737373; transform: rotate(45deg) translateY(-2px); margin-left: 8px; }
+  .ctl.input { width: 192px; color: #737373; }
+  .ctl.input::after, .btn::after { display: none; }
+  .ctl.small { min-width: 44px; }
+  .slider { width: 40px; height: 28px; display: flex; align-items: center; position: relative; }
+  .track { height: 4px; width: 100%; background: #f5f5f5; border-radius: 4px; position: relative; }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 63%; background: #171717; border-radius: 4px; }
+  .thumb { position: absolute; left: 63%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 1px solid #a3a3a3; border-radius: 6px; background: #fff; }
+  .btn { height: 28px; border: 1px solid #e5e5e5; border-radius: 6px; padding: 0 8px; font-size: 12px; display: flex; align-items: center; gap: 6px; }
+  .box { width: 14px; height: 14px; border: 1px solid #d4d4d4; border-radius: 4px; }
+
+  figure { border-top: 1px solid #e5e5e5; padding-top: 16px; margin-top: 12px; }
+  .claim { font-size: 16px; line-height: 24px; font-weight: 500; margin-bottom: 12px; }
+  .cap { font-size: 12px; font-weight: 500; color: #737373; letter-spacing: 0.06em; margin-bottom: 8px; display: block; }
+  .chart { position: relative; height: 128px; padding-top: 4px; overflow: hidden; }
+  .bars { position: absolute; inset: 4px 0 20px 0; display: flex; align-items: flex-end; gap: 2px; transform: translateX(-2.5%); }
+  .bar { flex: 1; border-radius: 2px 2px 0 0; background: #d4d4d4; min-height: 2px; }
+  .bar.up { background: #404040; }
+  .axis { position: absolute; left: 0; right: 0; bottom: 0; height: 16px; font-size: 11.5px; color: #737373; }
+  .axis span { position: absolute; transform: translateX(-50%); }
+  .cut { position: absolute; left: 60%; top: 20px; bottom: 20px; width: 1.5px; background: #0a0a0a; }
+  .cut b { position: absolute; bottom: 100%; left: 0; transform: translate(-50%, -2px); font-size: 12px; font-weight: 400; white-space: nowrap; }
+  .disclose { margin-top: 12px; font-size: 12px; color: #737373; }
+  .note { margin-top: 12px; font-size: 12px; line-height: 16px; color: #737373; max-width: 520px; }
+
+  .count { margin-top: 12px; font-size: 12px; color: #737373; }
+  .sort { margin-top: 12px; display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .chip { height: 22px; padding: 0 8px; border: 1px solid #e5e5e5; border-radius: 11px; background: #fafafa; display: flex; align-items: center; gap: 4px; }
+  .chip.dash { border-style: dashed; background: #fff; color: #737373; }
+  .muted { color: #737373; }
+
+  /* ---------- step 1: spacing ---------- */
+  .s1 .group { margin-bottom: 24px; }
+  .s1 .glabel { margin-bottom: 8px; }
+  .s1 .nav a { padding-top: 6px; padding-bottom: 6px; }
+  .s1 .filters { border-bottom-color: transparent; padding-bottom: 0; }
+  .s1 figure { margin-top: 16px; }
+
+  /* ---------- step 2: type and copy ---------- */
+  .s2 h1 { font-size: 30px; line-height: 36px; font-weight: 500; }
+  .s2 .glabel, .s2 .cap { letter-spacing: 0; }
+  .s2 .flabel::first-letter { text-transform: uppercase; }
+  .s2 .ctl.input { color: #737373; }
+
+  /* ---------- step 3: details, the cut ---------- */
+  .s3 .slider { width: 160px; }
+  .s3 .chart { height: 112px; padding-top: 20px; }
+  .s3 .bars { inset: 20px 0 20px 0; transform: translateX(0); }
+  .s3 .bar { background: #d4d4d4; }
+  .s3 .bar.up { background: #737373; }
+  .s3 .chip { border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="rail">
+    <div class="brand" data-gap="sidebar">
+      <div class="logo">Legible</div>
+      <p class="tagline">70% of the gap was visibility</p>
+    </div>
+    <div class="group" data-gap="sidebar">
+      <span class="glabel" data-slop="Uppercase tracked label"><span class="swap" data-at="2"><span class="from">WORK</span><span class="to">Work</span></span></span>
+      <ul class="nav">
+        <li><a class="on">Open roles</a></li>
+        <li><a>Pipeline</a></li>
+        <li><a>Social</a></li>
+        <li><a>Skill Analysis</a></li>
+      </ul>
+    </div>
+    <div class="group" data-gap="sidebar">
+      <span class="glabel"><span class="swap" data-at="2"><span class="from">RESEARCH</span><span class="to">Research</span></span></span>
+      <ul class="nav">
+        <li><a>New Grad 2027</a></li>
+        <li><a>Recently funded</a></li>
+        <li><a>Companies</a></li>
+      </ul>
+    </div>
+    <div class="group" data-gap="sidebar">
+      <span class="glabel"><span class="swap" data-at="2"><span class="from">REFERENCE</span><span class="to">Reference</span></span></span>
+      <ul class="nav">
+        <li><a>Method</a></li>
+        <li><a>Design system</a></li>
+      </ul>
+    </div>
+    <div class="theme" data-gap="sidebar">System</div>
+  </nav>
+
+  <main class="main">
+    <header class="head" data-gap="main">
+      <h1>Open roles</h1>
+      <p class="sub">Every design role reachable through a public job-board API, scored against your profile.</p>
+    </header>
+
+    <div class="filters" data-gap="main">
+      <div class="f"><span class="flabel">search</span><div class="ctl input"><span class="swap" data-at="2"><span class="from">title, company, description…</span><span class="to">Title, company, description</span></span></div></div>
+      <div class="f"><span class="flabel">family</span><div class="ctl">any</div></div>
+      <div class="f"><span class="flabel">archetype</span><div class="ctl">any</div></div>
+      <div class="f"><span class="flabel">seniority</span><div class="ctl">any</div></div>
+      <div class="f"><span class="flabel">platform</span><div class="ctl">any</div></div>
+      <div class="f"><span class="flabel">friction</span><div class="ctl">any</div></div>
+      <div class="f"><span class="flabel">kind</span><div class="ctl">any</div></div>
+      <div class="f"><span class="flabel">sponsor</span><div class="ctl">any</div></div>
+      <div class="f"><span class="flabel">AI-facing</span><div class="ctl">any</div></div>
+      <div class="f"><span class="flabel">workplace</span><div class="ctl">any</div></div>
+      <div class="f"><span class="flabel">status</span><div class="ctl">live</div></div>
+      <div class="f"><span class="flabel">posted</span><div class="ctl">any</div></div>
+      <div class="f"><span class="flabel">fit ≥ 60</span><div class="slider" data-slop="Squeezed slider"><div class="track"><div class="fill"></div><div class="thumb"></div></div></div></div>
+      <div class="f"><span class="flabel">comp ≥</span><div class="ctl small"><span class="swap" data-at="2"><span class="from">0</span><span class="to">any</span></span></div></div>
+      <div class="btn"><span class="box"></span><span class="flabel" style="color:inherit">hide actioned</span></div>
+      <div class="btn"><span class="flabel" style="color:inherit">reset filters</span></div>
+    </div>
+
+    <figure data-gap="main">
+      <p class="claim">The fit ≥ 60 cut excludes 225 of 825 roles that match every other filter.</p>
+      <span class="cap"><span class="swap" data-at="2"><span class="from">FIT SCORE DISTRIBUTION</span><span class="to">Fit score distribution</span></span></span>
+      <div class="chart" data-slop="Loudest ink on screen">
+        <div class="bars">
+          <div class="bar" style="height:2%"></div><div class="bar" style="height:2%"></div><div class="bar" style="height:2%"></div><div class="bar" style="height:2%"></div><div class="bar" style="height:2%"></div>
+          <div class="bar" style="height:25%"></div><div class="bar" style="height:8%"></div><div class="bar" style="height:7%"></div><div class="bar" style="height:26%"></div><div class="bar" style="height:79%"></div>
+          <div class="bar" style="height:4%"></div><div class="bar" style="height:16%"></div><div class="bar up" style="height:27%"></div><div class="bar up" style="height:74%"></div><div class="bar up" style="height:100%"></div>
+          <div class="bar up" style="height:61%"></div><div class="bar up" style="height:66%"></div><div class="bar up" style="height:76%"></div><div class="bar up" style="height:48%"></div><div class="bar up" style="height:8%"></div>
+        </div>
+        <div class="cut" data-in="3"><b>fit ≥ 60</b></div>
+        <div class="axis"><span style="left:20%">20</span><span style="left:40%">40</span><span style="left:60%">60</span><span style="left:80%">80</span><span style="left:97%">100</span></div>
+      </div>
+      <p class="disclose">▸ View as a table</p>
+      <p class="note">Lighter bars are what a lower threshold would bring back. Nothing here is hidden, only excluded by the current cut.</p>
+    </figure>
+
+    <p class="count" data-gap="main">600 of 841 roles</p>
+    <div class="sort" data-gap="main">
+      <span class="muted">Sorted by</span>
+      <span class="chip" data-radius>P 1 first ×</span>
+      <span class="chip dash" data-radius><span class="swap" data-at="2"><span class="from">+ then by…</span><span class="to">Then by</span></span></span>
+    </div>
+  </main>
+</div>
+<p style="position:absolute;left:24px;top:960px;font-size:11px;color:#a3a3a3">unslop by @heydamir</p>
+</body>
+</html>

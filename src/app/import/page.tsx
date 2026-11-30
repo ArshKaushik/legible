@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
+import { count } from "@/lib/labels";
 import { ImportView } from "@/components/import/import-view";
 import { getJobIndex, getOldKeys } from "@/server/harvest";
 import { readPendingItems } from "@/server/pending";
@@ -57,7 +58,7 @@ export default async function ImportPage() {
         title="Resolve imported records"
         lede={
           collisions.length
-            ? `The old job key was company plus title, which collapses ${collisions.length} groups of requisitions in this harvest into one record each — ${rowsLost} rows that could not keep their own status. No heuristic separates them: location does not, since the same company posts the same title in the same city. So these ask instead of guessing.`
+            ? `The old job key was company plus title, which collapses ${count(collisions.length)} groups of requisitions in this harvest into one record each — ${count(rowsLost)} rows that could not keep their own status. No heuristic separates them: location does not, since the same company posts the same title in the same city. So these ask instead of guessing.`
             : "The old job key was company plus title, so a record could belong to several requisitions at once. Anything the import could not place with certainty is asked about here rather than guessed."
         }
       />

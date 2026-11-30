@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { STATUSES } from "@/lib/statuses";
 import { contrast, verdict } from "@/lib/contrast";
 import { getJobs, getMeta } from "@/server/harvest";
+import { PageHeader } from "@/components/page-header";
+import { count } from "@/lib/labels";
 
 export const metadata: Metadata = { title: "Design system" };
 
@@ -82,7 +84,7 @@ function Section({
 }) {
   return (
     <section className="border-t pt-5">
-      <h2 className="text-base font-semibold">{title}</h2>
+      <h2 className="text-base font-medium">{title}</h2>
       {lede ? (
         <p className="text-muted-foreground mt-1.5 max-w-prose text-sm">{lede}</p>
       ) : null}
@@ -133,18 +135,15 @@ export default async function SystemPage() {
 
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
-      <header className="mb-8 max-w-prose">
-        <h1 className="text-2xl font-semibold">Design system</h1>
-        <p className="text-muted-foreground mt-2 text-base">
-          The tokens and variants that actually ship, from the shadcn preset{" "}
-          <code className="bg-muted text-foreground rounded px-1 py-0.5 font-mono text-xs">
-            b1D0dxoG
-          </code>{" "}
-          — <span className="font-mono text-xs">base-mira</span>, neutral,
-          Geist, small radius. This page exists so drift is something you can
-          see rather than discover six components later.
-        </p>
-      </header>
+      <PageHeader title="Design system" className="mb-8">
+        The tokens and variants that actually ship, from the shadcn preset{" "}
+        <code className="bg-muted text-foreground rounded px-1 py-0.5 font-mono text-xs">
+        b1D0dxoG
+        </code>{" "}
+        — <span className="font-mono text-xs">base-mira</span>, neutral,
+        Geist, small radius. This page exists so drift is something you can
+        see rather than discover six components later.
+      </PageHeader>
 
       <div className="flex flex-col gap-8">
         <Section
@@ -193,7 +192,7 @@ export default async function SystemPage() {
 
         <Section
           title="Status — ten states"
-          lede={`Driven from STATUSES in src/lib/statuses.ts, which also drives the picker, the pipeline grouping and the sort order. In the ${jobs.length}-row table these render icon-only; full labels appear here, in the picker and in the detail sheet.`}
+          lede={`Driven from STATUSES in src/lib/statuses.ts, which also drives the picker, the pipeline grouping and the sort order. They render with their labels everywhere they ship: the ${count(jobs.length)}-row table, the picker, the detail panel and the pipeline.`}
         >
           <div className="flex flex-col gap-5">
             <div className="flex flex-wrap items-center gap-2">
@@ -203,7 +202,8 @@ export default async function SystemPage() {
             </div>
             <div>
               <p className="text-muted-foreground mb-2 text-xs">
-                icon-only, as rendered in the table
+                Icon only (<code className="font-mono">showLabel=false</code>): the
+                compact form, not used on any page today
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 {allStatuses.map((v) => (
@@ -224,7 +224,7 @@ export default async function SystemPage() {
         >
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="rounded-md border p-4">
-              <p className="text-muted-foreground mb-3 text-xs">in colour</p>
+              <p className="text-muted-foreground mb-3 text-xs">In colour</p>
               <div className="flex flex-wrap items-center gap-2">
                 {allStatuses.map((v) => (
                   <StatusBadge key={v} status={v === "none" ? null : v} />
@@ -237,7 +237,7 @@ export default async function SystemPage() {
               </div>
             </div>
             <div className="rounded-md border p-4 [filter:grayscale(1)]">
-              <p className="text-muted-foreground mb-3 text-xs">greyscale</p>
+              <p className="text-muted-foreground mb-3 text-xs">Greyscale</p>
               <div className="flex flex-wrap items-center gap-2">
                 {allStatuses.map((v) => (
                   <StatusBadge key={v} status={v === "none" ? null : v} />
@@ -254,7 +254,7 @@ export default async function SystemPage() {
 
         <Section
           title="Priority — a presence ramp"
-          lede={`solid → tint+ring → flat+ring → ring only → bare digit. Every filled rank is an alpha step of one token, so the ramp stays monotonic in both modes. The ink budget tracks the ${priCounts
+          lede={`Solid → tint+ring → flat+ring → ring only → bare digit. Every filled rank is an alpha step of one token, so the ramp stays monotonic in both modes. The ink budget tracks the ${priCounts
             .map((c) => c.n)
             .join("/")} distribution inversely, so P1 at ${topBand}% of rows reads as scarce while P2+P3 at ${midBand}% do not become a smudge.`}
         >
@@ -263,7 +263,7 @@ export default async function SystemPage() {
               <div key={c.pri} className="flex items-center gap-2">
                 <PriorityCell pri={c.pri} />
                 <span className="text-muted-foreground text-xs tabular-nums">
-                  {c.n.toLocaleString("en-US")}
+                  {count(c.n)}
                   {c.pri === 1 ? " rows" : ""}
                 </span>
               </div>
@@ -299,7 +299,7 @@ export default async function SystemPage() {
         </Section>
 
         <Section
-          title="The one addition beyond the preset"
+          title="The colour addition beyond the preset"
           lede="The neutral palette has a negative pole and no positive one, so 'offer' would render identically to 'applied'. --success has one consumer forever, on the same tinted-badge recipe --destructive already uses — a fill tint plus coloured text, never a solid fill needing its own foreground token, which is why --success has no -foreground pair either. Measured in BOTH modes, since --success and --destructive are each declared with genuinely different values in :root and .dark."
         >
           <div className="overflow-hidden rounded-md border">

@@ -218,7 +218,13 @@ console.log("\n  Legible — design-system audit\n");
                             // verbatim (`dashboard.html:253-254`). No
                             // Tailwind scale step expresses "32% of a table
                             // row"; these are proportions, not sizes
-    /^(?:has-|group-|data-|aria-|supports-|peer-)/, // variant syntax, not a value
+    /bg-\[color-mix\(in_oklch,var\(--muted\)_50%,var\(--background\)\)\]/,
+                            // /jobs' pinned columns (2026-11-26): the row's
+                            // hover tint (bg-muted/50) made opaque, so the
+                            // columns scrolling underneath do not show through
+    /w-\[30vw\]/,          // the role panel (2026-11-26): the user's rule is
+                            // 30% of the window; no scale step is a vw share
+    /^(?:has-|group-|data-|aria-|supports-|peer-|in-)/, // variant syntax, not a value
   ];
   const hits = [];
   for (const { path, text } of appFiles) {
@@ -406,6 +412,85 @@ try {
   else pass(26, t26);
 } catch {
   skip(26, t26, "no dev server on :3000");
+}
+
+// 31–34 ─ the design rules in DESIGN.md that a pattern can catch. Each
+//         comes from a correction the user made on 2026-11-25 (written up
+//         with its reason in DESIGN.md); a check runs every time, where a
+//         sentence in a long file gets skipped.
+const nonTest = appFiles.filter((f) => !f.path.includes(".test."));
+const uiAndApp = files(SRC, { includeUi: true }).map(read).filter((f) => !f.path.includes(".test."));
+
+// 31 ─ pages fill the content width (DESIGN.md › Layout). A reading-width
+//      cap belongs on paragraphs (max-w-prose), never on a page or a view.
+{
+  const t = "no page-wide width caps (pages fill the content width)";
+  const EXEMPT = new Map([
+    // Fixed-size SVG charts: drawn at a size, scaling them up scales text.
+    ["src/components/skill-analysis/demand-chart.tsx", "fixed-size SVG"],
+    ["src/components/skill-analysis/cluster-chart.tsx", "fixed-size SVG"],
+    // Draws at its measured width (useDrawWidth) up to this cap, so text keeps
+    // its size; past 672px the 0–100% bars would only get harder to compare.
+    ["src/components/skill-analysis/freq-chart.tsx", "measured SVG, capped"],
+    // A three-figure stat row, not a page: spread across 1,200px the figures
+    // stop reading as one group.
+    ["src/components/skill-analysis/queue-view.tsx", "stat row"],
+    // Documented in place: label + button pairs would sit 900px apart.
+    ["src/components/import/import-view.tsx", "label/button pairs"],
+  ]);
+  const hits = scan(/\bmax-w-(?:xl|[2-7]xl)\b/, nonTest).filter(
+    (h) => !EXEMPT.has(h.split(":")[0])
+  );
+  if (hits.length) fail(31, t, hits);
+  else pass(31, t);
+}
+
+// 32 ─ grayscale palette (DESIGN.md › Colour): emphasis is --primary, never
+//      a hue. Status colour comes from tokens (--success, --destructive).
+{
+  const t = "no hue palette classes (grayscale; emphasis is --primary)";
+  const hits = scan(
+    /\b(?:text|bg|border|fill|stroke|ring|from|to|via)-(?:red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b/,
+    nonTest
+  );
+  if (hits.length) fail(32, t, hits);
+  else pass(32, t);
+}
+
+// 33 ─ sentence case, no tracked capitals (DESIGN.md › Typography).
+{
+  const t = "no uppercase or letter-spaced labels";
+  // The one exception, chosen by the user on 2026-11-26: the main sidebar's
+  // section headings (Job, Skill, Others) are 10px capitals so they never
+  // read as links. Exempt by file, so caps anywhere else still fail.
+  const EXEMPT = new Set(["src/components/rail/rail.tsx"]);
+  const hits = scan(/\buppercase\b|\btracking-wid(?:e|er|est)\b/, nonTest).filter(
+    (h) => !EXEMPT.has(h.split(":")[0])
+  );
+  if (hits.length) fail(33, t, hits);
+  else pass(33, t);
+}
+
+// 34 ─ name what transitions (DESIGN.md › Motion). `transition-all` also
+//      animates layout properties nobody meant to animate. Stock components
+//      included: button, tabs and badge were fixed by hand.
+{
+  const t = "no transition-all (name the properties)";
+  const hits = scan(/\btransition-all\b/, uiAndApp);
+  if (hits.length) fail(34, t, hits);
+  else pass(34, t);
+}
+
+// 35 ─ one page header (DESIGN.md › Layout). Every page title goes through
+//      PageHeader, which decides beside-or-underneath from the title's
+//      length; a hand-written <h1> skips that rule. error.tsx is exempt: an
+//      error boundary has no helper text and must not import page chrome.
+{
+  const t = "every page title goes through PageHeader";
+  const EXEMPT = new Set(["src/components/page-header.tsx", "src/app/error.tsx"]);
+  const hits = scan(/<h1\b/, nonTest).filter((h) => !EXEMPT.has(h.split(":")[0]));
+  if (hits.length) fail(35, t, hits);
+  else pass(35, t);
 }
 
 console.log(

@@ -44,7 +44,7 @@ export function Figure({
         </p>
       ) : null}
       {caption ? (
-        <figcaption className="mb-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+        <figcaption className="mb-2 text-xs font-medium text-muted-foreground">
           {caption}
         </figcaption>
       ) : null}
@@ -60,7 +60,7 @@ export function Figure({
         </details>
       ) : null}
       {note ? (
-        <p className="mt-3 max-w-prose text-xs text-muted-foreground">{note}</p>
+        <p className="mt-3 max-w-prose text-sm text-muted-foreground">{note}</p>
       ) : null}
     </figure>
   );

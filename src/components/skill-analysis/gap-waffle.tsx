@@ -100,7 +100,7 @@ export function GapWaffle({ pareto }: { pareto: ParetoRow[] }) {
             opacity={s.filled ? 1 : 0.55}
           />
         ))}
-        <text x={0} y={h + 20} fontSize={12.5} fontWeight={600} fill="var(--primary)">
+        <text x={0} y={h + 20} fontSize={12.5} fontWeight={500} fill="var(--primary)">
           ■ {legibility} you can already do
         </text>
         <text

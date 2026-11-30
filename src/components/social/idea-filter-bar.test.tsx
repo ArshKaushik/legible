@@ -23,24 +23,24 @@ function renderBar(onAddIdea = () => {}) {
 describe("IdeaFilterBar", () => {
   it("shows a labelled search input and every filter control", () => {
     renderBar();
-    expect(screen.getByLabelText("search")).toBeInTheDocument();
-    expect(screen.getByLabelText("pillar")).toBeInTheDocument();
-    expect(screen.getByLabelText("platform")).toBeInTheDocument();
-    expect(screen.getByLabelText("under")).toBeInTheDocument();
-    expect(screen.getByText("repeatable only")).toBeInTheDocument();
-    expect(screen.getByText("hide posted")).toBeInTheDocument();
+    expect(screen.getByLabelText("Search")).toBeInTheDocument();
+    expect(screen.getByLabelText("Pillar")).toBeInTheDocument();
+    expect(screen.getByLabelText("Platform")).toBeInTheDocument();
+    expect(screen.getByLabelText("Under")).toBeInTheDocument();
+    expect(screen.getByText("Repeatable only")).toBeInTheDocument();
+    expect(screen.getByText("Hide posted")).toBeInTheDocument();
   });
 
   it("calls onAddIdea when '+ your own idea' is clicked", async () => {
     const onAddIdea = vi.fn();
     renderBar(onAddIdea);
-    await userEvent.click(screen.getByRole("button", { name: "+ your own idea" }));
+    await userEvent.click(screen.getByRole("button", { name: "Add your own idea" }));
     expect(onAddIdea).toHaveBeenCalledTimes(1);
   });
 
   it("the pillar select shows each pillar's display name, not its bare key", async () => {
     renderBar();
-    await userEvent.click(screen.getByLabelText("pillar"));
+    await userEvent.click(screen.getByLabelText("Pillar"));
     expect(await screen.findByRole("option", { name: "Pillar A" })).toBeInTheDocument();
     expect(screen.getByRole("option", { name: "Pillar B" })).toBeInTheDocument();
     expect(screen.queryByRole("option", { name: "A" })).not.toBeInTheDocument();

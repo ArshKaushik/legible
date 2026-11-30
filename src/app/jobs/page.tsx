@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { getCompanies, getFacets, getJobs } from "@/server/harvest";
 import { JobsView } from "@/components/jobs/jobs-view";
 import { Skeleton } from "@/components/ui/skeleton";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Open roles" };
 
@@ -35,13 +36,10 @@ export default async function JobsPage() {
     // trade against not needing a runtime measurement for a device size
     // this project no longer targets.)
     <div className="flex h-dvh min-h-[24rem] flex-col px-5 py-6 md:px-8 md:py-8">
-      <header className="mb-6 max-w-prose shrink-0">
-        <h1 className="text-2xl font-semibold">Open roles</h1>
-        <p className="text-muted-foreground mt-2 text-base">
-          Every design role reachable through a public job-board API, scored against your
-          profile.
-        </p>
-      </header>
+      <PageHeader title="Open roles" className="mb-6 shrink-0">
+        Every design role reachable through a public job-board API, scored against your
+        profile.
+      </PageHeader>
       {/* nuqs's Next adapter calls useSearchParams() internally (inside
           FilterBar/useJobFilters), which Next refuses to statically
           prerender without a Suspense boundary above it — the page would

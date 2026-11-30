@@ -105,7 +105,7 @@ describe("CorpusTable", () => {
 
   it("narrows the count when a filter is applied", async () => {
     render(<CorpusTable jds={harvest.jds} />);
-    await userEvent.type(screen.getByPlaceholderText("company or role"), "figma");
+    await userEvent.type(screen.getByPlaceholderText("Company or role"), "figma");
     expect(await screen.findByText(/Showing \d+ of \d+ record/)).toHaveTextContent(
       new RegExp(`Showing (?!${harvest.jds.length} of)`)
     );
@@ -113,7 +113,7 @@ describe("CorpusTable", () => {
 
   it("shows the empty-state copy when nothing matches", async () => {
     render(<CorpusTable jds={harvest.jds} />);
-    await userEvent.type(screen.getByPlaceholderText("company or role"), "no such company exists");
+    await userEvent.type(screen.getByPlaceholderText("Company or role"), "no such company exists");
     expect(await screen.findByText(/Nothing matches\. Widen a filter\./)).toBeInTheDocument();
   });
 
@@ -130,7 +130,7 @@ describe("CorpusTable", () => {
 
   it("clears filters and sort on reset", async () => {
     render(<CorpusTable jds={harvest.jds} />);
-    await userEvent.type(screen.getByPlaceholderText("company or role"), "figma");
+    await userEvent.type(screen.getByPlaceholderText("Company or role"), "figma");
     await userEvent.click(screen.getByRole("button", { name: "Clear filters" }));
     expect(
       await screen.findByText(`Showing ${harvest.jds.length} of ${harvest.jds.length} records`)

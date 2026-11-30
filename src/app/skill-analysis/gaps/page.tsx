@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { Pair } from "@/components/layout/spread";
 import { CapabilityScatter } from "@/components/skill-analysis/capability-scatter";
 import { ParetoChart } from "@/components/skill-analysis/pareto-chart";
 import { Prose } from "@/components/skill-analysis/prose";
 import { assertSkillAnalysisIntegrity, getProse, getSkillAnalysis } from "@/server/skill-analysis";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Diagnosis" };
 
@@ -32,34 +34,38 @@ export default async function SkillAnalysisGapsPage() {
 
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
-      <div className="flex max-w-3xl flex-col gap-6">
-        <header className="max-w-prose">
-          <h1 className="text-2xl font-semibold">Two axes, never averaged</h1>
-          <p className="text-muted-foreground mt-2 text-base">
-            Every skill gets two scores. Can you actually do it, from what you told me. And could
-            a hiring manager check it in 90 seconds, from what exists online. The gap is whichever
-            score is lower.
-          </p>
-        </header>
+      <div className="flex flex-col gap-8">
+        <PageHeader title="Two axes, never averaged" className="mb-0">
+          Every skill gets two scores. Can you actually do it, from what you told me. And could
+          a hiring manager check it in 90 seconds, from what exists online. The gap is whichever
+          score is lower.
+        </PageHeader>
 
-        <section>
-          <h2 className="mb-2 text-base font-semibold">
-            What you can do, against what anyone can verify
-          </h2>
-          <CapabilityScatter
-            scatter={data.scatter}
-            thresh={data.meta.thresh}
-            legibilityShare={data.meta.legibility_share}
-          />
-        </section>
+        {/* Charts side by side across the full width (2026-11-25), each at about
+            the width bug #157 restored, instead of one capped column leaving the
+            right third of the screen empty. */}
+        <Pair>
+          <section>
+            <h2 className="mb-2 text-base font-medium">
+              What you can do, against what anyone can verify
+            </h2>
+            <CapabilityScatter
+              scatter={data.scatter}
+              thresh={data.meta.thresh}
+              legibilityShare={data.meta.legibility_share}
+            />
+          </section>
 
-        <section>
-          <h2 className="mb-2 text-base font-semibold">Gap mass by rank</h2>
-          <ParetoChart pareto={data.pareto} boundaryIndex={data.meta.pareto_boundary_index} />
-        </section>
+          <section>
+            <h2 className="mb-2 text-base font-medium">Gap mass by rank</h2>
+            <ParetoChart pareto={data.pareto} boundaryIndex={data.meta.pareto_boundary_index} />
+          </section>
+        </Pair>
 
-        <Prose html={prose[0]} />
-        <Prose html={prose[1]} />
+        <Pair>
+          <Prose html={prose[0]} />
+          <Prose html={prose[1]} />
+        </Pair>
 
         {/* Headings for the three per-gap detail tables — closing bug #168.
             The source's own `CONTENT.typeA/typeB/typeC` render with NO
@@ -84,18 +90,20 @@ export default async function SkillAnalysisGapsPage() {
             analysis, which is the line 15a's own extraction discipline
             draws (bug #168's note: writing a heading from nothing would be
             authoring, not porting). */}
-        <section>
-          <h3 className="text-base font-semibold">Type A — capability-bound</h3>
-          <Prose html={prose[2]} className="mt-2" />
-        </section>
-        <section>
-          <h3 className="text-base font-semibold">Type B — legibility-bound</h3>
-          <Prose html={prose[3]} className="mt-2" />
-        </section>
-        <section>
-          <h3 className="text-base font-semibold">Type C — outside either axis</h3>
-          <Prose html={prose[4]} className="mt-2" />
-        </section>
+        <Pair>
+          <section>
+            <h3 className="text-base font-medium">Type A — capability-bound</h3>
+            <Prose html={prose[2]} className="mt-2" />
+          </section>
+          <section>
+            <h3 className="text-base font-medium">Type B — legibility-bound</h3>
+            <Prose html={prose[3]} className="mt-2" />
+          </section>
+          <section>
+            <h3 className="text-base font-medium">Type C — outside either axis</h3>
+            <Prose html={prose[4]} className="mt-2" />
+          </section>
+        </Pair>
       </div>
     </div>
   );

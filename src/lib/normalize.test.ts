@@ -45,6 +45,13 @@ describe("postedLabel", () => {
     expect(postedLabel({ days: 3, stale: null, dl: null })).toBe("3d");
   });
 
+  it("says when a posting is closed or unverified, in place of staleness (the Live column is gone)", () => {
+    expect(postedLabel({ days: 62, stale: "very-stale", dl: null, live: "closed" })).toBe("62d · closed");
+    expect(postedLabel({ days: 5, stale: "fresh", dl: null, live: "unverified" })).toBe("5d · unverified");
+    expect(postedLabel({ days: null, stale: null, dl: null, live: "closed" })).toBe("Closed");
+    expect(postedLabel({ days: 27, stale: "aging", dl: null, live: "live" })).toBe("27d · aging");
+  });
+
   it("shows an em dash for a never-posted row", () => {
     expect(postedLabel({ days: null, stale: null, dl: null })).toBe("—");
   });
@@ -60,7 +67,7 @@ describe("postedLabel", () => {
     // stale", and the merge must not silently drop it if the harvest ever
     // produces one again.
     expect(postedLabel({ days: 62, stale: "stale", dl: "2026-10-01" })).toBe(
-      "62d · due 2026-10-01"
+      "62d · due Oct 1"
     );
   });
 });
