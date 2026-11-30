@@ -168,6 +168,13 @@ Pipeline keeps showing it. Jobs nobody touched just drop out.
 `DESIGN.md` holds the design rules learned from the owner's corrections, each with its reason;
 five are enforced by `pnpm run audit` (checks 31–35). Every page opens with one shared header: the title, with its helper text underneath at full width.
 
+## Unslop records
+
+`unslop/` holds a design polish pass (the unslop skill, polish mode) over every page, one folder
+per route, nested the same way (`unslop/social/ideas`, `unslop/skill-analysis/gaps`). Each holds a
+README with the audit, what changed and suggestions left for later, before/after screenshots in
+light and dark, and square and 16:9 videos of the changes. `unslop/README.md` indexes all 27.
+
 ## Checks
 
 ```bash
@@ -176,11 +183,11 @@ pnpm run verify    # the database: schema, log/snapshot agreement, replay invari
 pnpm run audit     # 18 mechanical checks (five enforce DESIGN.md), non-zero on any failure
 pnpm run sweep     # every route x 2 desktop widths x light/dark: console errors,
                    #   hydration mismatches, overflow, focus rings, screenshots
-pnpm test          # vitest — 946 tests: state layer, table data, cells, sorting, filters, search,
+pnpm test          # vitest — 951 tests: state layer, table data, cells, sorting, filters, search,
                    #   detail panel, status, pipeline, migration, keyboard nav,
                    #   the posting tracker, the refresh panel, Home, and the whole Skill Analysis port
 pnpm typecheck     # tsc --noEmit; vitest strips types, so it cannot catch these
-pnpm lint          # clean: 0 errors, 0 warnings
+pnpm lint          # 0 errors (4 known warnings)
 ```
 
 These assert the *absence* of drift rather than the presence of a palette: no bespoke tokens, no
@@ -235,6 +242,7 @@ scripts/          import_harvest.py, import_social.py, extract_skill_analysis_da
                   export-localstorage.js + import-localstorage.ts (the migration)
 database/         see above
 initialBuildPlan/ the build plan, split into runnable pieces
+unslop/           per-route design polish records (see above)
 .claude/skills/   phase-check — the verification protocol run at every phase boundary
 ```
 
@@ -258,6 +266,12 @@ That second file exists because of what it measures: a meaningful fraction of th
 looking at a rendered screenshot, tracing a mutation, reading the source instead of trusting the
 plan. So closing a phase ran a protocol, not just the tests, every single time: it is written down
 as the `phase-check` skill.
+
+Since the plan closed, the app has had a round of refinements outside it: the sidebar regrouped
+into Job, Skill and Others (and collapsible to a floating button with ⌘\), Open roles with
+an inline status picker, a separate AI-facing column, pinned first columns when the table
+scrolls sideways and compact filter chips, a role panel at 30% of the viewport, and the unslop
+pass across every page. Those defects are logged in the same bug report, up to #263.
 
 A bug deferred to a later phase named that phase as its owner, and **audit check 30 failed the
 build if the owning phase was marked done while the bug was still open**. Because of that, the
