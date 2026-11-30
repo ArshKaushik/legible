@@ -166,7 +166,7 @@ Pipeline keeps showing it. Jobs nobody touched just drop out.
 ## Design rules
 
 `DESIGN.md` holds the design rules learned from the owner's corrections, each with its reason;
-five are enforced by `pnpm run audit` (checks 31–35). Every page opens with one shared header: a short title sits beside its helper text, a long one keeps it underneath.
+five are enforced by `pnpm run audit` (checks 31–35). Every page opens with one shared header: the title, with its helper text underneath at full width.
 
 ## Checks
 

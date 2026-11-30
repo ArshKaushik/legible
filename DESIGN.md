@@ -19,14 +19,14 @@ Reasons marked *approved* were proposed by Claude and accepted by the user ("wri
   Check: audit 31.
   <!-- 2026-11-25: "The home page dashboard content should be taking up the viewport width. Why is it there left up white space on the right side?" -->
 
-- **Every page opens with `PageHeader` (`src/components/page-header.tsx`). A title of 20
-  characters or fewer sits beside its helper text on a shared baseline; a longer title keeps
-  the helper text underneath. The helper text always keeps its reading width.**
-  Why: short titles left the space to their right empty and pushed the page down a line;
-  stretching the helper text to full width instead would give 150-character lines. Long titles
-  stack so the text beside them isn't squeezed into a narrow column.
+- **Every page opens with `PageHeader` (`src/components/page-header.tsx`): the title, then
+  the helper text underneath across the full content width.**
+  Why: one predictable header on every page. Short titles sat beside their helper text from
+  2026-11-26 to 2026-11-30; the user asked for the stacked layout back.
   Check: audit 35 (no hand-written `<h1>`).
-  <!-- 2026-11-26: "where the titles are short, let's place the title and the secondary text side by side… a longer title… secondary text coming after the title." -->
+  The helper text is the one paragraph exempt from `max-w-prose`, at the user's request.
+  <!-- 2026-11-30: "make secondary text take full width" -->
+  <!-- 2026-11-30: "the page title and secondary text (title's description), change it back to vertical alignment the way it was earlier." -->
 
 ## Colour
 
