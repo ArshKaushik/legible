@@ -939,6 +939,12 @@ not style choices.
 | 262 | The `/import` question cards printed stored codes (workplace `hybrid`, liveness `closed`, staleness `very-stale`, the status `save-later` in the fan-out note) and stored dates (`posted 2026-08-20`), and the finished state said "All N record(s)" | minor (pre-existing; DESIGN.md › Copy; not visible without a pending file) | Unslop audit of `/import`, from the source | fixed — the label helpers, `longDate()`, `plural()`/`noun()` and `count()`; the import-view test asserts the new date |
 | 263 | The `/import` empty states set full sentences at 12px (stock `EmptyDescription`, as #236), and the import command broke mid-word at `ls-export-` | minor (pre-existing) | Unslop screenshot of `/import` | fixed — `text-sm/relaxed`; the command does not wrap from `sm` up |
 
+## Open roles: filter menus (2026-11-30, outside the phase plan)
+
+| # | Defect | Severity | How found | Resolution |
+|---|---|---|---|---|
+| 264 | The filter chips' dropdown menus were exactly the chip's width (stock `SelectContent` uses `w-(--anchor-width)`), so long options were cut off: the Archetype menu showed "A — PD, no code exp…" | minor (introduced with the compact chips, #229-era) | The user, on `/jobs` | fixed — `w-auto min-w-(--anchor-width)` on the chips' menus; measured: 0 of 7 archetype options clipped |
+
 ---
 
 ## Open

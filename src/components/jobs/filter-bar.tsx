@@ -140,7 +140,10 @@ function FilterChip({
             {(v) => (v !== unset ? <ChipText label={label} value={show(v as string)} /> : label)}
           </SelectValue>
         </SelectTrigger>
-        <SelectContent>
+        {/* The stock popup is exactly the trigger's width; a chip is narrow,
+            so long options ("A — …" archetypes) were cut off. Size to the
+            options instead, never narrower than the chip. */}
+        <SelectContent className="w-auto min-w-(--anchor-width)">
           <SelectItem value={unset}>Any</SelectItem>
           {options.map((o) => (
             <SelectItem key={o} value={o}>
