@@ -38,7 +38,8 @@ import { NotesField } from "./notes-field";
 /**
  * `score.py`'s own comments name each key's point cap (role_family 30,
  * archetype 12, seniority 17, comp 12, ai_facing 12, code 8, sponsorship 8,
- * stage 3) — this is display order only, not those caps, since the caps
+ * stage 3, location 5; the sum is scaled from 107 to 100 since 2026-12-01)
+ * — this is display order only, not those caps, since the caps
  * vary per row's own category and aren't worth re-deriving here.
  */
 const FITC_ORDER: (keyof Fit)[] = [
@@ -50,6 +51,7 @@ const FITC_ORDER: (keyof Fit)[] = [
   "code",
   "sponsorship",
   "stage",
+  "location",
 ];
 
 // " fit" suffixed throughout — the `<dl>` above already uses the bare form
@@ -66,6 +68,7 @@ const FITC_LABEL: Record<string, string> = {
   code: "Code fit",
   sponsorship: "Sponsorship fit",
   stage: "Company stage fit",
+  location: "Location fit",
 };
 
 /**
@@ -106,6 +109,16 @@ function deadlineRowValue(job: JobWithStatus): string | null {
   return date;
 }
 
+/** The raw points can add up to this; the score is scaled to 100. */
+export const FIT_RAW_MAX = 107;
+
+export function fitSumNote(rawSum: number, fit: number): string {
+  if (rawSum === fit) return `Sums to ${fit}.`;
+  if (Math.round((rawSum * 100) / FIT_RAW_MAX) === fit)
+    return `${rawSum} of ${FIT_RAW_MAX} points, scaled to ${fit} out of 100.`;
+  return `${rawSum} of ${FIT_RAW_MAX} points, held at ${fit} for this kind of role.`;
+}
+
 function FitBreakdown({ job }: { job: JobWithStatus }) {
   const rawSum = Object.values(job.fitc).reduce((a, b) => a + b, 0);
   return (
@@ -119,15 +132,11 @@ function FitBreakdown({ job }: { job: JobWithStatus }) {
           </li>
         ))}
       </ul>
-      {/* `score.py` caps the total at 100 (`min(100, tot)`), so on 116 of
-          841 rows the components sum to MORE than the displayed fit — the
-          raw sum is shown alongside the cap rather than silently disagreeing
-          with the number above it. */}
-      <p className="text-muted-foreground mt-1.5 text-xs">
-        {rawSum === job.fit
-          ? `Sums to ${job.fit}.`
-          : `Sums to ${rawSum}, capped at ${job.fit} — score maxes at 100.`}
-      </p>
+      {/* Since 2026-12-01 `score.py` scales the sum from 107 to 100 (location
+          added 5 points; a cap would tie every top role at 100), and still
+          holds engineering and brand roles down. Say which, so the line never
+          disagrees with the number above it. */}
+      <p className="text-muted-foreground mt-1.5 text-xs">{fitSumNote(rawSum, job.fit)}</p>
       <p className="text-muted-foreground mt-1 text-xs">
         Fit is a sorting aid, not a verdict.
       </p>

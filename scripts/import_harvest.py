@@ -159,7 +159,9 @@ def carry_forward(
     carried: list[dict] = []
     desc: dict[str, str] = {}
     lost: list[str] = []
-    for jid in sorted(tracked - new_ids):
+    # `newgrad_` ids are New Grad 2027 cards with their own status, not
+    # harvested roles: nothing to carry, and not lost (lib/newgrad.ts).
+    for jid in sorted(j for j in tracked - new_ids if not j.startswith("newgrad_")):
         old = prev_by_id.get(jid)
         if old is None:
             lost.append(jid)

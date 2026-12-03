@@ -53,6 +53,21 @@ export async function defaultJobLookup(): Promise<JobLookup> {
     const parsed = JSON.parse(raw) as { jobs: JobLike[] } & { id?: string };
     const rows = (parsed.jobs ?? []) as (JobLike & { id: string })[];
     index = new Map(rows.map((j) => [j.id, j]));
+    // New Grad 2027 cards with their own status (`lib/newgrad.ts`) are named
+    // after the company. Kept inline: this module must stay importable from
+    // plain node scripts, and the id rule is one line.
+    try {
+      const cards = JSON.parse(
+        await readFile(join(HARVEST_DIR, "newgrad.json"), "utf8")
+      ) as { company: string; benchmark_req?: string | null }[];
+      for (const c of cards) {
+        const slug = c.company.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+        const req = c.benchmark_req?.replace(/\s*\([^)]*\)\s*$/, "").trim();
+        index.set(`newgrad_${slug || "unnamed"}`, { co: c.company, t: req || "New grad program" });
+      }
+    } catch {
+      // No new-grad research on disk: those refs fall back like any other.
+    }
   } catch {
     // No harvest yet, or an unreadable one. A ref is a convenience; refusing
     // to write because a LABEL could not be resolved would be the tail

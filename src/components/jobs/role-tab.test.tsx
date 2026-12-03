@@ -130,14 +130,25 @@ describe("RoleTab", () => {
       expect(screen.getByText("Sums to 50.")).toBeInTheDocument();
     });
 
-    it("discloses the cap when the raw sum exceeds the displayed fit", () => {
-      // A real shape: score.py's `min(100, tot)` caps `fit` at 100 while the
-      // components underneath keep their uncapped values — 116 of 841 rows
-      // in the current harvest do this, so the breakdown must not silently
-      // imply the numbers below always add up to the one above.
-      const job = { ...NULL_JOB, fit: 100, fitc: { role_family: 30, comp: 12, archetype: 60 } };
+    it("discloses the scaling when the raw sum is scaled to 100", () => {
+      // score.py scales the sum from 107 to 100 (2026-12-01), so the
+      // components underneath never add up to the number above on their own.
+      const job = { ...NULL_JOB, fit: 95, fitc: { role_family: 30, comp: 12, archetype: 60 } };
       render(<RoleTab job={job} detail={READY_EMPTY} />);
-      expect(screen.getByText("Sums to 102, capped at 100 — score maxes at 100.")).toBeInTheDocument();
+      expect(screen.getByText("102 of 107 points, scaled to 95 out of 100.")).toBeInTheDocument();
+    });
+
+    it("says when a role is held below its scaled score", () => {
+      // Engineering roles are held at 25 whatever their points.
+      const job = { ...NULL_JOB, fit: 25, fitc: { role_family: 0, comp: 12, archetype: 40 } };
+      render(<RoleTab job={job} detail={READY_EMPTY} />);
+      expect(screen.getByText("52 of 107 points, held at 25 for this kind of role.")).toBeInTheDocument();
+    });
+
+    it("lists location in the breakdown", () => {
+      const job = { ...NULL_JOB, fit: 5, fitc: { location: 5 } };
+      render(<RoleTab job={job} detail={READY_EMPTY} />);
+      expect(screen.getByText("Location fit")).toBeInTheDocument();
     });
 
     it("always shows the sorting-aid disclaimer", () => {
