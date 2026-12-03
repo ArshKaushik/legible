@@ -47,7 +47,9 @@ describe("readMinutes", () => {
 
   it("reproduces the prototype's own nine figures", () => {
     // Measured from `dashboard.html`'s own `readMins` over the same fields.
-    expect(readMinutes(content("findings.html"))).toBe(2);
+    // Findings is 3, not the prototype's 2, since the dated note on finding 5
+    // (2026-12-01, from arsh-context-2.md).
+    expect(readMinutes(content("findings.html"))).toBe(3);
     expect(
       readMinutes(
         content("gap-method.html"),

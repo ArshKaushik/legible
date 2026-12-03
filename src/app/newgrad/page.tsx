@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { CircleCheck, CircleX, CircleHelp } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
+import { StatusSelect } from "@/components/jobs/status-select";
 import { count, programLabel, sentence } from "@/lib/labels";
-import { getNewGrad } from "@/server/harvest";
+import { newGradStatusId } from "@/lib/newgrad";
+import { getJobs, getNewGrad } from "@/server/harvest";
 
 export const metadata: Metadata = { title: "New Grad 2027" };
 
@@ -18,6 +20,11 @@ function calm(text: string): string {
   );
 }
 
+/** "none" and "none-open" are companies with no design programme this cycle. */
+function hasProgram(type: string | undefined): boolean {
+  return !!type && type !== "none" && type !== "none-open";
+}
+
 const VERDICT = { yes: "Eligible", no: "Not eligible", unknown: "Eligibility unclear" } as const;
 
 export default async function NewGradPage() {
@@ -29,6 +36,11 @@ export default async function NewGradPage() {
     (a, b) => rank(a.may2027_eligible) - rank(b.may2027_eligible)
   );
   const eligible = rows.filter((r) => r.may2027_eligible === true).length;
+  // A card whose posting is also in Open roles shares that role's status
+  // (`lib/newgrad.ts`), so one application is one record.
+  const jobIdByUrl = new Map(
+    (await getJobs()).filter((j) => j.url).map((j) => [j.url as string, j.id])
+  );
 
   return (
     <div className="px-5 py-6 md:px-8 md:py-8">
@@ -79,6 +91,12 @@ export default async function NewGradPage() {
                     .filter(Boolean)
                     .join(" · ")}
                 </span>
+                {/* Your status for this programme (2026-12-01), so an
+                    application here shows on Pipeline like any role. Not on
+                    a company with no design programme: nothing to apply to. */}
+                {hasProgram(r.role_type) ? (
+                  <StatusSelect id={newGradStatusId(r, jobIdByUrl)} className="ml-auto" />
+                ) : null}
               </div>
 
               <p className="mt-2 max-w-prose text-sm">{calm(r.finding)}</p>

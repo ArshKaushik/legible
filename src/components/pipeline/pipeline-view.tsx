@@ -31,6 +31,7 @@ import {
 import type { JobWithStatus } from "@/lib/columns";
 import type { JobRow } from "@/lib/job";
 import { plural } from "@/lib/labels";
+import { isNewGradId } from "@/lib/newgrad";
 import { mergeStatus } from "@/lib/status-merge";
 import { STATUSES, type JobStatus } from "@/lib/statuses";
 import { useStatus, useStatusMap } from "@/lib/use-status-store";
@@ -163,7 +164,12 @@ function Row({ job }: { job: JobWithStatus }) {
   return (
     <TableRow>
       <TableCell className="text-right">
-        <PriorityValue job={job} />
+        {/* A New Grad 2027 card is research, not a scored posting: no priority. */}
+        {isNewGradId(job.id) ? (
+          <span className="text-muted-foreground">—</span>
+        ) : (
+          <PriorityValue job={job} />
+        )}
       </TableCell>
       <TableCell className="truncate font-medium">
         <CompanyValue job={job} />

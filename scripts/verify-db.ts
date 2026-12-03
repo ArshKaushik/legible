@@ -108,7 +108,10 @@ try {
   }
 
   /* 6. state must not reference jobs the harvest no longer has, loudly */
-  const orphans = Object.keys(state.jobs).filter((id) => !unique.has(id));
+  // `newgrad_` ids are New Grad 2027 cards, not harvested roles (lib/newgrad.ts).
+  const orphans = Object.keys(state.jobs).filter(
+    (id) => !unique.has(id) && !id.startsWith("newgrad_")
+  );
   if (orphans.length === 0) {
     ok("every tracked job still exists in the harvest");
   } else {

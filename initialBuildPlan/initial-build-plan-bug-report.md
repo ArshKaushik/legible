@@ -945,6 +945,16 @@ not style choices.
 |---|---|---|---|---|
 | 264 | The filter chips' dropdown menus were exactly the chip's width (stock `SelectContent` uses `w-(--anchor-width)`), so long options were cut off: the Archetype menu showed "A — PD, no code exp…" | minor (introduced with the compact chips, #229-era) | The user, on `/jobs` | fixed — `w-auto min-w-(--anchor-width)` on the chips' menus; measured: 0 of 7 archetype options clipped |
 
+## Updated context, arsh-context-2.md (2026-12-01, outside the phase plan)
+
+| # | Defect | Severity | How found | Resolution |
+|---|---|---|---|---|
+| 265 | Rescoring with `pnpm run build:data` + `import:db` (no new fetch) stamped today as the harvest date (`generated`, `pipelineGenerated`, `importedAt`), so the sidebar said "Jobs refreshed today" when the jobs were last fetched on 2026-11-25. The server's harvest memo is keyed on `buildId`, so a hand fix to the dates did not show until `buildId` changed too | moderate (a false freshness claim) | Screenshot of `/pipeline` after the rescore | worked around in the data: the three dates set back to 2026-11-25 and `buildId` re-hashed; a real refresh on 2026-12-01 then made the date true. The pipeline itself still stamps the rebuild date, so a rescore without a fetch needs the same fix-up until `gendata.py` takes the date from the harvest |
+| 266 | The fit breakdown's note assumed a 100 cap ("Sums to 102, capped at 100"). Once `score.py` scales the sum from 107 to 100, it would have printed a wrong explanation on almost every role | minor (caught before it shipped) | Reading `role-tab.tsx` while adding the location component | fixed — `fitSumNote()` says "N of 107 points, scaled to M out of 100", or "held at M" for engineering and brand roles; tests cover both |
+| 267 | DoorDash had no roles in Open roles at all: discovery had probed `doordash` on Greenhouse, but the board is `doordashusa`, so its 402 jobs were never fetched. New Grad 2027 already cited that board | moderate (a whole target company missing) | The user asked whether DoorDash was in Pipeline | fixed — `doordashusa` added to `resolved-all.json` (union-only, so refreshes keep it); 11 DoorDash design roles now in Open roles |
+| 268 | `score.py` read a start date with a year and no month ("start full-time in 2027") as January, so the March 2027 cut-off dropped DoorDash's Product Design, Entry-Level (2027 start), a role the New Grad research marks as one you can apply to | moderate (silently dropped an eligible role) | Tracing why that role was missing after the refresh | fixed — a year alone is tested at its latest month and stored as just the year; only Astranis's "Winter 2027" intern role is still dropped, correctly |
+| 269 | New Grad 2027 cards could not take a status, so an application to a programme had nowhere to go and never reached Pipeline | minor (missing feature, the user's request) | The user, about DoorDash | fixed — a picker on the 16 cards with a programme; a card whose posting is in Open roles shares that role's record, others store `newgrad_<company>`; Pipeline, the change log, `verify-db` and the importer all handle those ids |
+
 ---
 
 ## Open

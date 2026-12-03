@@ -7,6 +7,7 @@ import type { State } from "@/lib/db/schema";
 import { STATUSES } from "@/lib/statuses";
 import { StatusProvider } from "@/lib/use-status-store";
 import type { JobRow } from "@/lib/job";
+import { newGradRow } from "@/lib/newgrad";
 import { PipelineView } from "./pipeline-view";
 
 // See role-tab.test.tsx: the store reaches the server action, which imports
@@ -60,6 +61,21 @@ describe("PipelineView", () => {
     expect(screen.getByRole("link", { name: "Open the board" })).toHaveAttribute("href", "/jobs");
     // And the 8b/0d placeholder is genuinely gone.
     expect(screen.queryByText(/Blocked on:/)).not.toBeInTheDocument();
+  });
+
+  it("shows a New Grad 2027 card with a status, without a priority", () => {
+    const card = newGradRow(
+      {
+        company: "TikTok", finding: "", role_type: "newgrad", may2027_eligible: true,
+        confidence: "high", evidence: "", benchmark_req: "Product Designer, Graduate (123)",
+        eligibility_text: null, why_it_matters: "", source_url: "",
+      },
+      9
+    );
+    render([...JOBS, card], stateWith({ newgrad_tiktok: rec({ status: "rejected" }) }));
+    const row = screen.getByText("Product Designer, Graduate").closest("tr")!;
+    expect(row).toHaveTextContent("TikTok");
+    expect(row.querySelector("td")).toHaveTextContent("—");
   });
 
   it("does not show untouched roles at all", () => {

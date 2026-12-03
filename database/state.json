@@ -1,8 +1,29 @@
 {
   "version": 1,
-  "seq": 27,
-  "updatedAt": "2026-11-27T01:11:39.366Z",
-  "jobs": {},
+  "seq": 35,
+  "updatedAt": "2026-12-01T19:15:12.753Z",
+  "jobs": {
+    "ashby_2c4516ae-b440-40b3-8068-8131772f36ae": {
+      "status": "dropped",
+      "updatedAt": "2026-12-01T06:14:25.818Z"
+    },
+    "greenhouse_8489189002": {
+      "status": "applied",
+      "applied": "2026-11-10",
+      "note": "Applied 10 Nov 2026. Someone from Duolingo viewed the portfolio around 11 Nov. No reply yet. (arsh-context-2.md)",
+      "updatedAt": "2026-12-01T18:55:43.947Z"
+    },
+    "ashby_eca54d0e-232a-4c3e-bfcc-d6c6add393f5": {
+      "status": "rejected",
+      "note": "Applied in November 2026. Rejected by email. No Ramp visit showed up in portfolio analytics. (arsh-context-2.md)",
+      "updatedAt": "2026-12-01T18:55:43.947Z"
+    },
+    "greenhouse_8188161": {
+      "status": "rejected",
+      "note": "Final round 23 Nov 2026 (two case studies, app critique, AI Fluency). Rejected 30 Nov by generic email, no feedback. Recruiter open to staying in touch. (arsh-context-2.md)",
+      "updatedAt": "2026-12-01T19:15:12.753Z"
+    }
+  },
   "moves": {},
   "checks": {},
   "posted": {},
