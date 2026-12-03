@@ -183,7 +183,7 @@ pnpm run verify    # the database: schema, log/snapshot agreement, replay invari
 pnpm run audit     # 18 mechanical checks (five enforce DESIGN.md), non-zero on any failure
 pnpm run sweep     # every route x 2 desktop widths x light/dark: console errors,
                    #   hydration mismatches, overflow, focus rings, screenshots
-pnpm test          # vitest — 951 tests: state layer, table data, cells, sorting, filters, search,
+pnpm test          # vitest — 959 tests: state layer, table data, cells, sorting, filters, search,
                    #   detail panel, status, pipeline, migration, keyboard nav,
                    #   the posting tracker, the refresh panel, Home, and the whole Skill Analysis port
 pnpm typecheck     # tsc --noEmit; vitest strips types, so it cannot catch these
